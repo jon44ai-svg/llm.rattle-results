@@ -1,0 +1,58 @@
+load-gate load1=4.28 siblings=0 waited=0s
+load-gate load1=4.52 siblings=0 waited=15s
+load-gate load1=4.63 siblings=0 waited=30s
+load-gate load1=4.71 siblings=0 waited=45s
+load-gate load1=4.78 siblings=0 waited=60s
+load-gate load1=4.99 siblings=0 waited=75s
+load-gate load1=4.99 siblings=0 waited=90s
+load-gate load1=4.99 siblings=0 waited=105s
+load-gate load1=5.00 siblings=0 waited=120s
+load-gate load1=5.00 siblings=0 waited=135s
+load-gate load1=5.00 siblings=0 waited=150s
+load-gate load1=5.07 siblings=0 waited=165s
+load-gate load1=5.16 siblings=0 waited=180s
+load-gate load1=4.83 siblings=0 waited=195s
+load-gate load1=4.78 siblings=0 waited=210s
+load-gate load1=5.49 siblings=0 waited=225s
+{"rows": ["s590", "s591", "s595", "s596"], "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "E_sha256": "0c68e93be0ea86086e25c024b16901422e538f9d605817486f6bcd723e97a7a4", "nproc": 4, "loadavg_start": ["4.28", "2.22", "1.83"], "quota_caveat": "VM ~1.5-CPU shared quota, 4 vCPU visible; [VM t2] quota-affected, paired only", "gate_wait_s": 240, "gate_load1": 5.16, "gate_siblings": 0, "gate_pass": false}
+{"pp": 11.39, "tg": 5.82, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r1p1_A_t1", "name": "A_t1", "round": 1, "pos": 1, "rc": 0, "wall_s": 42.76, "load_before": ["5.16", "3.86", "2.61"], "load_after": ["5.30", "4.05", "2.72"]}
+{"pp": 38.83, "tg": 15.92, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r1p2_B_t2", "name": "B_t2", "round": 1, "pos": 2, "rc": 0, "wall_s": 14.29, "load_before": ["5.30", "4.05", "2.72"], "load_after": ["5.19", "4.08", "2.76"]}
+{"pp": 40.58, "tg": 17.66, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r1p3_C_t2logits", "name": "C_t2logits", "round": 1, "pos": 3, "rc": 0, "wall_s": 12.95, "load_before": ["5.19", "4.08", "2.76"], "load_after": ["4.97", "4.10", "2.78"]}
+{"pp": 14.71, "tg": 16.04, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r2p1_B_t2", "name": "B_t2", "round": 2, "pos": 1, "rc": 0, "wall_s": 21.41, "load_before": ["4.97", "4.10", "2.78"], "load_after": ["7.75", "4.83", "3.05"]}
+{"pp": 39.19, "tg": 19.09, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r2p2_C_t2logits", "name": "C_t2logits", "round": 2, "pos": 2, "rc": 0, "wall_s": 13.5, "load_before": ["7.75", "4.83", "3.05"], "load_after": ["6.04", "4.59", "3.00"]}
+{"pp": 12.22, "tg": 5.69, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r2p3_A_t1", "name": "A_t1", "round": 2, "pos": 3, "rc": 0, "wall_s": 42.92, "load_before": ["6.04", "4.59", "3.00"], "load_after": ["5.53", "4.64", "3.09"]}
+{"pp": 42.85, "tg": 20.28, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r3p1_C_t2logits", "name": "C_t2logits", "round": 3, "pos": 1, "rc": 0, "wall_s": 12.03, "load_before": ["5.53", "4.64", "3.09"], "load_after": ["4.83", "4.52", "3.07"]}
+{"pp": 11.03, "tg": 5.76, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r3p2_A_t1", "name": "A_t1", "round": 3, "pos": 2, "rc": 0, "wall_s": 42.46, "load_before": ["4.83", "4.52", "3.07"], "load_after": ["3.84", "4.31", "3.06"]}
+{"pp": 38.39, "tg": 17.12, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r3p3_B_t2", "name": "B_t2", "round": 3, "pos": 3, "rc": 0, "wall_s": 13.78, "load_before": ["3.84", "4.31", "3.06"], "load_after": ["2.99", "4.10", "3.01"]}
+{"pp": 11.55, "tg": 5.35, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r4p1_A_t1", "name": "A_t1", "round": 4, "pos": 1, "rc": 0, "wall_s": 44.85, "load_before": ["2.99", "4.10", "3.01"], "load_after": ["4.28", "4.26", "3.12"]}
+{"pp": 40.11, "tg": 20.17, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r4p2_C_t2logits", "name": "C_t2logits", "round": 4, "pos": 2, "rc": 0, "wall_s": 12.35, "load_before": ["4.28", "4.26", "3.12"], "load_after": ["4.78", "4.37", "3.17"]}
+{"pp": 44.06, "tg": 16.99, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r4p3_B_t2", "name": "B_t2", "round": 4, "pos": 3, "rc": 0, "wall_s": 12.8, "load_before": ["4.78", "4.37", "3.17"], "load_after": ["5.35", "4.52", "3.24"]}
+{"pp": 39.02, "tg": 18.77, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r5p1_B_t2", "name": "B_t2", "round": 5, "pos": 1, "rc": 0, "wall_s": 13.13, "load_before": ["5.35", "4.52", "3.24"], "load_after": ["5.82", "4.65", "3.29"]}
+{"pp": 9.46, "tg": 4.61, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r5p2_A_t1", "name": "A_t1", "round": 5, "pos": 2, "rc": 0, "wall_s": 51.62, "load_before": ["5.82", "4.65", "3.29"], "load_after": ["5.90", "4.88", "3.45"]}
+{"pp": 34.24, "tg": 14.41, "gen_sha": "6f9867799d6f", "gen_n": 128, "tag": "r5p3_C_t2logits", "name": "C_t2logits", "round": 5, "pos": 3, "rc": 0, "wall_s": 16.13, "load_before": ["5.90", "4.88", "3.45"], "load_after": ["6.00", "4.95", "3.50"]}
+[VM A_t1] pp: vals=[11.39, 12.22, 11.03, 11.55, 9.46] median=11.39
+[VM A_t1] tg: vals=[5.82, 5.69, 5.76, 5.35, 4.61] median=5.69
+[VM B_t2] pp: vals=[38.83, 14.71, 38.39, 44.06, 39.02] median=38.83
+[VM B_t2] tg: vals=[15.92, 16.04, 17.12, 16.99, 18.77] median=16.99
+[VM C_t2logits] pp: vals=[40.58, 39.19, 42.85, 40.11, 34.24] median=40.11
+[VM C_t2logits] tg: vals=[17.66, 19.09, 20.28, 20.17, 14.41] median=19.09
+[VM paired] B_t2/A_t1 pp: paired=[3.4091, 1.2038, 3.4805, 3.8147, 4.1247] paired_median=3.4805
+[VM paired] B_t2/A_t1 tg: paired=[2.7354, 2.819, 2.9722, 3.1757, 4.0716] paired_median=2.9722
+[VM paired] C_t2logits/A_t1 pp: paired=[3.5628, 3.207, 3.8849, 3.4727, 3.6195] paired_median=3.5628
+[VM paired] C_t2logits/A_t1 tg: paired=[3.0344, 3.355, 3.5208, 3.7701, 3.1258] paired_median=3.3550
+[VM paired] C_t2logits/B_t2 pp: paired=[1.0451, 2.6642, 1.1162, 0.9103, 0.8775] paired_median=1.0451
+[VM paired] C_t2logits/B_t2 tg: paired=[1.1093, 1.1901, 1.1846, 1.1872, 0.7677] paired_median=1.1846
+[VM t2 pool] B_t2 decode par_calls: vals=[10796.0, 10796.0, 10796.0, 10796.0, 10796.0] median=10796.00
+[VM t2 pool] B_t2 decode dispatch_us_per_call: vals=[243.62, 242.89, 230.67, 239.54, 173.02] median=239.54
+[VM t2 pool] B_t2 decode wait_us_per_call: vals=[101.59, 95.94, 104.19, 71.56, 89.68] median=95.94
+[VM t2 pool] B_t2 prefill par_calls: vals=[392.0, 392.0, 392.0, 392.0, 392.0] median=392.00
+[VM t2 pool] B_t2 prefill dispatch_us_per_call: vals=[1707.49, 2754.9, 1620.05, 1614.39, 1699.62] median=1699.62
+[VM t2 pool] B_t2 prefill wait_us_per_call: vals=[900.1, 3335.51, 712.18, 569.78, 224.43] median=712.18
+[VM t2 pool] C_t2logits decode par_calls: vals=[128.0, 128.0, 128.0, 128.0, 128.0] median=128.00
+[VM t2 pool] C_t2logits decode dispatch_us_per_call: vals=[1324.25, 1133.22, 1266.09, 1263.14, 1694.26] median=1266.09
+[VM t2 pool] C_t2logits decode wait_us_per_call: vals=[276.56, 483.05, 1161.89, 755.62, 232.58] median=483.05
+[VM t2 pool] C_t2logits prefill par_calls: vals=[392.0, 392.0, 392.0, 392.0, 392.0] median=392.00
+[VM t2 pool] C_t2logits prefill dispatch_us_per_call: vals=[1546.72, 2094.54, 1475.97, 1716.48, 1466.4] median=1546.72
+[VM t2 pool] C_t2logits prefill wait_us_per_call: vals=[1149.43, 217.63, 986.44, 931.16, 1187.21] median=986.44
+gen_sha: ['6f9867799d6f'] gen_n=[128] rc=[0]
+load_before_1m: [5.16, 5.3, 5.19, 4.97, 7.75, 6.04, 5.53, 4.83, 3.84, 2.99, 4.28, 4.78, 5.35, 5.82, 5.9] median=5.19 gate_pass=False gate_wait_s=240 pause_s=0
