@@ -1,0 +1,5 @@
+wrote /home/hatch/workspace/llm.rattle-wt-s144-fused-gateup/engine-v18-fusedgateup/engine.rt (266078 bytes)
+note: this build checks no proof, so no theorem covers it
+build engine_v18fg rc=0
+note: this build checks no proof, so no theorem covers it
+build engine_v17 rc=0

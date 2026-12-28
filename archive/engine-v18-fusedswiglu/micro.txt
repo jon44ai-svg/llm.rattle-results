@@ -1,0 +1,10 @@
+decode memcmp PASS
+prefill memcmp PASS
+sink=160.380173
+decode  v17 93718 ns/layer  fused 92770 ns/layer  paired speedup median 1.009
+prefill v17 4441088 ns/(T=32 layer)  fused 8999167  paired speedup median 0.493
+decode memcmp PASS
+prefill memcmp PASS
+sink=160.380173
+decode  v17 95295 ns/layer  fused 101919 ns/layer  paired speedup median 0.928
+prefill v17 4455287 ns/(T=32 layer)  fused 9091587  paired speedup median 0.472

@@ -1,0 +1,161 @@
+{
+ "slice": "S4b",
+ "kanban": "s666",
+ "base_commit": "cd5cb7ff5e032addc3f9c0e7755fcf79a299f15759c93f677c44e4b07df97a02",
+ "scope": "top-level engine-v18-* variants (14) + non-versioned engine-* (7: intdot/prefill/real/repack/synth/threaded/threaded2) minus keep-list minus archived; v15/v17/v19/v20 untouched",
+ "moved_dirs": 20,
+ "moved_files": 426,
+ "moved_lines": 163171,
+ "dropped": [
+  {
+   "dir": "engine-synth",
+   "reason": "CI-live f64 oracle: ci.yml builds engine-synth/engine.rt and runs engine-synth/check.py; keep-listed in tools/archive_keep.json"
+  }
+ ],
+ "excluded_new_post_pin": [],
+ "pointer_edits": {
+  "files": 27,
+  "note": "v19 transform STAGES/path joins -> archive/engine-v18-* (check_transforms mirrors archive/); notebook candidate specs dir -> archive/; bench-perplexity/profile/threadpool-audit readers; live docs path strings. Provenance comments, kanban history, archived content untouched."
+ },
+ "blockers": {
+  "ci_refs": "engine-synth only (dropped)",
+  "open_kanban_rows": 0,
+  "sys_path_live_readers": 0,
+  "live_readers_pointer_updated": [
+   "engine-v19*/transform.py STAGES",
+   "notebooks candidate specs",
+   "bench-perplexity corpus_gate/run.sh",
+   "profile bench/transform",
+   "tools/check_threadpool_audit.py"
+  ]
+ },
+ "codegraph_evidence": "local build incl rattle .rt plugin, CODEGRAPH_TELEMETRY=0, 43020 nodes/119143 edges; 48 .py files in moved dirs, 0 external dependents (dynamic exec stage-loading invisible to graph, covered by grep + pointer updates + check_transforms)",
+ "dirs": [
+  {
+   "dir": "engine-intdot",
+   "files": 21,
+   "lines": 3420,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-prefill",
+   "files": 20,
+   "lines": 3931,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-real",
+   "files": 39,
+   "lines": 9793,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-repack",
+   "files": 22,
+   "lines": 5396,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-threaded",
+   "files": 37,
+   "lines": 7429,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-threaded2",
+   "files": 76,
+   "lines": 18981,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-argmax",
+   "files": 23,
+   "lines": 10362,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-fusedgateup",
+   "files": 19,
+   "lines": 9703,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-fusedrope",
+   "files": 27,
+   "lines": 10037,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-fusedswiglu",
+   "files": 22,
+   "lines": 8455,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-ggufstrict",
+   "files": 8,
+   "lines": 6832,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-guards",
+   "files": 10,
+   "lines": 7162,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-i16fix",
+   "files": 11,
+   "lines": 6970,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-kvf16",
+   "files": 15,
+   "lines": 7993,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-kvflag",
+   "files": 8,
+   "lines": 7892,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-parload",
+   "files": 9,
+   "lines": 7197,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-parload2",
+   "files": 9,
+   "lines": 7556,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-ppl",
+   "files": 6,
+   "lines": 6653,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-simdquant",
+   "files": 22,
+   "lines": 8652,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v18-topk",
+   "files": 22,
+   "lines": 8757,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-synth",
+   "files": 6,
+   "lines": 0,
+   "verdict": "dropped: CI-live oracle (ci.yml builds engine-synth/engine.rt, runs engine-synth/check.py); keep-listed"
+  }
+ ]
+}

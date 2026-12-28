@@ -1,0 +1,4 @@
+gate pp128/gen128 load_threads=1 gen_sha=6f9867799d6f weights=('1', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=2 gen_sha=6f9867799d6f weights=('2', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=4 gen_sha=6f9867799d6f weights=('4', '168', '29', '0', '390491136', '457668608')
+gate paris auto-threads text='The capital of France is **Paris**.' weights=('4', '168', '29', '0', '390491136', '457668608')

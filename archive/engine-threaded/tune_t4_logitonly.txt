@@ -1,0 +1,145 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+threads=4 min_parallel_bytes=16777216 spin_iters=1000
+prompt_len=42 gen_count=32 eos=151645
+step pos=0 tok=151644 phase=prefill ms=139.4 next=-1
+step pos=1 tok=8948 phase=prefill ms=167.6 next=-1
+step pos=2 tok=198 phase=prefill ms=204.0 next=-1
+step pos=3 tok=2610 phase=prefill ms=197.9 next=-1
+step pos=4 tok=525 phase=prefill ms=123.3 next=-1
+step pos=5 tok=1207 phase=prefill ms=196.3 next=-1
+step pos=6 tok=16948 phase=prefill ms=182.5 next=-1
+step pos=7 tok=11 phase=prefill ms=120.1 next=-1
+step pos=8 tok=3465 phase=prefill ms=179.8 next=-1
+step pos=9 tok=553 phase=prefill ms=118.1 next=-1
+step pos=10 tok=54364 phase=prefill ms=189.6 next=-1
+step pos=11 tok=14817 phase=prefill ms=192.7 next=-1
+step pos=12 tok=13 phase=prefill ms=121.0 next=-1
+step pos=13 tok=1446 phase=prefill ms=181.0 next=-1
+step pos=14 tok=525 phase=prefill ms=119.7 next=-1
+step pos=15 tok=264 phase=prefill ms=182.3 next=-1
+step pos=16 tok=10950 phase=prefill ms=190.6 next=-1
+step pos=17 tok=17847 phase=prefill ms=192.0 next=-1
+step pos=18 tok=13 phase=prefill ms=126.2 next=-1
+step pos=19 tok=151645 phase=prefill ms=190.1 next=-1
+step pos=20 tok=198 phase=prefill ms=119.3 next=-1
+step pos=21 tok=151644 phase=prefill ms=198.0 next=-1
+step pos=22 tok=872 phase=prefill ms=197.4 next=-1
+step pos=23 tok=198 phase=prefill ms=190.9 next=-1
+step pos=24 tok=3838 phase=prefill ms=207.2 next=-1
+step pos=25 tok=374 phase=prefill ms=278.3 next=-1
+step pos=26 tok=279 phase=prefill ms=210.7 next=-1
+step pos=27 tok=6672 phase=prefill ms=185.4 next=-1
+step pos=28 tok=1948 phase=prefill ms=128.1 next=-1
+step pos=29 tok=12914 phase=prefill ms=191.8 next=-1
+step pos=30 tok=323 phase=prefill ms=201.4 next=-1
+step pos=31 tok=87457 phase=prefill ms=197.7 next=-1
+step pos=32 tok=30 phase=prefill ms=198.3 next=-1
+step pos=33 tok=151645 phase=prefill ms=282.1 next=-1
+step pos=34 tok=198 phase=prefill ms=215.2 next=-1
+step pos=35 tok=151644 phase=prefill ms=196.4 next=-1
+step pos=36 tok=77091 phase=prefill ms=189.5 next=-1
+step pos=37 tok=198 phase=prefill ms=204.7 next=-1
+step pos=38 tok=151667 phase=prefill ms=199.5 next=-1
+step pos=39 tok=271 phase=prefill ms=197.5 next=-1
+step pos=40 tok=151668 phase=prefill ms=210.3 next=-1
+top5 pos=41 29475:25.4900 785:23.6330 3862:20.7334 334:18.7213 641:18.4187
+step pos=41 tok=271 phase=prefill ms=311.4 next=29475
+top5 pos=42 323:23.6248 58143:19.6611 374:18.9331 320:18.3740 220:16.6910
+step pos=42 tok=29475 phase=decode ms=380.1 next=323
+top5 pos=43 87457:28.1625 3070:23.0830 20768:21.4672 12914:20.9382 3990:20.4727
+step pos=43 tok=323 phase=decode ms=393.3 next=87457
+top5 pos=44 525:27.1621 1745:21.3561 8683:19.8972 4332:19.4020 2176:18.8513
+step pos=44 tok=87457 phase=decode ms=216.5 next=525
+top5 pos=45 2176:26.5682 1378:22.0762 3070:20.2317 2155:18.2135 15473:17.7854
+step pos=45 tok=525 phase=decode ms=212.0 next=2176
+top5 pos=46 15473:19.7183 3070:18.5681 12914:17.8814 1483:17.4583 32298:17.3195
+step pos=46 tok=2176 phase=decode ms=208.9 next=15473
+top5 pos=47 15459:26.5425 27317:19.5064 4128:18.4455 54964:17.8176 56227:15.7359
+step pos=47 tok=15473 phase=decode ms=278.1 next=15459
+top5 pos=48 1483:21.7731 11:19.8060 429:18.2438 448:17.1301 6188:16.4991
+step pos=48 tok=15459 phase=decode ms=306.4 next=1483
+top5 pos=49 304:23.0749 369:22.4236 311:21.3648 15503:19.2189 448:18.1004
+step pos=49 tok=1483 phase=decode ms=304.5 next=304
+top5 pos=50 3482:25.7625 279:21.1404 5257:20.1960 12914:19.3224 6481:19.2561
+step pos=50 tok=304 phase=decode ms=277.7 next=3482
+top5 pos=51 4401:27.6591 323:22.9720 8357:21.6868 3766:21.3358 100013:20.7169
+step pos=51 tok=3482 phase=decode ms=226.0 next=4401
+top5 pos=52 11:24.1871 13:21.3772 323:20.2495 714:18.1873 311:16.9303
+step pos=52 tok=4401 phase=decode ms=277.8 next=11
+top5 pos=53 714:23.0880 323:18.9203 448:18.5490 3498:17.5553 1817:17.0807
+step pos=53 tok=11 phase=decode ms=296.1 next=714
+top5 pos=54 807:24.6298 1052:21.5210 3070:18.2449 1588:17.5214 862:17.1100
+step pos=54 tok=714 phase=decode ms=208.5 next=807
+top5 pos=55 1745:22.5247 614:22.1315 525:21.0050 8683:19.8441 3070:17.0435
+step pos=55 tok=807 phase=decode ms=217.6 next=1745
+top5 pos=56 304:24.0654 11941:20.0440 15503:19.4952 42493:18.9405 10078:18.6120
+step pos=56 tok=1745 phase=decode ms=284.3 next=304
+top5 pos=57 3807:21.9774 862:19.3012 19482:18.8139 3793:18.5462 1246:18.5456
+step pos=57 tok=304 phase=decode ms=308.8 next=3807
+top5 pos=58 1376:25.6044 2989:23.5393 5510:23.4239 13566:21.4899 1887:19.2324
+step pos=58 tok=3807 phase=decode ms=372.4 next=1376
+top5 pos=59 13566:25.9519 5510:25.6105 5671:23.5208 3501:21.5460 4419:19.2370
+step pos=59 tok=1376 phase=decode ms=218.4 next=13566
+top5 pos=60 1447:24.5854 382:20.5075 13:19.8772 11:19.4441 25:17.9012
+step pos=60 tok=13566 phase=decode ms=210.7 next=1447
+top5 pos=61 14374:26.6836 16:25.1066 44364:22.6954 334:21.0742 565:18.5542
+step pos=61 tok=1447 phase=decode ms=274.5 next=14374
+top5 pos=62 220:23.8472 3070:21.7597 12914:20.2386 9518:18.8459 5309:17.2433
+step pos=62 tok=14374 phase=decode ms=225.2 next=220
+top5 pos=63 16:29.3803 59497:15.9116 17:15.7879 12914:15.1297 29475:14.8342
+step pos=63 tok=220 phase=decode ms=274.3 next=16
+top5 pos=64 13:28.0208 30543:14.4963 8:13.0449 3070:11.8291 16:10.8117
+step pos=64 tok=16 phase=decode ms=214.4 next=13
+top5 pos=65 3070:26.2259 11434:17.3740 12914:17.0438 32117:16.9253 14625:16.0933
+step pos=65 tok=13 phase=decode ms=298.8 next=3070
+top5 pos=66 13806:19.3741 33890:18.7265 29475:18.5488 74033:17.9534 78419:17.4202
+step pos=66 tok=3070 phase=decode ms=301.9 next=13806
+top5 pos=67 3990:17.0344 19710:16.8529 23105:14.3334 20768:14.2206 6982:14.1608
+step pos=67 tok=13806 phase=decode ms=289.5 next=3990
+top5 pos=68 739:20.1144 18702:17.8261 323:17.5081 320:17.0152 1019:16.8243
+step pos=68 tok=3990 phase=decode ms=213.9 next=739
+top5 pos=69 1019:21.2527 320:19.1709 334:19.0217 25:18.7986 323:17.0270
+step pos=69 tok=739 phase=decode ms=287.9 next=1019
+top5 pos=70 12:22.7518 256:21.4024 29475:20.9889 12545:16.8422 334:16.0882
+step pos=70 tok=1019 phase=decode ms=310.2 next=12
+top5 pos=71 3070:24.1926 12914:21.8153 353:16.3651 12162:16.3519 87457:15.8747
+step pos=71 tok=12 phase=decode ms=294.1 next=3070
+top5 pos=72 29475:28.3952 12545:19.1426 929:17.7099 12914:17.6718 5910:16.9439
+step pos=72 tok=3070 phase=decode ms=300.4 next=29475
+gen 0 29475
+gen 1 323
+gen 2 87457
+gen 3 525
+gen 4 2176
+gen 5 15473
+gen 6 15459
+gen 7 1483
+gen 8 304
+gen 9 3482
+gen 10 4401
+gen 11 11
+gen 12 714
+gen 13 807
+gen 14 1745
+gen 15 304
+gen 16 3807
+gen 17 1376
+gen 18 13566
+gen 19 1447
+gen 20 14374
+gen 21 220
+gen 22 16
+gen 23 13
+gen 24 3070
+gen 25 13806
+gen 26 3990
+gen 27 739
+gen 28 1019
+gen 29 12
+gen 30 3070
+gen 31 29475
+checksum -99659395917922.6718750000
+timing prefill_tokens=42 prefill_s=7.825 prefill_tok_s=5.37 decode_steps=31 decode_s=8.483 decode_tok_s=3.65 total_s=16.313
+quant calls=8208 blocks=57360 total_ms=96.241 ns_per_block=1677.8 ms_per_step=1.3184 share_of_step_pct=0.590
+pool threads=4 par_calls=32 par_MB=4084.0 par_wall_ms=2428.9 par_GBs=1.68 dispatch_us_per_call=4379.49 wait_us_per_call=7717.51 ser_calls=14308 ser_MB=19189.1 ser_wall_ms=13132.2 ser_GBs=1.46
+done gen=32

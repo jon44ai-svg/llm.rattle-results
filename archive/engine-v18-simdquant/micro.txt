@@ -1,0 +1,14 @@
+memcmp gate: PASS
+scalar median 2098.5 ns/block [VM t1] (min 1484.1)
+simd8 median 1942.2 ns/block [VM t1] (min 1805.8)
+simd16 median 2093.2 ns/block [VM t1] (min 1787.4)
+scratch median 2057.9 ns/block [VM t1] (min 1535.3)
+simd8b median 1955.1 ns/block [VM t1] (min 1850.3)
+ph-amax median 147.7 ns/block [VM t1] (min 110.4)
+ph-qs median 1597.4 ns/block [VM t1] (min 1524.5)
+ph-bsums median 103.9 ns/block [VM t1] (min 102.5)
+paired simd8 speedup median 1.08x [VM t1] (range 0.82-1.22)
+paired simd16 speedup median 1.00x [VM t1] (range 0.59-1.26)
+paired scratch speedup median 1.02x [VM t1] (range 0.74-1.47)
+paired simd8b speedup median 1.11x [VM t1] (range 0.66-1.27)
+sink d=2.9750533 qs0=107

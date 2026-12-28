@@ -1,0 +1,1526 @@
+#![dialect(Rust)]
+
+// Engine-intdot: engine-real with integer SIMD matvec, unproved build.
+// Matvec = Q8_K-quantize activation once per input (shared Q/K/V and
+// gate/up) + perf-intdot int-SIMD Q4_K/Q6_K block dot; embedding row
+// dequant stays f32, norms/attention unchanged. Scalar dequant kept
+// only as cols%256!=0 fallback (synthetic shapes).
+// Real Qwen3-0.6B Q4_K_M (Q4_K + Q6_K dispatch, tied Q6_K embedding):
+// prefix-read header
+// (grow x2), parse + validate Qwen3 config/tensor set, pread the data
+// section into a page-aligned Vec<u8, Mapped> arena, extract ALL shapes
+// from metadata at runtime (no hard-coded dims; asserts only), dequantize
+// Q4_K/Q6_K on the fly inside scalar matvec (correctness first -- the
+// asm block-dot kernel swaps in behind matvec later), prefill-as-decode
+// (logits only at the last prompt position) + greedy, EOS stop,
+// per-step timing. Q6_K row kernel copied from dequant-real (bit-exact
+// vs Python oracle on real tensors).
+//
+// Pieces copied in / adapted (not edited in place): header walker +
+// f16_to_f32 + arena load from gguf-arena/probe.rt, config/validation
+// rules from gguf-rattle/gguf_parse.rt (validate_qwen3), forward from
+// transformer-s1/s1.rt, Q4_K scale_min/u_at from q4k-block.
+//
+// Supported: F32 norms + Q4_K/Q6_K matvec weights (incl. tied embedding,
+// dispatched per-tensor on type_id). Q8_0/F16 tensors are size-validated
+// by the parser but rejected at validate time with a named error.
+//
+// Usage: engine_real <file.gguf> [prompt_csv] [gen_count]
+// Defaults: prompt 2,10,20,30, gen 20. Prints config/step/top5/gen/timing.
+
+use mapped::Mapped;
+use std::simd::prelude::*;
+use std::fs::File;
+use std::os::unix::fs::FileExt;
+use std::time::Instant;
+
+const GGML_F32: u32 = 0;
+const GGML_Q4_K: u32 = 12;
+const GGML_Q6_K: u32 = 14;
+
+// ---------- byte helpers ----------
+
+fn u16_at(b: &[u8], at: usize) -> u16 {
+    u16::from_le_bytes([b[at], b[at + 1]])
+}
+fn u32_at(b: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]])
+}
+fn u64_at(b: &[u8], at: usize) -> u64 {
+    let mut raw = [0u8; 8];
+    let mut i = 0;
+    while i < 8 {
+        raw[i] = b[at + i];
+        i += 1;
+    }
+    u64::from_le_bytes(raw)
+}
+fn f32_at(b: &[u8], at: usize) -> f32 {
+    f32::from_bits(u32_at(b, at))
+}
+
+/// IEEE f16 -> f32, bit-exact (from gguf-arena/probe.rt; no f16 in core).
+fn f16_to_f32(h: u16) -> f32 {
+    let sign = ((h as u32) & 0x8000) << 16;
+    let exp = ((h as u32) >> 10) & 0x1f;
+    let frac = (h as u32) & 0x3ff;
+    let bits = if exp == 0 {
+        if frac == 0 {
+            sign
+        } else {
+            let mut e: i32 = -14;
+            let mut f = frac;
+            while f & 0x400 == 0 {
+                f <<= 1;
+                e -= 1;
+            }
+            sign | (((e + 127) as u32) << 23) | ((f & 0x3ff) << 13)
+        }
+    } else if exp == 31 {
+        sign | (0xff << 23) | (frac << 13)
+    } else {
+        sign | ((exp + 112) << 23) | (frac << 13)
+    };
+    f32::from_bits(bits)
+}
+
+// ---------- GGUF header parse ----------
+
+struct Kv {
+    key_start: usize,
+    key_len: usize,
+    type_id: u32,
+    val_start: usize,
+}
+
+struct Tensor {
+    name_start: usize,
+    name_len: usize,
+    dims: [u64; 4], // ggml ne[], innermost first
+    n_dims: usize,
+    type_id: u32,
+    offset: u64, // relative to data_start
+    byte_size: u64,
+}
+
+struct Header {
+    alignment: u64,
+    data_start: usize,
+    kvs: Vec<Kv>,
+    tensors: Vec<Tensor>,
+}
+
+fn type_block(type_id: u32) -> Option<(u64, u64)> {
+    // (elems per block, bytes per block) for types Q4_K_M files carry.
+    match type_id {
+        0 => Some((1, 4)),       // F32
+        1 => Some((1, 2)),       // F16
+        8 => Some((32, 34)),     // Q8_0
+        12 => Some((256, 144)),  // Q4_K
+        14 => Some((256, 210)),  // Q6_K
+        _ => None,
+    }
+}
+
+struct Cur<'a> {
+    buf: &'a [u8],
+    pos: usize,
+}
+
+impl<'a> Cur<'a> {
+    fn take(&mut self, n: usize) -> Option<&'a [u8]> {
+        let end = self.pos.checked_add(n)?;
+        let out = self.buf.get(self.pos..end)?;
+        self.pos = end;
+        Some(out)
+    }
+    fn u32(&mut self) -> Option<u32> {
+        Some(u32_at(self.take(4)?, 0))
+    }
+    fn u64(&mut self) -> Option<u64> {
+        Some(u64_at(self.take(8)?, 0))
+    }
+    fn string_span(&mut self) -> Option<(usize, usize)> {
+        let n = usize::try_from(self.u64()?).ok()?;
+        let start = self.pos;
+        self.take(n)?;
+        Some((start, n))
+    }
+    fn skip_value(&mut self, type_id: u32) -> Option<()> {
+        match type_id {
+            0 | 1 | 7 => {
+                self.take(1)?;
+            }
+            2 | 3 => {
+                self.take(2)?;
+            }
+            4 | 5 | 6 => {
+                self.take(4)?;
+            }
+            8 => {
+                self.string_span()?;
+            }
+            9 => {
+                let elem = self.u32()?;
+                if elem == 9 {
+                    return None;
+                }
+                let count = self.u64()?;
+                if count > 10000000 {
+                    return None;
+                }
+                let mut i = 0;
+                while i < count {
+                    self.skip_value(elem)?;
+                    i += 1;
+                }
+            }
+            10 | 11 | 12 => {
+                self.take(8)?;
+            }
+            _ => return None,
+        }
+        Some(())
+    }
+}
+
+/// Parse header from a prefix; tensor spans are checked against the real
+/// file_len, so a short prefix fails (caller grows) and a corrupt file
+/// fails at full length. None = either; the grow loop disambiguates.
+fn parse_header(bytes: &[u8], file_len: u64) -> Option<Header> {
+    let mut cur = Cur { buf: bytes, pos: 0 };
+    if cur.take(4)? != b"GGUF" {
+        return None;
+    }
+    let version = cur.u32()?;
+    if version != 2 && version != 3 {
+        return None;
+    }
+    let tensor_count = cur.u64()?;
+    let kv_count = cur.u64()?;
+    if tensor_count > 100000 || kv_count > 100000 {
+        return None;
+    }
+    let mut kvs: Vec<Kv> = Vec::new();
+    let mut i = 0;
+    while i < kv_count {
+        let (key_start, key_len) = cur.string_span()?;
+        let type_id = cur.u32()?;
+        let val_start = cur.pos;
+        cur.skip_value(type_id)?;
+        kvs.push(Kv { key_start, key_len, type_id, val_start });
+        i += 1;
+    }
+    let mut tensors: Vec<Tensor> = Vec::new();
+    let mut t = 0;
+    while t < tensor_count {
+        let (name_start, name_len) = cur.string_span()?;
+        let n_dims = cur.u32()? as usize;
+        if n_dims == 0 || n_dims > 4 {
+            return None;
+        }
+        let mut dims = [1u64; 4];
+        let mut elems: u64 = 1;
+        let mut d = 0;
+        while d < n_dims {
+            dims[d] = cur.u64()?;
+            if dims[d] == 0 {
+                return None;
+            }
+            elems = elems.checked_mul(dims[d])?;
+            d += 1;
+        }
+        let type_id = cur.u32()?;
+        let offset = cur.u64()?;
+        let (block_elems, block_bytes) = type_block(type_id)?;
+        if elems % block_elems != 0 {
+            return None;
+        }
+        let byte_size = (elems / block_elems).checked_mul(block_bytes)?;
+        tensors.push(Tensor {
+            name_start, name_len, dims, n_dims, type_id, offset, byte_size,
+        });
+        t += 1;
+    }
+    // Alignment comes from metadata (default 32); read it back out.
+    let mut header = Header {
+        alignment: 32,
+        data_start: 0,
+        kvs,
+        tensors,
+    };
+    if let Some(a) = get_u32(bytes, &header, "general.alignment") {
+        header.alignment = a as u64;
+    }
+    let alignment = header.alignment;
+    if alignment == 0 || alignment & (alignment - 1) != 0 || alignment > 4096 {
+        return None;
+    }
+    let pos = cur.pos as u64;
+    let data_start = pos.checked_add(alignment - 1)? / alignment * alignment;
+    if data_start > file_len {
+        return None;
+    }
+    header.data_start = usize::try_from(data_start).ok()?;
+    let mut j = 0;
+    while j < header.tensors.len() {
+        let tensor = &header.tensors[j];
+        if tensor.offset % alignment != 0 {
+            return None;
+        }
+        let end = data_start
+            .checked_add(tensor.offset)?
+            .checked_add(tensor.byte_size)?;
+        if end > file_len {
+            return None;
+        }
+        j += 1;
+    }
+    Some(header)
+}
+
+// ---------- metadata getters (strict types, no coercion) ----------
+
+fn find_kv<'a>(bytes: &[u8], header: &'a Header, key: &str) -> Option<&'a Kv> {
+    let mut i = 0;
+    while i < header.kvs.len() {
+        let kv = &header.kvs[i];
+        if &bytes[kv.key_start..kv.key_start + kv.key_len] == key.as_bytes() {
+            return Some(kv);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn get_u32(bytes: &[u8], header: &Header, key: &str) -> Option<u32> {
+    let kv = find_kv(bytes, header, key)?;
+    if kv.type_id != 4 {
+        return None;
+    }
+    Some(u32_at(bytes, kv.val_start))
+}
+
+fn get_f32(bytes: &[u8], header: &Header, key: &str) -> Option<f32> {
+    let kv = find_kv(bytes, header, key)?;
+    if kv.type_id != 6 {
+        return None;
+    }
+    Some(f32_at(bytes, kv.val_start))
+}
+
+fn get_bool(bytes: &[u8], header: &Header, key: &str) -> Option<bool> {
+    let kv = find_kv(bytes, header, key)?;
+    if kv.type_id != 7 {
+        return None;
+    }
+    Some(bytes[kv.val_start] != 0)
+}
+
+fn get_str<'a>(bytes: &'a [u8], header: &Header, key: &str) -> Option<&'a str> {
+    let kv = find_kv(bytes, header, key)?;
+    if kv.type_id != 8 {
+        return None;
+    }
+    let n = usize::try_from(u64_at(bytes, kv.val_start)).ok()?;
+    let start = kv.val_start + 8;
+    std::str::from_utf8(bytes.get(start..start + n)?).ok()
+}
+
+/// (elem_type, count) for an ARRAY metadata value.
+fn array_info(bytes: &[u8], header: &Header, key: &str) -> Option<(u32, u64)> {
+    let kv = find_kv(bytes, header, key)?;
+    if kv.type_id != 9 {
+        return None;
+    }
+    Some((u32_at(bytes, kv.val_start), u64_at(bytes, kv.val_start + 4)))
+}
+
+// ---------- Qwen3 config + validation ----------
+
+struct Config {
+    context: usize,
+    h: usize,
+    layers: usize,
+    ffn: usize,
+    nq: usize,
+    nkv: usize,
+    d: usize,
+    vocab: usize,
+    eps: f32,
+    theta: f32,
+    bos: Option<u32>,
+    eos: Option<u32>,
+    add_bos: bool,
+    tied: bool,
+}
+
+fn tensor_name<'a>(bytes: &'a [u8], t: &Tensor) -> &'a str {
+    std::str::from_utf8(&bytes[t.name_start..t.name_start + t.name_len])
+        .unwrap_or("?")
+}
+
+fn find_tensor<'a>(bytes: &[u8], header: &'a Header, name: &str) -> Option<&'a Tensor> {
+    let mut i = 0;
+    while i < header.tensors.len() {
+        if tensor_name(bytes, &header.tensors[i]) == name {
+            return Some(&header.tensors[i]);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn fail(msg: String) -> ! {
+    eprintln!("error: {}", msg);
+    std::process::exit(1);
+}
+
+fn req_u32(bytes: &[u8], header: &Header, key: &str) -> u32 {
+    match get_u32(bytes, header, key) {
+        Some(v) if v > 0 => v,
+        _ => fail(format!("metadata {} missing, wrong type, or zero", key)),
+    }
+}
+
+/// Require tensor `name` with exact ggml dims; norms F32, matvec
+/// Q4_K or Q6_K (dispatched per-tensor on type_id at resolve time).
+fn expect_tensor(
+    bytes: &[u8],
+    header: &Header,
+    expected: &mut Vec<String>,
+    name: &str,
+    dims0: u64,
+    dims1: u64,
+    n_dims: usize,
+    is_norm: bool,
+) {
+    let tensor = match find_tensor(bytes, header, name) {
+        Some(t) => t,
+        None => fail(format!("missing tensor {}", name)),
+    };
+    if tensor.n_dims != n_dims
+        || tensor.dims[0] != dims0
+        || (n_dims == 2 && tensor.dims[1] != dims1)
+    {
+        fail(format!(
+            "tensor {} has n_dims={} dims=({},{}) expected n_dims={} dims=({},{})",
+            name, tensor.n_dims, tensor.dims[0], tensor.dims[1],
+            n_dims, dims0, dims1
+        ));
+    }
+    let type_ok = if is_norm {
+        tensor.type_id == GGML_F32
+    } else {
+        tensor.type_id == GGML_Q4_K || tensor.type_id == GGML_Q6_K
+    };
+    if !type_ok {
+        fail(format!(
+            "tensor {} has ggml type {}, engine dispatches only {} here \
+             (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 unsupported)",
+            name, tensor.type_id,
+            if is_norm { "F32(0)" } else { "Q4_K(12)/Q6_K(14)" }
+        ));
+    }
+    expected.push(name.to_string());
+}
+
+fn validate_qwen3(bytes: &[u8], header: &Header) -> Config {
+    match get_str(bytes, header, "general.architecture") {
+        Some("qwen3") => {}
+        other => fail(format!(
+            "general.architecture is {:?}, expected \"qwen3\"", other)),
+    }
+    let context = req_u32(bytes, header, "qwen3.context_length") as usize;
+    let h = req_u32(bytes, header, "qwen3.embedding_length") as usize;
+    let layers = req_u32(bytes, header, "qwen3.block_count") as usize;
+    let ffn = req_u32(bytes, header, "qwen3.feed_forward_length") as usize;
+    let nq = req_u32(bytes, header, "qwen3.attention.head_count") as usize;
+    let nkv = req_u32(bytes, header, "qwen3.attention.head_count_kv") as usize;
+    let d = req_u32(bytes, header, "qwen3.attention.key_length") as usize;
+    if nkv > nq || nq % nkv != 0 {
+        fail(format!("head_count {} not a multiple of head_count_kv {}", nq, nkv));
+    }
+    if d % 2 != 0 {
+        fail(format!("key_length {} is odd (RoPE pairs need even head_dim)", d));
+    }
+    if let Some(v) = get_u32(bytes, header, "qwen3.attention.value_length") {
+        if v as usize != d {
+            fail(format!("value_length {} != key_length {} (unsupported)", v, d));
+        }
+    }
+    if let Some(v) = get_u32(bytes, header, "qwen3.rope.dimension_count") {
+        if v as usize != d {
+            fail(format!("rope.dimension_count {} != key_length {} (partial RoPE unsupported)", v, d));
+        }
+    }
+    let eps = match get_f32(bytes, header, "qwen3.attention.layer_norm_rms_epsilon") {
+        Some(v) if v > 0.0 && v < 1.0 => v,
+        _ => fail("qwen3.attention.layer_norm_rms_epsilon missing or not in (0,1)".to_string()),
+    };
+    let theta = match get_f32(bytes, header, "qwen3.rope.freq_base") {
+        Some(v) if v > 0.0 && v < 1.0e30 => v,
+        _ => fail("qwen3.rope.freq_base missing or not in (0,1e30)".to_string()),
+    };
+    if let Some(model) = get_str(bytes, header, "tokenizer.ggml.model") {
+        if model != "gpt2" {
+            fail(format!("tokenizer.ggml.model is \"{}\", expected \"gpt2\"", model));
+        }
+    }
+    if let Some(pre) = get_str(bytes, header, "tokenizer.ggml.pre") {
+        if pre != "qwen2" {
+            fail(format!("tokenizer.ggml.pre is \"{}\", expected \"qwen2\"", pre));
+        }
+    }
+
+    let mut expected: Vec<String> = Vec::new();
+    let embd = match find_tensor(bytes, header, "token_embd.weight") {
+        Some(t) => t,
+        None => fail("missing tensor token_embd.weight".to_string()),
+    };
+    if embd.n_dims != 2 || embd.dims[0] != h as u64 {
+        fail(format!(
+            "token_embd.weight dims=({},{}) expected ({},vocab)",
+            embd.dims[0], embd.dims[1], h));
+    }
+    let vocab = embd.dims[1] as usize;
+    expect_tensor(bytes, header, &mut expected,
+                  "token_embd.weight", h as u64, vocab as u64, 2, false);
+    expect_tensor(bytes, header, &mut expected,
+                  "output_norm.weight", h as u64, 0, 1, true);
+    // Absent output.weight = tied embeddings (Qwen3-0.6B/1.7B).
+    let tied = find_tensor(bytes, header, "output.weight").is_none();
+    if !tied {
+        expect_tensor(bytes, header, &mut expected,
+                      "output.weight", h as u64, vocab as u64, 2, false);
+    }
+    let q_out = (nq * d) as u64;
+    let kv_out = (nkv * d) as u64;
+    let mut layer = 0;
+    while layer < layers {
+        let p = format!("blk.{}.", layer);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_norm.weight", p), h as u64, 0, 1, true);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_q.weight", p), h as u64, q_out, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_k.weight", p), h as u64, kv_out, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_v.weight", p), h as u64, kv_out, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_q_norm.weight", p), d as u64, 0, 1, true);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_k_norm.weight", p), d as u64, 0, 1, true);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}attn_output.weight", p), q_out, h as u64, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}ffn_norm.weight", p), h as u64, 0, 1, true);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}ffn_gate.weight", p), h as u64, ffn as u64, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}ffn_up.weight", p), h as u64, ffn as u64, 2, false);
+        expect_tensor(bytes, header, &mut expected,
+                      &format!("{}ffn_down.weight", p), ffn as u64, h as u64, 2, false);
+        layer += 1;
+    }
+    // No extras: a bias/rope_freqs/extra layer means a wrong-model file.
+    let mut t = 0;
+    while t < header.tensors.len() {
+        let name = tensor_name(bytes, &header.tensors[t]);
+        let mut found = false;
+        let mut e = 0;
+        while e < expected.len() {
+            if expected[e] == name {
+                found = true;
+            }
+            e += 1;
+        }
+        if !found {
+            fail(format!("unexpected tensor {}", name));
+        }
+        t += 1;
+    }
+    if let Some((elem, len)) = array_info(bytes, header, "tokenizer.ggml.tokens") {
+        if elem != 8 || len == 0 || len > vocab as u64 {
+            fail(format!(
+                "tokenizer.ggml.tokens elem={} len={} vs vocab {}",
+                elem, len, vocab));
+        }
+    }
+    if let Some((elem, len)) = array_info(bytes, header, "tokenizer.ggml.merges") {
+        if elem != 8 || len == 0 {
+            fail(format!("tokenizer.ggml.merges elem={} len={}", elem, len));
+        }
+    }
+    let bos = get_u32(bytes, header, "tokenizer.ggml.bos_token_id");
+    let eos = get_u32(bytes, header, "tokenizer.ggml.eos_token_id");
+    if let Some(b) = bos {
+        if b as usize >= vocab {
+            fail(format!("bos_token_id {} >= vocab {}", b, vocab));
+        }
+    }
+    if let Some(e) = eos {
+        if e as usize >= vocab {
+            fail(format!("eos_token_id {} >= vocab {}", e, vocab));
+        }
+    }
+    Config {
+        context, h, layers, ffn, nq, nkv, d, vocab, eps, theta,
+        bos, eos,
+        add_bos: get_bool(bytes, header, "tokenizer.ggml.add_bos_token")
+            .unwrap_or(false),
+        tied,
+    }
+}
+
+// ---------- resolved weights (arena offsets, resolved once) ----------
+
+#[derive(Clone, Copy)]
+struct Weight {
+    off: usize, // byte offset into the arena (data section)
+    rows: usize,
+    cols: usize,
+    type_id: u32, // GGML_F32 norms, GGML_Q4_K / GGML_Q6_K matvec
+}
+
+struct LayerWeights {
+    attn_norm: Weight,
+    wq: Weight,
+    wk: Weight,
+    wv: Weight,
+    q_norm: Weight,
+    k_norm: Weight,
+    wo: Weight,
+    ffn_norm: Weight,
+    wgate: Weight,
+    wup: Weight,
+    wdown: Weight,
+}
+
+fn resolve(bytes: &[u8], header: &Header, name: &str) -> Weight {
+    let t = find_tensor(bytes, header, name).unwrap();
+    Weight {
+        off: t.offset as usize,
+        rows: if t.n_dims == 2 { t.dims[1] as usize } else { 1 },
+        cols: t.dims[0] as usize,
+        type_id: t.type_id,
+    }
+}
+
+// ---------- Q4_K/Q6_K dequant-on-the-fly matvec ----------
+
+/// 6-bit (scale, min) for subblock j (ggml get_scale_min_k4).
+fn scale_min(packed: &[u8], j: usize) -> (i32, i32) {
+    if j < 4 {
+        ((packed[j] & 63) as i32, (packed[j + 4] & 63) as i32)
+    } else {
+        let scale = (packed[j + 4] & 0x0f) as i32
+            | (((packed[j - 4] >> 6) as i32) << 4);
+        let min = (packed[j + 4] >> 4) as i32
+            | (((packed[j] >> 6) as i32) << 4);
+        (scale, min)
+    }
+}
+
+/// Cached per-block dequant parameters; recomputed only when the flat
+/// element index crosses into a new 256-block. In a real file cols is a
+/// multiple of 256 so blocks align to rows; here they may span rows and
+/// the flat-index walk handles both identically.
+struct BlockCache {
+    block: usize, // usize::MAX = empty
+    d: f32,
+    dmin: f32,
+    scales: [f32; 8],
+    mins: [f32; 8],
+}
+
+impl BlockCache {
+    fn new() -> BlockCache {
+        BlockCache {
+            block: usize::MAX,
+            d: 0.0,
+            dmin: 0.0,
+            scales: [0.0; 8],
+            mins: [0.0; 8],
+        }
+    }
+    /// Dequantized weight at flat element index `idx` of tensor at `off`.
+    fn at(&mut self, arena: &[u8], off: usize, idx: usize) -> f32 {
+        let block = idx / 256;
+        if block != self.block {
+            let base = off + block * 144;
+            self.d = f16_to_f32(u16_at(arena, base));
+            self.dmin = f16_to_f32(u16_at(arena, base + 2));
+            let mut j = 0;
+            while j < 8 {
+                let (sc, mn) = scale_min(&arena[base + 4..base + 16], j);
+                self.scales[j] = sc as f32;
+                self.mins[j] = mn as f32;
+                j += 1;
+            }
+            self.block = block;
+        }
+        let i = idx % 256;
+        let byte = arena[off + block * 144 + 16 + 32 * (i / 64) + (i % 32)];
+        let u = if i % 64 < 32 { byte & 0x0f } else { byte >> 4 };
+        let j = i / 32;
+        // ggml dequantize_row_q4_K: d*scale*u - dmin*min
+        self.d * self.scales[j] * (u as f32) - self.dmin * self.mins[j]
+    }
+}
+
+/// Dot of one Q4_K row (cols = multiple of 256) with x[0..cols].
+/// From dequant-real (bit-identical vs Python f32seq on real tensors);
+/// subblock/lane order = sequential column order.
+fn q4k_row_dot(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        let mut j = 0;
+        while j < 8 {
+            let (scale, mn) = scale_min(&blk[4..16], j);
+            let ds = d * scale as f32;
+            let dm = dmin * mn as f32;
+            // Subblock j: qs bytes [16 + 32*(j/2) .. +32], low nibbles
+            // for even j, high for odd j (ggml aux8 order).
+            let qs_base = 16 + 32 * (j / 2);
+            let high = j % 2 == 1;
+            let mut lane = 0;
+            while lane < 32 {
+                let byte = blk[qs_base + lane];
+                let u = if high { byte >> 4 } else { byte & 0x0f };
+                let w = ds * u as f32 - dm;
+                acc += w * x[b * 256 + j * 32 + lane];
+                lane += 1;
+            }
+            j += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+/// Dot of one Q6_K row (cols = multiple of 256) with x[0..cols].
+/// From dequant-real (bit-identical vs Python f32seq on real tensors,
+/// incl. token_embd rows). w = (d * i8 scales[i/16]) * (u - 32).
+fn q6k_row_dot(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let d = f16_to_f32(u16_at(blk, 208));
+        let mut ds = [0.0f32; 16];
+        let mut j = 0;
+        while j < 16 {
+            ds[j] = d * (blk[192 + j] as i8) as f32;
+            j += 1;
+        }
+        let mut half = 0;
+        while half < 2 {
+            let mut quad = 0;
+            while quad < 4 {
+                // Quadrant table: ql source offset, low-nibble shift,
+                // qh 2-bit shift (kernels/q6k/DESIGN.md section 2).
+                let (ql_off, low_shift, qh_shift) = match quad {
+                    0 => (64 * half, 0u32, 0u32),
+                    1 => (64 * half + 32, 0u32, 2u32),
+                    2 => (64 * half, 4u32, 4u32),
+                    _ => (64 * half + 32, 4u32, 6u32),
+                };
+                let j_base = 8 * half + 2 * quad;
+                let mut lane = 0;
+                while lane < 32 {
+                    let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                    let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                    let u = (low | (high << 4)) as i32;
+                    let w = ds[j_base + lane / 16] * (u - 32) as f32;
+                    acc += w * x[b * 256 + 128 * half + 32 * quad + lane];
+                    lane += 1;
+                }
+                quad += 1;
+            }
+            half += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+/// Dequantized Q6_K weight at flat element index `idx` of tensor at
+/// `off` (embedding rows + non-row-aligned fallback; same unpack as
+/// q6k_row_dot / dequant-real dequant_at).
+fn q6k_at(arena: &[u8], off: usize, idx: usize) -> f32 {
+    let block = idx / 256;
+    let i = idx % 256;
+    let base = off + block * 210;
+    let d = f16_to_f32(u16_at(arena, base + 208));
+    let half = i / 128;
+    let lane = i % 32;
+    let quad = (i % 128) / 32;
+    let ql0 = arena[base + 64 * half + lane];
+    let ql1 = arena[base + 64 * half + 32 + lane];
+    let qh = arena[base + 128 + 32 * half + lane];
+    let low = match quad {
+        0 => ql0 & 0x0f,
+        1 => ql1 & 0x0f,
+        2 => ql0 >> 4,
+        _ => ql1 >> 4,
+    };
+    let u = (low | (((qh >> (2 * quad)) & 3) << 4)) as i32;
+    d * (arena[base + 192 + i / 16] as i8) as f32 * (u - 32) as f32
+}
+
+/// Scalar-dequant fallback: y[0..rows] = W . x[0..cols], dispatched
+/// on w.type_id (Q4_K / Q6_K). Row-aligned fast path when cols is a
+/// multiple of 256 (real 0.6B: 1024/2048/3072); flat-index fallback
+/// otherwise (synthetic shapes). THE kernel seam: the proved asm
+/// block-dot replaces this body later.
+fn matvec_scalar(arena: &[u8], w: Weight, x: &[f32], y: &mut [f32]) {
+    assert!(x.len() >= w.cols && y.len() >= w.rows);
+    assert!((w.rows * w.cols) % 256 == 0);
+    assert!(w.type_id == GGML_Q4_K || w.type_id == GGML_Q6_K);
+    if w.cols % 256 == 0 {
+        let data = &arena[w.off..];
+        let mut r = 0;
+        while r < w.rows {
+            y[r] = if w.type_id == GGML_Q4_K {
+                q4k_row_dot(data, r, w.cols, x)
+            } else {
+                q6k_row_dot(data, r, w.cols, x)
+            };
+            r += 1;
+        }
+    } else {
+        let mut cache = BlockCache::new();
+        let mut r = 0;
+        while r < w.rows {
+            let mut acc = 0.0f32;
+            let mut c = 0;
+            while c < w.cols {
+                let wv = if w.type_id == GGML_Q4_K {
+                    cache.at(arena, w.off, r * w.cols + c)
+                } else {
+                    q6k_at(arena, w.off, r * w.cols + c)
+                };
+                acc += wv * x[c];
+                c += 1;
+            }
+            y[r] = acc;
+            r += 1;
+        }
+    }
+}
+
+
+// ---------- Q8_K activation + integer SIMD matvec (perf-intdot) ----------
+// Copied verbatim from ../perf-intdot/perf_intdot.rt (quantizer exact vs
+// ggml quantize_row_q8_K_ref; int-SIMD bit-identical to int-scalar over
+// every row there, CHECK PASS), except row fns drop the simd flag and
+// q4k_scale_min -> this file's scale_min. Numerics = ggml's: activation
+// is Q8_K-quantized once per matvec input, so results differ from the
+// scalar-dequant engine by ~0.35% rel RMS per matvec (perf-intdot).
+
+struct Q8K {
+    d: f32,
+    qs: [i8; 256],
+    bsums: [i16; 16],
+}
+
+fn q8k_zero() -> Q8K {
+    Q8K { d: 0.0, qs: [0i8; 256], bsums: [0i16; 16] }
+}
+
+/// ggml nearest_int: magic-number round-to-nearest-even.
+fn nearest_int(fval: f32) -> i32 {
+    let val = fval + 12582912.0f32;
+    ((val.to_bits() & 0x007f_ffff) as i32) - 0x0040_0000
+}
+
+fn quantize_block(x: &[f32], out: &mut Q8K) {
+    // x.len() == 256. Signed max by amax, first wins ties (ggml `>`).
+    let mut max: f32 = 0.0;
+    let mut amax: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let ax = if x[j] < 0.0 { -x[j] } else { x[j] };
+        if ax > amax {
+            amax = ax;
+            max = x[j];
+        }
+        j += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16]; // ggml leaves bsums unwritten here
+        return;
+    }
+    let iscale = -127.0f32 / max;
+    let mut j = 0;
+    while j < 256 {
+        let v = nearest_int(iscale * x[j]);
+        out.qs[j] = if v > 127 { 127 } else { v as i8 };
+        j += 1;
+    }
+    let mut b = 0;
+    while b < 16 {
+        let mut sum: i32 = 0;
+        let mut ii = 0;
+        while ii < 16 {
+            sum += out.qs[b * 16 + ii] as i32;
+            ii += 1;
+        }
+        out.bsums[b] = sum as i16;
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+fn quantize_row(x: &[f32], out: &mut [Q8K]) {
+    let mut b = 0;
+    while b < out.len() {
+        quantize_block(&x[b * 256..(b + 1) * 256], &mut out[b]);
+        b += 1;
+    }
+}
+
+
+struct QuantStats {
+    ns: u128,
+    calls: usize,
+    blocks: usize,
+}
+
+/// Quantize x[0..cols] into acts[0..cols/256], timed into stats.
+/// No-op (fallback path) when cols is not a multiple of 256.
+fn quantize_input(x: &[f32], cols: usize, acts: &mut [Q8K],
+                  stats: &mut QuantStats) {
+    if cols % 256 != 0 {
+        return;
+    }
+    assert!(acts.len() >= cols / 256);
+    let t = Instant::now();
+    quantize_row(&x[..cols], &mut acts[..cols / 256]);
+    stats.ns += t.elapsed().as_nanos();
+    stats.calls += 1;
+    stats.blocks += cols / 256;
+}
+
+/// Spike q4_simd4: reduce_sum per 32-subblock, M from bsums.
+fn q4k_block_sm_simd(blk: &[u8], act: &Q8K) -> (i32, i32) {
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut group = 0;
+    while group < 4 {
+        let bytes = Simd::<u8, 32>::from_slice(&blk[16 + 32 * group..16 + 32 * group + 32]);
+        let low = (bytes & Simd::splat(0x0f)).cast::<i16>();
+        let high = (bytes >> Simd::splat(4)).cast::<i16>();
+        let mut half = 0;
+        while half < 2 {
+            let j = 2 * group + half;
+            let (scale, mn) = scale_min(&blk[4..16], j);
+            let q4 = if half == 0 { low } else { high };
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[32 * j..32 * j + 32]).cast::<i16>();
+            s += scale * ((q4 * q8).reduce_sum() as i32);
+            m += mn * (act.bsums[2 * j] as i32 + act.bsums[2 * j + 1] as i32);
+            half += 1;
+        }
+        group += 1;
+    }
+    (s, m)
+}
+
+/// Spike q6_simd3: paired-swizzle i32 accumulator, centered u-32
+/// (exact same T as the bsums form above).
+fn q6k_block_t_simd(blk: &[u8], act: &Q8K) -> i32 {
+    let mut acc = Simd::<i32, 16>::splat(0);
+    let mut half = 0;
+    while half < 2 {
+        let ql0 = Simd::<u8, 32>::from_slice(&blk[64 * half..64 * half + 32]);
+        let ql1 = Simd::<u8, 32>::from_slice(&blk[64 * half + 32..64 * half + 64]);
+        let qh = Simd::<u8, 32>::from_slice(&blk[128 + 32 * half..128 + 32 * half + 32]);
+        let quads = [
+            (ql0 & Simd::splat(0x0f)) | ((qh & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 & Simd::splat(0x0f)) | (((qh >> Simd::splat(2)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql0 >> Simd::splat(4)) | (((qh >> Simd::splat(4)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 >> Simd::splat(4)) | (((qh >> Simd::splat(6)) & Simd::splat(3)) << Simd::splat(4)),
+        ];
+        let mut quad = 0;
+        while quad < 4 {
+            let base = 128 * half + 32 * quad;
+            let q6 = quads[quad].cast::<i16>() - Simd::splat(32i16);
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[base..base + 32]).cast::<i16>();
+            let products = q6 * q8;
+            let paired = simd_swizzle!(products, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30])
+                + simd_swizzle!(products, [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]);
+            let j = base / 16;
+            let mut scales = [0i32; 16];
+            let mut lane = 0;
+            while lane < 8 {
+                scales[lane] = blk[192 + j] as i8 as i32;
+                scales[8 + lane] = blk[192 + j + 1] as i8 as i32;
+                lane += 1;
+            }
+            acc += paired.cast::<i32>() * Simd::from_array(scales);
+            quad += 1;
+        }
+        half += 1;
+    }
+    acc.reduce_sum()
+}
+
+fn q4k_row_int_simd(data: &[u8], row: usize, cols: usize, acts: &[Q8K]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let (s, m) = q4k_block_sm_simd(blk, &acts[b]);
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        acc += acts[b].d * (d * s as f32 - dmin * m as f32);
+        b += 1;
+    }
+    acc
+}
+
+fn q6k_row_int_simd(data: &[u8], row: usize, cols: usize, acts: &[Q8K]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let t = q6k_block_t_simd(blk, &acts[b]);
+        let d = f16_to_f32(u16_at(blk, 208));
+        acc += acts[b].d * d * t as f32;
+        b += 1;
+    }
+    acc
+}
+
+
+/// y = W . x with x already Q8_K-quantized in acts (shared inputs:
+/// Q/K/V and gate/up quantize once). Falls back to scalar dequant
+/// (using x) when cols % 256 != 0 (synthetic shapes only).
+fn matvec_q(arena: &[u8], w: Weight, x: &[f32], acts: &[Q8K],
+            y: &mut [f32]) {
+    assert!(x.len() >= w.cols && y.len() >= w.rows);
+    assert!(w.type_id == GGML_Q4_K || w.type_id == GGML_Q6_K);
+    if w.cols % 256 != 0 {
+        matvec_scalar(arena, w, x, y);
+        return;
+    }
+    assert!(acts.len() >= w.cols / 256);
+    let data = &arena[w.off..];
+    let mut r = 0;
+    while r < w.rows {
+        y[r] = if w.type_id == GGML_Q4_K {
+            q4k_row_int_simd(data, r, w.cols, acts)
+        } else {
+            q6k_row_int_simd(data, r, w.cols, acts)
+        };
+        r += 1;
+    }
+}
+
+/// Quantize x once, then integer-SIMD matvec (single-consumer inputs:
+/// attn_output, ffn_down, tied logits).
+fn matvec(arena: &[u8], w: Weight, x: &[f32], y: &mut [f32],
+          acts: &mut [Q8K], stats: &mut QuantStats) {
+    quantize_input(x, w.cols, acts, stats);
+    matvec_q(arena, w, x, acts, y);
+}
+
+/// Dequantize one embedding row, dispatched on emb.type_id (real 0.6B
+/// token_embd is Q6_K; tied output uses matvec instead).
+fn embed_row(arena: &[u8], emb: Weight, tok: usize, x: &mut [f32]) {
+    assert!(tok < emb.rows);
+    assert!(emb.type_id == GGML_Q4_K || emb.type_id == GGML_Q6_K);
+    let mut cache = BlockCache::new();
+    let mut c = 0;
+    while c < emb.cols {
+        x[c] = if emb.type_id == GGML_Q4_K {
+            cache.at(arena, emb.off, tok * emb.cols + c)
+        } else {
+            q6k_at(arena, emb.off, tok * emb.cols + c)
+        };
+        c += 1;
+    }
+}
+
+// ---------- forward pieces (runtime dims, from transformer-s1) ----------
+
+fn norm_at(arena: &[u8], w: Weight, i: usize) -> f32 {
+    f32_at(arena, w.off + 4 * i)
+}
+
+/// y[0..n] = rmsnorm(x[0..n], F32 norm weight); x and y must not alias.
+fn rmsnorm_into(arena: &[u8], x: &[f32], w: Weight, y: &mut [f32],
+                n: usize, eps: f32) {
+    let mut ss = 0.0f32;
+    let mut i = 0;
+    while i < n {
+        ss += x[i] * x[i];
+        i += 1;
+    }
+    let inv = 1.0 / (ss / (n as f32) + eps).sqrt();
+    i = 0;
+    while i < n {
+        y[i] = x[i] * norm_at(arena, w, i) * inv;
+        i += 1;
+    }
+}
+
+/// In-place per-head RMSNorm over d, shared weight (QK-norm, before RoPE).
+fn head_norm_inplace(arena: &[u8], v: &mut [f32], w: Weight,
+                     nheads: usize, d: usize, eps: f32, scratch: &mut [f32]) {
+    let mut j = 0;
+    while j < nheads {
+        let mut ss = 0.0f32;
+        let mut i = 0;
+        while i < d {
+            ss += v[j * d + i] * v[j * d + i];
+            i += 1;
+        }
+        let inv = 1.0 / (ss / (d as f32) + eps).sqrt();
+        i = 0;
+        while i < d {
+            scratch[i] = v[j * d + i] * norm_at(arena, w, i) * inv;
+            i += 1;
+        }
+        i = 0;
+        while i < d {
+            v[j * d + i] = scratch[i];
+            i += 1;
+        }
+        j += 1;
+    }
+}
+
+/// In-place NeoX rotate-half RoPE: pairs (i, i+d/2).
+fn rope_inplace(v: &mut [f32], pos: usize, nheads: usize, d: usize,
+                theta: f32) {
+    let mut j = 0;
+    while j < nheads {
+        let base = j * d;
+        let mut i = 0;
+        while i < d / 2 {
+            let freq = theta.powf(-(2.0 * (i as f32)) / (d as f32));
+            let ang = (pos as f32) * freq;
+            let c = ang.cos();
+            let s = ang.sin();
+            let a = v[base + i];
+            let b = v[base + i + d / 2];
+            v[base + i] = a * c - b * s;
+            v[base + i + d / 2] = b * c + a * s;
+            i += 1;
+        }
+        j += 1;
+    }
+}
+
+fn parse_usize(text: &str) -> Option<usize> {
+    if text.is_empty() {
+        return None;
+    }
+    let mut value: usize = 0;
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] < b'0' || bytes[i] > b'9' {
+            return None;
+        }
+        value = value.checked_mul(10)?.checked_add((bytes[i] - b'0') as usize)?;
+        i += 1;
+    }
+    Some(value)
+}
+
+fn fmt_opt(v: Option<u32>) -> String {
+    match v {
+        Some(n) => format!("{}", n),
+        None => "none".to_string(),
+    }
+}
+
+fn main() {
+    let path = match std::env::args().nth(1) {
+        Some(p) => p,
+        None => {
+            eprintln!("usage: engine <file.gguf> [prompt_csv] [gen_count]");
+            std::process::exit(2);
+        }
+    };
+    let mut prompt: Vec<usize> = vec![2, 10, 20, 30];
+    if let Some(csv) = std::env::args().nth(2) {
+        prompt = Vec::new();
+        let mut start = 0;
+        let bytes = csv.as_bytes();
+        let mut i = 0;
+        while i <= bytes.len() {
+            if i == bytes.len() || bytes[i] == b',' {
+                match parse_usize(&csv[start..i]) {
+                    Some(tok) => prompt.push(tok),
+                    None => fail(format!("bad prompt token in \"{}\"", csv)),
+                }
+                start = i + 1;
+            }
+            i += 1;
+        }
+    }
+    let gen_count = match std::env::args().nth(3) {
+        Some(text) => match parse_usize(&text) {
+            Some(n) if n > 0 => n,
+            _ => fail(format!("bad gen_count \"{}\"", text)),
+        },
+        None => 20,
+    };
+    if prompt.is_empty() {
+        fail("empty prompt".to_string());
+    }
+
+    // Load: prefix-read header (grow x2), then one pread of the data
+    // section into a page-aligned Mapped arena. No whole-file copy.
+    let mut file = match File::open(&path) {
+        Ok(f) => f,
+        Err(e) => fail(format!("open {}: {}", path, e)),
+    };
+    let file_len = match file.metadata() {
+        Ok(m) => m.len(),
+        Err(e) => fail(format!("metadata {}: {}", path, e)),
+    };
+    let mut prefix_len = 65536usize;
+    let (prefix, header) = loop {
+        let n = prefix_len.min(file_len as usize);
+        let mut prefix = vec![0u8; n];
+        if let Err(e) = file.read_exact_at(&mut prefix, 0) {
+            fail(format!("read header prefix: {}", e));
+        }
+        match parse_header(&prefix, file_len) {
+            Some(h) => break (prefix, h),
+            None => {
+                if n >= file_len as usize {
+                    fail("GGUF header parse failed (corrupt or unsupported)".to_string());
+                }
+                prefix_len *= 2;
+            }
+        }
+    };
+    let cfg = validate_qwen3(&prefix, &header);
+    let data_len = file_len as usize - header.data_start;
+    let mut arena: Vec<u8, Mapped> = Vec::with_capacity_in(data_len, Mapped);
+    arena.resize(data_len, 0);
+    if let Err(e) = file.read_exact_at(&mut arena[..], header.data_start as u64) {
+        fail(format!("read data section: {}", e));
+    }
+    let arena: &[u8] = &arena[..];
+
+    if cfg.add_bos {
+        if let Some(bos) = cfg.bos {
+            if prompt[0] != bos as usize {
+                prompt.insert(0, bos as usize);
+            }
+        }
+    }
+    let cap = prompt.len() + gen_count;
+    if cap > cfg.context {
+        fail(format!(
+            "prompt+gen {} exceeds context_length {}", cap, cfg.context));
+    }
+    println!(
+        "config H={} L={} NQ={} NKV={} D={} I={} V={} tied={} bos={} eos={}",
+        cfg.h, cfg.layers, cfg.nq, cfg.nkv, cfg.d, cfg.ffn, cfg.vocab,
+        cfg.tied, fmt_opt(cfg.bos), fmt_opt(cfg.eos));
+
+    // Resolve every weight once, by name, from the tensor directory.
+    let emb = resolve(&prefix, &header, "token_embd.weight");
+    let wout = if cfg.tied {
+        emb
+    } else {
+        resolve(&prefix, &header, "output.weight")
+    };
+    let output_norm = resolve(&prefix, &header, "output_norm.weight");
+    let mut layers: Vec<LayerWeights> = Vec::new();
+    let mut li = 0;
+    while li < cfg.layers {
+        let p = format!("blk.{}.", li);
+        layers.push(LayerWeights {
+            attn_norm: resolve(&prefix, &header, &format!("{}attn_norm.weight", p)),
+            wq: resolve(&prefix, &header, &format!("{}attn_q.weight", p)),
+            wk: resolve(&prefix, &header, &format!("{}attn_k.weight", p)),
+            wv: resolve(&prefix, &header, &format!("{}attn_v.weight", p)),
+            q_norm: resolve(&prefix, &header, &format!("{}attn_q_norm.weight", p)),
+            k_norm: resolve(&prefix, &header, &format!("{}attn_k_norm.weight", p)),
+            wo: resolve(&prefix, &header, &format!("{}attn_output.weight", p)),
+            ffn_norm: resolve(&prefix, &header, &format!("{}ffn_norm.weight", p)),
+            wgate: resolve(&prefix, &header, &format!("{}ffn_gate.weight", p)),
+            wup: resolve(&prefix, &header, &format!("{}ffn_up.weight", p)),
+            wdown: resolve(&prefix, &header, &format!("{}ffn_down.weight", p)),
+        });
+        li += 1;
+    }
+
+    let (h, d, nq, nkv, ffn, vocab) =
+        (cfg.h, cfg.d, cfg.nq, cfg.nkv, cfg.ffn, cfg.vocab);
+    let group = nq / nkv;
+    let attn_scale = 1.0 / (d as f32).sqrt();
+
+    // KV cache [L][NKV][cap][D] f32, sized to this run (<= context).
+    let mut kcache = vec![0.0f32; cfg.layers * nkv * cap * d];
+    let mut vcache = vec![0.0f32; cfg.layers * nkv * cap * d];
+
+    // Activation buffers, allocated once from runtime dims.
+    let mut x = vec![0.0f32; h];
+    let mut hn = vec![0.0f32; h];
+    let mut q = vec![0.0f32; nq * d];
+    let mut k = vec![0.0f32; nkv * d];
+    let mut v = vec![0.0f32; nkv * d];
+    let mut attn = vec![0.0f32; nq * d];
+    let mut proj = vec![0.0f32; h];
+    let mut gate = vec![0.0f32; ffn];
+    let mut up = vec![0.0f32; ffn];
+    let mut act = vec![0.0f32; ffn];
+    let mut logits = vec![0.0f32; vocab];
+    let mut scores = vec![0.0f32; cap];
+    let mut probs = vec![0.0f32; cap];
+    let mut scratch = vec![0.0f32; d];
+    // Q8_K activation buffer, sized for the widest matvec input
+    // (h / nq*d / ffn); reused for every matvec, quantized per input.
+    let mut max_cols = h;
+    if nq * d > max_cols {
+        max_cols = nq * d;
+    }
+    if ffn > max_cols {
+        max_cols = ffn;
+    }
+    let mut acts: Vec<Q8K> = Vec::new();
+    let mut ab = 0;
+    while ab < max_cols / 256 + 1 {
+        acts.push(q8k_zero());
+        ab += 1;
+    }
+    let mut qstats = QuantStats { ns: 0, calls: 0, blocks: 0 };
+
+    if cfg.eos.is_none() {
+        fail("tokenizer.ggml.eos_token_id missing (needed for stop)".to_string());
+    }
+    println!("prompt_len={} gen_count={} eos={}",
+             prompt.len(), gen_count, fmt_opt(cfg.eos));
+    let mut generated: Vec<usize> = Vec::new();
+    let mut checksum: f64 = 0.0;
+    let mut pos = 0;
+    let mut tok = prompt[0];
+    // Timing: prefill = feeding all prompt positions incl. final logits
+    // (first generated token); decode = feeding generated tokens after
+    // that. Logits are skipped at non-final prompt positions.
+    let t_all = Instant::now();
+    let mut prefill_ns: u128 = 0;
+    let mut decode_ns: u128 = 0;
+    let mut decode_steps: usize = 0;
+
+    // Prefill-as-decode + greedy: feed prompt, then feed each argmax
+    // back until gen_count tokens or EOS (DESIGN S3/S7).
+    while generated.len() < gen_count {
+        let t_step = Instant::now();
+        assert!(pos < cap);
+        if tok >= vocab {
+            fail(format!("token {} >= vocab {}", tok, vocab));
+        }
+        embed_row(arena, emb, tok, &mut x);
+
+        li = 0;
+        while li < cfg.layers {
+            let lw = &layers[li];
+            rmsnorm_into(arena, &x, lw.attn_norm, &mut hn, h, cfg.eps);
+            quantize_input(&hn, h, &mut acts, &mut qstats);
+            matvec_q(arena, lw.wq, &hn, &acts, &mut q);
+            matvec_q(arena, lw.wk, &hn, &acts, &mut k);
+            matvec_q(arena, lw.wv, &hn, &acts, &mut v);
+            head_norm_inplace(arena, &mut q, lw.q_norm, nq, d, cfg.eps,
+                              &mut scratch);
+            head_norm_inplace(arena, &mut k, lw.k_norm, nkv, d, cfg.eps,
+                              &mut scratch);
+            rope_inplace(&mut q, pos, nq, d, cfg.theta);
+            rope_inplace(&mut k, pos, nkv, d, cfg.theta); // v NOT roped
+
+            let mut j = 0;
+            while j < nkv {
+                let base = ((li * nkv + j) * cap + pos) * d;
+                let mut i = 0;
+                while i < d {
+                    kcache[base + i] = k[j * d + i];
+                    vcache[base + i] = v[j * d + i];
+                    i += 1;
+                }
+                j += 1;
+            }
+
+            j = 0;
+            while j < nq {
+                let kv = j / group; // GQA contiguous grouping
+                let kbase = (li * nkv + kv) * cap * d;
+                let mut mx = -1000000.0f32;
+                let mut s = 0;
+                while s <= pos { // causal by construction, no mask
+                    let mut dot = 0.0f32;
+                    let mut i = 0;
+                    while i < d {
+                        dot += q[j * d + i] * kcache[kbase + s * d + i];
+                        i += 1;
+                    }
+                    scores[s] = dot * attn_scale;
+                    if scores[s] > mx {
+                        mx = scores[s];
+                    }
+                    s += 1;
+                }
+                let mut denom = 0.0f32;
+                s = 0;
+                while s <= pos {
+                    probs[s] = (scores[s] - mx).exp();
+                    denom += probs[s];
+                    s += 1;
+                }
+                let mut i = 0;
+                while i < d {
+                    attn[j * d + i] = 0.0;
+                    i += 1;
+                }
+                s = 0;
+                while s <= pos {
+                    let ps = probs[s] / denom;
+                    i = 0;
+                    while i < d {
+                        attn[j * d + i] += ps * vcache[kbase + s * d + i];
+                        i += 1;
+                    }
+                    s += 1;
+                }
+                j += 1;
+            }
+
+            matvec(arena, lw.wo, &attn, &mut proj, &mut acts, &mut qstats);
+            let mut i = 0;
+            while i < h {
+                x[i] += proj[i];
+                i += 1;
+            }
+
+            rmsnorm_into(arena, &x, lw.ffn_norm, &mut hn, h, cfg.eps);
+            quantize_input(&hn, h, &mut acts, &mut qstats);
+            matvec_q(arena, lw.wgate, &hn, &acts, &mut gate);
+            matvec_q(arena, lw.wup, &hn, &acts, &mut up);
+            i = 0;
+            while i < ffn {
+                act[i] = (gate[i] / (1.0 + (-gate[i]).exp())) * up[i];
+                i += 1;
+            }
+            matvec(arena, lw.wdown, &act, &mut proj, &mut acts, &mut qstats);
+            i = 0;
+            while i < h {
+                x[i] += proj[i];
+                i += 1;
+            }
+            li += 1;
+        }
+
+        // Logits only when this position predicts a generated token:
+        // last prompt position, then every decode position.
+        let need_logits = pos + 1 >= prompt.len();
+        let mut best = 0usize;
+        if need_logits {
+            rmsnorm_into(arena, &x, output_norm, &mut hn, h, cfg.eps);
+            matvec(arena, wout, &hn, &mut logits, &mut acts, &mut qstats);
+            // Argmax (first-max tie-break) + top-5 for gap/debug.
+            let mut top_id = [0usize; 5];
+            let mut top_val = [-1000000.0f32; 5];
+            let mut i = 0;
+            while i < vocab {
+                if logits[i] > top_val[4] {
+                    let mut slot = 4;
+                    while slot > 0 && logits[i] > top_val[slot - 1] {
+                        top_id[slot] = top_id[slot - 1];
+                        top_val[slot] = top_val[slot - 1];
+                        slot -= 1;
+                    }
+                    top_id[slot] = i;
+                    top_val[slot] = logits[i];
+                }
+                i += 1;
+            }
+            best = top_id[0];
+            println!("top5 pos={} {}:{:.4} {}:{:.4} {}:{:.4} {}:{:.4} {}:{:.4}",
+                     pos, top_id[0], top_val[0], top_id[1], top_val[1],
+                     top_id[2], top_val[2], top_id[3], top_val[3],
+                     top_id[4], top_val[4]);
+            let mut weighted: f64 = 0.0;
+            i = 0;
+            while i < vocab {
+                weighted += ((i + 1) as f64) * (logits[i] as f64);
+                i += 1;
+            }
+            checksum += ((pos + 1) as f64) * weighted;
+        }
+        let step_ns = t_step.elapsed().as_nanos();
+        if pos < prompt.len() {
+            prefill_ns += step_ns;
+            println!("step pos={} tok={} phase=prefill ms={:.1} next={}",
+                     pos, tok, step_ns as f64 / 1.0e6,
+                     if need_logits { best as i64 } else { -1 });
+        } else {
+            decode_ns += step_ns;
+            decode_steps += 1;
+            println!("step pos={} tok={} phase=decode ms={:.1} next={}",
+                     pos, tok, step_ns as f64 / 1.0e6, best as i64);
+        }
+
+        pos += 1;
+        if pos >= prompt.len() {
+            generated.push(best);
+            if cfg.eos == Some(best as u32) {
+                break;
+            }
+            tok = best;
+        } else {
+            tok = prompt[pos];
+        }
+    }
+
+    let mut i = 0;
+    while i < generated.len() {
+        println!("gen {} {}", i, generated[i]);
+        i += 1;
+    }
+    println!("checksum {:.10}", checksum);
+    let prefill_s = prefill_ns as f64 / 1.0e9;
+    let decode_s = decode_ns as f64 / 1.0e9;
+    println!("timing prefill_tokens={} prefill_s={:.3} prefill_tok_s={:.2} \
+              decode_steps={} decode_s={:.3} decode_tok_s={:.2} total_s={:.3}",
+             prompt.len(), prefill_s,
+             prompt.len() as f64 / prefill_s,
+             decode_steps, decode_s,
+             if decode_steps > 0 {
+                 decode_steps as f64 / decode_s
+             } else {
+                 0.0
+             },
+             t_all.elapsed().as_nanos() as f64 / 1.0e9);
+    let step_ns_total = prefill_ns + decode_ns;
+    println!("quant calls={} blocks={} total_ms={:.3} ns_per_block={:.1} \
+              ms_per_step={:.4} share_of_step_pct={:.3}",
+             qstats.calls, qstats.blocks, qstats.ns as f64 / 1.0e6,
+             if qstats.blocks > 0 {
+                 qstats.ns as f64 / qstats.blocks as f64
+             } else {
+                 0.0
+             },
+             qstats.ns as f64 / 1.0e6
+                 / (prompt.len() + decode_steps) as f64,
+             100.0 * qstats.ns as f64 / step_ns_total as f64);
+    println!("done gen={}", generated.len());
+}

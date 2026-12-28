@@ -1,0 +1,7 @@
+engine.rt written: 6598 lines (v17 6451)
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+v18 sha256=78314dca23150bfa184017bc5b1bcba9c7d2ec5775c21a68720513eb333ec40f
+note: this build checks no proof, so no theorem covers it
+build engine_v17 rc=0
+note: this build checks no proof, so no theorem covers it
+build engine_v18fusedswiglu rc=0

@@ -1,0 +1,10 @@
+loadavg_start=(5.44873046875, 5.48388671875, 5.0888671875) cpu=3 rounds=1 [VM t1]
+round1 v17rep pp=8.91 dec=4.47 gen_sha=6f9867799d6f loadavg=6.53
+round1 v18rep pp=9.17 dec=4.3 gen_sha=6f9867799d6f loadavg=7.28
+round1 v17orig pp=9.57 dec=4.49 gen_sha=6f9867799d6f loadavg=8.44
+round1 v18orig pp=9.93 dec=5.13 gen_sha=6f9867799d6f loadavg=8.20
+rep pp: v17 median 8.91 v18 median 9.17 tok/s [VM t1] paired median 1.029 [1.029-1.029]
+rep dec: v17 median 4.47 v18 median 4.30 tok/s [VM t1] paired median 0.962 [0.962-0.962]
+orig pp: v17 median 9.57 v18 median 9.93 tok/s [VM t1] paired median 1.038 [1.038-1.038]
+orig dec: v17 median 4.49 v18 median 5.13 tok/s [VM t1] paired median 1.143 [1.143-1.143]
+gen_sha 6f9867799d6f all runs: bit-identical normal inputs

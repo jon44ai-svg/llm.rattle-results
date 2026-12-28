@@ -1,0 +1,17 @@
+loadavg_start=(4.7958984375, 6.3330078125, 4.67041015625) cpu=3 pp=2048 gen=16 rounds=3 debug=False [VM t1]
+loadavg_round1_start=(4.7958984375, 6.3330078125, 4.67041015625)
+[pp2048gen16 round1 v17] rc=0 rss_kb=927196 wall_s=321.6 gen_n=16 gen_sha=617d918ce155 pp=6.63 dec=4.73
+[pp2048gen16 round1 v18] rc=0 rss_kb=697832 wall_s=165.9 gen_n=16 gen_sha=617d918ce155 pp=14.47 dec=11.98
+loadavg_round2_start=(3.07177734375, 5.46240234375, 5.1240234375)
+[pp2048gen16 round2 v18] rc=0 rss_kb=697832 wall_s=163.8 gen_n=16 gen_sha=617d918ce155 pp=12.99 dec=3.88
+[pp2048gen16 round2 v17] rc=0 rss_kb=927192 wall_s=277.2 gen_n=16 gen_sha=617d918ce155 pp=7.76 dec=3.62
+loadavg_round3_start=(4.3916015625, 4.2998046875, 4.63818359375)
+[pp2048gen16 round3 v17] rc=0 rss_kb=927128 wall_s=337.4 gen_n=16 gen_sha=617d918ce155 pp=6.3 dec=3.74
+[pp2048gen16 round3 v18] rc=0 rss_kb=697640 wall_s=314.3 gen_n=16 gen_sha=617d918ce155 pp=6.73 dec=2.94
+loadavg_end=(8.53662109375, 6.02294921875, 5.2646484375)
+
+== summary [VM t1]: median [range], paired vs v17
+  v17: pp 6.63 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0]
+  v17: dec 3.74 [3.62-4.73] paired_dec median=1.000 ratios=[1.0, 1.0, 1.0] rss_max_kb=927196 gen_sha=['617d918ce155']
+  v18: pp 12.99 paired_pp median=1.674 ratios=[2.183, 1.674, 1.068]
+  v18: dec 3.88 [2.94-11.98] paired_dec median=1.072 ratios=[2.533, 1.072, 0.786] rss_max_kb=697832 gen_sha=['617d918ce155']

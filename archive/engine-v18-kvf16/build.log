@@ -1,0 +1,5 @@
+v17 sha256 5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+v18 lines 6498 sha256 c2e465c7c7010c7ae43bf993087eb1fa604822d70fb263684b1bd19a50539e30
+note: `engine_v18::attn_head_prefill_simd` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build rc=0

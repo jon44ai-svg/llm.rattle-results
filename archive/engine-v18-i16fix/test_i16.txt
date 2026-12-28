@@ -1,0 +1,3 @@
+pos old=-4576 new=60960 exact=60960
+neg old=4576 new=-60960 exact=-60960
+PASS s181 i16 regression

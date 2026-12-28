@@ -1,0 +1,16 @@
+loadavg_start=(8.462890625, 5.23828125, 2.72802734375) rounds=5 [VM t1]
+[round1 v17] rc=0 pp=8.43 dec=3.96 gen_sha=ff4a1374eb22 loadavg=(8.58203125, 5.62451171875, 2.951171875)
+[round1 v18] rc=0 pp=7.59 dec=4.27 gen_sha=ff4a1374eb22 loadavg=(8.57177734375, 6.0009765625, 3.1923828125)
+[round2 v18] rc=0 pp=7.13 dec=3.61 gen_sha=ff4a1374eb22 loadavg=(8.42578125, 6.3271484375, 3.4375)
+[round2 v17] rc=0 pp=7.73 dec=5.09 gen_sha=ff4a1374eb22 loadavg=(8.32666015625, 6.54345703125, 3.6181640625)
+[round3 v17] rc=0 pp=6.97 dec=3.83 gen_sha=ff4a1374eb22 loadavg=(7.8857421875, 6.69482421875, 3.82421875)
+[round3 v18] rc=0 pp=10.3 dec=5.34 gen_sha=ff4a1374eb22 loadavg=(7.9462890625, 6.82177734375, 3.9580078125)
+[round4 v18] rc=0 pp=7.17 dec=4.72 gen_sha=ff4a1374eb22 loadavg=(8.48681640625, 7.0849609375, 4.16796875)
+[round4 v17] rc=0 pp=7.74 dec=3.53 gen_sha=ff4a1374eb22 loadavg=(8.16552734375, 7.18310546875, 4.326171875)
+[round5 v17] rc=0 pp=7.76 dec=4.07 gen_sha=ff4a1374eb22 loadavg=(8.14453125, 7.3251953125, 4.51220703125)
+[round5 v18] rc=0 pp=7.5 dec=3.7 gen_sha=ff4a1374eb22 loadavg=(7.73876953125, 7.32958984375, 4.63525390625)
+gen_sha set=['ff4a1374eb22']
+v17: pp median=7.74 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+v17: dec median=3.96 paired_dec median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+v18: pp median=7.50 paired_pp median=0.926 ratios=[0.9, 0.922, 1.478, 0.926, 0.966]
+v18: dec median=4.27 paired_dec median=1.078 ratios=[1.078, 0.709, 1.394, 1.337, 0.909]

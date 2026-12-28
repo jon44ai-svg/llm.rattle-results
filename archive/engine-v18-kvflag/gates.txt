@@ -1,0 +1,27 @@
+loadavg_start=(9.9560546875, 6.015625, 4.91162109375) [VM t1]
+[default pp128gen128] rc=0 wall_s=121.2 gen_n=128 gen_sha=6f9867799d6f banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS default gen_sha == v17 6f9867799d6f
+  PASS default banner f32/229376 ['v18 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+[f16 pp128gen128] rc=0 wall_s=107.2 gen_n=128 gen_sha=4a9dee8c4031 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS f16 gen_sha == s149 kvf16 4a9dee8c4031
+  PASS f16 banner f16/114688 ['v18 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS f16 diverges from f32 (numerics really switched) 
+[explicit f32 pp128gen32] rc=0 wall_s=67.8 gen_n=32 gen_sha=ff4a1374eb22 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=81920 kv=f32 kv_bytes_token=229376']
+  PASS explicit f32 ids == default prefix 
+[paris default] rc=0 wall_s=42.7 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=36864 kv=f32 kv_bytes_token=229376']
+[paris f16] rc=0 wall_s=33.5 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688']
+  PASS paris default 'The capital of France is **Paris**.'
+  PASS paris f16 'The capital of France is **Paris**.'
+  PASS paris ids identical both modes (s149: 10/10) ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645'] vs ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645']
+[paris f16 --attn w] rc=0 wall_s=37.8 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=w debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688']
+  PASS f16 --attn w paris 'The capital of France is **Paris**.'
+[paris f16 --attn exact] rc=0 wall_s=36.6 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=exact debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688']
+  PASS f16 --attn exact paris 'The capital of France is **Paris**.'
+[seeded default] rc=0 wall_s=27.5 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=32768 kv=f32 kv_bytes_token=229376']
+[seeded explicit f32] rc=0 wall_s=35.9 gen_n=10 gen_sha=1b5d1aac0789 banner=['v18 attn=simd debug=false chunk=128 rope_table_bytes=32768 kv=f32 kv_bytes_token=229376']
+  PASS seeded default == explicit f32 
+[bad --kv] rc=1 wall_s=0.0 gen_n=0 gen_sha=e3b0c44298fc banner=[]
+  PASS bad --kv rejected loudly 
+loadavg_end=(6.125, 5.94580078125, 5.05859375)
+
+ALL GATES PASS

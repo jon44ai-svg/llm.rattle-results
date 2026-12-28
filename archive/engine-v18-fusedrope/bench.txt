@@ -1,0 +1,15 @@
+loadavg_start=(6.1591796875, 6.97021484375, 4.697265625) cpu=3 pp=128 gen=32 rounds=5 modes=both [VM t1]
+loadavg_round1_start=(6.1591796875, 6.97021484375, 4.697265625)
+[round1 v17rep] rc=0 rss_kb=496032 wall_s=25.0 gen_n=32 gen_sha=ff4a1374eb22 pp=10.94 dec=5.59
+[round1 v18rep] rc=0 rss_kb=495956 wall_s=24.2 gen_n=32 gen_sha=ff4a1374eb22 pp=11.97 dec=5.58
+[round1 v17orig] rc=0 rss_kb=872764 wall_s=24.9 gen_n=32 gen_sha=ff4a1374eb22 pp=11.51 dec=5.53
+[round1 v18orig] rc=0 rss_kb=872688 wall_s=23.7 gen_n=32 gen_sha=ff4a1374eb22 pp=11.76 dec=5.48
+loadavg_round2_start=(4.8291015625, 6.26611328125, 4.67578125)
+[round2 v18rep] rc=0 rss_kb=495960 wall_s=26.2 gen_n=32 gen_sha=ff4a1374eb22 pp=10.62 dec=5.05
+[round2 v17orig] rc=0 rss_kb=872764 wall_s=31.6 gen_n=32 gen_sha=ff4a1374eb22 pp=10.35 dec=5.47
+[round2 v18orig] rc=0 rss_kb=872688 wall_s=45.6 gen_n=32 gen_sha=ff4a1374eb22 pp=5.51 dec=3.36
+[round2 v17rep] rc=0 rss_kb=496036 wall_s=64.8 gen_n=32 gen_sha=ff4a1374eb22 pp=7.49 dec=4.2
+STOPPED after 2 complete rounds: loadavg 5-8 on 4 vCPU, round-2
+paired ratios are steal noise (rep pp 1.418 / orig pp 0.532);
+sub-1% effect unresolvable under this contention. Re-bench quiet:
+GEN=128 ROUNDS=7 MODES=both python3 bench.py

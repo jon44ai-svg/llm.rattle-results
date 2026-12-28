@@ -1,0 +1,4 @@
+probes: 106 s236 cases (6 flipped to reject) + 5 extra, failures=0
+real model pp128/gen128 rc=0 gen_sha=6f9867799d6f (want 6f9867799d6f)
+paris rc=0 contains-Paris=True
+ALL GATES PASS

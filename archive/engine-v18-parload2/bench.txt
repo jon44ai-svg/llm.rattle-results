@@ -1,0 +1,32 @@
+gate pp128/gen128 load_threads=1 gen_sha=6f9867799d6f weights=('1', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=2 gen_sha=6f9867799d6f weights=('2', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=4 gen_sha=6f9867799d6f weights=('4', '168', '29', '0', '390491136', '457668608')
+gate paris auto-threads text='The capital of France is **Paris**.' weights=('4', '168', '29', '0', '390491136', '457668608')
+loadavg=(3.056640625, 5.12255859375, 4.82275390625) rounds=5 gen1 paris
+[round1 v17-serial] load_s=14.392 repack_s=10.423 wall=22.90 gen_sha=9e04a49e5786
+[round1 parload2-t1] load_s=12.774 repack_s=10.299 wall=23.49 gen_sha=9e04a49e5786
+[round1 parload2-t2] load_s=9.317 repack_s=6.202 wall=15.59 gen_sha=9e04a49e5786
+[round1 parload2-t4] load_s=5.221 repack_s=3.315 wall=9.12 gen_sha=9e04a49e5786
+[round2 parload2-t1] load_s=16.875 repack_s=12.749 wall=33.99 gen_sha=9e04a49e5786
+[round2 parload2-t2] load_s=12.701 repack_s=9.301 wall=19.00 gen_sha=9e04a49e5786
+[round2 parload2-t4] load_s=9.897 repack_s=7.013 wall=20.40 gen_sha=9e04a49e5786
+[round2 v17-serial] load_s=23.747 repack_s=16.854 wall=38.62 gen_sha=9e04a49e5786
+[round3 parload2-t2] load_s=6.884 repack_s=5.074 wall=13.31 gen_sha=9e04a49e5786
+[round3 parload2-t4] load_s=9.578 repack_s=6.578 wall=16.69 gen_sha=9e04a49e5786
+[round3 v17-serial] load_s=25.479 repack_s=17.976 wall=40.39 gen_sha=9e04a49e5786
+[round3 parload2-t1] load_s=21.987 repack_s=17.021 wall=37.80 gen_sha=9e04a49e5786
+[round4 parload2-t4] load_s=8.999 repack_s=7.383 wall=15.59 gen_sha=9e04a49e5786
+[round4 v17-serial] load_s=18.491 repack_s=13.377 wall=37.41 gen_sha=9e04a49e5786
+[round4 parload2-t1] load_s=25.973 repack_s=19.889 wall=45.69 gen_sha=9e04a49e5786
+[round4 parload2-t2] load_s=8.319 repack_s=6.193 wall=17.00 gen_sha=9e04a49e5786
+[round5 v17-serial] load_s=38.729 repack_s=26.907 wall=64.70 gen_sha=9e04a49e5786
+[round5 parload2-t1] load_s=39.276 repack_s=30.282 wall=65.21 gen_sha=9e04a49e5786
+[round5 parload2-t2] load_s=15.080 repack_s=12.567 wall=22.71 gen_sha=9e04a49e5786
+[round5 parload2-t4] load_s=8.620 repack_s=5.713 wall=14.01 gen_sha=9e04a49e5786
+
+== paired vs v17-serial same round (ratio <1 = faster)
+v17-serial: load_s med=23.747 paired_load med=1.000 [1.000..1.000] repack_s med=16.854 paired_repack med=1.000 [1.000..1.000]
+parload2-t1: load_s med=21.987 paired_load med=0.888 [0.711..1.405] repack_s med=17.021 paired_repack med=0.988 [0.756..1.487]
+parload2-t2: load_s med=9.317 paired_load med=0.450 [0.270..0.647] repack_s med=6.202 paired_repack med=0.467 [0.282..0.595]
+parload2-t4: load_s med=8.999 paired_load med=0.376 [0.223..0.487] repack_s med=6.578 paired_repack med=0.366 [0.212..0.552]
+ALL GATES PASS

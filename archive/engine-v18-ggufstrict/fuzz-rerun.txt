@@ -1,0 +1,4 @@
+s206 fuzz.py rerun vs engine-v18-ggufstrict [VM t1], copy in /tmp with ENGINE repointed
+Counter({'clean_reject': 109, 'accepted': 16}) total 125
+v17 baseline (s206): clean_reject 109, accepted 16, total 125, 0 crash/timeout
+identical verdict counts; strict checks add no crash and flip no s206 case

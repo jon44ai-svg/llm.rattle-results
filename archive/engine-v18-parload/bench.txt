@@ -1,0 +1,21 @@
+gates in gates.txt; bench trimmed to 3 rounds under loadavg~6
+loadavg=(6.98828125, 5.0048828125, 4.5751953125) rounds=3 gen1 paris
+[round1 v17-serial] load_s=7.256 repack_s=5.403 wall=11.77 gen_sha=9e04a49e5786
+[round1 parload-t1] load_s=7.976 repack_s=6.255 wall=12.70 gen_sha=9e04a49e5786
+[round1 parload-t2] load_s=3.413 repack_s=2.802 wall=6.50 gen_sha=9e04a49e5786
+[round1 parload-t4] load_s=5.103 repack_s=3.703 wall=8.91 gen_sha=9e04a49e5786
+[round2 parload-t1] load_s=8.243 repack_s=6.280 wall=14.24 gen_sha=9e04a49e5786
+[round2 parload-t2] load_s=3.756 repack_s=2.708 wall=5.89 gen_sha=9e04a49e5786
+[round2 parload-t4] load_s=3.198 repack_s=2.615 wall=5.49 gen_sha=9e04a49e5786
+[round2 v17-serial] load_s=9.441 repack_s=7.521 wall=15.72 gen_sha=9e04a49e5786
+[round3 parload-t2] load_s=2.861 repack_s=2.362 wall=5.20 gen_sha=9e04a49e5786
+[round3 parload-t4] load_s=3.190 repack_s=2.705 wall=5.29 gen_sha=9e04a49e5786
+[round3 v17-serial] load_s=7.189 repack_s=5.464 wall=13.34 gen_sha=9e04a49e5786
+[round3 parload-t1] load_s=8.595 repack_s=6.792 wall=13.12 gen_sha=9e04a49e5786
+
+== paired vs v17-serial same round (ratio <1 = faster)
+v17-serial: load_s med=7.256 paired_load med=1.000 [1.000..1.000] repack_s med=5.464 paired_repack med=1.000 [1.000..1.000]
+parload-t1: load_s med=8.243 paired_load med=1.099 [0.873..1.196] repack_s med=6.280 paired_repack med=1.158 [0.835..1.243]
+parload-t2: load_s med=3.413 paired_load med=0.398 [0.398..0.470] repack_s med=2.708 paired_repack med=0.432 [0.360..0.519]
+parload-t4: load_s med=3.198 paired_load med=0.444 [0.339..0.703] repack_s med=2.705 paired_repack med=0.495 [0.348..0.685]
+ALL GATES PASS

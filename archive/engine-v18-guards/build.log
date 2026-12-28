@@ -1,0 +1,7 @@
+engine.rt written: 6500 lines
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+v18-guards sha256=7c3377df537f2dd3eef149ab4875d3cb2e41b3ffbd41c2363be828d2b7bf4422
+test_guards.rt written from engine.rt extraction
+note: this build checks no proof, so no theorem covers it
+note: this build checks no proof, so no theorem covers it
+note: this build checks no proof, so no theorem covers it

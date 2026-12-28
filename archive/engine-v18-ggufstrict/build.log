@@ -1,0 +1,2 @@
+engine-v18-ggufstrict: v17 sha256 5a2c35ff28bb -> 51c1c508eb7e, 6490 lines
+note: this build checks no proof, so no theorem covers it

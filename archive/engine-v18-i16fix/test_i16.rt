@@ -1,0 +1,47 @@
+// s181 regression: old 32-lane i16 reduce vs v18 split-16,
+// exact shapes from engine-v17/v18 q4k_block_sm_simd inner dot.
+// Edge u=15x32, q=127x32 (quantizer-reachable, test_bound.py):
+// exact 60960, old wraps to -4576, new exact. Mirror -60960.
+#![targets("x86_64-linux")]
+
+use std::simd::prelude::*;
+
+#[unconfined]
+fn old_dot(packed: &[u8], qs: &[i8]) -> i32 {
+    let bytes = Simd::<u8, 32>::from_slice(&packed[0..32]);
+    let high = (bytes >> Simd::splat(4)).cast::<i16>();
+    let q8 = Simd::<i8, 32>::from_slice(&qs[0..32]).cast::<i16>();
+    (high * q8).reduce_sum() as i32
+}
+
+#[unconfined]
+fn new_dot(packed: &[u8], qs: &[i8]) -> i32 {
+    let bytes_a = Simd::<u8, 16>::from_slice(&packed[0..16]);
+    let bytes_b = Simd::<u8, 16>::from_slice(&packed[16..32]);
+    let high_a = (bytes_a >> Simd::splat(4)).cast::<i16>();
+    let high_b = (bytes_b >> Simd::splat(4)).cast::<i16>();
+    let q8_a = Simd::<i8, 16>::from_slice(&qs[0..16]).cast::<i16>();
+    let q8_b = Simd::<i8, 16>::from_slice(&qs[16..32]).cast::<i16>();
+    (high_a * q8_a).reduce_sum() as i32
+        + (high_b * q8_b).reduce_sum() as i32
+}
+
+#[unconfined]
+fn main() {
+    let packed = [0xf0u8; 32];
+    let qpos = [127i8; 32];
+    let qneg = [-127i8; 32];
+    println!("pos old={} new={} exact=60960",
+             old_dot(&packed, &qpos), new_dot(&packed, &qpos));
+    println!("neg old={} new={} exact=-60960",
+             old_dot(&packed, &qneg), new_dot(&packed, &qneg));
+    assert!(old_dot(&packed, &qpos) == -4576);
+    assert!(old_dot(&packed, &qneg) == 4576);
+    assert!(new_dot(&packed, &qpos) == 60960);
+    assert!(new_dot(&packed, &qneg) == -60960);
+    // Normal-range agreement (no wrap): u=15, q=32 -> 15360.
+    let qmid = [32i8; 32];
+    assert!(old_dot(&packed, &qmid) == 15360);
+    assert!(new_dot(&packed, &qmid) == 15360);
+    println!("PASS s181 i16 regression");
+}

@@ -1,0 +1,134 @@
+fn fail(msg: String) -> ! {
+    eprintln!("error: {}", msg);
+    std::process::exit(1);
+}
+
+#[derive(Clone, Copy)]
+struct Q8K {
+    d: f32,
+    qs: [i8; 256],
+    bsums: [i16; 16],
+}
+
+fn nearest_int(fval: f32) -> i32 {
+    let val = fval + 12582912.0f32;
+    ((val.to_bits() & 0x007f_ffff) as i32) - 0x0040_0000
+}
+
+fn guard_finite(x: f32, what: &str) {
+    if x * 0.0 != 0.0 {
+        fail(format!("guard: {} not finite", what));
+    }
+}
+
+fn guard_denom(denom: f32) {
+    if !(denom > 0.0) || denom * 0.0 != 0.0 {
+        fail(format!("guard: softmax denom not positive finite"));
+    }
+}
+
+fn quantize_block(x: &[f32], out: &mut Q8K) {
+    // x.len() == 256. Signed max by amax, first wins ties (ggml `>`).
+    let mut max: f32 = 0.0;
+    let mut amax: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        // P0 #1 hypothesis H: every activation finite. A NaN/inf
+        // element voids AllQ8 silently in v17 (q unspecified;
+        // q=-128 overflows Q6 i16). Checked per element: a NaN
+        // never wins amax, so amax alone would not see it.
+        guard_finite(x[j], "quantize_block activation");
+        let ax = if x[j] < 0.0 { -x[j] } else { x[j] };
+        if ax > amax {
+            amax = ax;
+            max = x[j];
+        }
+        j += 1;
+    }
+    // H, second half: amax == 0 or >= 2^-121, else iscale =
+    // -127/max overflows to inf and d/qs collapse (s174).
+    if amax != 0.0 && amax < 3.7615819e-37 {
+        fail(format!("guard: quantize_block amax tiny nonzero"));
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16]; // ggml leaves bsums unwritten here
+        return;
+    }
+    let iscale = -127.0f32 / max;
+    let mut j = 0;
+    while j < 256 {
+        let v = nearest_int(iscale * x[j]);
+        out.qs[j] = if v > 127 { 127 } else { v as i8 };
+        j += 1;
+    }
+    let mut b = 0;
+    while b < 16 {
+        let mut sum: i32 = 0;
+        let mut ii = 0;
+        while ii < 16 {
+            sum += out.qs[b * 16 + ii] as i32;
+            ii += 1;
+        }
+        out.bsums[b] = sum as i16;
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+fn block(v: f32) -> [f32; 256] { [v; 256] }
+
+fn main() {
+    let mut argv: Vec<String> = Vec::new();
+    let mut it = std::env::args();
+    loop {
+        match it.next() {
+            Some(a) => argv.push(a),
+            None => break,
+        }
+    }
+    let case = &argv[1];
+    let mut out = Q8K { d: 0.0, qs: [0i8; 256], bsums: [0i16; 16] };
+    if case == "quant_normal" {
+        let mut x = block(0.5);
+        x[0] = -2.0;
+        quantize_block(&x, &mut out);
+        assert!(out.qs[0] == -127 && out.qs[1] == 32);
+    } else if case == "quant_zero" {
+        quantize_block(&block(0.0), &mut out);
+        assert!(out.d == 0.0);
+    } else if case == "quant_amax_edge" {
+        // amax exactly 2^-121: H boundary, must pass.
+        quantize_block(&block(f32::from_bits(0x0380_0000)), &mut out);
+    } else if case == "quant_nan" {
+        let mut x = block(0.5);
+        x[200] = f32::from_bits(0x7fc0_0000);
+        quantize_block(&x, &mut out);
+    } else if case == "quant_inf" {
+        let mut x = block(0.5);
+        x[3] = f32::from_bits(0x7f80_0000);
+        quantize_block(&x, &mut out);
+    } else if case == "quant_tiny" {
+        quantize_block(&block(1.0e-38), &mut out);
+    } else if case == "denom_ok" {
+        guard_denom(1.0);
+        guard_denom(4096.0);
+    } else if case == "denom_zero" {
+        guard_denom(0.0);
+    } else if case == "denom_nan" {
+        guard_denom(f32::from_bits(0x7fc0_0000));
+    } else if case == "denom_inf" {
+        guard_denom(f32::from_bits(0x7f80_0000));
+    } else if case == "ss_ok" {
+        guard_finite(0.0, "ss");
+        guard_finite(1.0e30, "ss");
+    } else if case == "ss_inf" {
+        guard_finite(f32::from_bits(0x7f80_0000), "ss");
+    } else if case == "ss_nan" {
+        guard_finite(f32::from_bits(0x7fc0_0000), "ss");
+    } else {
+        fail(format!("unknown case"));
+    }
+    println!("ok {} d={}", case, out.d);
+}

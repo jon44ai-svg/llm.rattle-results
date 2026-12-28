@@ -1,0 +1,601 @@
+#![dialect(Rust)]
+// s183 micro: quantize_block scalar (v17 verbatim) vs Simd<f32,8>
+// vs Simd<f32,16> vs Simd<f32,8>+scalar-narrow. Memcmp gate on
+// edge+random blocks (finite inputs; perf-q8quant semantics),
+// interleaved timing ns/block [VM t1].
+use std::simd::prelude::*;
+use std::time::Instant;
+
+struct Q8K {
+    d: f32,
+    qs: [i8; 256],
+    bsums: [i16; 16],
+}
+
+fn q8k_zero() -> Q8K {
+    Q8K { d: 0.0, qs: [0i8; 256], bsums: [0i16; 16] }
+}
+
+fn nearest_int(fval: f32) -> i32 {
+    let val = fval + 12582912.0f32;
+    ((val.to_bits() & 0x007f_ffff) as i32) - 0x0040_0000
+}
+
+fn quant_scalar(x: &[f32], out: &mut Q8K) {
+    let mut max: f32 = 0.0;
+    let mut amax: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let ax = if x[j] < 0.0 { -x[j] } else { x[j] };
+        if ax > amax {
+            amax = ax;
+            max = x[j];
+        }
+        j += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16];
+        return;
+    }
+    let iscale = -127.0f32 / max;
+    let mut j = 0;
+    while j < 256 {
+        let v = nearest_int(iscale * x[j]);
+        out.qs[j] = if v > 127 { 127 } else { v as i8 };
+        j += 1;
+    }
+    let mut b = 0;
+    while b < 16 {
+        let mut sum: i32 = 0;
+        let mut ii = 0;
+        while ii < 16 {
+            sum += out.qs[b * 16 + ii] as i32;
+            ii += 1;
+        }
+        out.bsums[b] = sum as i16;
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+// Simd<f32,8>: abs+simd_max amax (4 accumulators), mask-scan for
+// first |x|==amax (signed max, first-wins ties), mul+magic,
+// cast i32, -12582912, simd_min 127, narrow i16->i8, bsums via
+// i8x16 widen+reduce_sum. Exact for finite x: magic-added val is
+// integer-valued in [2^23,2^24) so cast is exact and equals
+// nearest_int's bit trick.
+fn quant_simd8(x: &[f32], out: &mut Q8K) {
+    let mut a0 = Simd::<f32, 8>::splat(0.0);
+    let mut a1 = Simd::<f32, 8>::splat(0.0);
+    let mut a2 = Simd::<f32, 8>::splat(0.0);
+    let mut a3 = Simd::<f32, 8>::splat(0.0);
+    let mut j = 0;
+    while j < 256 {
+        a0 = a0.simd_max(Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs());
+        a1 = a1.simd_max(Simd::<f32, 8>::from_slice(&x[j + 8..j + 16]).abs());
+        a2 = a2.simd_max(Simd::<f32, 8>::from_slice(&x[j + 16..j + 24]).abs());
+        a3 = a3.simd_max(Simd::<f32, 8>::from_slice(&x[j + 24..j + 32]).abs());
+        j += 32;
+    }
+    let av = a0.simd_max(a1).simd_max(a2.simd_max(a3)).to_array();
+    let mut amax: f32 = 0.0;
+    let mut k = 0;
+    while k < 8 {
+        if av[k] > amax {
+            amax = av[k];
+        }
+        k += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16];
+        return;
+    }
+    // first index with |x| == amax (tie rule)
+    let avx = Simd::<f32, 8>::splat(amax);
+    let mut max: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let m = Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs().simd_eq(avx);
+        let bits = m.to_bitmask();
+        if bits != 0 {
+            max = x[j + bits.trailing_zeros() as usize];
+            break;
+        }
+        j += 8;
+    }
+    let iscale = -127.0f32 / max;
+    let iv = Simd::<f32, 8>::splat(iscale);
+    let magic = Simd::<f32, 8>::splat(12582912.0f32);
+    let sub = Simd::<i32, 8>::splat(12582912);
+    let cap = Simd::<i32, 8>::splat(127);
+    let mut j = 0;
+    while j < 256 {
+        let v = (Simd::<f32, 8>::from_slice(&x[j..j + 8]) * iv + magic)
+            .cast::<i32>()
+            - sub;
+        let q = v.simd_min(cap).cast::<i16>().cast::<i8>();
+        q.copy_to_slice(&mut out.qs[j..j + 8]);
+        j += 8;
+    }
+    let mut b = 0;
+    while b < 16 {
+        out.bsums[b] = Simd::<i8, 16>::from_slice(&out.qs[b * 16..b * 16 + 16])
+            .cast::<i16>()
+            .reduce_sum();
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+// Simd<f32,16> analogue.
+fn quant_simd16(x: &[f32], out: &mut Q8K) {
+    let mut a0 = Simd::<f32, 16>::splat(0.0);
+    let mut a1 = Simd::<f32, 16>::splat(0.0);
+    let mut j = 0;
+    while j < 256 {
+        a0 = a0.simd_max(Simd::<f32, 16>::from_slice(&x[j..j + 16]).abs());
+        a1 = a1.simd_max(Simd::<f32, 16>::from_slice(&x[j + 16..j + 32]).abs());
+        j += 32;
+    }
+    let av = a0.simd_max(a1).to_array();
+    let mut amax: f32 = 0.0;
+    let mut k = 0;
+    while k < 16 {
+        if av[k] > amax {
+            amax = av[k];
+        }
+        k += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16];
+        return;
+    }
+    let avx = Simd::<f32, 16>::splat(amax);
+    let mut max: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let m = Simd::<f32, 16>::from_slice(&x[j..j + 16]).abs().simd_eq(avx);
+        let bits = m.to_bitmask();
+        if bits != 0 {
+            max = x[j + bits.trailing_zeros() as usize];
+            break;
+        }
+        j += 16;
+    }
+    let iscale = -127.0f32 / max;
+    let iv = Simd::<f32, 16>::splat(iscale);
+    let magic = Simd::<f32, 16>::splat(12582912.0f32);
+    let sub = Simd::<i32, 16>::splat(12582912);
+    let cap = Simd::<i32, 16>::splat(127);
+    let mut j = 0;
+    while j < 256 {
+        let v = (Simd::<f32, 16>::from_slice(&x[j..j + 16]) * iv + magic)
+            .cast::<i32>()
+            - sub;
+        let q = v.simd_min(cap).cast::<i16>().cast::<i8>();
+        q.copy_to_slice(&mut out.qs[j..j + 16]);
+        j += 16;
+    }
+    let mut b = 0;
+    while b < 16 {
+        out.bsums[b] = Simd::<i8, 16>::from_slice(&out.qs[b * 16..b * 16 + 16])
+            .cast::<i16>()
+            .reduce_sum();
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+// Simd<f32,8> amax/mul/magic, scalar narrow from lanes.
+fn quant_scratch(x: &[f32], out: &mut Q8K) {
+    let mut a0 = Simd::<f32, 8>::splat(0.0);
+    let mut j = 0;
+    while j < 256 {
+        a0 = a0.simd_max(Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs());
+        j += 8;
+    }
+    let av = a0.to_array();
+    let mut amax: f32 = 0.0;
+    let mut k = 0;
+    while k < 8 {
+        if av[k] > amax {
+            amax = av[k];
+        }
+        k += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16];
+        return;
+    }
+    let avx = Simd::<f32, 8>::splat(amax);
+    let mut max: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let bits = Simd::<f32, 8>::from_slice(&x[j..j + 8])
+            .abs()
+            .simd_eq(avx)
+            .to_bitmask();
+        if bits != 0 {
+            max = x[j + bits.trailing_zeros() as usize];
+            break;
+        }
+        j += 8;
+    }
+    let iscale = -127.0f32 / max;
+    let iv = Simd::<f32, 8>::splat(iscale);
+    let magic = Simd::<f32, 8>::splat(12582912.0f32);
+    let mut sum: i32 = 0;
+    let mut j = 0;
+    while j < 256 {
+        let lanes = (Simd::<f32, 8>::from_slice(&x[j..j + 8]) * iv + magic)
+            .to_array();
+        let mut k = 0;
+        while k < 8 {
+            let v = ((lanes[k].to_bits() & 0x007f_ffff) as i32) - 0x0040_0000;
+            let q = if v > 127 { 127 } else { v as i8 };
+            out.qs[j + k] = q;
+            sum += q as i32;
+            k += 1;
+        }
+        if j % 16 == 8 {
+            out.bsums[j / 16] = sum as i16;
+            sum = 0;
+        }
+        j += 8;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+
+// simd8b: manual array-literal cast (SLP?) + qs unroll x4.
+fn quant_simd8b(x: &[f32], out: &mut Q8K) {
+    assert!(x.len() == 256);
+    let mut a0 = Simd::<f32, 8>::splat(0.0);
+    let mut a1 = Simd::<f32, 8>::splat(0.0);
+    let mut a2 = Simd::<f32, 8>::splat(0.0);
+    let mut a3 = Simd::<f32, 8>::splat(0.0);
+    let mut j = 0;
+    while j < 256 {
+        a0 = a0.simd_max(Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs());
+        a1 = a1.simd_max(Simd::<f32, 8>::from_slice(&x[j + 8..j + 16]).abs());
+        a2 = a2.simd_max(Simd::<f32, 8>::from_slice(&x[j + 16..j + 24]).abs());
+        a3 = a3.simd_max(Simd::<f32, 8>::from_slice(&x[j + 24..j + 32]).abs());
+        j += 32;
+    }
+    let av = a0.simd_max(a1).simd_max(a2.simd_max(a3)).to_array();
+    let mut amax: f32 = 0.0;
+    let mut k = 0;
+    while k < 8 {
+        if av[k] > amax { amax = av[k]; }
+        k += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16];
+        return;
+    }
+    let avx = Simd::<f32, 8>::splat(amax);
+    let mut max: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let bits = Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs().simd_eq(avx).to_bitmask();
+        if bits != 0 {
+            max = x[j + bits.trailing_zeros() as usize];
+            break;
+        }
+        j += 8;
+    }
+    let iscale = -127.0f32 / max;
+    let iv = Simd::<f32, 8>::splat(iscale);
+    let magic = Simd::<f32, 8>::splat(12582912.0f32);
+    let sub = Simd::<i32, 8>::splat(12582912);
+    let cap = Simd::<i32, 8>::splat(127);
+    let mut j = 0;
+    while j < 256 {
+        let mut c = 0;
+        while c < 4 {
+            let at = j + c * 8;
+            let a = (Simd::<f32, 8>::from_slice(&x[at..at + 8]) * iv + magic).to_array();
+            let v = Simd::<i32, 8>::from_array([
+                a[0] as i32, a[1] as i32, a[2] as i32, a[3] as i32,
+                a[4] as i32, a[5] as i32, a[6] as i32, a[7] as i32,
+            ]) - sub;
+            v.simd_min(cap).cast::<i16>().cast::<i8>()
+                .copy_to_slice(&mut out.qs[at..at + 8]);
+            c += 1;
+        }
+        j += 32;
+    }
+    let mut b = 0;
+    while b < 16 {
+        out.bsums[b] = Simd::<i8, 16>::from_slice(&out.qs[b * 16..b * 16 + 16])
+            .cast::<i16>().reduce_sum();
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+
+// Phase probes (not correctness variants): amax+mask scan only,
+// qs pass only (fixed iscale), bsums only.
+fn phase_amax(x: &[f32], out: &mut Q8K) {
+    let mut a0 = Simd::<f32, 8>::splat(0.0);
+    let mut a1 = Simd::<f32, 8>::splat(0.0);
+    let mut a2 = Simd::<f32, 8>::splat(0.0);
+    let mut a3 = Simd::<f32, 8>::splat(0.0);
+    let mut j = 0;
+    while j < 256 {
+        a0 = a0.simd_max(Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs());
+        a1 = a1.simd_max(Simd::<f32, 8>::from_slice(&x[j + 8..j + 16]).abs());
+        a2 = a2.simd_max(Simd::<f32, 8>::from_slice(&x[j + 16..j + 24]).abs());
+        a3 = a3.simd_max(Simd::<f32, 8>::from_slice(&x[j + 24..j + 32]).abs());
+        j += 32;
+    }
+    let av = a0.simd_max(a1).simd_max(a2.simd_max(a3)).to_array();
+    let mut amax: f32 = 0.0;
+    let mut k = 0;
+    while k < 8 {
+        if av[k] > amax { amax = av[k]; }
+        k += 1;
+    }
+    let avx = Simd::<f32, 8>::splat(amax);
+    let mut max: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let bits = Simd::<f32, 8>::from_slice(&x[j..j + 8]).abs().simd_eq(avx).to_bitmask();
+        if bits != 0 {
+            max = x[j + bits.trailing_zeros() as usize];
+            break;
+        }
+        j += 8;
+    }
+    out.d = max;
+}
+
+fn phase_qs(x: &[f32], out: &mut Q8K) {
+    let iv = Simd::<f32, 8>::splat(-42.0f32);
+    let magic = Simd::<f32, 8>::splat(12582912.0f32);
+    let sub = Simd::<i32, 8>::splat(12582912);
+    let cap = Simd::<i32, 8>::splat(127);
+    let mut j = 0;
+    while j < 256 {
+        let v = (Simd::<f32, 8>::from_slice(&x[j..j + 8]) * iv + magic)
+            .cast::<i32>() - sub;
+        v.simd_min(cap).cast::<i16>().cast::<i8>()
+            .copy_to_slice(&mut out.qs[j..j + 8]);
+        j += 8;
+    }
+    out.d = 1.0;
+}
+
+fn phase_bsums(x: &[f32], out: &mut Q8K) {
+    let _ = x;
+    let mut b = 0;
+    while b < 16 {
+        out.bsums[b] = Simd::<i8, 16>::from_slice(&out.qs[b * 16..b * 16 + 16])
+            .cast::<i16>().reduce_sum();
+        b += 1;
+    }
+    out.d = 2.0;
+}
+
+fn same(a: &Q8K, b: &Q8K) -> bool {
+    if a.d.to_bits() != b.d.to_bits() {
+        return false;
+    }
+    let mut j = 0;
+    while j < 256 {
+        if a.qs[j] != b.qs[j] {
+            return false;
+        }
+        j += 1;
+    }
+    let mut k = 0;
+    while k < 16 {
+        if a.bsums[k] != b.bsums[k] {
+            return false;
+        }
+        k += 1;
+    }
+    true
+}
+
+struct Rng {
+    s: u64,
+}
+
+impl Rng {
+    fn next(&mut self) -> u64 {
+        let mut x = self.s;
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        self.s = x;
+        x
+    }
+    fn f32(&mut self) -> f32 {
+        // uniform in [-1, 1) from top 24 bits
+        let u = (self.next() >> 40) as u32;
+        (u as f32) * (1.0 / 8388608.0) - 1.0
+    }
+}
+
+fn check_block(x: &[f32], tag: &str) -> bool {
+    let mut a = q8k_zero();
+    let mut b = q8k_zero();
+    let mut c = q8k_zero();
+    let mut e = q8k_zero();
+    let mut f = q8k_zero();
+    quant_scalar(x, &mut a);
+    quant_simd8(x, &mut b);
+    quant_simd16(x, &mut c);
+    quant_scratch(x, &mut e);
+    quant_simd8b(x, &mut f);
+    let mut ok = same(&a, &b);
+    if !same(&a, &c) { ok = false; }
+    if !same(&a, &e) { ok = false; }
+    if !same(&a, &f) { ok = false; }
+    if !ok {
+        println!("MISMATCH {}", tag);
+    }
+    ok
+}
+
+fn main() {
+    let mut rng = Rng { s: 0x9e3779b97f4a7c15 };
+    let mut ok = true;
+    // edge blocks
+    let mut x = [0.0f32; 256];
+    ok &= check_block(&x, "zero");
+    x[7] = -0.0;
+    x[200] = -0.0;
+    ok &= check_block(&x, "negzero");
+    let mut x = [0.0f32; 256];
+    x[100] = -3.5;
+    ok &= check_block(&x, "neg-spike");
+    let mut x = [0.0f32; 256];
+    x[10] = 1.0;
+    x[20] = -1.0;
+    x[30] = 0.5;
+    ok &= check_block(&x, "tie-pos-first");
+    let mut x = [0.0f32; 256];
+    x[10] = -1.0;
+    x[20] = 1.0;
+    ok &= check_block(&x, "tie-neg-first");
+    let mut x = [1e-30f32; 256];
+    x[255] = -1e-30;
+    ok &= check_block(&x, "tiny");
+    let mut x = [0.0f32; 256];
+    let mut j = 0;
+    while j < 256 {
+        x[j] = if j % 2 == 0 { 1e30 } else { -1e30 };
+        j += 1;
+    }
+    ok &= check_block(&x, "huge-ties");
+    let mut x = [0.0f32; 256];
+    j = 0;
+    while j < 256 {
+        x[j] = 127.0;
+        j += 1;
+    }
+    ok &= check_block(&x, "all-127");
+    // random blocks, several scales
+    let mut trial = 0;
+    while trial < 2000 {
+        let scale = match trial % 5 {
+            0 => 1.0f32,
+            1 => 1e-20,
+            2 => 1e20,
+            3 => 0.001,
+            _ => 37.0,
+        };
+        let mut x = [0.0f32; 256];
+        let mut j = 0;
+        while j < 256 {
+            x[j] = rng.f32() * scale;
+            j += 1;
+        }
+        if trial % 7 == 0 {
+            x[3] = -x[200].abs() * 2.0;
+            x[200] = x[3].abs();
+        }
+        if !check_block(&x, "random") {
+            ok = false;
+            break;
+        }
+        trial += 1;
+    }
+    println!("memcmp gate: {}", if ok { "PASS" } else { "FAIL" });
+    if !ok {
+        return;
+    }
+    // timing: rows of 12 blocks (3072), interleaved rotated rounds
+    let blocks = 12usize;
+    let mut data = vec![0.0f32; blocks * 256];
+    let mut j = 0;
+    while j < data.len() {
+        data[j] = rng.f32() * 3.0;
+        j += 1;
+    }
+    let mut outs: Vec<Q8K> = Vec::new();
+    let mut b = 0;
+    while b < blocks {
+        outs.push(q8k_zero());
+        b += 1;
+    }
+    let reps = 20000usize;
+    let rounds = 15usize;
+    let mut ns = [[0u128; 15]; 8];
+    let mut round = 0;
+    while round < rounds {
+        let mut order = [0usize, 1, 2, 3, 4, 5, 6, 7];
+        let mut s = 0;
+        while s < 8 {
+            order[s] = (s + round) % 8;
+            s += 1;
+        }
+        let mut oi = 0;
+        while oi < 8 {
+            let variant = order[oi];
+            let t = Instant::now();
+            let mut r = 0;
+            while r < reps {
+                let mut b = 0;
+                while b < blocks {
+                    let xb = &data[b * 256..(b + 1) * 256];
+                    match variant {
+                        0 => quant_scalar(xb, &mut outs[b]),
+                        1 => quant_simd8(xb, &mut outs[b]),
+                        2 => quant_simd16(xb, &mut outs[b]),
+                        3 => quant_scratch(xb, &mut outs[b]),
+                        4 => quant_simd8b(xb, &mut outs[b]),
+                        5 => phase_amax(xb, &mut outs[b]),
+                        6 => phase_qs(xb, &mut outs[b]),
+                        _ => phase_bsums(xb, &mut outs[b]),
+                    }
+                    b += 1;
+                }
+                r += 1;
+            }
+            ns[variant][round] = t.elapsed().as_nanos();
+            oi += 1;
+        }
+        round += 1;
+    }
+    let names = ["scalar", "simd8", "simd16", "scratch", "simd8b", "ph-amax", "ph-qs", "ph-bsums"];
+    let mut v = 0;
+    while v < 8 {
+        let mut sorted = ns[v];
+        sorted.sort();
+        let med = sorted[rounds / 2] as f64;
+        let per_block = med / (reps * blocks) as f64;
+        println!("{} median {:.1} ns/block [VM t1] (min {:.1})",
+                 names[v], per_block,
+                 sorted[0] as f64 / (reps * blocks) as f64);
+        v += 1;
+    }
+    // paired ratios vs scalar per round
+    let mut v = 1;
+    while v < 5 {
+        let mut ratios = [0.0f64; 15];
+        let mut r = 0;
+        while r < rounds {
+            ratios[r] = ns[0][r] as f64 / ns[v][r] as f64;
+            r += 1;
+        }
+        ratios.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        println!("paired {} speedup median {:.2}x [VM t1] (range {:.2}-{:.2})",
+                 names[v], ratios[rounds / 2], ratios[0], ratios[rounds - 1]);
+        v += 1;
+    }
+    println!("sink d={} qs0={}", outs[0].d, outs[0].qs[0]);
+}

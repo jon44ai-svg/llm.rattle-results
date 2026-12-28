@@ -1,0 +1,4 @@
+mode=rep rounds=3 gen=128 loadavg_start=(2.029296875, 1.91455078125, 1.79638671875)
+[rep round1 v12] rc=0 rss_kb=513772 user_s=7.96 sys_s=0.46 wall_s=8.7 cpu_wall=0.96 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=2.580 prefill_tok_s=49.61 decode_steps=127 decode_s=4.766 decode_tok_s=26.65 total_s=7.356
+  done gen=128

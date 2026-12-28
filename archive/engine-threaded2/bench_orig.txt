@@ -1,0 +1,118 @@
+mode=orig rounds=5 gen=128 loadavg_start=(1.1904296875, 2.05419921875, 1.82080078125)
+[orig round1 v12] rc=0 rss_kb=872696 user_s=7.34 sys_s=0.99 wall_s=9.0 cpu_wall=0.92 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=2.387 prefill_tok_s=53.63 decode_steps=127 decode_s=4.639 decode_tok_s=27.38 total_s=7.073
+  done gen=128
+[orig round1 t1] rc=0 rss_kb=872796 user_s=7.07 sys_s=0.98 wall_s=8.6 cpu_wall=0.94 gen_n=128 gen_sha=6f9867799d6f
+  threads=1 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.266 prefill_tok_s=56.48 decode_steps=127 decode_s=4.341 decode_tok_s=29.26 total_s=6.654
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=3747.5 ser_GBs=15.54
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=1938.6 ser_GBs=17.36
+  done gen=128
+[orig round1 t2] rc=0 rss_kb=872608 user_s=9.38 sys_s=1.20 wall_s=14.2 cpu_wall=0.75 gen_n=128 gen_sha=6f9867799d6f
+  threads=2 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=3.253 prefill_tok_s=39.35 decode_steps=127 decode_s=7.917 decode_tok_s=16.04 total_s=11.268
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=5035.2 par_GBs=8.75 dispatch_us_per_call=32.65 wait_us_per_call=196.41 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1979.1 ser_GBs=7.17
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2575.7 par_GBs=13.06 dispatch_us_per_call=115.53 wait_us_per_call=1278.12 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round1 t4] rc=0 rss_kb=872568 user_s=11.50 sys_s=1.40 wall_s=17.1 cpu_wall=0.76 gen_n=128 gen_sha=6f9867799d6f
+  threads=4 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=3.541 prefill_tok_s=36.15 decode_steps=127 decode_s=9.976 decode_tok_s=12.73 total_s=13.585
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=7861.7 par_GBs=5.60 dispatch_us_per_call=122.79 wait_us_per_call=488.57 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1217.1 ser_GBs=11.66
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2941.1 par_GBs=11.44 dispatch_us_per_call=303.52 wait_us_per_call=4444.14 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round2 t1] rc=0 rss_kb=872716 user_s=7.39 sys_s=1.22 wall_s=13.2 cpu_wall=0.65 gen_n=128 gen_sha=6f9867799d6f
+  threads=1 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=3.491 prefill_tok_s=36.66 decode_steps=127 decode_s=6.221 decode_tok_s=20.42 total_s=9.810
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=5420.3 ser_GBs=10.75
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=2955.6 ser_GBs=11.38
+  done gen=128
+[orig round2 t2] rc=0 rss_kb=872580 user_s=8.36 sys_s=1.25 wall_s=13.0 cpu_wall=0.74 gen_n=128 gen_sha=6f9867799d6f
+  threads=2 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.823 prefill_tok_s=45.34 decode_steps=127 decode_s=7.047 decode_tok_s=18.02 total_s=9.952
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=5126.2 par_GBs=8.60 dispatch_us_per_call=36.53 wait_us_per_call=211.21 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1184.0 ser_GBs=11.98
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2285.5 par_GBs=14.72 dispatch_us_per_call=10.45 wait_us_per_call=1964.06 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round2 t4] rc=0 rss_kb=872584 user_s=10.19 sys_s=1.37 wall_s=15.1 cpu_wall=0.77 gen_n=128 gen_sha=6f9867799d6f
+  threads=4 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=3.257 prefill_tok_s=39.30 decode_steps=127 decode_s=8.884 decode_tok_s=14.30 total_s=12.198
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=6874.9 par_GBs=6.41 dispatch_us_per_call=87.16 wait_us_per_call=418.39 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1328.7 ser_GBs=10.68
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2600.4 par_GBs=12.94 dispatch_us_per_call=873.44 wait_us_per_call=3274.75 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round2 v12] rc=0 rss_kb=872708 user_s=7.41 sys_s=1.21 wall_s=13.5 cpu_wall=0.64 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=3.120 prefill_tok_s=41.02 decode_steps=127 decode_s=6.596 decode_tok_s=19.25 total_s=9.766
+  done gen=128
+[orig round3 t2] rc=0 rss_kb=872716 user_s=8.10 sys_s=1.46 wall_s=10.6 cpu_wall=0.91 gen_n=128 gen_sha=6f9867799d6f
+  threads=2 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.892 prefill_tok_s=44.26 decode_steps=127 decode_s=4.028 decode_tok_s=31.53 total_s=7.019
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=2298.7 par_GBs=19.17 dispatch_us_per_call=6.85 wait_us_per_call=62.08 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1076.9 ser_GBs=13.17
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2299.1 par_GBs=14.63 dispatch_us_per_call=27.52 wait_us_per_call=1650.70 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round3 t4] rc=0 rss_kb=872712 user_s=9.78 sys_s=1.31 wall_s=10.2 cpu_wall=1.08 gen_n=128 gen_sha=6f9867799d6f
+  threads=4 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.113 prefill_tok_s=60.57 decode_steps=127 decode_s=5.642 decode_tok_s=22.51 total_s=7.805
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=3940.9 par_GBs=11.18 dispatch_us_per_call=35.71 wait_us_per_call=220.18 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1067.7 ser_GBs=13.29
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=1758.4 par_GBs=19.13 dispatch_us_per_call=236.34 wait_us_per_call=2532.41 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round3 v12] rc=0 rss_kb=872488 user_s=7.14 sys_s=0.75 wall_s=8.2 cpu_wall=0.96 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=2.282 prefill_tok_s=56.08 decode_steps=127 decode_s=4.167 decode_tok_s=30.48 total_s=6.515
+  done gen=128
+[orig round3 t1] rc=0 rss_kb=872768 user_s=7.00 sys_s=0.75 wall_s=8.1 cpu_wall=0.96 gen_n=128 gen_sha=6f9867799d6f
+  threads=1 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.198 prefill_tok_s=58.23 decode_steps=127 decode_s=4.177 decode_tok_s=30.40 total_s=6.427
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=3537.4 ser_GBs=16.47
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=1869.2 ser_GBs=18.00
+  done gen=128
+[orig round4 t4] rc=0 rss_kb=872540 user_s=9.72 sys_s=0.97 wall_s=8.6 cpu_wall=1.24 gen_n=128 gen_sha=6f9867799d6f
+  threads=4 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=1.869 prefill_tok_s=68.47 decode_steps=127 decode_s=4.772 decode_tok_s=26.62 total_s=6.690
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=3169.2 par_GBs=13.90 dispatch_us_per_call=17.83 wait_us_per_call=178.05 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=994.3 ser_GBs=14.27
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=1486.6 par_GBs=22.63 dispatch_us_per_call=81.24 wait_us_per_call=1388.77 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round4 v12] rc=0 rss_kb=872820 user_s=6.84 sys_s=0.75 wall_s=7.8 cpu_wall=0.97 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=2.141 prefill_tok_s=59.78 decode_steps=127 decode_s=4.033 decode_tok_s=31.49 total_s=6.234
+  done gen=128
+[orig round4 t1] rc=0 rss_kb=872672 user_s=7.03 sys_s=0.84 wall_s=8.3 cpu_wall=0.95 gen_n=128 gen_sha=6f9867799d6f
+  threads=1 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.240 prefill_tok_s=57.13 decode_steps=127 decode_s=4.163 decode_tok_s=30.50 total_s=6.452
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=3620.2 ser_GBs=16.09
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=1905.0 ser_GBs=17.66
+  done gen=128
+[orig round4 t2] rc=0 rss_kb=872568 user_s=7.74 sys_s=0.90 wall_s=7.0 cpu_wall=1.24 gen_n=128 gen_sha=6f9867799d6f
+  threads=2 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=1.734 prefill_tok_s=73.80 decode_steps=127 decode_s=3.529 decode_tok_s=35.98 total_s=5.313
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=1844.9 par_GBs=23.88 dispatch_us_per_call=5.22 wait_us_per_call=26.43 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1057.3 ser_GBs=13.42
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=1432.4 par_GBs=23.49 dispatch_us_per_call=16.99 wait_us_per_call=713.49 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round5 v12] rc=0 rss_kb=872820 user_s=7.04 sys_s=0.86 wall_s=8.1 cpu_wall=0.97 gen_n=128 gen_sha=6f9867799d6f
+  timing prefill_tokens=128 prefill_s=2.190 prefill_tok_s=58.45 decode_steps=127 decode_s=4.182 decode_tok_s=30.37 total_s=6.422
+  done gen=128
+[orig round5 t1] rc=0 rss_kb=872796 user_s=7.06 sys_s=0.85 wall_s=8.1 cpu_wall=0.97 gen_n=128 gen_sha=6f9867799d6f
+  threads=1 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=2.199 prefill_tok_s=58.21 decode_steps=127 decode_s=4.182 decode_tok_s=30.37 total_s=6.431
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=3610.2 ser_GBs=16.14
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=1851.3 ser_GBs=18.17
+  done gen=128
+[orig round5 t2] rc=0 rss_kb=872600 user_s=8.03 sys_s=0.90 wall_s=7.3 cpu_wall=1.23 gen_n=128 gen_sha=6f9867799d6f
+  threads=2 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=1.795 prefill_tok_s=71.31 decode_steps=127 decode_s=3.627 decode_tok_s=35.01 total_s=5.472
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=1989.6 par_GBs=22.15 dispatch_us_per_call=5.52 wait_us_per_call=39.69 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1014.3 ser_GBs=13.99
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=1435.0 par_GBs=23.45 dispatch_us_per_call=18.21 wait_us_per_call=780.57 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+[orig round5 t4] rc=0 rss_kb=872772 user_s=10.24 sys_s=0.99 wall_s=8.9 cpu_wall=1.27 gen_n=128 gen_sha=6f9867799d6f
+  threads=4 spin_iters=1000 min_bytes=1500000
+  timing prefill_tokens=128 prefill_s=1.980 prefill_tok_s=64.65 decode_steps=127 decode_s=5.145 decode_tok_s=24.69 total_s=7.181
+  pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=3431.5 par_GBs=12.84 dispatch_us_per_call=26.15 wait_us_per_call=168.01 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1103.5 ser_GBs=12.86
+  pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=1584.9 par_GBs=21.23 dispatch_us_per_call=36.31 wait_us_per_call=2066.32 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+  done gen=128
+loadavg_end=(2.029296875, 1.91455078125, 1.79638671875)
+
+== summary: tok/s median [range], paired ratio vs t1 (t1 vs v12)
+orig pp128gen128: gen_sha set=['6f9867799d6f']
+  v12  pp  56.08 [41.02-59.78] paired_pp_vs_t1 median=1.004 ratios=[0.95, 1.119, 0.963, 1.046, 1.004]
+       dec  30.37 [19.25-31.49] paired_dec_vs_t1 median=1.000 ratios=[0.936, 0.943, 1.003, 1.032, 1.0] cpu_wall_med=0.96 cpu_s_med=7.9 rss_max_kb=872820
+  t1   pp  57.13 [36.66-58.23] paired_pp_vs_v12 median=0.996 ratios=[1.053, 0.894, 1.038, 0.956, 0.996]
+       dec  30.37 [20.42-30.50] paired_dec_vs_v12 median=1.000 ratios=[1.069, 1.061, 0.997, 0.969, 1.0] cpu_wall_med=0.95 cpu_s_med=7.9 rss_max_kb=872796
+  t2   pp  45.34 [39.35-73.80] paired_pp_vs_t1 median=1.225 ratios=[0.697, 1.237, 0.76, 1.292, 1.225]
+       dec  31.53 [16.04-35.98] paired_dec_vs_t1 median=1.037 ratios=[0.548, 0.882, 1.037, 1.18, 1.153] cpu_wall_med=0.91 cpu_s_med=9.6 rss_max_kb=872716
+  t4   pp  60.57 [36.15-68.47] paired_pp_vs_t1 median=1.072 ratios=[0.64, 1.072, 1.04, 1.198, 1.111]
+       dec  22.51 [12.73-26.62] paired_dec_vs_t1 median=0.740 ratios=[0.435, 0.7, 0.74, 0.873, 0.813] cpu_wall_med=1.08 cpu_s_med=11.2 rss_max_kb=872772

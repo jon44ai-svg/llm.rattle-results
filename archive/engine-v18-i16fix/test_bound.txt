@@ -1,0 +1,4 @@
+edge sign=+1: q=127 exact=60960 old_i16=-4576 new_split16=60960
+edge sign=-1: q=-127 exact=-60960 old_i16=4576 new_split16=-60960
+random subblocks: new exact 200000/200000, old wrapped 0 (uniform-box rate, not model rate)
+PASS s181 bound: v17 wrap reachable, v18 split-16 exact

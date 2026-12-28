@@ -1,0 +1,12 @@
+785	kind=1	'The'
+6722	kind=1	'Ġcapital'
+315	kind=1	'Ġof'
+9625	kind=1	'ĠFrance'
+374	kind=1	'Ġis'
+3070	kind=1	'Ġ**'
+59604	kind=1	'Paris'
+334	kind=1	'**'
+13	kind=1	'.'
+151645	kind=3	'<|im_end|>'
+ids: [785, 6722, 315, 9625, 374, 3070, 59604, 334, 13, 151645]
+text: The capital of France is **Paris**.<|im_end|>

@@ -1,0 +1,49 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.207
+prompt source=ids prompt_len=40 gen_count=40 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=true
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6722,315,9625,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=0.997 load_s=1.243
+rss stage=after_load rss_kb=455180 hwm_kb=475608
+v12 attn=simd debug=true chunk=128 rope_table_bytes=40960
+threads=2 spin_iters=1000 min_bytes=1500000
+top5 pos=39 785:29.4679 49000:22.6708 1782:18.4196 59604:18.0628 2121:17.7239
+chunk pos=0 n=40 t=64 phase=prefill ms=955.6 next=785
+rss stage=after_prefill rss_kb=467244 hwm_kb=475608
+top5 pos=40 6722:26.2573 18374:17.6512 3070:17.4571 3283:16.0158 3946:15.7709
+step pos=40 tok=785 phase=decode ms=29.1 next=6722
+top5 pos=41 315:26.2902 3283:19.0754 374:17.0508 323:16.4887 320:13.8087
+step pos=41 tok=6722 phase=decode ms=65.6 next=315
+top5 pos=42 9625:25.3346 3070:16.7858 279:16.2443 49000:15.5800 9856:14.5989
+step pos=42 tok=315 phase=decode ms=21.6 next=9625
+top5 pos=43 374:27.3135 304:16.3297 11:15.9205 572:14.9477 8458:14.8452
+step pos=43 tok=9625 phase=decode ms=24.0 next=374
+top5 pos=44 3070:21.4513 12095:18.7670 83957:15.4111 353:15.3951 87693:15.3606
+step pos=44 tok=374 phase=decode ms=62.0 next=3070
+top5 pos=45 59604:21.6095 33:18.4289 44:18.1376 1143:16.9392 6828:16.7472
+step pos=45 tok=3070 phase=decode ms=21.9 next=59604
+top5 pos=46 334:26.5043 13:21.9599 97219:21.5029 11:21.0933 4311:17.1276
+step pos=46 tok=59604 phase=decode ms=21.8 next=334
+top5 pos=47 13:27.6982 320:19.3041 304:17.5792 382:16.6424 11:16.3637
+step pos=47 tok=334 phase=decode ms=23.4 next=13
+top5 pos=48 151645:28.8012 1084:22.3736 11162:21.5682 1096:19.0121 6771:18.8168
+step pos=48 tok=13 phase=decode ms=29.1 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+text_begin
+The capital of France is **Paris**.
+text_end
+checksum -18188490943612.0820312500
+timing prefill_tokens=40 prefill_s=0.956 prefill_tok_s=41.86 decode_steps=9 decode_s=0.298 decode_tok_s=30.15 total_s=1.255
+quant calls=5498 blocks=38456 total_ms=31.383 ns_per_block=816.1 ms_per_step=0.6405 share_of_step_pct=2.502
+rss stage=end rss_kb=469036 hwm_kb=475608
+pool decode par_calls=766 par_MB=3281.4 par_wall_ms=208.5 par_GBs=15.74 dispatch_us_per_call=4.94 wait_us_per_call=73.13 ser_calls=1008 ser_MB=1005.4 ser_wall_ms=73.1 ser_GBs=13.76
+pool prefill par_calls=196 par_MB=18555.6 par_wall_ms=872.8 par_GBs=21.26 dispatch_us_per_call=5.31 wait_us_per_call=399.30 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+done gen=10

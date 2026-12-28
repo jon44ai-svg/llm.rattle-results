@@ -1,0 +1,50 @@
+[pp128 pair1 repack] rc=0 rss_kb=877732
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=0.941 load_plus_repack_s=3.936
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.674 prefill_tok_s=34.84 decode_steps=15 decode_s=0.623 decode_tok_s=24.07 total_s=4.298
+  done gen=16
+[pp128 pair1 prefill] rc=0 rss_kb=432812
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.520 prefill_tok_s=36.36 decode_steps=15 decode_s=1.400 decode_tok_s=10.71 total_s=4.921
+  done gen=16
+[pp128 pair2 prefill] rc=0 rss_kb=432812
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.565 prefill_tok_s=35.91 decode_steps=15 decode_s=1.452 decode_tok_s=10.33 total_s=5.018
+  done gen=16
+[pp128 pair2 repack] rc=0 rss_kb=877764
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=0.990 load_plus_repack_s=1.557
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.578 prefill_tok_s=35.78 decode_steps=15 decode_s=0.630 decode_tok_s=23.82 total_s=4.222
+  done gen=16
+[pp128 pair3 repack] rc=0 rss_kb=877764
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=1.123 load_plus_repack_s=4.098
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.584 prefill_tok_s=35.72 decode_steps=15 decode_s=0.603 decode_tok_s=24.88 total_s=4.187
+  done gen=16
+[pp128 pair3 prefill] rc=0 rss_kb=432920
+  checksum -86947640145379.7656250000
+  timing prefill_tokens=128 prefill_s=3.377 prefill_tok_s=37.90 decode_steps=15 decode_s=1.422 decode_tok_s=10.55 total_s=4.800
+  done gen=16
+[q3gen128 pair1 repack] rc=0 rss_kb=883524
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=0.908 load_plus_repack_s=1.230
+  checksum -742640486125744.0000000000
+  timing prefill_tokens=42 prefill_s=1.469 prefill_tok_s=28.58 decode_steps=127 decode_s=4.981 decode_tok_s=25.50 total_s=6.453
+  done gen=128
+[q3gen128 pair1 prefill] rc=0 rss_kb=438568
+  checksum -742640486125744.0000000000
+  timing prefill_tokens=42 prefill_s=1.486 prefill_tok_s=28.27 decode_steps=127 decode_s=11.583 decode_tok_s=10.96 total_s=13.072
+  done gen=128
+[q3gen128 pair2 prefill] rc=0 rss_kb=438568
+  checksum -742640486125744.0000000000
+  timing prefill_tokens=42 prefill_s=1.553 prefill_tok_s=27.05 decode_steps=127 decode_s=11.527 decode_tok_s=11.02 total_s=13.083
+  done gen=128
+[q3gen128 pair2 repack] rc=0 rss_kb=883524
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=1.071 load_plus_repack_s=1.443
+  checksum -742640486125744.0000000000
+  timing prefill_tokens=42 prefill_s=1.459 prefill_tok_s=28.78 decode_steps=127 decode_s=4.972 decode_tok_s=25.54 total_s=6.434
+  done gen=128
+[q3gen128 pair3 repack] rc=0 rss_kb=883524
+  repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=0.925 load_plus_repack_s=2.809
+  checksum -742640486125744.0000000000
+  timing prefill_tokens=42 prefill_s=1.493 prefill_tok_s=28.13 decode_steps=127 decode_s=4.997 decode_tok_s=25.41 total_s=6.493
+  done gen=128
