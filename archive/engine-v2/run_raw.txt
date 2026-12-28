@@ -1,0 +1,27 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.570
+prompt source=raw prompt_len=1 gen_count=4 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack
+prompt_ids 9707
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.395 load_s=3.014
+rss stage=after_load rss_kb=456676 hwm_kb=514892
+top5 pos=0 3219:12.7558 397:12.6288 101:12.0775 1784:12.0421 144370:11.5951
+chunk pos=0 n=1 phase=prefill ms=1713.4 next=3219
+rss stage=after_prefill rss_kb=458980 hwm_kb=514892
+top5 pos=1 99261:12.6915 6313:12.2595 3837:12.1368 36589:11.9903 82075:11.4943
+step pos=1 tok=3219 phase=decode ms=63.9 next=99261
+top5 pos=2 3837:13.1335 6313:11.8115 11:11.8053 271:11.2235 198:11.2092
+step pos=2 tok=99261 phase=decode ms=61.1 next=3837
+top5 pos=3 111308:13.9459 35946:13.2200 104198:13.0529 100644:12.8698 108386:12.7616
+step pos=3 tok=3837 phase=decode ms=61.2 next=111308
+gen 0 3219
+gen 1 99261
+gen 2 3837
+gen 3 111308
+text_begin
+��儿，您好
+text_end
+checksum -194908503156.8906555176
+timing prefill_tokens=1 prefill_s=1.713 prefill_tok_s=0.58 decode_steps=3 decode_s=0.186 decode_tok_s=16.12 total_s=1.905
+quant calls=452 blocks=3152 total_ms=11.064 ns_per_block=3510.1 ms_per_step=2.7660 share_of_step_pct=0.582
+rss stage=end rss_kb=458980 hwm_kb=514892
+done gen=4

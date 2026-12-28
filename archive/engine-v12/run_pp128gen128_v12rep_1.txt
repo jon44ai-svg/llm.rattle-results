@@ -1,0 +1,100 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.219
+prompt source=ids prompt_len=128 gen_count=128 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=1.075 load_s=1.314
+rss stage=after_load rss_kb=455192 hwm_kb=475632
+v12 attn=simd debug=false chunk=128 rope_table_bytes=131072
+chunk pos=0 n=128 t=128 phase=prefill ms=2461.2 next=198
+rss stage=after_prefill rss_kb=486956 hwm_kb=495960
+step pos=128 tok=198 phase=decode ms=32.4 next=32313
+step pos=129 tok=32313 phase=decode ms=30.8 next=11
+step pos=130 tok=11 phase=decode ms=31.1 next=279
+step pos=131 tok=279 phase=decode ms=31.2 next=1196
+step pos=132 tok=1196 phase=decode ms=32.7 next=374
+step pos=133 tok=374 phase=decode ms=31.7 next=10161
+step pos=134 tok=10161 phase=decode ms=31.5 next=911
+step pos=135 tok=911 phase=decode ms=32.6 next=279
+step pos=136 tok=279 phase=decode ms=31.6 next=6672
+step pos=137 tok=6672 phase=decode ms=36.8 next=1948
+step pos=138 tok=1948 phase=decode ms=32.1 next=12914
+step pos=139 tok=12914 phase=decode ms=31.1 next=323
+step pos=140 tok=323 phase=decode ms=32.7 next=87457
+step pos=141 tok=87457 phase=decode ms=30.7 next=13
+step pos=142 tok=13 phase=decode ms=31.5 next=6771
+step pos=143 tok=6771 phase=decode ms=31.9 next=752
+step pos=144 tok=752 phase=decode ms=30.3 next=1438
+step pos=145 tok=1438 phase=decode ms=31.4 next=419
+step pos=146 tok=419 phase=decode ms=30.7 next=1495
+step pos=147 tok=1495 phase=decode ms=30.9 next=382
+step pos=148 tok=382 phase=decode ms=33.4 next=5338
+step pos=149 tok=5338 phase=decode ms=35.9 next=11
+step pos=150 tok=11 phase=decode ms=38.4 next=358
+step pos=151 tok=358 phase=decode ms=71.1 next=1184
+step pos=152 tok=1184 phase=decode ms=37.6 next=311
+step pos=153 tok=311 phase=decode ms=70.0 next=19091
+step pos=154 tok=19091 phase=decode ms=33.4 next=279
+step pos=155 tok=279 phase=decode ms=33.7 next=6770
+step pos=156 tok=6770 phase=decode ms=34.8 next=11799
+step pos=157 tok=11799 phase=decode ms=33.6 next=13
+step pos=158 tok=13 phase=decode ms=31.2 next=12914
+step pos=159 tok=12914 phase=decode ms=35.9 next=374
+step pos=160 tok=374 phase=decode ms=32.4 next=264
+step pos=161 tok=264 phase=decode ms=32.3 next=4586
+step pos=162 tok=4586 phase=decode ms=32.1 next=58238
+step pos=163 tok=58238 phase=decode ms=31.8 next=15473
+step pos=164 tok=15473 phase=decode ms=31.8 next=4128
+step pos=165 tok=4128 phase=decode ms=30.9 next=429
+step pos=166 tok=429 phase=decode ms=31.4 next=8473
+step pos=167 tok=8473 phase=decode ms=34.9 next=389
+step pos=168 tok=389 phase=decode ms=32.1 next=279
+step pos=169 tok=279 phase=decode ms=31.2 next=2943
+step pos=170 tok=2943 phase=decode ms=32.0 next=3108
+step pos=171 tok=3108 phase=decode ms=32.1 next=11
+step pos=172 tok=11 phase=decode ms=31.6 next=1393
+step pos=173 tok=1393 phase=decode ms=31.3 next=87457
+step pos=174 tok=87457 phase=decode ms=31.1 next=374
+step pos=175 tok=374 phase=decode ms=35.1 next=264
+step pos=176 tok=264 phase=decode ms=33.0 next=1026
+step pos=177 tok=1026 phase=decode ms=31.9 next=44146
+step pos=178 tok=44146 phase=decode ms=31.5 next=315
+step pos=179 tok=315 phase=decode ms=31.3 next=12914
+step pos=180 tok=12914 phase=decode ms=31.7 next=429
+step pos=181 tok=429 phase=decode ms=31.2 next=11367
+step pos=182 tok=11367 phase=decode ms=31.6 next=943
+step pos=183 tok=943 phase=decode ms=35.0 next=7149
+step pos=184 tok=7149 phase=decode ms=33.1 next=323
+step pos=185 tok=323 phase=decode ms=31.5 next=4419
+step pos=186 tok=4419 phase=decode ms=31.6 next=13
+step pos=187 tok=13 phase=decode ms=32.1 next=2055
+step pos=188 tok=2055 phase=decode ms=31.6 next=11
+step pos=189 tok=11 phase=decode ms=31.9 next=279
+step pos=190 tok=279 phase=decode ms=32.2 next=1887
+step pos=191 tok=1887 phase=decode ms=37.8 next=1459
+step pos=192 tok=1459 phase=decode ms=42.4 next=374
+step pos=193 tok=374 phase=decode ms=31.7 next=429
+step pos=194 tok=429 phase=decode ms=31.6 next=87457
+step pos=195 tok=87457 phase=decode ms=42.5 next=374
+step pos=196 tok=374 phase=decode ms=31.4 next=803
+step pos=197 tok=803 phase=decode ms=31.1 next=7988
+step pos=198 tok=7988 phase=decode ms=31.9 next=323
+step pos=199 tok=323 phase=decode ms=40.1 next=29449
+step pos=200 tok=29449 phase=decode ms=34.0 next=382
+step pos=201 tok=382 phase=decode ms=34.8 next=40
+step pos=202 tok=40 phase=decode ms=37.3 next=1265
+step pos=203 tok=1265 phase=decode ms=31.6 next=6286
+step pos=204 tok=6286 phase=decode ms=31.5 next=279
+step pos=205 tok=279 phase=decode ms=34.1 next=1376
+step pos=206 tok=1376 phase=decode ms=48.1 next=4419
+step pos=207 tok=4419 phase=decode ms=39.4 next=315
+step pos=208 tok=315 phase=decode ms=31.6 next=87457
+step pos=209 tok=87457 phase=decode ms=31.6 next=13
+step pos=210 tok=13 phase=decode ms=31.6 next=1084
+step pos=211 tok=1084 phase=decode ms=31.9 next=5646
+step pos=212 tok=5646 phase=decode ms=40.2 next=943
+step pos=213 tok=943 phase=decode ms=31.7 next=13295
+step pos=214 tok=13295 phase=decode ms=31.4 next=11
+step pos=215 tok=11 phase=decode ms=62.9 next=1633
+step pos=216 tok=1633 phase=decode ms=85.7 next=35085
+step pos=217 tok=35085 phase=decode ms=31.6 next=15473
+step pos=218 tok=15473 phase=decode ms=31.0 next=11

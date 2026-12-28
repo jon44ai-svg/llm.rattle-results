@@ -1,0 +1,39 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=3.163 load_plus_repack_s=6.435
+v3 debug=true exact_attn=true norms_f32=65536 rope_table_bytes=36864
+prompt_len=40 gen_count=32 eos=151645 debug=true exact_attn=true
+chunk pos=0 n=32 phase=prefill ms=2305.6 next=-1
+top5 pos=39 785:29.2833 49000:22.4933 1782:18.3834 2121:18.1854 59604:17.8409
+chunk pos=32 n=8 phase=prefill ms=1933.5 next=785
+top5 pos=40 6722:26.3092 18374:17.5435 3070:17.1114 3946:16.2116 3283:15.9447
+step pos=40 tok=785 phase=decode ms=77.0 next=6722
+top5 pos=41 315:26.4585 3283:19.2716 374:17.0990 323:16.2853 320:13.5934
+step pos=41 tok=6722 phase=decode ms=66.6 next=315
+top5 pos=42 9625:25.1262 3070:16.5666 279:16.0829 49000:15.4035 9856:14.5317
+step pos=42 tok=315 phase=decode ms=67.1 next=9625
+top5 pos=43 374:27.4788 304:16.2567 11:16.0791 572:15.1218 8458:14.6383
+step pos=43 tok=9625 phase=decode ms=70.2 next=374
+top5 pos=44 3070:21.2307 12095:19.0256 87693:15.6404 353:15.3846 83957:15.3323
+step pos=44 tok=374 phase=decode ms=67.1 next=3070
+top5 pos=45 59604:21.6506 44:18.6113 33:18.0501 1143:17.3511 37036:16.9982
+step pos=45 tok=3070 phase=decode ms=71.5 next=59604
+top5 pos=46 334:26.6446 13:22.7005 11:21.1009 97219:21.0596 4311:17.1817
+step pos=46 tok=59604 phase=decode ms=103.5 next=334
+top5 pos=47 13:27.8957 320:19.0986 304:17.5857 382:17.3163 11:16.7480
+step pos=47 tok=334 phase=decode ms=79.8 next=13
+top5 pos=48 151645:29.2730 1084:21.8246 11162:21.8015 26525:19.1842 6771:18.9869
+step pos=48 tok=13 phase=decode ms=67.9 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+checksum -18227157389004.9257812500
+timing prefill_tokens=40 prefill_s=4.239 prefill_tok_s=9.44 decode_steps=9 decode_s=0.671 decode_tok_s=13.42 total_s=4.913
+quant calls=5498 blocks=38456 total_ms=81.504 ns_per_block=2119.4 ms_per_step=1.6633 share_of_step_pct=1.660
+done gen=10

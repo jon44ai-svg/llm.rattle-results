@@ -1,0 +1,49 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=3.009 load_plus_repack_s=7.055
+v3 debug=true exact_attn=false norms_f32=65536 rope_table_bytes=23552
+prompt_len=42 gen_count=4 eos=151645 debug=true exact_attn=false
+chunk pos=0 n=32 phase=prefill ms=2401.2 next=-1
+top5 pos=41 29475:25.4900 785:23.6330 3862:20.7334 334:18.7213 641:18.4187
+chunk pos=32 n=10 phase=prefill ms=1940.7 next=29475
+attncmp pos=42 layer=0 maxdiff=0.00000107 maxattn=0.7465
+attncmp pos=42 layer=1 maxdiff=0.00000091 maxattn=0.4428
+attncmp pos=42 layer=2 maxdiff=0.00000043 maxattn=0.4711
+attncmp pos=42 layer=3 maxdiff=0.00000054 maxattn=1.1653
+attncmp pos=42 layer=4 maxdiff=0.00000107 maxattn=1.2816
+attncmp pos=42 layer=5 maxdiff=0.00000036 maxattn=1.2578
+attncmp pos=42 layer=6 maxdiff=0.00000122 maxattn=1.2211
+attncmp pos=42 layer=7 maxdiff=0.00000209 maxattn=1.0293
+attncmp pos=42 layer=8 maxdiff=0.00000033 maxattn=1.9603
+attncmp pos=42 layer=9 maxdiff=0.00000298 maxattn=2.4874
+attncmp pos=42 layer=10 maxdiff=0.00000215 maxattn=2.8018
+attncmp pos=42 layer=11 maxdiff=0.00000238 maxattn=4.7745
+attncmp pos=42 layer=12 maxdiff=0.00000191 maxattn=3.6193
+attncmp pos=42 layer=13 maxdiff=0.00000334 maxattn=6.2483
+attncmp pos=42 layer=14 maxdiff=0.00000286 maxattn=4.8206
+attncmp pos=42 layer=15 maxdiff=0.00000387 maxattn=5.0574
+attncmp pos=42 layer=16 maxdiff=0.00001132 maxattn=7.2640
+attncmp pos=42 layer=17 maxdiff=0.00000668 maxattn=10.4239
+attncmp pos=42 layer=18 maxdiff=0.00000978 maxattn=5.2544
+attncmp pos=42 layer=19 maxdiff=0.00000978 maxattn=11.7610
+attncmp pos=42 layer=20 maxdiff=0.00000632 maxattn=6.7516
+attncmp pos=42 layer=21 maxdiff=0.00001574 maxattn=6.1905
+attncmp pos=42 layer=22 maxdiff=0.00000954 maxattn=5.9003
+attncmp pos=42 layer=23 maxdiff=0.00001240 maxattn=9.5836
+attncmp pos=42 layer=24 maxdiff=0.00003052 maxattn=10.6998
+attncmp pos=42 layer=25 maxdiff=0.00001812 maxattn=13.1552
+attncmp pos=42 layer=26 maxdiff=0.00001025 maxattn=23.4429
+attncmp pos=42 layer=27 maxdiff=0.00001335 maxattn=12.3170
+top5 pos=42 323:23.6248 58143:19.6611 374:18.9331 320:18.3740 220:16.6910
+step pos=42 tok=29475 phase=decode ms=167.9 next=323
+top5 pos=43 87457:28.1625 3070:23.0830 20768:21.4672 12914:20.9382 3990:20.4727
+step pos=43 tok=323 phase=decode ms=135.9 next=87457
+top5 pos=44 525:27.1621 1745:21.3561 8683:19.8972 4332:19.4020 2176:18.8513
+step pos=44 tok=87457 phase=decode ms=106.6 next=525
+gen 0 29475
+gen 1 323
+gen 2 87457
+gen 3 525
+checksum -10833057006070.7304687500
+timing prefill_tokens=42 prefill_s=4.342 prefill_tok_s=9.67 decode_steps=3 decode_s=0.410 decode_tok_s=7.31 total_s=4.753
+quant calls=5044 blocks=35296 total_ms=79.130 ns_per_block=2241.9 ms_per_step=1.7584 share_of_step_pct=1.665
+done gen=4

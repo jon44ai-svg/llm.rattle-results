@@ -1,0 +1,65 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.285
+prompt source=ids prompt_len=13 gen_count=16 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=w debug=true
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13
+weights mode=orig-drop q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=1.321 load_s=4.739
+rss stage=after_load rss_kb=836524 hwm_kb=856940
+v11 attn=w debug=true chunk=64 rope_table_bytes=14848
+top5 pos=12 358:17.2750 1446:16.2985 1207:15.8975 1634:15.8577 5209:15.7164
+chunk pos=0 n=13 t=32 phase=prefill ms=574.1 next=358
+arena dropped after prefill
+rss stage=after_prefill rss_kb=460952 hwm_kb=856940
+top5 pos=13 1079:18.1953 1184:17.6153 2776:16.8685 1366:16.6018 686:16.5007
+step pos=13 tok=358 phase=decode ms=29.7 next=1079
+top5 pos=14 264:18.1115 458:17.0891 279:16.7001 697:16.1520 537:15.1950
+step pos=14 tok=1079 phase=decode ms=29.7 next=264
+top5 pos=15 4128:16.4061 3460:15.8253 8453:15.7657 15235:15.6980 1614:15.4609
+step pos=15 tok=264 phase=decode ms=30.7 next=4128
+top5 pos=16 1614:22.6624 8692:18.2645 323:17.2376 17847:16.8493 8660:16.4822
+step pos=16 tok=4128 phase=decode ms=28.8 next=1614
+top5 pos=17 7881:18.5908 429:17.8933 13:17.3155 448:16.9203 11:16.9058
+step pos=17 tok=1614 phase=decode ms=30.0 next=7881
+top5 pos=18 553:23.0190 369:19.8905 11689:18.9371 323:18.8868 311:18.4973
+step pos=18 tok=7881 phase=decode ms=29.4 next=553
+top5 pos=19 54364:20.6745 279:16.9312 264:16.0292 15235:14.2130 458:14.1983
+step pos=19 tok=553 phase=decode ms=30.5 next=54364
+top5 pos=20 14817:21.1953 13:18.5544 9437:17.7016 11:17.5762 5737:16.1449
+step pos=20 tok=54364 phase=decode ms=29.6 next=14817
+top5 pos=21 13:21.6106 11:20.5472 624:19.1538 323:18.7632 369:18.7624
+step pos=21 tok=14817 phase=decode ms=29.5 next=13
+top5 pos=22 358:18.8125 3017:17.6874 1207:17.0021 1446:15.6675 5209:15.5142
+step pos=22 tok=13 phase=decode ms=31.5 next=358
+top5 pos=23 646:19.3408 1079:18.9928 614:18.1497 686:17.3152 572:17.0446
+step pos=23 tok=358 phase=decode ms=49.5 next=646
+top5 pos=24 4226:18.6414 1492:18.4116 3410:17.7354 3535:17.3945 7789:17.3765
+step pos=24 tok=646 phase=decode ms=41.3 next=4226
+top5 pos=25 4755:20.2463 279:17.1968 697:16.8064 894:16.7333 678:15.8474
+step pos=25 tok=4226 phase=decode ms=55.9 next=4755
+top5 pos=26 304:18.7047 911:18.3308 5435:17.8805 3118:17.4143 323:17.3909
+step pos=26 tok=4755 phase=decode ms=30.2 next=304
+top5 pos=27 8453:20.1116 279:18.6845 6364:18.3675 894:17.7296 264:17.5234
+step pos=27 tok=304 phase=decode ms=29.1 next=8453
+gen 0 358
+gen 1 1079
+gen 2 264
+gen 3 4128
+gen 4 1614
+gen 5 7881
+gen 6 553
+gen 7 54364
+gen 8 14817
+gen 9 13
+gen 10 358
+gen 11 646
+gen 12 4226
+gen 13 4755
+gen 14 304
+gen 15 8453
+text_begin
+ I am a language model developed by Alibaba Cloud. I can answer questions in Chinese
+text_end
+checksum -8442352725495.5458984375
+timing prefill_tokens=13 prefill_s=0.574 prefill_tok_s=22.64 decode_steps=15 decode_s=0.505 decode_tok_s=29.69 total_s=1.119
+quant calls=3152 blocks=22016 total_ms=18.614 ns_per_block=845.5 ms_per_step=0.6648 share_of_step_pct=1.725
+rss stage=end rss_kb=462744 hwm_kb=856940
+done gen=16

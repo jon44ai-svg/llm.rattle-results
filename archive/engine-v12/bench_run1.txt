@@ -1,0 +1,28 @@
+loadavg_start=(1.61328125, 1.03076171875, 1.04248046875) cpu=3
+[pp128gen128 round1 v11orig] rc=0 rss_kb=872812 wall_s=8.7 gen_n=128 gen_sha=6f9867799d6f
+  weights mode=orig-drop q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=1.231 load_s=1.876
+  rss stage=after_load rss_kb=836524 hwm_kb=856940
+  v11 attn=simd debug=false chunk=64 rope_table_bytes=131072
+  rss stage=after_prefill rss_kb=486828 hwm_kb=872812
+  checksum 0.0000000000
+  timing prefill_tokens=128 prefill_s=2.466 prefill_tok_s=51.91 decode_steps=127 decode_s=4.223 decode_tok_s=30.07 total_s=6.738
+  rss stage=end rss_kb=513708 hwm_kb=872812
+  done gen=128
+[pp128gen128 round1 v12orig] rc=0 rss_kb=872824 wall_s=8.7 gen_n=128 gen_sha=6f9867799d6f
+  weights mode=orig-drop q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=1.200 load_s=2.072
+  rss stage=after_load rss_kb=836536 hwm_kb=856944
+  v12 attn=simd debug=false chunk=64 rope_table_bytes=131072
+  rss stage=after_prefill rss_kb=486840 hwm_kb=872824
+  checksum 0.0000000000
+  timing prefill_tokens=128 prefill_s=2.174 prefill_tok_s=58.87 decode_steps=127 decode_s=4.284 decode_tok_s=29.65 total_s=6.507
+  rss stage=end rss_kb=513720 hwm_kb=872824
+  done gen=128
+[pp128gen128 round1 v11rep] rc=0 rss_kb=513836 wall_s=9.0 gen_n=128 gen_sha=6f9867799d6f
+  weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=1.273 load_s=1.514
+  rss stage=after_load rss_kb=455192 hwm_kb=475628
+  v11 attn=simd debug=false chunk=128 rope_table_bytes=131072
+  rss stage=after_prefill rss_kb=486956 hwm_kb=495960
+  checksum 0.0000000000
+  timing prefill_tokens=128 prefill_s=2.718 prefill_tok_s=47.09 decode_steps=127 decode_s=4.674 decode_tok_s=27.17 total_s=7.403
+  rss stage=end rss_kb=513836 hwm_kb=513836
+  done gen=128

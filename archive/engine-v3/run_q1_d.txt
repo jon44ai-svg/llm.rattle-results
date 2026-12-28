@@ -1,0 +1,39 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=3.308 load_plus_repack_s=7.111
+v3 debug=true exact_attn=false norms_f32=65536 rope_table_bytes=36864
+prompt_len=40 gen_count=32 eos=151645 debug=true exact_attn=false
+chunk pos=0 n=32 phase=prefill ms=2459.6 next=-1
+top5 pos=39 785:29.2833 49000:22.4933 1782:18.3834 2121:18.1854 59604:17.8409
+chunk pos=32 n=8 phase=prefill ms=2629.6 next=785
+top5 pos=40 6722:26.3092 18374:17.5434 3070:17.1114 3946:16.2116 3283:15.9447
+step pos=40 tok=785 phase=decode ms=101.1 next=6722
+top5 pos=41 315:26.4763 3283:19.2621 374:16.9506 323:16.0344 320:13.6972
+step pos=41 tok=6722 phase=decode ms=105.7 next=315
+top5 pos=42 9625:25.4446 3070:16.4650 279:15.9914 49000:15.8480 9856:14.6052
+step pos=42 tok=315 phase=decode ms=116.2 next=9625
+top5 pos=43 374:27.6417 304:16.0268 11:15.9380 572:14.9037 8458:14.4377
+step pos=43 tok=9625 phase=decode ms=133.5 next=374
+top5 pos=44 3070:21.0892 12095:19.4313 87693:16.0702 83957:15.8240 353:15.5184
+step pos=44 tok=374 phase=decode ms=109.2 next=3070
+top5 pos=45 59604:21.9641 33:18.4059 44:18.2382 1143:17.2812 37036:16.6758
+step pos=45 tok=3070 phase=decode ms=103.5 next=59604
+top5 pos=46 334:25.7848 13:22.4533 11:21.3835 97219:20.5485 4311:16.5921
+step pos=46 tok=59604 phase=decode ms=97.9 next=334
+top5 pos=47 13:27.8580 320:18.7585 304:17.6995 382:16.9676 11:16.2942
+step pos=47 tok=334 phase=decode ms=94.5 next=13
+top5 pos=48 151645:29.1869 11162:21.6688 1084:21.3581 26525:18.9708 1096:18.6926
+step pos=48 tok=13 phase=decode ms=176.4 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+checksum -18380566940202.1796875000
+timing prefill_tokens=40 prefill_s=5.089 prefill_tok_s=7.86 decode_steps=9 decode_s=1.038 decode_tok_s=8.67 total_s=6.128
+quant calls=5498 blocks=38456 total_ms=147.808 ns_per_block=3843.5 ms_per_step=3.0165 share_of_step_pct=2.412
+done gen=10

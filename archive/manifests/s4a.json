@@ -1,0 +1,128 @@
+{
+ "slice": "S4a",
+ "kanban": "s665",
+ "base_commit": "4143903b06e76f346a763351abbd11a179672ce93c4738b314087df19db1949d",
+ "scope": "top-level engine-v{2..16} (15 dirs, no variants in range) minus keep-list minus archived; v17/v18/v19/v20 and pre-v2 engine-* are S4b/c, untouched",
+ "moved_dirs": 14,
+ "moved_files": 680,
+ "moved_lines": 171677,
+ "dropped": [
+  {
+   "dir": "engine-v15",
+   "reason": "live input to keep engine-v17: transform.py builds from ../engine-v15/engine.rt, check.py reads v15 logs, bench.py v15 binary; keep-listed in tools/archive_keep.json in this PR"
+  }
+ ],
+ "excluded_new_post_pin": [],
+ "pointer_edits": {
+  "README.md": 1,
+  "docs/DEAD-ENDS.md": 1,
+  "docs/INDEX.md": 14,
+  "docs/OVERNIGHT-2026-12-26.md": 1,
+  "docs/THREADPOOL-DESIGN.md": 1
+ },
+ "blockers": {
+  "ci_refs": 0,
+  "open_kanban_rows": 0,
+  "sys_path_live_readers": 0,
+  "note": "CI/tools/notebooks grep for engine-v2..16: 0. Live readers only engine-v17->engine-v15 (dropped). Other refs: engine provenance comments in v17/v18/v19/v20/threaded2/qa-thinkfix/tokenizer-fix engine.rt + transform.py (historical, untouched, resolve via archive/ prepend; those dirs move in S4b/c/S5), experiment dirs profile2/qa-*/engine-threaded2 reading engine-v11/v12 (future archive slices, historical), docs-bench-method-audit-s548/results.json (evidence, historical)."
+ },
+ "codegraph_evidence": {
+  "tool": "v1.6.7 local build incl. rattle .rt plugin",
+  "telemetry": "CODEGRAPH_TELEMETRY=0",
+  "indexed_files": 772,
+  "indexed_in_moved_dirs": 63,
+  "external_live_dependents": []
+ },
+ "dirs": [
+  {
+   "dir": "engine-v2",
+   "files": 27,
+   "lines": 8435,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v3",
+   "files": 23,
+   "lines": 6288,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v4",
+   "files": 30,
+   "lines": 9877,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v5",
+   "files": 36,
+   "lines": 13746,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v6",
+   "files": 29,
+   "lines": 11448,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v7",
+   "files": 32,
+   "lines": 11511,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v8",
+   "files": 130,
+   "lines": 12032,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v9",
+   "files": 29,
+   "lines": 10661,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v10",
+   "files": 40,
+   "lines": 13901,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v11",
+   "files": 37,
+   "lines": 13422,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v12",
+   "files": 30,
+   "lines": 8855,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v13",
+   "files": 66,
+   "lines": 16014,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v14",
+   "files": 157,
+   "lines": 27590,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v16",
+   "files": 14,
+   "lines": 7897,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v15",
+   "files": 97,
+   "lines": 16110,
+   "verdict": "dropped-live-input"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.207
+prompt source=chatml prompt_len=40 gen_count=32 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6722,315,9625,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.714 load_s=3.155
+rss stage=after_load rss_kb=455192 hwm_kb=475628
+v6 attn=simd debug=false rope_table_bytes=36864
+chunk pos=0 n=32 phase=prefill ms=810.0 next=-1
+chunk pos=32 n=8 phase=prefill ms=733.3 next=785
+rss stage=after_prefill rss_kb=467504 hwm_kb=475628
+step pos=40 tok=785 phase=decode ms=33.2 next=6722
+step pos=41 tok=6722 phase=decode ms=32.9 next=315
+step pos=42 tok=315 phase=decode ms=33.2 next=9625
+step pos=43 tok=9625 phase=decode ms=33.4 next=374
+step pos=44 tok=374 phase=decode ms=33.4 next=3070
+step pos=45 tok=3070 phase=decode ms=33.2 next=59604
+step pos=46 tok=59604 phase=decode ms=33.1 next=334
+step pos=47 tok=334 phase=decode ms=34.9 next=13
+step pos=48 tok=13 phase=decode ms=33.5 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+text_begin
+The capital of France is **Paris**.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=40 prefill_s=1.543 prefill_tok_s=25.92 decode_steps=9 decode_s=0.301 decode_tok_s=29.91 total_s=1.846
+quant calls=5498 blocks=38456 total_ms=31.948 ns_per_block=830.8 ms_per_step=0.6520 share_of_step_pct=1.732
+rss stage=end rss_kb=469296 hwm_kb=475628
+done gen=10

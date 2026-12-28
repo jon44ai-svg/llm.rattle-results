@@ -1,0 +1,17 @@
+[pp128gen128 round1 repack] rc=0 rss_kb=902796 gen_n=128 gen_sha=dec864eb86fb
+  checksum -1477719662488382.5000000000
+  timing prefill_tokens=128 prefill_s=18.584 prefill_tok_s=6.89 decode_steps=127 decode_s=20.604 decode_tok_s=6.16 total_s=39.203
+  quant calls=28688 blocks=200432 total_ms=471.070 ns_per_block=2350.3 ms_per_step=1.8473 share_of_step_pct=1.202
+  done gen=128
+[pp128gen128 round1 v3] rc=0 rss_kb=903240 gen_n=128 gen_sha=03207e622a34
+  v3 debug=false exact_attn=false norms_f32=65536 rope_table_bytes=131072
+  checksum 0.0000000000
+  timing prefill_tokens=128 prefill_s=5.085 prefill_tok_s=25.17 decode_steps=127 decode_s=7.271 decode_tok_s=17.47 total_s=12.373
+  quant calls=28688 blocks=200432 total_ms=163.765 ns_per_block=817.1 ms_per_step=0.6422 share_of_step_pct=1.325
+  done gen=128
+[pp128gen128 round1 v3w] rc=0 rss_kb=903256 gen_n=128 gen_sha=dec864eb86fb
+  v3 debug=false exact_attn=false norms_f32=65536 rope_table_bytes=131072
+  checksum 0.0000000000
+  timing prefill_tokens=128 prefill_s=6.040 prefill_tok_s=21.19 decode_steps=127 decode_s=10.707 decode_tok_s=11.86 total_s=16.757
+  quant calls=28688 blocks=200432 total_ms=373.400 ns_per_block=1863.0 ms_per_step=1.4643 share_of_step_pct=2.230
+  done gen=128

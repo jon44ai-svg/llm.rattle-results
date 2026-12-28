@@ -1,0 +1,29 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 arena_bytes=390753280 weights_total_bytes=848421888 repack_s=3.204 load_plus_repack_s=4.767
+v3 debug=false exact_attn=false norms_f32=65536 rope_table_bytes=36864
+prompt_len=40 gen_count=32 eos=151645 debug=false exact_attn=false
+chunk pos=0 n=32 phase=prefill ms=2379.9 next=-1
+chunk pos=32 n=8 phase=prefill ms=2522.4 next=785
+step pos=40 tok=785 phase=decode ms=126.7 next=6722
+step pos=41 tok=6722 phase=decode ms=99.6 next=315
+step pos=42 tok=315 phase=decode ms=92.5 next=9625
+step pos=43 tok=9625 phase=decode ms=98.6 next=374
+step pos=44 tok=374 phase=decode ms=98.9 next=3070
+step pos=45 tok=3070 phase=decode ms=128.9 next=59604
+step pos=46 tok=59604 phase=decode ms=133.3 next=334
+step pos=47 tok=334 phase=decode ms=132.4 next=13
+step pos=48 tok=13 phase=decode ms=105.7 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+checksum 0.0000000000
+timing prefill_tokens=40 prefill_s=4.902 prefill_tok_s=8.16 decode_steps=9 decode_s=1.017 decode_tok_s=8.85 total_s=5.920
+quant calls=5498 blocks=38456 total_ms=86.125 ns_per_block=2239.6 ms_per_step=1.7577 share_of_step_pct=1.455
+done gen=10

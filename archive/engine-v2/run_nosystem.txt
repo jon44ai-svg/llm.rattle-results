@@ -1,0 +1,45 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.470
+prompt source=chatml prompt_len=19 gen_count=16 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack
+prompt_ids 151644,872,198,3838,374,279,6722,315,9625,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.868 load_s=3.402
+rss stage=after_load rss_kb=456684 hwm_kb=514900
+top5 pos=18 785:29.4428 49000:22.9814 1782:19.0048 8747:17.9383 59604:17.5074
+chunk pos=0 n=19 phase=prefill ms=1955.5 next=785
+rss stage=after_prefill rss_kb=463984 hwm_kb=514900
+top5 pos=19 6722:27.6046 3070:19.4946 18374:18.5191 3283:16.4216 3146:16.3766
+step pos=19 tok=785 phase=decode ms=90.4 next=6722
+top5 pos=20 315:26.4488 3283:18.1689 374:16.5968 323:16.5251 320:14.2851
+step pos=20 tok=6722 phase=decode ms=90.8 next=315
+top5 pos=21 9625:25.9952 3070:18.9368 279:16.4378 49000:15.8766 334:14.8321
+step pos=21 tok=315 phase=decode ms=72.5 next=9625
+top5 pos=22 374:27.8115 11:16.9399 304:16.7038 572:15.3236 320:15.2909
+step pos=22 tok=9625 phase=decode ms=72.0 next=374
+top5 pos=23 3070:22.8753 12095:18.9428 87693:15.9010 353:15.8624 83957:15.7601
+step pos=23 tok=374 phase=decode ms=72.6 next=3070
+top5 pos=24 59604:21.4955 33:18.5646 44:18.2379 43:16.6162 1143:16.5734
+step pos=24 tok=3070 phase=decode ms=104.4 next=59604
+top5 pos=25 334:26.8500 13:22.4268 11:22.0919 97219:21.5356 4311:16.8937
+step pos=25 tok=59604 phase=decode ms=75.2 next=334
+top5 pos=26 13:27.8923 320:19.5929 11:17.1857 304:17.0844 382:16.6900
+step pos=26 tok=334 phase=decode ms=81.5 next=13
+top5 pos=27 151645:29.2828 1084:22.7856 11162:21.9295 1096:19.9016 26525:18.8635
+step pos=27 tok=13 phase=decode ms=72.9 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+text_begin
+The capital of France is **Paris**.
+text_end
+checksum -9835215103461.5351562500
+timing prefill_tokens=19 prefill_s=1.956 prefill_tok_s=9.72 decode_steps=9 decode_s=0.732 decode_tok_s=12.29 total_s=2.692
+quant calls=3146 blocks=21992 total_ms=36.520 ns_per_block=1660.6 ms_per_step=1.3043 share_of_step_pct=1.359
+rss stage=end rss_kb=465776 hwm_kb=514900
+done gen=10

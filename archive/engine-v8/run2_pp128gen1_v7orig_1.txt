@@ -1,0 +1,23 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.213
+prompt source=ids prompt_len=128 gen_count=1 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948
+weights mode=orig-drop q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=1.549 load_s=2.511
+rss stage=after_load rss_kb=836520 hwm_kb=856940
+v7 attn=simd debug=false rope_table_bytes=66048
+chunk pos=0 n=32 phase=prefill ms=653.3 next=-1
+chunk pos=32 n=32 phase=prefill ms=638.7 next=-1
+chunk pos=64 n=32 phase=prefill ms=674.0 next=-1
+chunk pos=96 n=32 phase=prefill ms=728.8 next=198
+arena dropped after prefill
+rss stage=after_prefill rss_kb=485488 hwm_kb=868712
+gen 0 198
+text_begin
+
+
+text_end
+checksum 0.0000000000
+timing prefill_tokens=128 prefill_s=2.695 prefill_tok_s=47.50 decode_steps=0 decode_s=0.000 decode_tok_s=0.00 total_s=2.731
+quant calls=14337 blocks=100356 total_ms=77.020 ns_per_block=767.5 ms_per_step=0.6017 share_of_step_pct=2.858
+rss stage=end rss_kb=485488 hwm_kb=868712
+done gen=1

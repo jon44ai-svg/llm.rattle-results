@@ -1,0 +1,49 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.516
+prompt source=ids prompt_len=128 gen_count=16 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=1.884 load_s=2.491
+rss stage=after_load rss_kb=455192 hwm_kb=475632
+v8 attn=simd debug=false chunk=128 rope_table_bytes=73728
+chunk pos=0 n=128 t=128 phase=prefill ms=4405.1 next=198
+rss stage=after_prefill rss_kb=486848 hwm_kb=495960
+step pos=128 tok=198 phase=decode ms=67.9 next=32313
+step pos=129 tok=32313 phase=decode ms=33.1 next=11
+step pos=130 tok=11 phase=decode ms=80.9 next=279
+step pos=131 tok=279 phase=decode ms=32.3 next=1196
+step pos=132 tok=1196 phase=decode ms=81.3 next=374
+step pos=133 tok=374 phase=decode ms=32.1 next=10161
+step pos=134 tok=10161 phase=decode ms=65.6 next=911
+step pos=135 tok=911 phase=decode ms=33.1 next=279
+step pos=136 tok=279 phase=decode ms=59.0 next=6672
+step pos=137 tok=6672 phase=decode ms=33.0 next=1948
+step pos=138 tok=1948 phase=decode ms=73.4 next=12914
+step pos=139 tok=12914 phase=decode ms=35.4 next=323
+step pos=140 tok=323 phase=decode ms=61.7 next=87457
+step pos=141 tok=87457 phase=decode ms=33.3 next=13
+step pos=142 tok=13 phase=decode ms=60.0 next=6771
+gen 0 198
+gen 1 32313
+gen 2 11
+gen 3 279
+gen 4 1196
+gen 5 374
+gen 6 10161
+gen 7 911
+gen 8 279
+gen 9 6672
+gen 10 1948
+gen 11 12914
+gen 12 323
+gen 13 87457
+gen 14 13
+gen 15 6771
+text_begin
+
+Okay, the user is asking about the difference between JavaScript and TypeScript. Let
+text_end
+checksum 0.0000000000
+timing prefill_tokens=128 prefill_s=4.405 prefill_tok_s=29.06 decode_steps=15 decode_s=0.782 decode_tok_s=19.18 total_s=5.190
+quant calls=16032 blocks=112176 total_ms=176.899 ns_per_block=1577.0 ms_per_step=1.2371 share_of_step_pct=3.410
+rss stage=end rss_kb=488640 hwm_kb=495960
+done gen=16
