@@ -108,9 +108,17 @@ helps modestly; the 0.391 GB weight set cannot reside there anyway.
   the caller's affinity mask, cache topology read from sysfs into the
   output, exact checksum gate.
 - `run.sh` — builds (gcc -O3 -march=native), records env.txt
-  (date/loadavg/quota/lscpu), runs `taskset -c 3 ./roofline 1` [VM t1]
-  and `taskset -c 1,3 ./roofline 2` [VM t2] into results-t1.txt /
-  results-t2.txt. Whole run ~11 s.
+  (date/loadavg/quota/affinity/label/topology/lscpu), then pinned t1/t2
+  runs into results-t1.txt / results-t2.txt. Whole run ~11 s. Pin
+  selection is topology-aware (s692): if cpus 1 and 3 are in the affinity
+  mask (the VM) it runs exactly `taskset -c 3 ./roofline 1` [VM t1] and
+  `taskset -c 1,3 ./roofline 2` [VM t2]; otherwise (e.g. Colab free CPU,
+  2 vCPUs 0–1) pins derive from the affinity mask — t1 = first cpu,
+  t2 = first two — and never fail on a missing cpu. Set
+  `BENCH_LABEL="[Colab]"` to label the machine (default `[VM]` only with
+  VM pins, else `[local]`). Non-VM t2 may land on SMT siblings, not
+  distinct cores, so it is not comparable to [VM t2]; the run prints
+  that caveat.
 - Caveats: ~1.5-CPU shared quota (medians + sequential re-run are the
   mitigation; absolutes still move run to run, see spread above); hypervisor-reported frequency not trusted,
   so no per-cycle claims; f64 STREAM kernels measure the memory system,
