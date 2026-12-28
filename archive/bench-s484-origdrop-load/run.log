@@ -1,0 +1,87 @@
+{"git_head": "fbef1d4", "exe": "/tmp/s458/engine_v19kvauto", "exe_sha256": "6a36ba28b3f6e83c5eb4400dfa6da316315e2e470f1e0da67dc95144b3a0ccb0", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "loadavg_start": ["2.24", "4.30", "5.08"]}
+{"mode": "orig-drop", "load_threads": 1, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.683, "load_s": 2.522, "peak_hwm_kb": 872808, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p1_A_orig_t1", "arm": "A_orig_t1", "rc": 0, "wall_s": 6.138, "load_before": ["2.24", "4.30", "5.08"], "load_after": ["2.06", "4.22", "5.05"]}
+{"mode": "orig-drop", "load_threads": 4, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.509, "load_s": 2.667, "peak_hwm_kb": 872692, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p2_B_orig_t4", "arm": "B_orig_t4", "rc": 0, "wall_s": 7.284, "load_before": ["2.06", "4.22", "5.05"], "load_after": ["1.74", "4.08", "4.99"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "arena_bytes": 0, "repack_s": 1.947, "load_s": 2.357, "peak_hwm_kb": 495296, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p3_C_rep_t1", "arm": "C_rep_t1", "rc": 0, "wall_s": 8.372, "load_before": ["1.74", "4.08", "4.99"], "load_after": ["1.54", "3.97", "4.95"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "arena_bytes": 0, "repack_s": 1.976, "load_s": 2.301, "peak_hwm_kb": 494896, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p4_D_rep_t4", "arm": "D_rep_t4", "rc": 0, "wall_s": 7.951, "load_before": ["1.54", "3.97", "4.95"], "load_after": ["1.42", "3.90", "4.92"]}
+{"mode": "orig-drop", "load_threads": 4, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.827, "load_s": 2.857, "peak_hwm_kb": 872908, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p1_B_orig_t4", "arm": "B_orig_t4", "rc": 0, "wall_s": 7.451, "load_before": ["1.42", "3.90", "4.92"], "load_after": ["1.90", "3.92", "4.91"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "arena_bytes": 0, "repack_s": 2.751, "load_s": 3.081, "peak_hwm_kb": 495332, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p2_C_rep_t1", "arm": "C_rep_t1", "rc": 0, "wall_s": 7.2, "load_before": ["1.90", "3.92", "4.91"], "load_after": ["1.75", "3.85", "4.89"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "arena_bytes": 0, "repack_s": 1.448, "load_s": 1.782, "peak_hwm_kb": 495128, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p3_D_rep_t4", "arm": "D_rep_t4", "rc": 0, "wall_s": 7.08, "load_before": ["1.75", "3.85", "4.89"], "load_after": ["1.61", "3.79", "4.86"]}
+{"mode": "orig-drop", "load_threads": 1, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.515, "load_s": 2.94, "peak_hwm_kb": 872656, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p4_A_orig_t1", "arm": "A_orig_t1", "rc": 0, "wall_s": 6.87, "load_before": ["1.61", "3.79", "4.86"], "load_after": ["1.44", "3.68", "4.81"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "arena_bytes": 0, "repack_s": 2.526, "load_s": 3.049, "peak_hwm_kb": 495244, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p1_C_rep_t1", "arm": "C_rep_t1", "rc": 0, "wall_s": 7.856, "load_before": ["1.44", "3.68", "4.81"], "load_after": ["1.32", "3.62", "4.79"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "arena_bytes": 0, "repack_s": 1.902, "load_s": 2.29, "peak_hwm_kb": 495404, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p2_D_rep_t4", "arm": "D_rep_t4", "rc": 0, "wall_s": 10.092, "load_before": ["1.32", "3.62", "4.79"], "load_after": ["1.12", "3.50", "4.74"]}
+{"mode": "orig-drop", "load_threads": 1, "fallback": 0, "arena_bytes": 390753280, "repack_s": 2.504, "load_s": 3.884, "peak_hwm_kb": 872756, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p3_A_orig_t1", "arm": "A_orig_t1", "rc": 0, "wall_s": 8.9, "load_before": ["1.12", "3.50", "4.74"], "load_after": ["0.94", "3.38", "4.68"]}
+{"mode": "orig-drop", "load_threads": 4, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.443, "load_s": 2.223, "peak_hwm_kb": 872856, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p4_B_orig_t4", "arm": "B_orig_t4", "rc": 0, "wall_s": 6.026, "load_before": ["0.94", "3.38", "4.68"], "load_after": ["0.87", "3.33", "4.66"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "arena_bytes": 0, "repack_s": 1.363, "load_s": 1.686, "peak_hwm_kb": 495268, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p1_D_rep_t4", "arm": "D_rep_t4", "rc": 0, "wall_s": 5.622, "load_before": ["0.87", "3.33", "4.66"], "load_after": ["2.34", "3.56", "4.72"]}
+{"mode": "orig-drop", "load_threads": 1, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.701, "load_s": 2.532, "peak_hwm_kb": 872792, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p2_A_orig_t1", "arm": "A_orig_t1", "rc": 0, "wall_s": 6.655, "load_before": ["2.34", "3.56", "4.72"], "load_after": ["2.95", "3.67", "4.75"]}
+{"mode": "orig-drop", "load_threads": 4, "fallback": 0, "arena_bytes": 390753280, "repack_s": 1.36, "load_s": 2.248, "peak_hwm_kb": 872584, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p3_B_orig_t4", "arm": "B_orig_t4", "rc": 0, "wall_s": 6.199, "load_before": ["2.95", "3.67", "4.75"], "load_after": ["3.20", "3.71", "4.76"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "arena_bytes": 0, "repack_s": 2.11, "load_s": 2.602, "peak_hwm_kb": 495384, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p4_C_rep_t1", "arm": "C_rep_t1", "rc": 0, "wall_s": 8.493, "load_before": ["3.20", "3.71", "4.76"], "load_after": ["4.48", "3.97", "4.83"]}
+{
+ "medians": {
+  "A_orig_t1": {
+   "load_s": 2.7359999999999998,
+   "repack_s": 1.6920000000000002,
+   "wall_s": 6.7625,
+   "peak_hwm_kb": 872774.0
+  },
+  "B_orig_t4": {
+   "load_s": 2.4575,
+   "repack_s": 1.476,
+   "wall_s": 6.7415,
+   "peak_hwm_kb": 872774.0
+  },
+  "C_rep_t1": {
+   "load_s": 2.8255,
+   "repack_s": 2.3179999999999996,
+   "wall_s": 8.114,
+   "peak_hwm_kb": 495314.0
+  },
+  "D_rep_t4": {
+   "load_s": 2.036,
+   "repack_s": 1.6749999999999998,
+   "wall_s": 7.515499999999999,
+   "peak_hwm_kb": 495198.0
+  }
+ },
+ "arena_share_A": 0.344,
+ "paired_load_s": {
+  "B/A": {
+   "rounds": [
+    1.0575,
+    0.9718,
+    0.5723,
+    0.8878
+   ],
+   "median": 0.9298
+  },
+  "D/C": {
+   "rounds": [
+    0.9762,
+    0.5784,
+    0.7511,
+    0.648
+   ],
+   "median": 0.6996
+  },
+  "A/D": {
+   "rounds": [
+    1.096,
+    1.6498,
+    1.6961,
+    1.5018
+   ],
+   "median": 1.5758
+  },
+  "A/C": {
+   "rounds": [
+    1.07,
+    0.9542,
+    1.2739,
+    0.9731
+   ],
+   "median": 1.0215
+  }
+ },
+ "gen_shas": [
+  "a029403d25f2"
+ ]
+}

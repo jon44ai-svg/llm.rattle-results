@@ -1,0 +1,6 @@
+{"start_ist": "2026-12-28T04:58:15+02:00", "gate_kB": 1197056, "E_sha256": "e1103f6cf0d48eb3a864b79d34be499fbe866e1fdebb6d70cff78847b0b9f805", "model_bytes": 396705472, "loadavg_start": ["7.42", "2.06", "0.71"]}
+gate {"label": "r1p1_E_kvauto", "t": 0.0, "MemAvailable_kB": 746832, "SwapFree_kB": 744292, "loadavg": ["7.42", "2.06", "0.71"]}
+gate {"label": "r1p1_E_kvauto", "t": 20.0, "MemAvailable_kB": 16924, "SwapFree_kB": 576940, "loadavg": ["8.93", "2.77", "0.97"]}
+gate {"label": "r1p1_E_kvauto", "t": 40.0, "MemAvailable_kB": 4299172, "SwapFree_kB": 569836, "loadavg": ["17.62", "5.10", "1.77"]}
+{"pp_tok_s": null, "prefill_s": null, "tg": null, "decode_steps": null, "decode_s": null, "gen_sha": "e3b0c44298fc", "gen_n": 0, "rss": [["after_load", "455256", "475812"]], "peak_hwm_kb": 475812, "tag": "r1p1_E_kvauto", "name": "E_kvauto", "rc": -9, "wall_s": 319.3, "load_before": ["17.62", "5.10", "1.77"], "load_after": ["1.08", "4.22", "2.55"], "memavail_before_kB": 4299172, "memavail_after_kB": 2149448, "swapfree_before_kB": 569836, "swapfree_after_kB": 611824, "start_ist": "2026-12-28T04:58:55+02:00"}
+gate {"label": "r1p2_G_ggml", "t": 0.0, "MemAvailable_kB": 2148304, "SwapFree_kB": 611824, "loadavg": ["1.08", "4.22", "2.55"]}

@@ -1,0 +1,19 @@
+start loadavg=(2.64892578125, 4.14453125, 4.62646484375) memavail_kb=1807308 order=['f16', 'f32'] gen=64 [VM t1] cpu=3 repack chunk128
+[f16] start loadavg=(2.64892578125, 4.14453125, 4.62646484375) memavail_kb=1807308
+[f16] rc=0 wall_s=83.7 prompt_len=932 gen_n=64 gen_sha=f922698a52bc hwm_kb=571688 loadavg_end=(4.17626953125, 4.19091796875, 4.59423828125)
+[f16] v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=509952 kv=f16 kv_auto=off kv_bytes_token=114688
+[f16] timing prefill_tokens=932 prefill_s=65.898 prefill_tok_s=14.14 decode_steps=63 decode_s=13.865 decode_tok_s=4.54 total_s=79.803
+[f32] start loadavg=(4.17626953125, 4.19091796875, 4.59423828125) memavail_kb=1496448
+[f32] rc=0 wall_s=254.7 prompt_len=932 gen_n=64 gen_sha=f922698a52bc hwm_kb=679520 loadavg_end=(3.353515625, 5.20068359375, 5.08203125)
+[f32] v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=509952 kv=f32 kv_auto=off kv_bytes_token=229376
+[f32] timing prefill_tokens=932 prefill_s=233.163 prefill_tok_s=4.00 decode_steps=63 decode_s=13.542 decode_tok_s=4.65 total_s=246.749
+
+== prefill ms/token by chunk-start ctx bucket [VM t1], ratio f32/f16 (>1 = f16 faster)
+  ctx[0,256): f32=69.961 f16=51.537 f32/f16=1.357
+  ctx[256,512): f32=265.553 f16=52.137 f32/f16=5.093
+  ctx[512,768): f32=371.444 f16=71.511 f32/f16=5.194
+  ctx[768,1024): f32=278.186 f16=137.687 f32/f16=2.020
+  decode f32: n=63 median_ms=210.00 first32=209.75 last32=210.60
+  decode f16: n=63 median_ms=214.50 first32=208.10 last32=233.70
+  decode median step ratio f32/f16=0.979 (>1 = f16 faster) at ctx~932+64
+  hwm delta f16-f32 kb=-107832

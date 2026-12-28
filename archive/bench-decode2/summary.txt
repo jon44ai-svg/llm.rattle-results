@@ -1,0 +1,7 @@
+[VM t1] shipped pp vals=[67.8, 67.81, 67.61, 68.73, 66.76] median=67.80
+[VM t1] shipped tg vals=[29.95, 31.9, 31.48, 32.88, 31.95] median=31.90
+[VM t1] decode2 pp vals=[65.47, 66.83, 66.43, 62.39, 66.5] median=66.43
+[VM t1] decode2 tg vals=[32.73, 33.94, 33.74, 34.33, 33.51] median=33.74
+[VM t1] ratio decode2/shipped pp paired=[0.9656, 0.9855, 0.9825, 0.9078, 0.9961] paired_median=0.9825
+[VM t1] ratio decode2/shipped tg paired=[1.0928, 1.0639, 1.0718, 1.0441, 1.0488] paired_median=1.0639
+gen_sha=['6f9867799d6f'] paris=[True, True] load=['0.94', '0.95', '0.95', '0.96', '0.96', '0.97', '0.97', '1.06', '1.05', '1.04']

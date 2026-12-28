@@ -1,0 +1,21 @@
+start 2026-12-26 22:50:31 UTC loadavg=['0.90', '0.85', '1.48']
+{"pp": 117.73, "tg": 39.68, "name": "prebuilt", "tag": "r1p1_prebuilt", "rc": 0, "wall_s": 6.67, "load_before": ["0.90", "0.85", "1.48"], "load_after": ["1.06", "0.89", "1.49"], "steal_jiffies": 4, "total_jiffies": 666, "steal_pct": 0.6, "steal_scope": "cpu0", "start": "22:50:31"}
+{"pp": 34.24, "tg": 21.16, "pp_s": 3.738, "tg_s": 6.003, "decode_steps": 127, "checksum": "-1477719662488382.5000000000", "repack_s": 0.953, "load_plus_repack_s": 1.387, "name": "engine", "tag": "r1p2_engine", "rc": 0, "wall_s": 11.26, "load_before": ["1.06", "0.89", "1.49"], "load_after": ["1.20", "0.93", "1.49"], "steal_jiffies": 10, "total_jiffies": 1128, "steal_pct": 0.89, "steal_scope": "cpu0", "start": "22:50:38"}
+{"pp": 109.36, "tg": 35.14, "name": "source", "tag": "r1p3_source", "rc": 0, "wall_s": 9.14, "load_before": ["1.20", "0.93", "1.49"], "load_after": ["1.17", "0.93", "1.48"], "steal_jiffies": 13, "total_jiffies": 917, "steal_pct": 1.42, "steal_scope": "cpu0", "start": "22:50:49"}
+{"pp": 33.71, "tg": 21.7, "pp_s": 3.797, "tg_s": 5.851, "decode_steps": 127, "checksum": "-1477719662488382.5000000000", "repack_s": 1.386, "load_plus_repack_s": 1.855, "name": "engine", "tag": "r2p1_engine", "rc": 0, "wall_s": 11.62, "load_before": ["1.17", "0.93", "1.48"], "load_after": ["1.15", "0.93", "1.48"], "steal_jiffies": 11, "total_jiffies": 1162, "steal_pct": 0.95, "steal_scope": "cpu0", "start": "22:50:58"}
+{"pp": 105.31, "tg": 34.67, "name": "source", "tag": "r2p2_source", "rc": 0, "wall_s": 7.0, "load_before": ["1.15", "0.93", "1.48"], "load_after": ["1.13", "0.93", "1.47"], "steal_jiffies": 12, "total_jiffies": 700, "steal_pct": 1.71, "steal_scope": "cpu0", "start": "22:51:10"}
+{"pp": 121.98, "tg": 37.3, "name": "prebuilt", "tag": "r2p3_prebuilt", "rc": 0, "wall_s": 6.64, "load_before": ["1.13", "0.93", "1.47"], "load_after": ["1.19", "0.95", "1.47"], "steal_jiffies": 9, "total_jiffies": 665, "steal_pct": 1.35, "steal_scope": "cpu0", "start": "22:51:17"}
+{"pp": 114.36, "tg": 38.11, "name": "source", "tag": "r3p1_source", "rc": 0, "wall_s": 6.33, "load_before": ["1.19", "0.95", "1.47"], "load_after": ["1.18", "0.95", "1.47"], "steal_jiffies": 6, "total_jiffies": 633, "steal_pct": 0.95, "steal_scope": "cpu0", "start": "22:51:23"}
+{"pp": 113.5, "tg": 39.23, "name": "prebuilt", "tag": "r3p2_prebuilt", "rc": 0, "wall_s": 6.23, "load_before": ["1.18", "0.95", "1.47"], "load_after": ["1.24", "0.97", "1.47"], "steal_jiffies": 6, "total_jiffies": 624, "steal_pct": 0.96, "steal_scope": "cpu0", "start": "22:51:30"}
+{"pp": 34.92, "tg": 21.46, "pp_s": 3.665, "tg_s": 5.918, "decode_steps": 127, "checksum": "-1477719662488382.5000000000", "repack_s": 1.523, "load_plus_repack_s": 1.972, "name": "engine", "tag": "r3p3_engine", "rc": 0, "wall_s": 11.65, "load_before": ["1.24", "0.97", "1.47"], "load_after": ["1.29", "0.99", "1.47"], "steal_jiffies": 8, "total_jiffies": 1167, "steal_pct": 0.69, "steal_scope": "cpu0", "start": "22:51:36"}
+{"pp": 93.19, "tg": 13.96, "name": "prebuilt_t4", "tag": "t4_1_prebuilt", "rc": 0, "wall_s": 12.85, "load_before": ["1.29", "0.99", "1.47"], "load_after": ["1.07", "0.96", "1.45"], "steal_jiffies": 38, "total_jiffies": 5147, "steal_pct": 0.74, "steal_scope": "cpu", "start": "22:51:48"}
+{"pp": 80.1, "tg": 9.85, "name": "prebuilt_t4", "tag": "t4_2_prebuilt", "rc": 0, "wall_s": 18.28, "load_before": ["1.07", "0.96", "1.45"], "load_after": ["0.76", "0.89", "1.42"], "steal_jiffies": 54, "total_jiffies": 7319, "steal_pct": 0.74, "steal_scope": "cpu", "start": "22:52:01"}
+end 2026-12-26 22:52:19 UTC loadavg=['0.76', '0.89', '1.42']
+prebuilt pp: vals=[117.73, 121.98, 113.5] median=117.73 best=121.98 min=113.50
+prebuilt tg: vals=[39.68, 37.3, 39.23] median=39.23 best=39.68 min=37.30
+engine pp: vals=[34.24, 33.71, 34.92] median=34.24 best=34.92 min=33.71
+engine tg: vals=[21.16, 21.7, 21.46] median=21.46 best=21.70 min=21.16
+source pp: vals=[109.36, 105.31, 114.36] median=109.36 best=114.36 min=105.31
+source tg: vals=[35.14, 34.67, 38.11] median=35.14 best=38.11 min=34.67
+prebuilt_t4 pp: vals=[93.19, 80.1] median=86.64 best=93.19 min=80.10
+prebuilt_t4 tg: vals=[13.96, 9.85] median=11.91 best=13.96 min=9.85

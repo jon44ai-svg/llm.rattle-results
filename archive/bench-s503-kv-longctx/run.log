@@ -1,0 +1,10 @@
+{"start_ist": "2026-12-28T04:27:43+02:00", "engine": "/tmp/bench6/engine_v19kvauto", "engine_sha256": "c2a52b298823cedd7457d6f7702b0798eb7a5257dabec23803e7742f42200a0e", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "gen": 32, "ctxs": [128, 512, 1024, 2048], "loadavg_start": ["4.23", "4.43", "4.05"], "mem_avail_start_kb": 837004}
+{"tag": "r1p1_ctx128_f32", "rc": 0, "pp": 6.94, "tg": 3.14, "decode_steps": 31, "gen_sha": "ff4a1374eb22", "peak_hwm_kb": 872800, "wall_s": 47.38}
+{"tag": "r1p2_ctx128_f16", "rc": 0, "pp": 3.85, "tg": 2.27, "decode_steps": 31, "gen_sha": "a9400605ca46", "peak_hwm_kb": 858468, "wall_s": 65.49}
+{"tag": "r1p3_ctx512_f16", "rc": 0, "pp": 5.29, "tg": 3.23, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 901748, "wall_s": 124.02}
+{"tag": "r1p4_ctx512_f32", "rc": 0, "pp": 9.17, "tg": 4.97, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 959156, "wall_s": 72.08}
+{"tag": "r1p5_ctx1024_f32", "rc": 0, "pp": 6.31, "tg": 2.46, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 1074112, "wall_s": 178.34}
+{"tag": "r1p6_ctx1024_f16", "rc": 0, "pp": 5.17, "tg": 2.22, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 959356, "wall_s": 227.31}
+{"tag": "r1p7_ctx2048_f16", "rc": 0, "pp": 5.78, "tg": 4.5, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 1074592, "wall_s": 374.28}
+{"tag": "r1p8_ctx2048_f32", "rc": 0, "pp": 16.77, "tg": 16.84, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 1304028, "wall_s": 128.06}
+{"tag": "r2p1_ctx2048_f32", "rc": 0, "pp": 6.35, "tg": 3.34, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "peak_hwm_kb": 1304032, "wall_s": 330.49}

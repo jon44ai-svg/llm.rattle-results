@@ -1,0 +1,224 @@
+{"git_head": "2309a13", "exe": "/tmp/s458/engine_v19kvauto", "exe_sha256": "6a36ba28b3f6e83c5eb4400dfa6da316315e2e470f1e0da67dc95144b3a0ccb0", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "loadavg_start": ["2.12", "3.29", "4.38"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 1.583, "load_s": 1.85, "residual_s": 0.267, "peak_hwm_kb": 494884, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "warmup_auto", "rc": 0, "wall_s": 7.173, "load_before": ["2.12", "3.29", "4.38"], "load_after": ["2.18", "3.27", "4.36"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 1.139, "load_s": 1.646, "residual_s": 0.507, "peak_hwm_kb": 495316, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p1_t1", "rc": 0, "wall_s": 5.464, "load_before": ["2.18", "3.27", "4.36"], "load_after": ["2.17", "3.24", "4.35"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 1.261, "load_s": 1.601, "residual_s": 0.34, "peak_hwm_kb": 495224, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p2_t2", "rc": 0, "wall_s": 5.536, "load_before": ["2.17", "3.24", "4.35"], "load_after": ["2.16", "3.22", "4.33"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 1.175, "load_s": 1.552, "residual_s": 0.377, "peak_hwm_kb": 495044, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p3_t3", "rc": 0, "wall_s": 6.546, "load_before": ["2.16", "3.22", "4.33"], "load_after": ["2.14", "3.20", "4.32"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 1.386, "load_s": 1.809, "residual_s": 0.423, "peak_hwm_kb": 495256, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p4_t4", "rc": 0, "wall_s": 4.649, "load_before": ["2.14", "3.20", "4.32"], "load_after": ["1.97", "3.15", "4.30"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 1.032, "load_s": 1.259, "residual_s": 0.227, "peak_hwm_kb": 495160, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p5_t6", "rc": 0, "wall_s": 5.412, "load_before": ["1.97", "3.15", "4.30"], "load_after": ["2.05", "3.15", "4.29"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 1.787, "load_s": 2.144, "residual_s": 0.357, "peak_hwm_kb": 494984, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r1p6_t8", "rc": 0, "wall_s": 6.803, "load_before": ["2.05", "3.15", "4.29"], "load_after": ["1.90", "3.08", "4.25"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 1.291, "load_s": 1.668, "residual_s": 0.377, "peak_hwm_kb": 495164, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p1_t2", "rc": 0, "wall_s": 7.254, "load_before": ["1.90", "3.08", "4.25"], "load_after": ["1.75", "3.02", "4.23"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 1.307, "load_s": 1.899, "residual_s": 0.592, "peak_hwm_kb": 495100, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p2_t3", "rc": 0, "wall_s": 6.927, "load_before": ["1.75", "3.02", "4.23"], "load_after": ["1.48", "2.92", "4.18"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 2.223, "load_s": 2.888, "residual_s": 0.665, "peak_hwm_kb": 495140, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p3_t4", "rc": 0, "wall_s": 15.517, "load_before": ["1.48", "2.92", "4.18"], "load_after": ["3.58", "3.32", "4.29"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 3.025, "load_s": 3.833, "residual_s": 0.808, "peak_hwm_kb": 495212, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p4_t6", "rc": 0, "wall_s": 10.597, "load_before": ["3.58", "3.32", "4.29"], "load_after": ["3.10", "3.23", "4.25"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 2.059, "load_s": 2.699, "residual_s": 0.64, "peak_hwm_kb": 495204, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p5_t8", "rc": 0, "wall_s": 9.624, "load_before": ["3.10", "3.23", "4.25"], "load_after": ["2.71", "3.14", "4.21"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 2.601, "load_s": 3.18, "residual_s": 0.579, "peak_hwm_kb": 495392, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r2p6_t1", "rc": 0, "wall_s": 9.376, "load_before": ["2.71", "3.14", "4.21"], "load_after": ["2.29", "3.03", "4.17"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 2.095, "load_s": 2.701, "residual_s": 0.606, "peak_hwm_kb": 495184, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p1_t3", "rc": 0, "wall_s": 11.401, "load_before": ["2.29", "3.03", "4.17"], "load_after": ["1.94", "2.93", "4.12"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 2.929, "load_s": 4.028, "residual_s": 1.099, "peak_hwm_kb": 495132, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p2_t4", "rc": 0, "wall_s": 11.901, "load_before": ["1.94", "2.93", "4.12"], "load_after": ["1.64", "2.83", "4.08"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 3.199, "load_s": 3.816, "residual_s": 0.617, "peak_hwm_kb": 495144, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p3_t6", "rc": 0, "wall_s": 12.899, "load_before": ["1.64", "2.83", "4.08"], "load_after": ["1.44", "2.73", "4.02"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 2.905, "load_s": 3.833, "residual_s": 0.928, "peak_hwm_kb": 495120, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p4_t8", "rc": 0, "wall_s": 11.12, "load_before": ["1.44", "2.73", "4.02"], "load_after": ["1.29", "2.65", "3.98"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 3.396, "load_s": 4.08, "residual_s": 0.684, "peak_hwm_kb": 495216, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p5_t1", "rc": 0, "wall_s": 11.7, "load_before": ["1.29", "2.65", "3.98"], "load_after": ["1.09", "2.57", "3.94"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 2.794, "load_s": 3.479, "residual_s": 0.685, "peak_hwm_kb": 495372, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r3p6_t2", "rc": 0, "wall_s": 12.402, "load_before": ["1.09", "2.57", "3.94"], "load_after": ["0.93", "2.46", "3.88"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 3.394, "load_s": 4.083, "residual_s": 0.689, "peak_hwm_kb": 495168, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p1_t4", "rc": 0, "wall_s": 11.618, "load_before": ["0.93", "2.46", "3.88"], "load_after": ["0.78", "2.38", "3.84"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 1.924, "load_s": 2.43, "residual_s": 0.506, "peak_hwm_kb": 495104, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p2_t6", "rc": 0, "wall_s": 9.174, "load_before": ["0.78", "2.38", "3.84"], "load_after": ["0.66", "2.30", "3.80"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 2.192, "load_s": 2.974, "residual_s": 0.782, "peak_hwm_kb": 494976, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p3_t8", "rc": 0, "wall_s": 9.71, "load_before": ["0.66", "2.30", "3.80"], "load_after": ["1.11", "2.34", "3.79"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 2.18, "load_s": 2.779, "residual_s": 0.599, "peak_hwm_kb": 495300, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p4_t1", "rc": 0, "wall_s": 9.381, "load_before": ["1.11", "2.34", "3.79"], "load_after": ["1.94", "2.47", "3.82"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 2.307, "load_s": 2.928, "residual_s": 0.621, "peak_hwm_kb": 495228, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p5_t2", "rc": 0, "wall_s": 9.884, "load_before": ["1.94", "2.47", "3.82"], "load_after": ["2.56", "2.59", "3.85"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 1.885, "load_s": 2.409, "residual_s": 0.524, "peak_hwm_kb": 495136, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r4p6_t3", "rc": 0, "wall_s": 8.84, "load_before": ["2.56", "2.59", "3.85"], "load_after": ["3.17", "2.72", "3.88"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 1.711, "load_s": 2.37, "residual_s": 0.659, "peak_hwm_kb": 495052, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p1_t6", "rc": 0, "wall_s": 8.898, "load_before": ["3.17", "2.72", "3.88"], "load_after": ["3.15", "2.72", "3.87"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 1.917, "load_s": 2.483, "residual_s": 0.566, "peak_hwm_kb": 494848, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p2_t8", "rc": 0, "wall_s": 8.381, "load_before": ["3.15", "2.72", "3.87"], "load_after": ["3.52", "2.82", "3.89"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 2.629, "load_s": 3.412, "residual_s": 0.783, "peak_hwm_kb": 495164, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p3_t1", "rc": 0, "wall_s": 9.6, "load_before": ["3.52", "2.82", "3.89"], "load_after": ["4.04", "2.95", "3.92"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 2.397, "load_s": 2.903, "residual_s": 0.506, "peak_hwm_kb": 495152, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p4_t2", "rc": 0, "wall_s": 9.128, "load_before": ["4.04", "2.95", "3.92"], "load_after": ["4.19", "3.02", "3.93"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 1.968, "load_s": 2.606, "residual_s": 0.638, "peak_hwm_kb": 495276, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p5_t3", "rc": 0, "wall_s": 8.569, "load_before": ["4.19", "3.02", "3.93"], "load_after": ["4.00", "3.02", "3.92"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 2.614, "load_s": 3.105, "residual_s": 0.491, "peak_hwm_kb": 495036, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r5p6_t4", "rc": 0, "wall_s": 9.001, "load_before": ["4.00", "3.02", "3.92"], "load_after": ["3.92", "3.02", "3.92"]}
+{"mode": "repack", "load_threads": 8, "fallback": 0, "repack_s": 2.407, "load_s": 3.001, "residual_s": 0.594, "peak_hwm_kb": 495040, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p1_t8", "rc": 0, "wall_s": 10.006, "load_before": ["3.92", "3.02", "3.92"], "load_after": ["4.67", "3.22", "3.97"]}
+{"mode": "repack", "load_threads": 1, "fallback": 0, "repack_s": 2.995, "load_s": 3.902, "residual_s": 0.907, "peak_hwm_kb": 495336, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p2_t1", "rc": 0, "wall_s": 11.098, "load_before": ["4.67", "3.22", "3.97"], "load_after": ["5.13", "3.39", "4.02"]}
+{"mode": "repack", "load_threads": 2, "fallback": 0, "repack_s": 2.942, "load_s": 3.726, "residual_s": 0.784, "peak_hwm_kb": 495088, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p3_t2", "rc": 0, "wall_s": 10.293, "load_before": ["5.13", "3.39", "4.02"], "load_after": ["5.03", "3.42", "4.02"]}
+{"mode": "repack", "load_threads": 3, "fallback": 0, "repack_s": 2.413, "load_s": 2.919, "residual_s": 0.506, "peak_hwm_kb": 495120, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p4_t3", "rc": 0, "wall_s": 10.099, "load_before": ["5.03", "3.42", "4.02"], "load_after": ["4.88", "3.44", "4.02"]}
+{"mode": "repack", "load_threads": 4, "fallback": 0, "repack_s": 1.894, "load_s": 2.69, "residual_s": 0.796, "peak_hwm_kb": 495120, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p5_t4", "rc": 0, "wall_s": 9.528, "load_before": ["4.88", "3.44", "4.02"], "load_after": ["4.81", "3.48", "4.03"]}
+{"mode": "repack", "load_threads": 6, "fallback": 0, "repack_s": 2.101, "load_s": 2.734, "residual_s": 0.633, "peak_hwm_kb": 495280, "gen_sha": "a029403d25f2", "gen_n": 16, "tag": "r6p6_t6", "rc": 0, "wall_s": 9.879, "load_before": ["4.81", "3.48", "4.03"], "load_after": ["4.62", "3.48", "4.02"]}
+{
+ "medians": {
+  "t1": {
+   "load_s": 3.2960000000000003,
+   "repack_s": 2.615,
+   "residual_s": 0.6415,
+   "wall_s": 9.4905,
+   "peak_hwm_kb": 495308.0
+  },
+  "t2": {
+   "load_s": 2.9154999999999998,
+   "repack_s": 2.352,
+   "residual_s": 0.5635,
+   "wall_s": 9.506,
+   "peak_hwm_kb": 495194.0
+  },
+  "t3": {
+   "load_s": 2.5075,
+   "repack_s": 1.9264999999999999,
+   "residual_s": 0.558,
+   "wall_s": 8.7045,
+   "peak_hwm_kb": 495128.0
+  },
+  "t4": {
+   "load_s": 2.9965,
+   "repack_s": 2.4185,
+   "residual_s": 0.677,
+   "wall_s": 10.573,
+   "peak_hwm_kb": 495136.0
+  },
+  "t6": {
+   "load_s": 2.582,
+   "repack_s": 2.0125,
+   "residual_s": 0.625,
+   "wall_s": 9.526499999999999,
+   "peak_hwm_kb": 495152.0
+  },
+  "t8": {
+   "load_s": 2.8365,
+   "repack_s": 2.1255,
+   "residual_s": 0.617,
+   "wall_s": 9.667000000000002,
+   "peak_hwm_kb": 495012.0
+  }
+ },
+ "repack_share_median": {
+  "t1": 0.7775,
+  "t2": 0.7887,
+  "t3": 0.7664,
+  "t4": 0.768,
+  "t6": 0.7905,
+  "t8": 0.7675
+ },
+ "paired_load_s": {
+  "t2/t1": {
+   "rounds": [
+    0.9727,
+    0.5245,
+    0.8527,
+    1.0536,
+    0.8508,
+    0.9549
+   ],
+   "median": 0.9038
+  },
+  "t3/t1": {
+   "rounds": [
+    0.9429,
+    0.5972,
+    0.662,
+    0.8669,
+    0.7638,
+    0.7481
+   ],
+   "median": 0.756
+  },
+  "t4/t1": {
+   "rounds": [
+    1.099,
+    0.9082,
+    0.9873,
+    1.4692,
+    0.91,
+    0.6894
+   ],
+   "median": 0.9486
+  },
+  "t6/t1": {
+   "rounds": [
+    0.7649,
+    1.2053,
+    0.9353,
+    0.8744,
+    0.6946,
+    0.7007
+   ],
+   "median": 0.8196
+  },
+  "t8/t1": {
+   "rounds": [
+    1.3026,
+    0.8487,
+    0.9395,
+    1.0702,
+    0.7277,
+    0.7691
+   ],
+   "median": 0.8941
+  }
+ },
+ "paired_load_s_extra": {
+  "t4/t2": {
+   "rounds": [
+    1.1299,
+    1.7314,
+    1.1578,
+    1.3945,
+    1.0696,
+    0.722
+   ],
+   "median": 1.1439
+  },
+  "t6/t4": {
+   "rounds": [
+    0.696,
+    1.3272,
+    0.9474,
+    0.5952,
+    0.7633,
+    1.0164
+   ],
+   "median": 0.8554
+  },
+  "t8/t4": {
+   "rounds": [
+    1.1852,
+    0.9346,
+    0.9516,
+    0.7284,
+    0.7997,
+    1.1156
+   ],
+   "median": 0.9431
+  },
+  "t3/t2": {
+   "rounds": [
+    0.9694,
+    1.1385,
+    0.7764,
+    0.8227,
+    0.8977,
+    0.7834
+   ],
+   "median": 0.8602
+  }
+ },
+ "paired_residual_s": {
+  "t8/t1": {
+   "rounds": [
+    0.7041,
+    1.1054,
+    1.3567,
+    1.3055,
+    0.7229,
+    0.6549
+   ],
+   "median": 0.9142
+  },
+  "t4/t1": {
+   "rounds": [
+    0.8343,
+    1.1485,
+    1.6067,
+    1.1503,
+    0.6271,
+    0.8776
+   ],
+   "median": 1.0131
+  }
+ },
+ "hwm_t8_minus_t1_kb": -296.0,
+ "gen_shas": [
+  "a029403d25f2"
+ ],
+ "loadavg1m_gt2_runs": 22
+}

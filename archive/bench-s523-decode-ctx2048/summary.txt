@@ -1,0 +1,7 @@
+[VM t1] s523 decode ctx2048 fair: PARKED INCONCLUSIVE, no tg numbers.
+Gate 1197056 kB admitted at MemAvailable 4299172 kB after samples
+746832 -> 16924 -> 4299172 kB in 40 s (loadavg1 7.42->17.62).
+E r1 rc=-9 (OOM-killed) wall 319.3 s, prefill chunks pos0..896
+ms 14613..79612 escalating, rss after_load 455256 kB hwm 475812 kB.
+G r1 stopped by operator during depth fill (loadavg1 back to 10.40).
+Paired E/G tg: none. Hypotheses checked in README.

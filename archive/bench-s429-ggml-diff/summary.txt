@@ -1,0 +1,11 @@
+[VM t1] ppl A_f32: {'scored': 315, 'mean_nll': 3.145201, 'ppl': 23.2243, 'top1': 129}
+[VM t1] ppl A_f16: {'scored': 315, 'mean_nll': 3.088904, 'ppl': 21.953, 'top1': 127}
+[VM t1] ppl C_default: {'scored': 315, 'mean_nll': 3.107408, 'ppl': 22.363, 'top1': 131}
+[VM t1] ppl C_kvf32: {'scored': 315, 'mean_nll': 3.175666, 'ppl': 23.9428, 'top1': 125}
+[VM t1] ppl A_f32_score_lines_identical_to_s83: True
+[VM t1] ppl ids_equal_A_C: True
+[VM t1] ppl A_vs_C_default: {'max_abs_dnll': 2.4135, 'mean_abs_dnll': 0.331, 'top1_agree': '281/315', 'dppl': 0.8613}
+[VM t1] ppl A_vs_C_kvf32: {'max_abs_dnll': 2.8435, 'mean_abs_dnll': 0.3093, 'top1_agree': '280/315', 'dppl': -0.7185}
+[VM t1] greedy p0 A=8e28786c020d B=8e28786c020d A_eq_B=True C_default prefix=128 C_kvf32 prefix=26
+[VM t1] greedy p1 A=c766454f0178 B=c766454f0178 A_eq_B=True C_default prefix=30 C_kvf32 prefix=8
+[VM t1] greedy p2 A=f708b9b5fc16 B=f708b9b5fc16 A_eq_B=True C_default prefix=15 C_kvf32 prefix=128

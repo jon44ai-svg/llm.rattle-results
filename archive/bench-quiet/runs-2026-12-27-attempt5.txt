@@ -1,0 +1,40 @@
+plan: candidates=['v17', 'combinef32', 'combinef16'] modes=['rep'] rounds=7 pp128 gen=128 cpu=3 [VM t1]
+  v17: engine-v17 (baseline)
+  combinef32: engine-v19-full-combine-strict (full-combine+strict --kv f32 (default numerics, bit-identical); final-candidate guards+parload2-t1 cost is the claim)
+  combinef16: engine-v19-full-combine-strict (full-combine+strict --kv f16, numerics changed; short-ctx dec neutrality + half KV bytes (114688 B/tok) is the claim)
+load gate: loadavg1=0.41 <= 1.5 sustained 60s
+load gate: loadavg1=0.15 <= 1.5 sustained 60s
+r1 v17 rep: pp=42.89 dec=23.41 load_s=1.567 gen_sha=6f9867799d6f loadavg1=0.35
+r1 combinef32 rep: pp=48.03 dec=23.76 load_s=2.312 gen_sha=6f9867799d6f loadavg1=0.45
+r1 combinef16 rep: pp=45.51 dec=22.33 load_s=1.572 gen_sha=4a9dee8c4031 loadavg1=0.62
+load gate: loadavg1=0.26 <= 1.5 sustained 60s
+r2 combinef32 rep: pp=49.37 dec=24.05 load_s=2.001 gen_sha=6f9867799d6f loadavg1=0.38
+r2 combinef16 rep: pp=46.69 dec=23.56 load_s=1.480 gen_sha=4a9dee8c4031 loadavg1=0.47
+r2 v17 rep: pp=48.79 dec=23.00 load_s=1.487 gen_sha=6f9867799d6f loadavg1=0.55
+load gate: loadavg1=0.32 <= 1.5 sustained 60s
+r3 combinef16 rep: pp=47.15 dec=22.98 load_s=1.871 gen_sha=4a9dee8c4031 loadavg1=0.42
+r3 v17 rep: pp=48.57 dec=22.87 load_s=1.798 gen_sha=6f9867799d6f loadavg1=0.51
+r3 combinef32 rep: pp=49.03 dec=24.42 load_s=1.515 gen_sha=6f9867799d6f loadavg1=0.59
+load gate: loadavg1=0.67 <= 1.5 sustained 60s
+r4 v17 rep: pp=46.94 dec=22.98 load_s=1.961 gen_sha=6f9867799d6f loadavg1=0.88
+r4 combinef32 rep: pp=48.96 dec=23.73 load_s=1.662 gen_sha=6f9867799d6f loadavg1=0.90
+r4 combinef16 rep: pp=46.52 dec=21.86 load_s=1.594 gen_sha=4a9dee8c4031 loadavg1=0.91
+load gate: loadavg1=0.37 <= 1.5 sustained 60s
+r5 v17 rep: pp=47.86 dec=23.44 load_s=2.441 gen_sha=6f9867799d6f loadavg1=0.46
+r5 combinef32 rep: pp=46.52 dec=23.42 load_s=1.757 gen_sha=6f9867799d6f loadavg1=0.55
+r5 combinef16 rep: pp=46.00 dec=23.24 load_s=1.513 gen_sha=4a9dee8c4031 loadavg1=0.69
+load gate: loadavg1=0.29 <= 1.5 sustained 60s
+r6 v17 rep: pp=48.43 dec=23.90 load_s=2.028 gen_sha=6f9867799d6f loadavg1=0.40
+r6 combinef32 rep: pp=44.44 dec=22.80 load_s=1.908 gen_sha=6f9867799d6f loadavg1=0.49
+r6 combinef16 rep: pp=45.49 dec=22.51 load_s=1.786 gen_sha=4a9dee8c4031 loadavg1=0.68
+load gate: loadavg1=0.27 <= 1.5 sustained 60s
+r7 v17 rep: pp=46.98 dec=22.52 load_s=1.972 gen_sha=6f9867799d6f loadavg1=0.43
+r7 combinef32 rep: pp=48.24 dec=23.53 load_s=2.156 gen_sha=6f9867799d6f loadavg1=0.52
+r7 combinef16 rep: pp=47.51 dec=23.03 load_s=1.332 gen_sha=4a9dee8c4031 loadavg1=0.59
+
+gen_sha per-candidate single-valued PASS [VM t1]: v17=6f9867799d6f, combinef32=6f9867799d6f, combinef16=4a9dee8c4031
+| candidate | mode | pp tok/s med | dec tok/s med | load_s med | paired pp vs v17 med [min,max] | paired dec vs v17 med [min,max] | paired load vs v17 med [min,max] |
+|---|---|---|---|---|---|---|---|
+| v17 | rep | 47.86 | 23.00 | 1.961 | 1.000 (base) | 1.000 (base) | 1.000 (base) |
+| combinef32 | rep | 48.24 | 23.73 | 1.908 | 1.012 [0.918,1.120] | 1.033 [0.954,1.068] | 0.941 [0.720,1.475] |
+| combinef16 | rep | 46.52 | 22.98 | 1.572 | 0.971 [0.939,1.061] | 0.991 [0.942,1.024] | 0.881 [0.620,1.041] |

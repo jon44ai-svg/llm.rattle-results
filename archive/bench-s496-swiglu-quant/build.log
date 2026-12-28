@@ -1,0 +1,14 @@
+engine_dfact.rt 8124 lines (src 8086)
+engine_dftmp.rt 8124 lines (src 8086)
+note: `engine_s496ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s496dfact::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s496dftmp::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+e87f406cda76609dcdedffb430076cbcc17b7c0308f88d78a201678b37fd5266  /tmp/s496/engine_ship
+0a3fd18e1573d61bc783da7396d749078005ad7486c02c06b0a24cb172b811b8  /tmp/s496/engine_dfact
+52e1a41867029866e7f4dd60ba3c8aa22d566e0a46240956273f2fc0a9a2685d  /tmp/s496/engine_dftmp
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s496/bench-s496-swiglu-quant/../engine-v19-kvauto/engine.rt
+71955a2d4649b57c3397c3871319909993f19d2f78e47a83fdfc0fb8b79fcbd0  /home/hatch/workspace/llm-rattle-s496/bench-s496-swiglu-quant/engine_dfact.rt
+d3d616ea6c937264e5a1ed0750d59d45651fca77cef46a80257b8ad17aff8603  /home/hatch/workspace/llm-rattle-s496/bench-s496-swiglu-quant/engine_dftmp.rt

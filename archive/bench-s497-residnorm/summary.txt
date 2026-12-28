@@ -1,0 +1,20 @@
+pp128gen32 gen_sha all: ['ff4a1374eb22'] gen_n=[32] quant_calls={'ship': [17840], 'fscal': [17840], 'fsimd': [17840]} quant_blocks={'ship': [124784], 'fscal': [124784], 'fsimd': [124784]}
+[VM t1] pp128gen32 ship pp: vals=[9.92] median=9.9200
+[VM t1] pp128gen32 ship tg: vals=[4.0] median=4.0000
+[VM t1] pp128gen32 fscal pp: vals=[10.38] median=10.3800
+[VM t1] pp128gen32 fscal tg: vals=[4.21] median=4.2100
+[VM t1] pp128gen32 fsimd pp: vals=[21.69] median=21.6900
+[VM t1] pp128gen32 fsimd tg: vals=[10.32] median=10.3200
+ids8gen128 gen_sha all: ['ca809844cac5'] gen_n=[128] quant_calls={'ship': [15248], 'fscal': [15248], 'fsimd': [15248]} quant_blocks={'ship': [106352], 'fscal': [106352], 'fsimd': [106352]}
+[VM t1] ids8gen128 ship pp: vals=[5.7, 2.95, 3.82, 1.9, 3.22] median=3.2200
+[VM t1] ids8gen128 ship tg: vals=[6.5, 5.88, 6.19, 3.11, 4.87] median=5.8800
+[VM t1] ids8gen128 fscal pp: vals=[3.22, 2.23, 3.97, 1.14, 2.02] median=2.2300
+[VM t1] ids8gen128 fscal tg: vals=[5.06, 4.09, 5.62, 2.42, 4.14] median=4.1400
+[VM t1] ids8gen128 fsimd pp: vals=[2.75, 2.28, 3.77, 1.75, 1.92] median=2.2800
+[VM t1] ids8gen128 fsimd tg: vals=[4.57, 4.11, 5.58, 3.32, 5.08] median=4.5700
+[VM t1] ids8gen128 ratio fscal/ship tg: paired=[0.7785, 0.6956, 0.9079, 0.7781, 0.8501] paired_median=0.7785 spread=0.2123 gt1=0/5
+[VM t1] ids8gen128 ratio fscal/ship pp: paired=[0.5649, 0.7559, 1.0393, 0.6, 0.6273] paired_median=0.6273 spread=0.4744 gt1=1/5
+[VM t1] ids8gen128 ratio fsimd/ship tg: paired=[0.7031, 0.699, 0.9015, 1.0675, 1.0431] paired_median=0.9015 spread=0.3685 gt1=2/5
+[VM t1] ids8gen128 ratio fsimd/ship pp: paired=[0.4825, 0.7729, 0.9869, 0.9211, 0.5963] paired_median=0.7729 spread=0.5044 gt1=0/5
+[VM t1] ids8gen128 ratio fsimd/fscal tg: paired=[0.9032, 1.0049, 0.9929, 1.3719, 1.2271] paired_median=1.0049
+rcs: [0] load_before_1m: ['1.44', '0.92', '0.56', '0.86', '0.92', '0.87', '3.50', '5.90', '6.33', '6.38', '7.28', '7.45', '4.91', '6.05', '4.40', '2.18', '3.62', '6.74']

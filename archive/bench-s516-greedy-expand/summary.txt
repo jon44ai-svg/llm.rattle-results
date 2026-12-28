@@ -1,0 +1,4 @@
+[VM t1] s516 gen64 16 prompts ids_equal_all=True
+[VM t1] A vs C_default median_prefix=17.0 full=3/16 first_tok=16/16 max_div_gap=0.848894
+[VM t1] A vs C_kvf32 median_prefix=16.5 full=4/16 first_tok=16/16 max_div_gap=1.166698
+[VM t1] C vs C32 diverge=14/16 A16 identical=4/16 repeat={'p0': True, 'p5': True} anchors={'p0': {'A_first64_eq_s429': True, 'C_default_prefix': 64, 'C_kvf32_prefix': 26}, 'p1': {'A_first64_eq_s429': True, 'C_default_prefix': 30, 'C_kvf32_prefix': 8}, 'p2': {'A_first64_eq_s429': True, 'C_default_prefix': 15, 'C_kvf32_prefix': 64}}

@@ -1,0 +1,66 @@
+built v17 747848 B, zero simplify notes
+built v18 747848 B, zero simplify notes
+loadavg_start=(3.2509765625, 3.400390625, 4.2490234375) cpu=3 rounds=3 pp64 gen32 seed42 [VM t1]
+loadavg_round1_start=(3.2509765625, 3.400390625, 4.2490234375)
+[greedy r1 v17] wall=9.7s pp=25.24 dec=11.98 gen_sha=3904bc03e89d
+[greedy r1 v18] wall=7.3s pp=35.21 dec=10.94 gen_sha=3904bc03e89d
+[t0.7k5 r1 v17] wall=7.9s pp=31.29 dec=12.41 gen_sha=73706ce0d54e
+[t0.7k5 r1 v18] wall=4.5s pp=45.54 dec=21.74 gen_sha=73706ce0d54e
+[t0.7k20 r1 v17] wall=5.4s pp=44.80 dec=12.30 gen_sha=36049369a689
+[t0.7k20 r1 v18] wall=9.2s pp=21.17 dec=10.61 gen_sha=36049369a689
+[t0.7k40 r1 v17] wall=11.3s pp=19.12 dec=6.46 gen_sha=36049369a689
+[t0.7k40 r1 v18] wall=8.8s pp=21.34 dec=12.12 gen_sha=36049369a689
+[t0.7k256 r1 v17] wall=10.5s pp=22.56 dec=6.54 gen_sha=36049369a689
+[t0.7k256 r1 v18] wall=8.4s pp=22.32 dec=11.84 gen_sha=36049369a689
+[t1.0k20 r1 v17] wall=10.5s pp=22.57 dec=6.63 gen_sha=67c0513816ad
+[t1.0k20 r1 v18] wall=8.4s pp=22.42 dec=11.94 gen_sha=67c0513816ad
+[t0.7k0 r1 v17] wall=10.6s pp=21.25 dec=6.58 gen_sha=36049369a689
+[t0.7k0 r1 v18] wall=11.0s pp=20.96 dec=6.44 gen_sha=36049369a689
+[t0.7k300 r1 v17] wall=10.3s pp=22.82 dec=6.75 gen_sha=36049369a689
+[t0.7k300 r1 v18] wall=10.8s pp=20.75 dec=6.61 gen_sha=36049369a689
+loadavg_round2_start=(3.67529296875, 3.64501953125, 4.2265625)
+[t0.7k5 r2 v18] wall=4.7s pp=44.80 dec=22.94 gen_sha=73706ce0d54e
+[t0.7k5 r2 v17] wall=9.9s pp=22.11 dec=6.86 gen_sha=73706ce0d54e
+[t0.7k20 r2 v18] wall=9.0s pp=22.21 dec=11.43 gen_sha=36049369a689
+[t0.7k20 r2 v17] wall=10.7s pp=22.09 dec=6.38 gen_sha=36049369a689
+[t0.7k40 r2 v18] wall=8.9s pp=22.59 dec=11.26 gen_sha=36049369a689
+[t0.7k40 r2 v17] wall=11.4s pp=21.42 dec=5.73 gen_sha=36049369a689
+[t0.7k256 r2 v18] wall=9.7s pp=21.82 dec=9.20 gen_sha=36049369a689
+[t0.7k256 r2 v17] wall=13.4s pp=17.58 dec=5.36 gen_sha=36049369a689
+[t1.0k20 r2 v18] wall=10.8s pp=16.85 dec=10.14 gen_sha=67c0513816ad
+[t1.0k20 r2 v17] wall=11.5s pp=20.61 dec=6.56 gen_sha=67c0513816ad
+[t0.7k0 r2 v18] wall=15.1s pp=17.11 dec=3.96 gen_sha=36049369a689
+[t0.7k0 r2 v17] wall=19.4s pp=16.92 dec=3.57 gen_sha=36049369a689
+[t0.7k300 r2 v18] wall=48.9s pp=4.71 dec=1.46 gen_sha=36049369a689
+[t0.7k300 r2 v17] wall=49.6s pp=5.15 dec=1.74 gen_sha=36049369a689
+[greedy r2 v18] wall=22.5s pp=8.31 dec=5.08 gen_sha=3904bc03e89d
+[greedy r2 v17] wall=23.5s pp=9.35 dec=3.39 gen_sha=3904bc03e89d
+loadavg_round3_start=(6.45654296875, 4.5654296875, 4.41650390625)
+[t0.7k20 r3 v17] wall=27.3s pp=10.65 dec=2.31 gen_sha=36049369a689
+[t0.7k20 r3 v18] wall=24.4s pp=8.80 dec=4.73 gen_sha=36049369a689
+[t0.7k40 r3 v17] wall=23.6s pp=10.80 dec=3.43 gen_sha=36049369a689
+[t0.7k40 r3 v18] wall=15.9s pp=10.69 dec=7.68 gen_sha=36049369a689
+[t0.7k256 r3 v17] wall=23.9s pp=8.75 dec=3.02 gen_sha=36049369a689
+[t0.7k256 r3 v18] wall=22.7s pp=8.55 dec=4.80 gen_sha=36049369a689
+[t1.0k20 r3 v17] wall=25.0s pp=9.80 dec=2.90 gen_sha=67c0513816ad
+[t1.0k20 r3 v18] wall=18.5s pp=10.33 dec=6.08 gen_sha=67c0513816ad
+[t0.7k0 r3 v17] wall=16.0s pp=16.29 dec=4.51 gen_sha=36049369a689
+[t0.7k0 r3 v18] wall=19.6s pp=12.39 dec=3.86 gen_sha=36049369a689
+[t0.7k300 r3 v17] wall=17.3s pp=13.49 dec=4.48 gen_sha=36049369a689
+[t0.7k300 r3 v18] wall=13.0s pp=20.50 dec=6.66 gen_sha=36049369a689
+[greedy r3 v17] wall=9.0s pp=22.26 dec=11.85 gen_sha=3904bc03e89d
+[greedy r3 v18] wall=8.6s pp=22.73 dec=11.92 gen_sha=3904bc03e89d
+[t0.7k5 r3 v17] wall=9.6s pp=22.38 dec=8.27 gen_sha=73706ce0d54e
+[t0.7k5 r3 v18] wall=6.3s pp=45.33 dec=22.80 gen_sha=73706ce0d54e
+loadavg_end=(4.8505859375, 5.31640625, 4.82275390625)
+
+== summary [VM t1] paired same-round ratios v18/v17
+greedy    gen_sha=3904bc03e89d dec v17= 11.85 v18= 10.94 paired_dec median=1.006 ratios=[0.913, 1.499, 1.006] paired_pp median=1.021
+t0.7k5    gen_sha=73706ce0d54e dec v17=  8.27 v18= 22.80 paired_dec median=2.757 ratios=[1.752, 3.344, 2.757] paired_pp median=2.025
+t0.7k20   gen_sha=36049369a689 dec v17=  6.38 v18= 10.61 paired_dec median=1.792 ratios=[0.863, 1.792, 2.048] paired_pp median=0.826
+t0.7k40   gen_sha=36049369a689 dec v17=  5.73 v18= 11.26 paired_dec median=1.965 ratios=[1.876, 1.965, 2.239] paired_pp median=1.055
+t0.7k256  gen_sha=36049369a689 dec v17=  5.36 v18=  9.20 paired_dec median=1.716 ratios=[1.81, 1.716, 1.589] paired_pp median=0.989
+t1.0k20   gen_sha=67c0513816ad dec v17=  6.56 v18= 10.14 paired_dec median=1.801 ratios=[1.801, 1.546, 2.097] paired_pp median=0.993
+t0.7k0    gen_sha=36049369a689 dec v17=  4.51 v18=  3.96 paired_dec median=0.979 ratios=[0.979, 1.109, 0.856] paired_pp median=0.986
+t0.7k300  gen_sha=36049369a689 dec v17=  4.48 v18=  6.61 paired_dec median=0.979 ratios=[0.979, 0.839, 1.487] paired_pp median=0.915
+seeded-identical gate: PASS all configs/rounds

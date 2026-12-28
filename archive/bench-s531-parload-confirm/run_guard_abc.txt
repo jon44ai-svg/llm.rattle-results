@@ -1,0 +1,2 @@
+$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill repack --load-threads abc
+error: bad --load-threads "abc" (0..8)

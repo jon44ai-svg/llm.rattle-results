@@ -1,0 +1,23 @@
+wrote /tmp/s465/quad.rt mode=quad 329845 bytes
+wrote /tmp/s465/inner.rt mode=inner 340296 bytes
+=== build ship 2026-12-28T01:32:15+00:00
+note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_ship_s=20
+1:note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 870016 Dec 28 01:32 /tmp/s465/engine_ship
+=== build quad 2026-12-28T01:32:35+00:00
+note: `engine_quad::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_quad_s=25
+1:note: `engine_quad::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 874200 Dec 28 01:32 /tmp/s465/engine_quad
+=== build inner 2026-12-28T01:33:00+00:00
+note: `engine_inner::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_inner_s=22
+1:note: `engine_inner::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 907056 Dec 28 01:33 /tmp/s465/engine_inner
+8cd24cecb32e5470792948eac719863ec3abc624b571168601eeea72b4c842f7  /tmp/s465/engine_ship
+e043e1048949ca53cf84e3abda678facb544ec6397ed5603c0fe7f22e2497c8a  /tmp/s465/engine_quad
+94949a9ff4083f424ccaf6d8bfa42bb90d97e821e6b119db779c58aba2430483  /tmp/s465/engine_inner

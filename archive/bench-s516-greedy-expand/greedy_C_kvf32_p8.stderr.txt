@@ -1,0 +1,1 @@
+load_backend: loaded CPU backend from /home/hatch/workspace/tools/llama.cpp-prebuilt/llama-b13368/libggml-cpu-zen4.so

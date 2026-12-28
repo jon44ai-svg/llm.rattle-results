@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "exe_sha256": {
+   "ship": "e87f406cda76609dcdedffb430076cbcc17b7c0308f88d78a201678b37fd5266",
+   "dfact": "0a3fd18e1573d61bc783da7396d749078005ad7486c02c06b0a24cb172b811b8",
+   "dftmp": "52e1a41867029866e7f4dd60ba3c8aa22d566e0a46240956273f2fc0a9a2685d"
+  },
+  "loadavg_start": [
+   "1.81",
+   "3.15",
+   "3.83"
+  ]
+ },
+ "runs": [
+  {
+   "pp": 10.94,
+   "tg": 4.5,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 750.656,
+   "tag": "pp128gen128_t1_r1p1_ship",
+   "rc": 0,
+   "wall_s": 57.77,
+   "load_before": [
+    "1.81",
+    "3.15",
+    "3.83"
+   ],
+   "load_after": [
+    "0.78",
+    "2.61",
+    "3.60"
+   ],
+   "name": "ship",
+   "round": 1,
+   "pos": 1
+  },
+  {
+   "pp": 8.95,
+   "tg": 7.51,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 781.632,
+   "tag": "pp128gen128_t1_r1p2_dfact",
+   "rc": 0,
+   "wall_s": 41.87,
+   "load_before": [
+    "0.78",
+    "2.61",
+    "3.60"
+   ],
+   "load_after": [
+    "0.86",
+    "2.38",
+    "3.48"
+   ],
+   "name": "dfact",
+   "round": 1,
+   "pos": 2
+  },
+  {
+   "pp": 17.29,
+   "tg": 5.83,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 377.331,
+   "tag": "pp128gen128_t1_r1p3_dftmp",
+   "rc": 0,
+   "wall_s": 34.33,
+   "load_before": [
+    "0.86",
+    "2.38",
+    "3.48"
+   ],
+   "load_after": [
+    "0.78",
+    "2.21",
+    "3.38"
+   ],
+   "name": "dftmp",
+   "round": 1,
+   "pos": 3
+  },
+  {
+   "pp": 10.49,
+   "tg": 4.53,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 828.82,
+   "tag": "pp128gen128_t1_r2p1_dfact",
+   "rc": 0,
+   "wall_s": 49.1,
+   "load_before": [
+    "0.78",
+    "2.21",
+    "3.38"
+   ],
+   "load_after": [
+    "1.34",
+    "2.11",
+    "3.28"
+   ],
+   "name": "dfact",
+   "round": 2,
+   "pos": 1
+  },
+  {
+   "pp": 9.56,
+   "tg": 3.9,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 919.216,
+   "tag": "pp128gen128_t1_r2p2_dftmp",
+   "rc": 0,
+   "wall_s": 58.4,
+   "load_before": [
+    "1.34",
+    "2.11",
+    "3.28"
+   ],
+   "load_after": [
+    "5.98",
+    "3.29",
+    "3.62"
+   ],
+   "name": "dftmp",
+   "round": 2,
+   "pos": 2
+  },
+  {
+   "pp": 9.76,
+   "tg": 3.94,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "quant_calls": 28688,
+   "quant_blocks": 200432,
+   "quant_ms": 934.23,
+   "tag": "pp128gen128_t1_r2p3_ship",
+   "rc": 0,
+   "wall_s": 56.7,
+   "load_before": [
+    "5.98",
+    "3.29",
+    "3.62"
+   ],
+   "load_after": [
+    "6.33",
+    "3.83",
+    "3.78"
+   ],
+   "name": "ship",
+   "round": 2,
+   "pos": 3
+  }
+ ],
+ "summary": {
+  "aborted_h5": true,
+  "rounds_done": [
+   1,
+   2
+  ],
+  "dfact/ship_tg": {
+   "paired": [
+    1.6689,
+    1.1497
+   ],
+   "paired_median": 1.4093,
+   "spread": 0.5192,
+   "gt1": 2
+  },
+  "dfact/ship_pp": {
+   "paired": [
+    0.8181,
+    1.0748
+   ],
+   "paired_median": 0.9465,
+   "spread": 0.2567,
+   "gt1": 1
+  },
+  "dftmp/ship_tg": {
+   "paired": [
+    1.2956,
+    0.9898
+   ],
+   "paired_median": 1.1427,
+   "spread": 0.3058,
+   "gt1": 1
+  },
+  "dftmp/ship_pp": {
+   "paired": [
+    1.5804,
+    0.9795
+   ],
+   "paired_median": 1.2799,
+   "spread": 0.6009,
+   "gt1": 1
+  }
+ }
+}

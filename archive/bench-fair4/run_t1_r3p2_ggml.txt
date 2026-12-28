@@ -1,0 +1,9 @@
+$ taskset -c 1 /home/hatch/workspace/tools/llama.cpp-prebuilt/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 128 -n 128 -r 1 -t 1 -ngl 0
+load_backend: loaded RPC backend from /home/hatch/workspace/tools/llama.cpp-prebuilt/llama-b13368/libggml-rpc.so
+load_backend: loaded CPU backend from /home/hatch/workspace/tools/llama.cpp-prebuilt/llama-b13368/libggml-cpu-zen4.so
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 0.6B Q4_K - Medium       | 372.65 MiB |   596.05 M | CPU        |       1 |           pp128 |        119.31 ± 0.00 |
+| qwen3 0.6B Q4_K - Medium       | 372.65 MiB |   596.05 M | CPU        |       1 |           tg128 |         38.69 ± 0.00 |
+
+build: 7b923e60a (13368)

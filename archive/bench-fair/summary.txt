@@ -1,0 +1,8 @@
+prebuilt pp: vals=[117.73, 121.98, 113.5] median=117.73 best=121.98 min=113.50
+prebuilt tg: vals=[39.68, 37.3, 39.23] median=39.23 best=39.68 min=37.30
+engine pp: vals=[34.24, 33.71, 34.92] median=34.24 best=34.92 min=33.71
+engine tg: vals=[21.16, 21.7, 21.46] median=21.46 best=21.70 min=21.16
+source pp: vals=[109.36, 105.31, 114.36] median=109.36 best=114.36 min=105.31
+source tg: vals=[35.14, 34.67, 38.11] median=35.14 best=38.11 min=34.67
+prebuilt_t4 pp: vals=[93.19, 80.1] median=86.64 best=93.19 min=80.10
+prebuilt_t4 tg: vals=[13.96, 9.85] median=11.91 best=13.96 min=9.85

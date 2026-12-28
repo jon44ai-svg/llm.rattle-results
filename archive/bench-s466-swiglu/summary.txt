@@ -1,0 +1,14 @@
+s466 partial (aborted under loadavg 2.80-13.13) [VM t1]
+pp512 pp512_t1_r1p1_ship pp=8.5 tg=23.42 gen_sha=63db45683bfb quant=58136/406928 load=5.78->8.72
+pp512 pp512_t1_r1p2_ftmp pp=7.67 tg=3.65 gen_sha=63db45683bfb quant=58136/406928 load=8.72->8.05
+pp512 pp512_t1_r1p3_fact pp=9.3 tg=3.71 gen_sha=63db45683bfb quant=58136/406928 load=8.05->5.89
+pp128 pp128_t1_r1p1_ship pp=10.22 tg=3.97 gen_sha=ff4a1374eb22 quant=17840/124784 load=4.95->4.62
+pp128 pp128_t1_r1p2_ftmp pp=9.91 tg=3.41 gen_sha=ff4a1374eb22 quant=17840/124784 load=4.62->3.91
+pp128 pp128_t1_r1p3_fact pp=8.07 tg=2.43 gen_sha=ff4a1374eb22 quant=17840/124784 load=3.91->2.80
+pp128 pp128_t1_r2p1_ftmp pp=9.3 tg=4.95 gen_sha=ff4a1374eb22 quant=17840/124784 load=2.80->3.41
+pp128 pp128_t1_r2p2_fact pp=10.89 tg=5.64 gen_sha=ff4a1374eb22 quant=17840/124784 load=3.41->4.28
+pp128 pp128_t1_r2p3_ship pp=8.71 tg=2.36 gen_sha=ff4a1374eb22 quant=17840/124784 load=4.28->7.37
+pp128 pp128_t1_r3p1_fact pp=3.51 tg=2.14 gen_sha=ff4a1374eb22 quant=17840/124784 load=7.37->13.13
+paired pp pp512 r1 ftmp/ship=0.9024 fact/ship=1.0941
+paired pp pp128 r1 ftmp/ship=0.9697 fact/ship=0.7896; r2 ftmp/ship=1.0677 fact/ship=1.2503
+identity: pp128 ff4a1374eb22 7/7, pp512 63db45683bfb 3/3; speed inconclusive per H6

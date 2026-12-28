@@ -1,0 +1,15 @@
+fscal sha256 599db9869b67 lines 8139
+fsimd sha256 ae8d0f5a1702 lines 8151
+ship sha256 544fb7dfb174 lines 8086
+note: `engine_s497ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s497fscal::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s497fsimd::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+f8faa525881604f3247c706ccc1f1c79cc43c070643dd208cc621a3a51956aac  /tmp/s497/engine_ship
+80b9770fe4c5c8a48ad32830af7278eb5d19a3bd362e97f5bea4e357262aa039  /tmp/s497/engine_fscal
+bacb80490fa7ddd7a2d2df438bd0e98b4c4c5ad0cd392c9ac49f11794255af78  /tmp/s497/engine_fsimd
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s497/bench-s497-residnorm/../engine-v19-kvauto/engine.rt
+599db9869b67b6c17f1519c47152c60da81916b52cc5a960cb80aa731da390c3  /home/hatch/workspace/llm-rattle-s497/bench-s497-residnorm/engine_fscal.rt
+ae8d0f5a1702e913b193237aac2ae658c1cfdc7952f69dce4379b2e417ac99d0  /home/hatch/workspace/llm-rattle-s497/bench-s497-residnorm/engine_fsimd.rt

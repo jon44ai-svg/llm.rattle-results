@@ -1,0 +1,7 @@
+[VM paired contended, 4/8 rounds before timeout] E_t2/E_t1 pp: paired=[1.7341, 5.1467, 4.0303, 4.2819] paired_median=4.1561
+[VM paired contended, 4/8 rounds before timeout] E_t2/E_t1 tg: paired=[3.0068, 4.8889, 2.7876, 4.1679] paired_median=3.5874
+[VM E_t1] pp median=6.37 tg median=2.99 (s446 quiet 65.12/31.84)
+[VM E_t2] pp median=26.63 tg median=10.55 (s446 quiet 84.65/39.49)
+[VM E_t2] dec_dispatch_us median=379.74 dec_wait_us median=248.78 (s446 ~3/~20)
+gen_sha: ['ff4a1374eb22'] gen_n=[32] rc=[0]
+load_before_1m: ['3.89', '5.71', '10.67', '8.31', '3.31', '2.00', '1.70', '1.43']

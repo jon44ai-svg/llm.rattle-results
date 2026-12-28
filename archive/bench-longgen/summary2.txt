@@ -1,0 +1,4 @@
+[VM t1] S3_short_raw: wall=9.21s rc=0 prompt_len=141 gen_n=128/128 kv=f16 kv_auto=off pp=45.32 dec=28.74 e2e=13.9 tok/s decode_s=4.419 gen_sha=fdd7fe93de17 eos_stop=False hwm_kb=486340 load_before=[0.89, 2.03, 2.08] load_after=[0.99, 2.02, 2.08] sampled_load1=None..None
+[VM t1] L3_long_raw: wall=332.91s rc=0 prompt_len=141 gen_n=4096/4096 kv=f16 kv_auto=cap4237>=T4096 pp=47.17 dec=12.48 e2e=12.3 tok/s decode_s=328.064 gen_sha=30aa7cc79e15 eos_stop=False hwm_kb=932880 load_before=[0.99, 2.02, 2.08] load_after=[1.11, 1.4, 1.77] sampled_load1=0.99..1.18
+[VM t1] L3_long_raw step_ms median first128=34.0 mid128=78.75 last128=123.7
+checks: {"L3_prefix_eq_S3": true, "L3_gate_wall_ge_120": true, "L3_gate_decode_ge_120": true, "L3_gen_n": 4096}

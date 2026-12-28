@@ -1,0 +1,6 @@
+run1:
+aa_spread=0.0543 margin=0.0543 pick=t2def
+  *: abstain: A/A spread 0.054 > 0.05
+run2:
+aa_spread=0.1125 margin=0.1125 pick=t2def
+  *: abstain: A/A spread 0.113 > 0.05

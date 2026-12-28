@@ -1,0 +1,5 @@
+engine_chunk256.rt 8088 lines (src 8086)
+note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_var::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

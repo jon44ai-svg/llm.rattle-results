@@ -1,0 +1,144 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=8.889
+prompt source=raw prompt_len=7 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 16,22,488,220,17,20,284
+weights mode=repack load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=40.589 load_s=49.993
+rss stage=after_load rss_kb=455200 hwm_kb=475616
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=36352 kv=f16 kv_auto=off kv_bytes_token=114688
+chunk pos=0 n=7 t=32 phase=prefill ms=12463.2 next=220
+rss stage=after_prefill rss_kb=458500 hwm_kb=475616
+step pos=7 tok=220 phase=decode ms=580.4 next=19
+step pos=8 tok=19 phase=decode ms=530.6 next=17
+step pos=9 tok=17 phase=decode ms=621.0 next=11
+step pos=10 tok=11 phase=decode ms=593.5 next=323
+step pos=11 tok=323 phase=decode ms=582.2 next=220
+step pos=12 tok=220 phase=decode ms=722.7 next=19
+step pos=13 tok=19 phase=decode ms=506.2 next=17
+step pos=14 tok=17 phase=decode ms=516.2 next=374
+step pos=15 tok=374 phase=decode ms=286.2 next=279
+step pos=16 tok=279 phase=decode ms=245.3 next=2629
+step pos=17 tok=2629 phase=decode ms=277.1 next=315
+step pos=18 tok=315 phase=decode ms=292.7 next=220
+step pos=19 tok=220 phase=decode ms=244.2 next=17
+step pos=20 tok=17 phase=decode ms=359.8 next=20
+step pos=21 tok=20 phase=decode ms=449.5 next=323
+step pos=22 tok=323 phase=decode ms=466.0 next=220
+step pos=23 tok=220 phase=decode ms=392.3 next=16
+step pos=24 tok=16 phase=decode ms=363.6 next=22
+step pos=25 tok=22 phase=decode ms=368.4 next=13
+step pos=26 tok=13 phase=decode ms=334.9 next=2055
+step pos=27 tok=2055 phase=decode ms=375.5 next=11
+step pos=28 tok=11 phase=decode ms=350.8 next=279
+step pos=29 tok=279 phase=decode ms=323.4 next=2629
+step pos=30 tok=2629 phase=decode ms=320.3 next=315
+step pos=31 tok=315 phase=decode ms=507.5 next=220
+step pos=32 tok=220 phase=decode ms=294.9 next=17
+step pos=33 tok=17 phase=decode ms=216.2 next=20
+step pos=34 tok=20 phase=decode ms=208.7 next=323
+step pos=35 tok=323 phase=decode ms=304.3 next=220
+step pos=36 tok=220 phase=decode ms=579.7 next=16
+step pos=37 tok=16 phase=decode ms=307.8 next=22
+step pos=38 tok=22 phase=decode ms=286.5 next=374
+step pos=39 tok=374 phase=decode ms=264.4 next=220
+step pos=40 tok=220 phase=decode ms=260.4 next=19
+step pos=41 tok=19 phase=decode ms=234.1 next=17
+step pos=42 tok=17 phase=decode ms=218.9 next=11
+step pos=43 tok=11 phase=decode ms=222.3 next=323
+step pos=44 tok=323 phase=decode ms=285.9 next=279
+step pos=45 tok=279 phase=decode ms=224.3 next=2629
+step pos=46 tok=2629 phase=decode ms=214.8 next=315
+step pos=47 tok=315 phase=decode ms=213.2 next=220
+step pos=48 tok=220 phase=decode ms=204.8 next=16
+step pos=49 tok=16 phase=decode ms=232.5 next=22
+step pos=50 tok=22 phase=decode ms=226.4 next=323
+step pos=51 tok=323 phase=decode ms=222.6 next=220
+step pos=52 tok=220 phase=decode ms=252.3 next=17
+step pos=53 tok=17 phase=decode ms=262.4 next=20
+step pos=54 tok=20 phase=decode ms=253.7 next=374
+step pos=55 tok=374 phase=decode ms=238.7 next=220
+step pos=56 tok=220 phase=decode ms=230.3 next=19
+step pos=57 tok=19 phase=decode ms=404.8 next=17
+step pos=58 tok=17 phase=decode ms=894.6 next=13
+step pos=59 tok=13 phase=decode ms=895.6 next=15277
+step pos=60 tok=15277 phase=decode ms=803.1 next=11
+step pos=61 tok=11 phase=decode ms=710.5 next=279
+step pos=62 tok=279 phase=decode ms=687.3 next=2629
+step pos=63 tok=2629 phase=decode ms=786.1 next=315
+step pos=64 tok=315 phase=decode ms=832.1 next=220
+step pos=65 tok=220 phase=decode ms=868.0 next=17
+step pos=66 tok=17 phase=decode ms=709.1 next=20
+step pos=67 tok=20 phase=decode ms=893.4 next=323
+step pos=68 tok=323 phase=decode ms=916.2 next=220
+step pos=69 tok=220 phase=decode ms=924.6 next=16
+gen 0 220
+gen 1 19
+gen 2 17
+gen 3 11
+gen 4 323
+gen 5 220
+gen 6 19
+gen 7 17
+gen 8 374
+gen 9 279
+gen 10 2629
+gen 11 315
+gen 12 220
+gen 13 17
+gen 14 20
+gen 15 323
+gen 16 220
+gen 17 16
+gen 18 22
+gen 19 13
+gen 20 2055
+gen 21 11
+gen 22 279
+gen 23 2629
+gen 24 315
+gen 25 220
+gen 26 17
+gen 27 20
+gen 28 323
+gen 29 220
+gen 30 16
+gen 31 22
+gen 32 374
+gen 33 220
+gen 34 19
+gen 35 17
+gen 36 11
+gen 37 323
+gen 38 279
+gen 39 2629
+gen 40 315
+gen 41 220
+gen 42 16
+gen 43 22
+gen 44 323
+gen 45 220
+gen 46 17
+gen 47 20
+gen 48 374
+gen 49 220
+gen 50 19
+gen 51 17
+gen 52 13
+gen 53 15277
+gen 54 11
+gen 55 279
+gen 56 2629
+gen 57 315
+gen 58 220
+gen 59 17
+gen 60 20
+gen 61 323
+gen 62 220
+gen 63 16
+text_begin
+ 42, and 42 is the sum of 25 and 17. So, the sum of 25 and 17 is 42, and the sum of 17 and 25 is 42. Therefore, the sum of 25 and 1
+text_end
+checksum 0.0000000000
+timing prefill_tokens=7 prefill_s=12.463 prefill_tok_s=0.56 decode_steps=63 decode_s=27.396 decode_tok_s=2.30 total_s=40.338
+quant calls=7904 blocks=55136 total_ms=499.241 ns_per_block=9054.7 ms_per_step=7.1320 share_of_step_pct=1.253
+rss stage=end rss_kb=463876 hwm_kb=475616
+done gen=64

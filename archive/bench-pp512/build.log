@@ -1,0 +1,10 @@
+build A engine-v19-kvauto from committed engine.rt sha256=544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s411/engine-v19-kvauto/engine.rt
+rattle root=/home/hatch/workspace/openrattle-01736db1/rattle OUT=/tmp/s411
+2026-12-27T22:59:55+00:00
+ 22:59:55 up 21 min,  0 user,  load average: 2.68, 1.52, 1.06
+note: `engine_v19kvauto::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+rc=0
+total 852
+-rwxrwx--- 1 root root 870416 Dec 27 23:00 engine_v19kvauto
+0b4dac5c332b71ce59b5424e789327b16e44d281cfa5d8335f4bf4a538ec2f1b  /tmp/s411/engine_v19kvauto

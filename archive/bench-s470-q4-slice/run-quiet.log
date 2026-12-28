@@ -1,0 +1,31 @@
+{"pp": 8.0, "tg": 5.55, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_a_base", "rc": 0, "load_before": ["1.42", "3.90", "4.92"]}
+{"pp": 7.38, "tg": 5.63, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_b_slice_u4", "rc": 0, "load_before": ["1.75", "3.85", "4.89"]}
+{"pp": 5.06, "tg": 2.8, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_c_slice_u8", "rc": 0, "load_before": ["1.44", "3.68", "4.81"]}
+{"pp": 9.74, "tg": 3.71, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_a_base", "rc": 0, "load_before": ["0.94", "3.38", "4.68"]}
+{"pp": 34.08, "tg": 14.73, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_b_slice_u4", "rc": 0, "load_before": ["6.72", "4.55", "5.00"]}
+{"pp": 28.22, "tg": 15.29, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_c_slice_u8", "rc": 0, "load_before": ["5.74", "4.44", "4.96"]}
+{"pp": 34.52, "tg": 14.72, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_a_base", "rc": 0, "load_before": ["4.81", "4.31", "4.90"]}
+{"pp": 32.91, "tg": 11.87, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_c_slice_u8", "rc": 0, "load_before": ["4.19", "4.20", "4.86"]}
+{"pp": 30.04, "tg": 15.96, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_b_slice_u4", "rc": 0, "load_before": ["4.33", "4.22", "4.85"]}
+{"pp": 39.64, "tg": 24.71, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_c_slice_u8", "rc": 0, "load_before": ["4.00", "4.16", "4.82"]}
+{"pp": 67.85, "tg": 32.31, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_a_base", "rc": 0, "load_before": ["3.77", "4.10", "4.79"]}
+{"pp": 66.57, "tg": 30.78, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_b_slice_u4", "rc": 0, "load_before": ["3.34", "4.00", "4.75"]}
+{"pp": 59.73, "tg": 31.99, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_c_slice_u8", "rc": 0, "load_before": ["3.24", "3.96", "4.74"]}
+{"pp": 67.08, "tg": 27.25, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_b_slice_u4", "rc": 0, "load_before": ["2.89", "3.87", "4.70"]}
+{"pp": 68.94, "tg": 31.1, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_a_base", "rc": 0, "load_before": ["2.68", "3.79", "4.66"]}
+{"pp": 65.88, "tg": 31.8, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_b_slice_u4", "rc": 0, "load_before": ["2.55", "3.74", "4.64"]}
+{"pp": 59.62, "tg": 32.31, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_c_slice_u8", "rc": 0, "load_before": ["2.31", "3.65", "4.60"]}
+{"pp": 57.6, "tg": 30.06, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_a_base", "rc": 0, "load_before": ["2.20", "3.61", "4.58"]}
+[VM t1] a_base pp vals=[9.74, 34.52, 67.85, 68.94, 57.6] median=57.60
+[VM t1] a_base tg vals=[3.71, 14.72, 32.31, 31.1, 30.06] median=30.06
+[VM t1] b_slice_u4 pp vals=[34.08, 30.04, 66.57, 67.08, 65.88] median=65.88
+[VM t1] b_slice_u4 tg vals=[14.73, 15.96, 30.78, 27.25, 31.8] median=27.25
+[VM t1] c_slice_u8 pp vals=[28.22, 32.91, 39.64, 59.73, 59.62] median=39.64
+[VM t1] c_slice_u8 tg vals=[15.29, 11.87, 24.71, 31.99, 32.31] median=24.71
+[VM t1] paired b_slice_u4/a_base pp=[3.499, 0.8702, 0.9811, 0.973, 1.1437] median=0.9811 mean=1.4934
+[VM t1] paired b_slice_u4/a_base tg=[3.9704, 1.0842, 0.9526, 0.8762, 1.0579] median=1.0579 mean=1.5883
+[VM t1] paired c_slice_u8/a_base pp=[2.8973, 0.9534, 0.5842, 0.8664, 1.0351] median=0.9534 mean=1.2673
+[VM t1] paired c_slice_u8/a_base tg=[4.1213, 0.8064, 0.7648, 1.0286, 1.0749] median=1.0286 mean=1.5592
+[VM t1] paired c_slice_u8/b_slice_u4 pp=[0.8281, 1.0955, 0.5955, 0.8904, 0.905] median=0.8904 mean=0.8629
+[VM t1] paired c_slice_u8/b_slice_u4 tg=[1.038, 0.7437, 0.8028, 1.1739, 1.016] median=1.0160 mean=0.9549
+gen_sha=['6f9867799d6f'] paris=[True, True, True] load1m=['0.94', '6.72', '5.74', '4.81', '4.19', '4.33', '4.00', '3.77', '3.34', '3.24', '2.89', '2.68', '2.55', '2.31', '2.20']

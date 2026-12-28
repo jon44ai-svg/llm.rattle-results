@@ -1,0 +1,54 @@
+def moving_average(values, window):
+    """Return the trailing moving average of a list of numbers.
+
+    The first window-1 entries average whatever values are
+    available so far, so the output has the same length as
+    the input. Raises ValueError for an empty input or a
+    window smaller than one.
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    if window < 1:
+        raise ValueError("window must be at least 1")
+    result = []
+    running_total = 0.0
+    for index, value in enumerate(values):
+        running_total += value
+        if index >= window:
+            running_total -= values[index - window]
+        count = min(index + 1, window)
+        result.append(running_total / count)
+    return result
+
+
+class RingBuffer:
+    """A fixed-size circular buffer that overwrites old items."""
+
+    def __init__(self, capacity):
+        if capacity < 1:
+            raise ValueError("capacity must be positive")
+        self.capacity = capacity
+        self.items = [None] * capacity
+        self.head = 0
+        self.size = 0
+
+    def push(self, item):
+        self.items[self.head] = item
+        self.head = (self.head + 1) % self.capacity
+        if self.size < self.capacity:
+            self.size += 1
+
+    def snapshot(self):
+        if self.size < self.capacity:
+            return self.items[: self.size]
+        return self.items[self.head :] + self.items[: self.head]
+
+
+if __name__ == "__main__":
+    readings = [21.5, 22.0, 21.8, 23.1, 22.6, 22.9, 23.4]
+    for average in moving_average(readings, window=3):
+        print(f"{average:.2f}")
+    buffer = RingBuffer(capacity=4)
+    for reading in readings:
+        buffer.push(reading)
+    print(buffer.snapshot())

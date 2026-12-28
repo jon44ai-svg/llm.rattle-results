@@ -1,0 +1,8 @@
+{"tag": "r1p1_E_t1", "t": 1, "rc": 0, "pp": 6.13, "tg": 2.92, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 0.0, "dec_wait_us": 0.0, "wall_s": 50.96, "load_before": ["3.89", "4.36", "4.03"]}
+{"tag": "r1p2_E_t2", "t": 2, "rc": 0, "pp": 10.63, "tg": 8.78, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 516.34, "dec_wait_us": 277.35, "wall_s": 23.0, "load_before": ["5.71", "4.82", "4.20"]}
+{"tag": "r2p1_E_t2", "t": 2, "rc": 0, "pp": 26.66, "tg": 12.32, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 323.15, "dec_wait_us": 220.2, "wall_s": 13.02, "load_before": ["10.67", "6.00", "4.60"]}
+{"tag": "r2p2_E_t1", "t": 1, "rc": 0, "pp": 5.18, "tg": 2.52, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 0.0, "dec_wait_us": 0.0, "wall_s": 59.18, "load_before": ["8.31", "5.70", "4.53"]}
+{"tag": "r3p1_E_t1", "t": 1, "rc": 0, "pp": 6.6, "tg": 3.06, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 0.0, "dec_wait_us": 0.0, "wall_s": 44.69, "load_before": ["3.31", "4.73", "4.26"]}
+{"tag": "r3p2_E_t2", "t": 2, "rc": 0, "pp": 26.6, "tg": 8.53, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 436.32, "dec_wait_us": 361.85, "wall_s": 11.24, "load_before": ["2.00", "4.20", "4.11"]}
+{"tag": "r4p1_E_t2", "t": 2, "rc": 0, "pp": 39.95, "tg": 17.38, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 195.9, "dec_wait_us": 125.8, "wall_s": 9.29, "load_before": ["1.70", "4.06", "4.06"]}
+{"tag": "r4p2_E_t1", "t": 1, "rc": 0, "pp": 9.33, "tg": 4.17, "gen_sha": "ff4a1374eb22", "gen_n": 32, "dec_dispatch_us": 0.0, "dec_wait_us": 0.0, "wall_s": 36.61, "load_before": ["1.43", "3.93", "4.02"]}

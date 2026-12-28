@@ -1,0 +1,20 @@
+{"meta":{"start_ist":"2026-12-28T04:58:15+02:00","gate_kB":1197056,
+"E_sha256":"e1103f6cf0d48eb3a864b79d34be499fbe866e1fdebb6d70cff78847b0b9f805",
+"E_bytes":870416,"model_bytes":396705472,"loadavg_start":["7.42","2.06","0.71"],
+"outcome":"parked inconclusive: E r1 OOM-killed rc=-9, runner stopped during G r1"},
+"gates":[
+{"label":"r1p1_E_kvauto","t":0.0,"MemAvailable_kB":746832,"SwapFree_kB":744292,"loadavg":["7.42","2.06","0.71"]},
+{"label":"r1p1_E_kvauto","t":20.0,"MemAvailable_kB":16924,"SwapFree_kB":576940,"loadavg":["8.93","2.77","0.97"]},
+{"label":"r1p1_E_kvauto","t":40.0,"MemAvailable_kB":4299172,"SwapFree_kB":569836,"loadavg":["17.62","5.10","1.77"]},
+{"label":"r1p2_G_ggml","t":0.0,"MemAvailable_kB":2148304,"SwapFree_kB":611824,"loadavg":["1.08","4.22","2.55"]}],
+"runs":[
+{"tag":"r1p1_E_kvauto","name":"E_kvauto","round":1,"pos":1,"rc":-9,"wall_s":319.3,
+"tg":null,"gen_n":0,"rss_after_load_kB":455256,"peak_hwm_kB":475812,
+"prefill_chunks_completed":"pos0..896 (8 chunks of 128, ms 14613..79612 escalating)",
+"load_before":["17.62","5.10","1.77"],"load_after":["1.08","4.22","2.55"],
+"memavail_before_kB":4299172,"memavail_after_kB":2149448,
+"swapfree_before_kB":569836,"swapfree_after_kB":611824,
+"start_ist":"2026-12-28T04:58:55+02:00"},
+{"tag":"r1p2_G_ggml","name":"G_ggml","round":1,"pos":2,"rc":"stopped_by_operator",
+"tg":null,"note":"depth fill still running >120s at loadavg1 10.40; runner killed, no tg line"}],
+"summary":{"paired_E_over_G_tg":[],"medians":{}}}

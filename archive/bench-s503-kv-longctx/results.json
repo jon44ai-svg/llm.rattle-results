@@ -1,0 +1,457 @@
+{
+ "meta": {
+  "start_ist": "2026-12-28T04:58:26+02:00",
+  "engine": "/tmp/bench6/engine_v19kvauto",
+  "engine_sha256": "eedf9f8080c2de0996e9e6dcf17571858fd02e8e9b40513b38739c743f1bce77",
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "gen": 32,
+  "ctxs": [
+   128,
+   512,
+   1024,
+   2048
+  ],
+  "loadavg_start": [
+   "9.09",
+   "2.70",
+   "0.94"
+  ],
+  "mem_avail_start_kb": 1607732,
+  "resumed_from": "r2p2 after VM restart; prior runs from run.log",
+  "end_ist": "2026-12-28T05:08:48+02:00",
+  "loadavg_end": [
+   "16.10",
+   "9.90",
+   "5.16"
+  ],
+  "mem_avail_end_kb": 3082384
+ },
+ "runs": [
+  {
+   "tag": "r1p1_ctx128_f32",
+   "rc": 0,
+   "pp": 6.94,
+   "tg": 3.14,
+   "decode_steps": 31,
+   "gen_sha": "ff4a1374eb22",
+   "peak_hwm_kb": 872800,
+   "wall_s": 47.38,
+   "round": 1,
+   "pos": 1,
+   "ctx": 128,
+   "kv": "f32",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p2_ctx128_f16",
+   "rc": 0,
+   "pp": 3.85,
+   "tg": 2.27,
+   "decode_steps": 31,
+   "gen_sha": "a9400605ca46",
+   "peak_hwm_kb": 858468,
+   "wall_s": 65.49,
+   "round": 1,
+   "pos": 2,
+   "ctx": 128,
+   "kv": "f16",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p3_ctx512_f16",
+   "rc": 0,
+   "pp": 5.29,
+   "tg": 3.23,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 901748,
+   "wall_s": 124.02,
+   "round": 1,
+   "pos": 3,
+   "ctx": 512,
+   "kv": "f16",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p4_ctx512_f32",
+   "rc": 0,
+   "pp": 9.17,
+   "tg": 4.97,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 959156,
+   "wall_s": 72.08,
+   "round": 1,
+   "pos": 4,
+   "ctx": 512,
+   "kv": "f32",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p5_ctx1024_f32",
+   "rc": 0,
+   "pp": 6.31,
+   "tg": 2.46,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 1074112,
+   "wall_s": 178.34,
+   "round": 1,
+   "pos": 5,
+   "ctx": 1024,
+   "kv": "f32",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p6_ctx1024_f16",
+   "rc": 0,
+   "pp": 5.17,
+   "tg": 2.22,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 959356,
+   "wall_s": 227.31,
+   "round": 1,
+   "pos": 6,
+   "ctx": 1024,
+   "kv": "f16",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p7_ctx2048_f16",
+   "rc": 0,
+   "pp": 5.78,
+   "tg": 4.5,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 1074592,
+   "wall_s": 374.28,
+   "round": 1,
+   "pos": 7,
+   "ctx": 2048,
+   "kv": "f16",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r1p8_ctx2048_f32",
+   "rc": 0,
+   "pp": 16.77,
+   "tg": 16.84,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 1304028,
+   "wall_s": 128.06,
+   "round": 1,
+   "pos": 8,
+   "ctx": 2048,
+   "kv": "f32",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r2p1_ctx2048_f32",
+   "rc": 0,
+   "pp": 6.35,
+   "tg": 3.34,
+   "decode_steps": 17,
+   "gen_sha": "d58d6e2e9553",
+   "peak_hwm_kb": 1304032,
+   "wall_s": 330.49,
+   "round": 2,
+   "pos": 1,
+   "ctx": 2048,
+   "kv": "f32",
+   "admitted": true,
+   "load_before": [
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  {
+   "tag": "r2p2_ctx2048_f16",
+   "round": 2,
+   "pos": 2,
+   "ctx": 2048,
+   "kv": "f16",
+   "gate_need_kb": 1334784,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 1607732
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "9.09",
+    "2.70",
+    "0.94"
+   ],
+   "start_ist": "2026-12-28T04:58:27+02:00",
+   "rc": -9,
+   "wall_s": 206.38,
+   "pp": null,
+   "tg": null,
+   "decode_steps": null,
+   "gen_n": 0,
+   "gen_sha": "e3b0c44298fc",
+   "peak_hwm_kb": 857124,
+   "load_after": [
+    "8.96",
+    "6.43",
+    "2.87"
+   ],
+   "mem_avail_after_kb": 2849876
+  },
+  {
+   "tag": "r2p3_ctx1024_f16",
+   "round": 2,
+   "pos": 3,
+   "ctx": 1024,
+   "kv": "f16",
+   "gate_need_kb": 1220096,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 2852112
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "8.96",
+    "6.43",
+    "2.87"
+   ],
+   "start_ist": "2026-12-28T05:01:54+02:00",
+   "rc": -9,
+   "wall_s": 140.93,
+   "pp": null,
+   "tg": null,
+   "decode_steps": null,
+   "gen_n": 0,
+   "gen_sha": "e3b0c44298fc",
+   "peak_hwm_kb": 857056,
+   "load_after": [
+    "1.08",
+    "4.22",
+    "2.55"
+   ],
+   "mem_avail_after_kb": 2144520
+  },
+  {
+   "tag": "r2p4_ctx1024_f32",
+   "round": 2,
+   "pos": 4,
+   "ctx": 1024,
+   "kv": "f32",
+   "gate_need_kb": 1338368,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 2143076
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "1.08",
+    "4.22",
+    "2.55"
+   ],
+   "start_ist": "2026-12-28T05:04:15+02:00",
+   "rc": -9,
+   "wall_s": 33.68,
+   "pp": null,
+   "tg": null,
+   "decode_steps": null,
+   "gen_n": 0,
+   "gen_sha": "e3b0c44298fc",
+   "peak_hwm_kb": null,
+   "load_after": [
+    "1.41",
+    "3.98",
+    "2.53"
+   ],
+   "mem_avail_after_kb": 1494984
+  },
+  {
+   "tag": "r2p5_ctx512_f32",
+   "round": 2,
+   "pos": 5,
+   "ctx": 512,
+   "kv": "f32",
+   "gate_need_kb": 1223680,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 1491028
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "1.41",
+    "3.98",
+    "2.53"
+   ],
+   "start_ist": "2026-12-28T05:04:48+02:00",
+   "rc": -9,
+   "wall_s": 49.48,
+   "pp": null,
+   "tg": null,
+   "decode_steps": null,
+   "gen_n": 0,
+   "gen_sha": "e3b0c44298fc",
+   "peak_hwm_kb": null,
+   "load_after": [
+    "2.67",
+    "4.03",
+    "2.63"
+   ],
+   "mem_avail_after_kb": 2276252
+  },
+  {
+   "tag": "r2p6_ctx512_f16",
+   "round": 2,
+   "pos": 6,
+   "ctx": 512,
+   "kv": "f16",
+   "gate_need_kb": 1162752,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 2276252
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "2.67",
+    "4.03",
+    "2.63"
+   ],
+   "start_ist": "2026-12-28T05:05:38+02:00",
+   "rc": -9,
+   "wall_s": 34.8,
+   "pp": null,
+   "tg": null,
+   "decode_steps": null,
+   "gen_n": 0,
+   "gen_sha": "e3b0c44298fc",
+   "peak_hwm_kb": null,
+   "load_after": [
+    "4.33",
+    "4.20",
+    "2.73"
+   ],
+   "mem_avail_after_kb": 1624300
+  },
+  {
+   "tag": "r2p7_ctx128_f16",
+   "round": 2,
+   "pos": 7,
+   "ctx": 128,
+   "kv": "f16",
+   "gate_need_kb": 1119744,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 1622752
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "4.33",
+    "4.20",
+    "2.73"
+   ],
+   "start_ist": "2026-12-28T05:06:13+02:00",
+   "rc": 0,
+   "wall_s": 95.59,
+   "pp": 4.48,
+   "tg": 1.42,
+   "decode_steps": 31,
+   "gen_n": 32,
+   "gen_sha": "a9400605ca46",
+   "peak_hwm_kb": 858536,
+   "load_after": [
+    "16.43",
+    "8.53",
+    "4.43"
+   ],
+   "mem_avail_after_kb": 2386696
+  },
+  {
+   "tag": "r2p8_ctx128_f32",
+   "round": 2,
+   "pos": 8,
+   "ctx": 128,
+   "kv": "f32",
+   "gate_need_kb": 1137664,
+   "gate_samples": [
+    {
+     "t_s": 0.0,
+     "mem_avail_kb": 2386696
+    }
+   ],
+   "admitted": true,
+   "load_before": [
+    "16.43",
+    "8.53",
+    "4.43"
+   ],
+   "start_ist": "2026-12-28T05:07:48+02:00",
+   "rc": 0,
+   "wall_s": 59.75,
+   "pp": 6.3,
+   "tg": 2.29,
+   "decode_steps": 31,
+   "gen_n": 32,
+   "gen_sha": "ff4a1374eb22",
+   "peak_hwm_kb": 872808,
+   "load_after": [
+    "16.10",
+    "9.90",
+    "5.16"
+   ],
+   "mem_avail_after_kb": 3082384
+  }
+ ],
+ "summary": "[VM t1] s503 runs ok=11/16 blocked=[]\n[VM t1] ctx=128 kv=f32 pp=[6.94, 6.3] tg=[3.14, 2.29] tg_median=2.71 pp_median=6.62 hwm_kb=[872800, 872808] gen_sha=['ff4a1374eb22'] steps=[31, 31]\n[VM t1] ctx=128 kv=f16 pp=[3.85, 4.48] tg=[2.27, 1.42] tg_median=1.84 pp_median=4.17 hwm_kb=[858468, 858536] gen_sha=['a9400605ca46'] steps=[31, 31]\n[VM t1] ctx=512 kv=f32 pp=[9.17] tg=[4.97] tg_median=4.97 pp_median=9.17 hwm_kb=[959156] gen_sha=['d58d6e2e9553'] steps=[17]\n[VM t1] ctx=512 kv=f16 pp=[5.29] tg=[3.23] tg_median=3.23 pp_median=5.29 hwm_kb=[901748] gen_sha=['d58d6e2e9553'] steps=[17]\n[VM t1] ctx=1024 kv=f32 pp=[6.31] tg=[2.46] tg_median=2.46 pp_median=6.31 hwm_kb=[1074112] gen_sha=['d58d6e2e9553'] steps=[17]\n[VM t1] ctx=1024 kv=f16 pp=[5.17] tg=[2.22] tg_median=2.22 pp_median=5.17 hwm_kb=[959356] gen_sha=['d58d6e2e9553'] steps=[17]\n[VM t1] ctx=2048 kv=f32 pp=[16.77, 6.35] tg=[16.84, 3.34] tg_median=10.09 pp_median=11.56 hwm_kb=[1304028, 1304032] gen_sha=['d58d6e2e9553'] steps=[17, 17]\n[VM t1] ctx=2048 kv=f16 pp=[5.78] tg=[4.5] tg_median=4.50 pp_median=5.78 hwm_kb=[1074592] gen_sha=['d58d6e2e9553'] steps=[17]\n[VM t1] ctx=128 paired f16/f32 tg=[0.7229, 0.6201] median=0.6715\n[VM t1] ctx=128 paired f16/f32 pp=[0.5548, 0.7111] median=0.6329\n[VM t1] ctx=128 RSS f16-f32 KiB=[-14332, -14272] predicted=-17920\n[VM t1] ctx=512 paired f16/f32 tg=[0.6499] median=0.6499\n[VM t1] ctx=512 paired f16/f32 pp=[0.5769] median=0.5769\n[VM t1] ctx=512 RSS f16-f32 KiB=[-57408] predicted=-60928\n[VM t1] ctx=1024 paired f16/f32 tg=[0.9024] median=0.9024\n[VM t1] ctx=1024 paired f16/f32 pp=[0.8193] median=0.8193\n[VM t1] ctx=1024 RSS f16-f32 KiB=[-114756] predicted=-118272\n[VM t1] ctx=2048 paired f16/f32 tg=[0.2672] median=0.2672\n[VM t1] ctx=2048 paired f16/f32 pp=[0.3447] median=0.3447\n[VM t1] ctx=2048 RSS f16-f32 KiB=[-229436] predicted=-232960\n[VM t1] kv=f32 tg degradation ctx512/ctx128 per-round=[1.5828] median=1.5828\n[VM t1] kv=f32 tg degradation ctx1024/ctx128 per-round=[0.7834] median=0.7834\n[VM t1] kv=f32 tg degradation ctx2048/ctx128 per-round=[5.3631, 1.4585] median=3.4108\n[VM t1] kv=f32 pp degradation ctx512/ctx128 per-round=[1.3213] median=1.3213\n[VM t1] kv=f32 pp degradation ctx1024/ctx128 per-round=[0.9092] median=0.9092\n[VM t1] kv=f32 pp degradation ctx2048/ctx128 per-round=[2.4164, 1.0079] median=1.7121\n[VM t1] kv=f16 tg degradation ctx512/ctx128 per-round=[1.4229] median=1.4229\n[VM t1] kv=f16 tg degradation ctx1024/ctx128 per-round=[0.978] median=0.9780\n[VM t1] kv=f16 tg degradation ctx2048/ctx128 per-round=[1.9824] median=1.9824\n[VM t1] kv=f16 pp degradation ctx512/ctx128 per-round=[1.374] median=1.3740\n[VM t1] kv=f16 pp degradation ctx1024/ctx128 per-round=[1.3429] median=1.3429\n[VM t1] kv=f16 pp degradation ctx2048/ctx128 per-round=[1.5013] median=1.5013\n[VM t1] kv=f32 decode step ms vs ctx pts=[(128, 368.32), (512, 201.21), (1024, 406.5), (2048, 99.11)] fit slope=-109.95 us/ctx-token intercept=370.82 ms\n[VM t1] kv=f16 decode step ms vs ctx pts=[(128, 542.01), (512, 309.6), (1024, 450.45), (2048, 222.22)] fit slope=-130.14 us/ctx-token intercept=501.84 ms\n[VM t1] load_before_1m=['?', '?', '?', '?', '?', '?', '?', '?', '?', '9.09', '8.96', '1.08', '1.41', '2.67', '4.33', '16.43']"
+}

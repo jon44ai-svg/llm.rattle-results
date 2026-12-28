@@ -1,0 +1,34 @@
+[VM t1] A_orig64 pp: vals=[23.53, 24.5, 17.36, 22.25, 33.35] median=23.53
+[VM t1] A_orig64 tg: vals=[23.36, 7.15, 7.48, 10.18, 14.28] median=10.18
+[VM t1] A_orig64 peak_hwm_kb: vals=[872932, 872940, 872936, 872988, 872936] median=872936
+[VM t1] A_orig64 load_s: vals=[10.43, 8.801, 8.074, 7.067, 3.393] median=8.074
+[VM t1] A_orig64 repack_s: vals=[1.812, 3.42, 5.076, 4.044, 1.999] median=3.42
+[VM t1] A_orig64 wall_s: vals=[21.62, 32.29, 32.99, 25.61, 16.36] median=25.61
+[VM t1] B_rep128 pp: vals=[39.92, 19.2, 14.72, 20.22, 29.7] median=20.22
+[VM t1] B_rep128 tg: vals=[11.7, 12.49, 7.27, 9.99, 11.19] median=11.19
+[VM t1] B_rep128 peak_hwm_kb: vals=[513440, 513424, 513428, 513376, 513372] median=513424
+[VM t1] B_rep128 load_s: vals=[2.07, 4.298, 6.191, 3.811, 3.781] median=3.811
+[VM t1] B_rep128 repack_s: vals=[1.772, 3.448, 5.0, 2.982, 2.992] median=2.992
+[VM t1] B_rep128 wall_s: vals=[16.31, 21.41, 32.66, 23.14, 19.64] median=21.41
+[VM t1] C_rep64 pp: vals=[17.94, 14.82, 13.68, 26.05, 28.16] median=17.94
+[VM t1] C_rep64 tg: vals=[9.3, 7.09, 7.31, 15.24, 14.53] median=9.3
+[VM t1] C_rep64 peak_hwm_kb: vals=[513544, 513608, 513612, 513544, 513608] median=513608
+[VM t1] C_rep64 load_s: vals=[6.183, 6.412, 5.425, 4.69, 3.286] median=5.425
+[VM t1] C_rep64 repack_s: vals=[5.517, 5.24, 4.271, 3.518, 2.556] median=4.271
+[VM t1] C_rep64 wall_s: vals=[27.25, 33.32, 32.52, 18.09, 16.74] median=27.25
+[VM t1] ratio A_orig64/B_rep128 pp: paired=[0.5894, 1.276, 1.1793, 1.1004, 1.1229] paired_median=1.1229
+[VM t1] ratio A_orig64/B_rep128 tg: paired=[1.9966, 0.5725, 1.0289, 1.019, 1.2761] paired_median=1.0289
+[VM t1] ratio A_orig64/B_rep128 peak_hwm_kb: paired=[1.7002, 1.7002, 1.7002, 1.7005, 1.7004] paired_median=1.7002
+[VM t1] ratio A_orig64/B_rep128 load_s: paired=[5.0386, 2.0477, 1.3042, 1.8544, 0.8974] paired_median=1.8544
+[VM t1] ratio C_rep64/B_rep128 pp: paired=[0.4494, 0.7719, 0.9293, 1.2883, 0.9481] paired_median=0.9293
+[VM t1] ratio C_rep64/B_rep128 tg: paired=[0.7949, 0.5677, 1.0055, 1.5255, 1.2985] paired_median=1.0055
+[VM t1] ratio C_rep64/B_rep128 peak_hwm_kb: paired=[1.0002, 1.0004, 1.0004, 1.0003, 1.0005] paired_median=1.0004
+[VM t1] ratio C_rep64/B_rep128 load_s: paired=[2.987, 1.4919, 0.8763, 1.2306, 0.8691] paired_median=1.2306
+[VM t1] ratio A_orig64/C_rep64 pp: paired=[1.3116, 1.6532, 1.269, 0.8541, 1.1843] paired_median=1.269
+[VM t1] ratio A_orig64/C_rep64 tg: paired=[2.5118, 1.0085, 1.0233, 0.668, 0.9828] paired_median=1.0085
+[VM t1] ratio A_orig64/C_rep64 peak_hwm_kb: paired=[1.6998, 1.6996, 1.6996, 1.6999, 1.6996] paired_median=1.6996
+[VM t1] ratio A_orig64/C_rep64 load_s: paired=[1.6869, 1.3726, 1.4883, 1.5068, 1.0326] paired_median=1.4883
+[VM t1] peak_hwm A-B diff KiB: paired=[359492, 359516, 359508, 359612, 359564] median=359516
+gen_sha gen128: ['6f9867799d6f'] gen32: [('B_rep128', 'ff4a1374eb22', 495452), ('A_orig64', 'ff4a1374eb22', 872864)]
+A after_prefill rss_kb med=487020 B end rss_kb med=513424
+load_before_1m: ['0.77', '2.33', '2.67', '2.99', '2.89', '3.22', '3.53', '3.64', '3.96', '3.98', '3.85', '3.70', '3.59', '3.28', '3.29']

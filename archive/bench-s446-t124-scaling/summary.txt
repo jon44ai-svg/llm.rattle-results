@@ -1,0 +1,32 @@
+[VM E_t1] pp: vals=[59.44, 65.29, 63.85, 67.61, 65.12] median=65.12
+[VM E_t1] tg: vals=[26.13, 31.84, 32.15, 32.25, 30.65] median=31.84
+[VM G_t1] pp: vals=[121.03, 124.02, 124.33, 123.11, 124.84] median=124.02
+[VM G_t1] tg: vals=[32.74, 39.67, 40.02, 38.9, 39.0] median=39.00
+[VM E_t2] pp: vals=[79.82, 84.65, 88.08, 84.88, 83.79] median=84.65
+[VM E_t2] tg: vals=[37.7, 39.49, 41.48, 38.07, 40.95] median=39.49
+[VM G_t2] pp: vals=[170.64, 151.57, 134.51, 153.27, 163.44] median=153.27
+[VM G_t2] tg: vals=[35.56, 40.24, 36.81, 38.84, 39.37] median=38.84
+[VM E_t4] pp: vals=[64.57, 76.97, 79.97, 66.29, 78.72] median=76.97
+[VM E_t4] tg: vals=[26.83, 29.14, 31.3, 28.67, 28.44] median=28.67
+[VM G_t4] pp: vals=[108.47, 126.52, 117.06, 127.7, 106.7] median=117.06
+[VM G_t4] tg: vals=[23.41, 24.18, 16.85, 22.91, 23.69] median=23.41
+[VM paired] E_t2/E_t1 pp: paired=[1.3429, 1.2965, 1.3795, 1.2554, 1.2867] paired_median=1.2965
+[VM paired] E_t2/E_t1 tg: paired=[1.4428, 1.2403, 1.2902, 1.1805, 1.3361] paired_median=1.2902
+[VM paired] E_t4/E_t1 pp: paired=[1.0863, 1.1789, 1.2525, 0.9805, 1.2088] paired_median=1.1789
+[VM paired] E_t4/E_t1 tg: paired=[1.0268, 0.9152, 0.9736, 0.889, 0.9279] paired_median=0.9279
+[VM paired] E_t4/E_t2 pp: paired=[0.8089, 0.9093, 0.9079, 0.781, 0.9395] paired_median=0.9079
+[VM paired] E_t4/E_t2 tg: paired=[0.7117, 0.7379, 0.7546, 0.7531, 0.6945] paired_median=0.7379
+[VM paired] G_t2/G_t1 pp: paired=[1.4099, 1.2221, 1.0819, 1.245, 1.3092] paired_median=1.2450
+[VM paired] G_t2/G_t1 tg: paired=[1.0861, 1.0144, 0.9198, 0.9985, 1.0095] paired_median=1.0095
+[VM paired] G_t4/G_t1 pp: paired=[0.8962, 1.0202, 0.9415, 1.0373, 0.8547] paired_median=0.9415
+[VM paired] G_t4/G_t1 tg: paired=[0.715, 0.6095, 0.421, 0.5889, 0.6074] paired_median=0.6074
+[VM paired] G_t4/G_t2 pp: paired=[0.6357, 0.8347, 0.8703, 0.8332, 0.6528] paired_median=0.8332
+[VM paired] G_t4/G_t2 tg: paired=[0.6583, 0.6009, 0.4578, 0.5899, 0.6017] paired_median=0.6009
+[VM paired] E/G_t1 pp: paired=[0.4911, 0.5264, 0.5136, 0.5492, 0.5216] paired_median=0.5216
+[VM paired] E/G_t1 tg: paired=[0.7981, 0.8026, 0.8033, 0.829, 0.7859] paired_median=0.8026
+[VM paired] E/G_t2 pp: paired=[0.4678, 0.5585, 0.6548, 0.5538, 0.5127] paired_median=0.5538
+[VM paired] E/G_t2 tg: paired=[1.0602, 0.9814, 1.1269, 0.9802, 1.0401] paired_median=1.0401
+[VM paired] E/G_t4 pp: paired=[0.5953, 0.6084, 0.6832, 0.5191, 0.7378] paired_median=0.6084
+[VM paired] E/G_t4 tg: paired=[1.1461, 1.2051, 1.8576, 1.2514, 1.2005] paired_median=1.2051
+gen_sha E: ['6f9867799d6f'] gen_n=[128] rc=[0]
+load_before_1m: ['0.75', '0.87', '1.03', '1.03', '1.11', '1.09', '0.92', '0.93', '1.02', '1.09', '1.00', '0.85', '0.86', '0.88', '0.97', '0.89', '0.83', '0.86', '0.87', '0.80', '0.75', '0.63', '0.69', '0.72', '0.74', '0.77', '0.71', '1.00', '1.00', '1.00']

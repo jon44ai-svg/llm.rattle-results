@@ -1,0 +1,35 @@
+loadavg: 6.75 5.01 4.89 11/484 36319
+selftest PASS
+selftest rc=0
+plan: candidates=['v17', 'fusedrope', 'argmax', 'simdquant', 'i16fix', 'fusedgateup', 'fusedswiglu'] modes=['rep'] rounds=7 pp128 gen=128 cpu=3 [VM t1]
+  v17: engine-v17 (baseline)
+  fusedrope: engine-v18-fusedrope (ceil 1.62% pp / 1.01% dec, expect ~0.3-0.6%)
+  argmax: engine-v18-argmax (ceil ~0.2% dec)
+  simdquant: engine-v18-simdquant (micro 1.11x quantizer; engine expect <=0.4%)
+  i16fix: engine-v18-i16fix (correctness fix, expect ~0%)
+  fusedgateup: engine-v18-fusedgateup (traffic ceil ~0.03%, expect ~0%)
+  fusedswiglu: engine-v18-fusedswiglu (do-not-ship control, expect negative pp)
+load gate: loadavg1=6.75 > 1.5; refusing to bench (use --wait to defer)
+dry-run rc=3 (expect 3: gate refuses under load)
+plan: candidates=['v17', 'fusedrope'] modes=['rep'] rounds=7 pp128 gen=128 cpu=3 [VM t1]
+  v17: engine-v17 (baseline)
+  fusedrope: engine-v18-fusedrope (ceil 1.62% pp / 1.01% dec, expect ~0.3-0.6%)
+load gate: loadavg1=6.75 <= 1.5 (FORCED, numbers not quotable)
+dry-run: gate passed, not building/running
+forced dry-run rc=0
+--- forced short run v17 gen8 rounds1 (build+run path check, NOT a bench)
+plan: candidates=['v17'] modes=['rep'] rounds=1 pp128 gen=8 cpu=3 [VM t1]
+  v17: engine-v17 (baseline)
+load gate: loadavg1=6.75 <= 1.5 (FORCED, numbers not quotable)
+build v17 ...
+load gate: loadavg1=8.80 <= 1.5 (FORCED, numbers not quotable)
+r1 v17 rep: pp=7.22 dec=4.11 gen_sha=e1fb5bee642d loadavg1=8.80
+
+gen_sha=e1fb5bee642d single-valued PASS [VM t1]
+| candidate | mode | pp tok/s med | dec tok/s med | paired pp vs v17 med [min,max] | paired dec vs v17 med [min,max] |
+|---|---|---|---|---|---|
+| v17 | rep | 7.22 | 4.11 | 1.000 (base) | 1.000 (base) |
+forced run rc=0
+total 736
+-rw-rw---- 1 root root     58 Dec 27 14:14 build_v17.log
+-rwxrwx--- 1 root root 747392 Dec 27 14:14 engine_v17

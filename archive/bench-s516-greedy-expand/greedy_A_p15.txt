@@ -1,0 +1,151 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.402
+prompt source=raw prompt_len=6 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 28253,88955,518,264,9315,315
+weights mode=repack load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=6.351 load_s=7.812
+rss stage=after_load rss_kb=455268 hwm_kb=475748
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=35840 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=6 t=32 phase=prefill ms=4421.5 next=220
+rss stage=after_prefill rss_kb=459132 hwm_kb=475748
+step pos=6 tok=220 phase=decode ms=359.1 next=16
+step pos=7 tok=16 phase=decode ms=292.0 next=15
+step pos=8 tok=15 phase=decode ms=219.2 next=15
+step pos=9 tok=15 phase=decode ms=199.8 next=30937
+step pos=10 tok=30937 phase=decode ms=198.7 next=13
+step pos=11 tok=13 phase=decode ms=199.8 next=3555
+step pos=12 tok=3555 phase=decode ms=199.3 next=374
+step pos=13 tok=374 phase=decode ms=311.4 next=279
+step pos=14 tok=279 phase=decode ms=256.7 next=9315
+step pos=15 tok=9315 phase=decode ms=133.8 next=315
+step pos=16 tok=315 phase=decode ms=116.2 next=279
+step pos=17 tok=279 phase=decode ms=160.3 next=3015
+step pos=18 tok=3015 phase=decode ms=136.5 next=304
+step pos=19 tok=304 phase=decode ms=156.9 next=68723
+step pos=20 tok=68723 phase=decode ms=127.4 next=30
+step pos=21 tok=30 phase=decode ms=116.6 next=7281
+step pos=22 tok=7281 phase=decode ms=156.0 next=11
+step pos=23 tok=11 phase=decode ms=124.0 next=1128
+step pos=24 tok=1128 phase=decode ms=112.4 next=374
+step pos=25 tok=374 phase=decode ms=160.2 next=279
+step pos=26 tok=279 phase=decode ms=110.5 next=9315
+step pos=27 tok=9315 phase=decode ms=119.8 next=315
+step pos=28 tok=315 phase=decode ms=116.2 next=279
+step pos=29 tok=279 phase=decode ms=154.5 next=3015
+step pos=30 tok=3015 phase=decode ms=121.3 next=304
+step pos=31 tok=304 phase=decode ms=182.9 next=61347
+step pos=32 tok=61347 phase=decode ms=120.3 next=30
+step pos=33 tok=30 phase=decode ms=121.9 next=22406
+step pos=34 tok=22406 phase=decode ms=155.1 next=11
+step pos=35 tok=11 phase=decode ms=124.5 next=1128
+step pos=36 tok=1128 phase=decode ms=127.9 next=374
+step pos=37 tok=374 phase=decode ms=158.2 next=279
+step pos=38 tok=279 phase=decode ms=191.0 next=9315
+step pos=39 tok=9315 phase=decode ms=145.6 next=315
+step pos=40 tok=315 phase=decode ms=143.1 next=279
+step pos=41 tok=279 phase=decode ms=129.7 next=3015
+step pos=42 tok=3015 phase=decode ms=169.1 next=304
+step pos=43 tok=304 phase=decode ms=115.9 next=90973
+step pos=44 tok=90973 phase=decode ms=113.4 next=30
+step pos=45 tok=30 phase=decode ms=116.5 next=4710
+step pos=46 tok=4710 phase=decode ms=160.2 next=1249
+step pos=47 tok=1249 phase=decode ms=117.0 next=11625
+step pos=48 tok=11625 phase=decode ms=136.6 next=419
+step pos=49 tok=419 phase=decode ms=144.5 next=3491
+step pos=50 tok=3491 phase=decode ms=122.4 next=11
+step pos=51 tok=11 phase=decode ms=118.5 next=498
+step pos=52 tok=498 phase=decode ms=118.7 next=686
+step pos=53 tok=686 phase=decode ms=153.8 next=1184
+step pos=54 tok=1184 phase=decode ms=122.0 next=311
+step pos=55 tok=311 phase=decode ms=169.1 next=990
+step pos=56 tok=990 phase=decode ms=122.0 next=279
+step pos=57 tok=279 phase=decode ms=117.0 next=14409
+step pos=58 tok=14409 phase=decode ms=113.5 next=54079
+step pos=59 tok=54079 phase=decode ms=155.3 next=13
+step pos=60 tok=13 phase=decode ms=114.3 next=4710
+step pos=61 tok=4710 phase=decode ms=118.2 next=785
+step pos=62 tok=785 phase=decode ms=167.5 next=14409
+step pos=63 tok=14409 phase=decode ms=120.0 next=54079
+step pos=64 tok=54079 phase=decode ms=175.8 next=525
+step pos=65 tok=525 phase=decode ms=126.0 next=25
+step pos=66 tok=25 phase=decode ms=110.1 next=4710
+step pos=67 tok=4710 phase=decode ms=161.7 next=14085
+step pos=68 tok=14085 phase=decode ms=121.1 next=198
+gen 0 220
+gen 1 16
+gen 2 15
+gen 3 15
+gen 4 30937
+gen 5 13
+gen 6 3555
+gen 7 374
+gen 8 279
+gen 9 9315
+gen 10 315
+gen 11 279
+gen 12 3015
+gen 13 304
+gen 14 68723
+gen 15 30
+gen 16 7281
+gen 17 11
+gen 18 1128
+gen 19 374
+gen 20 279
+gen 21 9315
+gen 22 315
+gen 23 279
+gen 24 3015
+gen 25 304
+gen 26 61347
+gen 27 30
+gen 28 22406
+gen 29 11
+gen 30 1128
+gen 31 374
+gen 32 279
+gen 33 9315
+gen 34 315
+gen 35 279
+gen 36 3015
+gen 37 304
+gen 38 90973
+gen 39 30
+gen 40 4710
+gen 41 1249
+gen 42 11625
+gen 43 419
+gen 44 3491
+gen 45 11
+gen 46 498
+gen 47 686
+gen 48 1184
+gen 49 311
+gen 50 990
+gen 51 279
+gen 52 14409
+gen 53 54079
+gen 54 13
+gen 55 4710
+gen 56 785
+gen 57 14409
+gen 58 54079
+gen 59 525
+gen 60 25
+gen 61 4710
+gen 62 14085
+gen 63 198
+text_begin
+ 100°C. What is the temperature of the water in Fahrenheit? Also, what is the temperature of the water in Celsius? Additionally, what is the temperature of the water in Kelvin? 
+
+To solve this problem, you will need to use the conversion formulas. 
+
+The conversion formulas are: 
+
+$$
+
+text_end
+checksum 0.0000000000
+timing prefill_tokens=6 prefill_s=4.421 prefill_tok_s=1.36 decode_steps=63 decode_s=9.559 decode_tok_s=6.59 total_s=14.011
+quant calls=7792 blocks=54352 total_ms=159.220 ns_per_block=2929.4 ms_per_step=2.3075 share_of_step_pct=1.139
+rss stage=end rss_kb=471676 hwm_kb=475748
+done gen=64

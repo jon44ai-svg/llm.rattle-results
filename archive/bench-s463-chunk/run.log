@@ -1,0 +1,54 @@
+{"start_ist": "2026-12-28T03:16:37+02:00", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "ship_sha256": "9d93dd29ba4707f9cc6b5fc67a4e4b4fcbd852c355e4e37d07c559cbc28ffaae", "var_sha256": "9b2307519247212d2442af5fb2f15910c0b5bb9abf4a9621defe20787a46213a", "loadavg_start": ["0.94", "1.23", "1.04"]}
+{"pp": 10.91, "tg": 4.83, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[32, 32], [32, 32], [32, 32], [32, 32]], "peak_hwm_kb": 870376, "tag": "t1_r1p1_ship32", "rc": 0, "wall_s": 27.87, "load_before": ["0.94", "1.23", "1.04"], "load_after": ["3.68", "1.88", "1.27"], "start_ist": "2026-12-28T03:16:40+02:00"}
+{"pp": 22.57, "tg": 10.38, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[64, 64], [64, 64]], "peak_hwm_kb": 872868, "tag": "t1_r1p2_ship64", "rc": 0, "wall_s": 22.76, "load_before": ["3.68", "1.88", "1.27"], "load_after": ["4.06", "2.10", "1.35"], "start_ist": "2026-12-28T03:17:08+02:00"}
+{"pp": 16.45, "tg": 3.91, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877412, "tag": "t1_r1p3_ship128", "rc": 0, "wall_s": 21.36, "load_before": ["4.06", "2.10", "1.35"], "load_after": ["4.97", "2.42", "1.47"], "start_ist": "2026-12-28T03:17:31+02:00"}
+{"pp": 14.84, "tg": 5.57, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877484, "tag": "t1_r1p4_var128", "rc": 0, "wall_s": 27.47, "load_before": ["4.97", "2.42", "1.47"], "load_after": ["6.26", "3.01", "1.70"], "start_ist": "2026-12-28T03:17:52+02:00"}
+{"pp": 10.41, "tg": 7.68, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877416, "tag": "t1_r1p5_var256", "rc": 0, "wall_s": 33.58, "load_before": ["6.26", "3.01", "1.70"], "load_after": ["8.11", "3.87", "2.04"], "start_ist": "2026-12-28T03:18:20+02:00"}
+{"pp": 15.17, "tg": 7.08, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[64, 64], [64, 64]], "peak_hwm_kb": 872812, "tag": "t1_r2p1_ship64", "rc": 0, "wall_s": 22.88, "load_before": ["8.11", "3.87", "2.04"], "load_after": ["7.54", "4.01", "2.13"], "start_ist": "2026-12-28T03:18:53+02:00"}
+{"pp": 15.74, "tg": 7.41, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877464, "tag": "t1_r2p2_ship128", "rc": 0, "wall_s": 18.94, "load_before": ["7.54", "4.01", "2.13"], "load_after": ["6.53", "4.01", "2.17"], "start_ist": "2026-12-28T03:19:16+02:00"}
+{"pp": 16.41, "tg": 7.84, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877420, "tag": "t1_r2p3_var128", "rc": 0, "wall_s": 19.38, "load_before": ["6.53", "4.01", "2.17"], "load_after": ["5.89", "4.02", "2.22"], "start_ist": "2026-12-28T03:19:35+02:00"}
+{"pp": 16.15, "tg": 8.05, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877484, "tag": "t1_r2p4_var256", "rc": 0, "wall_s": 19.68, "load_before": ["5.89", "4.02", "2.22"], "load_after": ["5.35", "4.02", "2.25"], "start_ist": "2026-12-28T03:19:54+02:00"}
+{"pp": 16.41, "tg": 7.85, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[32, 32], [32, 32], [32, 32], [32, 32]], "peak_hwm_kb": 870436, "tag": "t1_r2p5_ship32", "rc": 0, "wall_s": 18.74, "load_before": ["5.35", "4.02", "2.25"], "load_after": ["5.04", "4.04", "2.30"], "start_ist": "2026-12-28T03:20:14+02:00"}
+{"pp": 16.23, "tg": 7.89, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877416, "tag": "t1_r3p1_ship128", "rc": 0, "wall_s": 19.03, "load_before": ["5.04", "4.04", "2.30"], "load_after": ["4.81", "4.03", "2.33"], "start_ist": "2026-12-28T03:20:33+02:00"}
+{"pp": 15.88, "tg": 7.18, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877416, "tag": "t1_r3p2_var128", "rc": 0, "wall_s": 19.28, "load_before": ["4.81", "4.03", "2.33"], "load_after": ["4.82", "4.08", "2.38"], "start_ist": "2026-12-28T03:20:52+02:00"}
+{"pp": 16.04, "tg": 7.78, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877488, "tag": "t1_r3p3_var256", "rc": 0, "wall_s": 19.81, "load_before": ["4.82", "4.08", "2.38"], "load_after": ["4.59", "4.07", "2.41"], "start_ist": "2026-12-28T03:21:11+02:00"}
+{"pp": 15.99, "tg": 7.29, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[32, 32], [32, 32], [32, 32], [32, 32]], "peak_hwm_kb": 870436, "tag": "t1_r3p4_ship32", "rc": 0, "wall_s": 19.14, "load_before": ["4.59", "4.07", "2.41"], "load_after": ["4.49", "4.08", "2.45"], "start_ist": "2026-12-28T03:21:31+02:00"}
+{"pp": 17.04, "tg": 7.69, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[64, 64], [64, 64]], "peak_hwm_kb": 872808, "tag": "t1_r3p5_ship64", "rc": 0, "wall_s": 18.91, "load_before": ["4.49", "4.08", "2.45"], "load_after": ["4.35", "4.08", "2.49"], "start_ist": "2026-12-28T03:21:50+02:00"}
+{"pp": 16.47, "tg": 7.42, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877480, "tag": "t1_r4p1_var128", "rc": 0, "wall_s": 18.9, "load_before": ["4.35", "4.08", "2.49"], "load_after": ["4.33", "4.09", "2.53"], "start_ist": "2026-12-28T03:22:09+02:00"}
+{"pp": 16.02, "tg": 7.44, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877420, "tag": "t1_r4p2_var256", "rc": 0, "wall_s": 19.49, "load_before": ["4.33", "4.09", "2.53"], "load_after": ["4.25", "4.08", "2.55"], "start_ist": "2026-12-28T03:22:28+02:00"}
+{"pp": 15.39, "tg": 7.62, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[32, 32], [32, 32], [32, 32], [32, 32]], "peak_hwm_kb": 870432, "tag": "t1_r4p3_ship32", "rc": 0, "wall_s": 19.17, "load_before": ["4.25", "4.08", "2.55"], "load_after": ["4.18", "4.08", "2.58"], "start_ist": "2026-12-28T03:22:47+02:00"}
+{"pp": 16.73, "tg": 7.78, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[64, 64], [64, 64]], "peak_hwm_kb": 872808, "tag": "t1_r4p4_ship64", "rc": 0, "wall_s": 18.25, "load_before": ["4.18", "4.08", "2.58"], "load_after": ["4.13", "4.07", "2.61"], "start_ist": "2026-12-28T03:23:07+02:00"}
+{"pp": 15.69, "tg": 7.66, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877480, "tag": "t1_r4p5_ship128", "rc": 0, "wall_s": 19.07, "load_before": ["4.13", "4.07", "2.61"], "load_after": ["4.09", "4.07", "2.64"], "start_ist": "2026-12-28T03:23:25+02:00"}
+{"pp": 16.54, "tg": 7.79, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877424, "tag": "t1_r5p1_var256", "rc": 0, "wall_s": 19.21, "load_before": ["4.09", "4.07", "2.64"], "load_after": ["4.19", "4.09", "2.68"], "start_ist": "2026-12-28T03:23:44+02:00"}
+{"pp": 15.78, "tg": 7.87, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[32, 32], [32, 32], [32, 32], [32, 32]], "peak_hwm_kb": 870380, "tag": "t1_r5p2_ship32", "rc": 0, "wall_s": 18.83, "load_before": ["4.19", "4.09", "2.68"], "load_after": ["4.15", "4.09", "2.71"], "start_ist": "2026-12-28T03:24:03+02:00"}
+{"pp": 15.4, "tg": 7.94, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[64, 64], [64, 64]], "peak_hwm_kb": 872812, "tag": "t1_r5p3_ship64", "rc": 0, "wall_s": 19.23, "load_before": ["4.15", "4.09", "2.71"], "load_after": ["4.10", "4.08", "2.74"], "start_ist": "2026-12-28T03:24:22+02:00"}
+{"pp": 16.43, "tg": 8.0, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877416, "tag": "t1_r5p4_ship128", "rc": 0, "wall_s": 19.12, "load_before": ["4.10", "4.08", "2.74"], "load_after": ["4.07", "4.08", "2.76"], "start_ist": "2026-12-28T03:24:41+02:00"}
+{"pp": 16.02, "tg": 7.88, "gen_sha": "ff4a1374eb22", "gen_n": 32, "chunks": [[128, 128]], "peak_hwm_kb": 877424, "tag": "t1_r5p5_var128", "rc": 0, "wall_s": 19.07, "load_before": ["4.07", "4.08", "2.76"], "load_after": ["4.13", "4.09", "2.80"], "start_ist": "2026-12-28T03:25:00+02:00"}
+[VM t1] ship32 pp: vals=[10.91, 16.41, 15.99, 15.39, 15.78] median=15.78
+[VM t1] ship32 tg: vals=[4.83, 7.85, 7.29, 7.62, 7.87] median=7.62
+[VM t1] ship32 peak_hwm_kb: vals=[870376, 870436, 870436, 870432, 870380] median=870432.00
+[VM t1] ship64 pp: vals=[22.57, 15.17, 17.04, 16.73, 15.4] median=16.73
+[VM t1] ship64 tg: vals=[10.38, 7.08, 7.69, 7.78, 7.94] median=7.78
+[VM t1] ship64 peak_hwm_kb: vals=[872868, 872812, 872808, 872808, 872812] median=872812.00
+[VM t1] ship128 pp: vals=[16.45, 15.74, 16.23, 15.69, 16.43] median=16.23
+[VM t1] ship128 tg: vals=[3.91, 7.41, 7.89, 7.66, 8.0] median=7.66
+[VM t1] ship128 peak_hwm_kb: vals=[877412, 877464, 877416, 877480, 877416] median=877416.00
+[VM t1] var128 pp: vals=[14.84, 16.41, 15.88, 16.47, 16.02] median=16.02
+[VM t1] var128 tg: vals=[5.57, 7.84, 7.18, 7.42, 7.88] median=7.42
+[VM t1] var128 peak_hwm_kb: vals=[877484, 877420, 877416, 877480, 877424] median=877424.00
+[VM t1] var256 pp: vals=[10.41, 16.15, 16.04, 16.02, 16.54] median=16.04
+[VM t1] var256 tg: vals=[7.68, 8.05, 7.78, 7.44, 7.79] median=7.78
+[VM t1] var256 peak_hwm_kb: vals=[877416, 877484, 877488, 877420, 877424] median=877424.00
+[VM t1] ratio ship32/ship64 pp: median=0.9432 paired=[0.4834, 1.0817, 0.9384, 0.9199, 1.0247] paired_median=0.9384
+[VM t1] ratio ship32/ship64 tg: median=0.9794 paired=[0.4653, 1.1088, 0.948, 0.9794, 0.9912] paired_median=0.9794
+[VM t1] ratio ship128/ship64 pp: median=0.9701 paired=[0.7288, 1.0376, 0.9525, 0.9378, 1.0669] paired_median=0.9525
+[VM t1] ratio ship128/ship64 tg: median=0.9846 paired=[0.3767, 1.0466, 1.026, 0.9846, 1.0076] paired_median=1.0076
+[VM t1] ratio var128/ship64 pp: median=0.9576 paired=[0.6575, 1.0817, 0.9319, 0.9845, 1.0403] paired_median=0.9845
+[VM t1] ratio var128/ship64 tg: median=0.9537 paired=[0.5366, 1.1073, 0.9337, 0.9537, 0.9924] paired_median=0.9537
+[VM t1] ratio var256/ship64 pp: median=0.9588 paired=[0.4612, 1.0646, 0.9413, 0.9576, 1.074] paired_median=0.9576
+[VM t1] ratio var256/ship64 tg: median=1.0000 paired=[0.7399, 1.137, 1.0117, 0.9563, 0.9811] paired_median=0.9811
+[VM t1] ratio var128/ship128 pp: median=0.9871 paired=[0.9021, 1.0426, 0.9784, 1.0497, 0.975] paired_median=0.9784
+[VM t1] ratio var256/var128 pp: median=1.0012 paired=[0.7015, 0.9842, 1.0101, 0.9727, 1.0325] paired_median=0.9842
+gen_sha all: ['ff4a1374eb22'] gen_n=[32]
+chunks: {'ship32': [(32, 32), (32, 32), (32, 32), (32, 32)], 'ship64': [(64, 64), (64, 64)], 'ship128': [(128, 128)], 'var128': [(128, 128)], 'var256': [(128, 128)]}
+rcs: [0] load_before_1m: ['0.94', '3.68', '4.06', '4.97', '6.26', '8.11', '7.54', '6.53', '5.89', '5.35', '5.04', '4.81', '4.82', '4.59', '4.49', '4.35', '4.33', '4.25', '4.18', '4.13', '4.09', '4.19', '4.15', '4.10', '4.07']

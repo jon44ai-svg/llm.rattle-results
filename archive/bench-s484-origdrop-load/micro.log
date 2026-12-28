@@ -1,0 +1,10 @@
+file=396705472 arena=390753280 off=5952192
+zero+pread      median=0.7601s reps=0.5995 0.7000 0.7601 0.8000 0.8590 loadavg=5.00 4.08 4.86
+pread-only      median=0.3539s reps=0.2904 0.2999 0.3539 0.3554 0.4000 loadavg=5.00 4.08 4.86
+pread-x4        median=0.2005s reps=0.1978 0.2002 0.2005 0.2041 0.3001 loadavg=6.04 4.31 4.93
+munmap-touched  median=0.0822s reps=0.0385 0.0682 0.0822 0.0905 0.1002 loadavg=6.04 4.31 4.93
+file=396705472 arena=390753280 off=5952192
+zero+pread      median=0.9000s reps=0.7998 0.8913 0.9000 0.9007 1.0000 loadavg=6.43 4.45 4.97
+pread-only      median=0.2999s reps=0.2951 0.2999 0.2999 0.3000 0.3996 loadavg=6.43 4.45 4.97
+pread-x4        median=0.2593s reps=0.1981 0.2026 0.2593 0.3009 0.3052 loadavg=6.43 4.45 4.97
+munmap-touched  median=0.0861s reps=0.0374 0.0390 0.0861 0.1000 0.1000 loadavg=6.72 4.55 5.00

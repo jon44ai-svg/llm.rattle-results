@@ -1,0 +1,57 @@
+{"tag": "p1o1_auto", "arm": "auto", "rc": 0, "wall_s": 8.034, "load_threads": 4, "fallback": 0, "repack_s": 2.0, "load_s": 2.533, "gen_sha": "a029403d25f2", "load_before": ["2.66", "6.61", "4.96"]}
+{"tag": "p1o2_t4", "arm": "t4", "rc": 0, "wall_s": 7.18, "load_threads": 4, "fallback": 0, "repack_s": 1.702, "load_s": 2.282, "gen_sha": "a029403d25f2", "load_before": ["2.45", "6.50", "4.94"]}
+{"tag": "p2o1_t4", "arm": "t4", "rc": 0, "wall_s": 7.333, "load_threads": 4, "fallback": 0, "repack_s": 2.113, "load_s": 2.719, "gen_sha": "a029403d25f2", "load_before": ["2.23", "6.32", "4.89"]}
+{"tag": "p2o2_auto", "arm": "auto", "rc": 0, "wall_s": 6.763, "load_threads": 4, "fallback": 0, "repack_s": 1.529, "load_s": 2.082, "gen_sha": "a029403d25f2", "load_before": ["2.05", "6.22", "4.87"]}
+{"tag": "p3o1_auto", "arm": "auto", "rc": 0, "wall_s": 6.686, "load_threads": 4, "fallback": 0, "repack_s": 1.428, "load_s": 2.018, "gen_sha": "a029403d25f2", "load_before": ["1.89", "6.11", "4.84"]}
+{"tag": "p3o2_t4", "arm": "t4", "rc": 0, "wall_s": 6.998, "load_threads": 4, "fallback": 0, "repack_s": 1.599, "load_s": 2.138, "gen_sha": "a029403d25f2", "load_before": ["1.60", "5.91", "4.79"]}
+{"tag": "p4o1_t4", "arm": "t4", "rc": 0, "wall_s": 6.9, "load_threads": 4, "fallback": 0, "repack_s": 1.604, "load_s": 2.117, "gen_sha": "a029403d25f2", "load_before": ["1.47", "5.81", "4.76"]}
+{"tag": "p4o2_auto", "arm": "auto", "rc": 0, "wall_s": 8.747, "load_threads": 4, "fallback": 0, "repack_s": 2.704, "load_s": 3.408, "gen_sha": "a029403d25f2", "load_before": ["1.32", "5.64", "4.72"]}
+{"tag": "p5o1_auto", "arm": "auto", "rc": 0, "wall_s": 9.814, "load_threads": 4, "fallback": 0, "repack_s": 2.416, "load_s": 2.983, "gen_sha": "a029403d25f2", "load_before": ["1.30", "5.56", "4.70"]}
+{"tag": "p5o2_t4", "arm": "t4", "rc": 0, "wall_s": 8.538, "load_threads": 4, "fallback": 0, "repack_s": 2.572, "load_s": 3.003, "gen_sha": "a029403d25f2", "load_before": ["1.18", "5.39", "4.65"]}
+{"tag": "p6o1_t4", "arm": "t4", "rc": 0, "wall_s": 7.043, "load_threads": 4, "fallback": 0, "repack_s": 1.613, "load_s": 2.126, "gen_sha": "a029403d25f2", "load_before": ["0.99", "5.22", "4.60"]}
+{"tag": "p6o2_auto", "arm": "auto", "rc": 0, "wall_s": 6.699, "load_threads": 4, "fallback": 0, "repack_s": 1.561, "load_s": 2.352, "gen_sha": "a029403d25f2", "load_before": ["0.91", "5.13", "4.58"]}
+{"tag": "p7o1_auto", "arm": "auto", "rc": 0, "wall_s": 7.88, "load_threads": 4, "fallback": 0, "repack_s": 1.653, "load_s": 2.069, "gen_sha": "a029403d25f2", "load_before": ["0.77", "4.96", "4.53"]}
+{"tag": "p7o2_t4", "arm": "t4", "rc": 0, "wall_s": 8.004, "load_threads": 4, "fallback": 0, "repack_s": 1.913, "load_s": 2.407, "gen_sha": "a029403d25f2", "load_before": ["0.95", "4.93", "4.52"]}
+{"tag": "p8o1_t4", "arm": "t4", "rc": 0, "wall_s": 11.174, "load_threads": 4, "fallback": 0, "repack_s": 1.806, "load_s": 2.409, "gen_sha": "a029403d25f2", "load_before": ["0.81", "4.76", "4.47"]}
+{"tag": "p8o2_auto", "arm": "auto", "rc": 0, "wall_s": 10.729, "load_threads": 4, "fallback": 0, "repack_s": 1.997, "load_s": 2.816, "gen_sha": "a029403d25f2", "load_before": ["3.22", "5.15", "4.60"]}
+{
+ "paired_auto_t4_load_s": {
+  "pairs": [
+   1.11,
+   0.7657,
+   0.9439,
+   1.6098,
+   0.9933,
+   1.1063,
+   0.8596,
+   1.1689
+  ],
+  "median": 1.0498,
+  "auto_slower_pairs": 4
+ },
+ "median_load_s": {
+  "auto": 2.4425,
+  "t4": 2.3445
+ },
+ "gen_shas": [
+  "a029403d25f2"
+ ],
+ "loadavg1m_before": [
+  2.66,
+  2.45,
+  2.23,
+  2.05,
+  1.89,
+  1.6,
+  1.47,
+  1.32,
+  1.3,
+  1.18,
+  0.99,
+  0.91,
+  0.77,
+  0.95,
+  0.81,
+  3.22
+ ]
+}

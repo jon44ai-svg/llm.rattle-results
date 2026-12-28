@@ -1,0 +1,27 @@
+2026-12-27T13:30:42+00:00
+ 13:30:42 up 12 min,  0 user,  load average: 2.18, 1.33, 0.70
+               total        used        free      shared  buff/cache   available
+Mem:            7997        6697        1033         130         655        1300
+Swap:           1023         375         648
+# engine=/home/hatch/workspace/llm.rattle-build/engine_v17 model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf gen=32 cpu=3 [VM t1]
+ctx=128 rep=0 prefill_s=6.87 prefill_tok_s=18.63 decode_steps=31 decode_tok_s=10.86 gen_n=32 gen_sha=ff4a1374eb22 rss_end_kb=492316 hwm_kb=495912 wall_s=15.88 loadavg=2.73 [VM t1]
+ctx=128 rep=1 prefill_s=8.40 prefill_tok_s=15.24 decode_steps=31 decode_tok_s=6.70 gen_n=32 gen_sha=ff4a1374eb22 rss_end_kb=492312 hwm_kb=495908 wall_s=17.00 loadavg=2.95 [VM t1]
+ctx=128 rep=2 prefill_s=8.39 prefill_tok_s=15.25 decode_steps=31 decode_tok_s=10.54 gen_n=32 gen_sha=ff4a1374eb22 rss_end_kb=492308 hwm_kb=495904 wall_s=16.58 loadavg=3.38 [VM t1]
+SUMMARY ctx=128 reps=3 decode_tok_s_median=10.54 range=[6.70,10.86] prefill_s_median=8.39 gen_sha_consistent=True gen_sha=ff4a1374eb22 text='\nOkay, the user is asking about the difference between JavaScript and TypeScript' [VM t1]
+# engine=/home/hatch/workspace/llm.rattle-build/engine_v17 model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf gen=32 cpu=3 [VM t1]
+ctx=1024 rep=0 prefill_s=74.28 prefill_tok_s=13.79 decode_steps=17 decode_tok_s=9.10 gen_n=18 gen_sha=d58d6e2e9553 rss_end_kb=691756 hwm_kb=697144 wall_s=80.18 loadavg=2.89 [VM t1]
+SUMMARY ctx=1024 reps=1 decode_tok_s_median=9.10 range=[9.10,9.10] prefill_s_median=74.28 gen_sha_consistent=True gen_sha=d58d6e2e9553 text='\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.' [VM t1]
+# engine=/home/hatch/workspace/llm.rattle-build/engine_v17 model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf gen=32 cpu=3 [VM t1]
+ctx=4096 rep=0 prefill_s=636.60 prefill_tok_s=6.43 decode_steps=17 decode_tok_s=2.29 gen_n=18 gen_sha=d58d6e2e9553 rss_end_kb=1381436 hwm_kb=1387052 wall_s=650.80 loadavg=7.94 [VM t1]
+SUMMARY ctx=4096 reps=1 decode_tok_s_median=2.29 range=[2.29,2.29] prefill_s_median=636.60 gen_sha_consistent=True gen_sha=d58d6e2e9553 text='\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.' [VM t1]
+# engine=/home/hatch/workspace/llm.rattle-build/engine_v17 model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf gen=32 cpu=3 [VM t1]
+ctx=1024 rep=0 prefill_s=159.26 prefill_tok_s=6.43 decode_steps=17 decode_tok_s=3.22 gen_n=18 gen_sha=d58d6e2e9553 rss_end_kb=691760 hwm_kb=697272 wall_s=177.64 loadavg=7.74 [VM t1]
+SUMMARY ctx=1024 reps=1 decode_tok_s_median=3.22 range=[3.22,3.22] prefill_s_median=159.26 gen_sha_consistent=True gen_sha=d58d6e2e9553 text='\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.' [VM t1]
+# engine=/home/hatch/workspace/llm.rattle-build/engine_v17 model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf gen=32 cpu=3 [VM t1]
+ctx=128 rep=0 prefill_s=15.53 prefill_tok_s=8.24 decode_steps=31 decode_tok_s=4.35 gen_n=32 gen_sha=ff4a1374eb22 rss_end_kb=492320 hwm_kb=496040 wall_s=31.77 loadavg=6.93 [VM t1]
+SUMMARY ctx=128 reps=1 decode_tok_s_median=4.35 range=[4.35,4.35] prefill_s_median=15.53 gen_sha_consistent=True gen_sha=ff4a1374eb22 text='\nOkay, the user is asking about the difference between JavaScript and TypeScript' [VM t1]
+2026-12-27T13:47:15+00:00
+ 13:47:15 up 28 min,  0 user,  load average: 6.93, 7.18, 4.69
+               total        used        free      shared  buff/cache   available
+Mem:            7997        6154        1244         138        1004        1843
+Swap:           1023         427         596

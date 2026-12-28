@@ -1,0 +1,6 @@
+[VM t1] S1_short_count: wall=40.01s rc=0 prompt_len=79 gen_n=128/128 kv=f16 kv_auto=off pp=11.13 dec=7.4 e2e=3.2 tok/s decode_s=17.162 gen_sha=c1997b6ee51b eos_stop=False hwm_kb=479360 load_before=[1.9, 1.38, 1.79] load_after=[3.08, 1.76, 1.9]
+[VM t1] S2_short_pp128: wall=40.0s rc=0 prompt_len=128 gen_n=128/128 kv=f16 kv_auto=off pp=13.23 dec=6.91 e2e=3.2 tok/s decode_s=18.386 gen_sha=4a9dee8c4031 eos_stop=False hwm_kb=484872 load_before=[3.07, 1.78, 1.91] load_after=[3.7, 2.12, 2.02]
+[VM t1] L1_long_count: wall=250.01s rc=0 prompt_len=79 gen_n=1892/4096 kv=f16 kv_auto=cap4175>=T4096 pp=11.1 dec=8.04 e2e=7.57 tok/s decode_s=235.308 gen_sha=38397ab24133 eos_stop=True hwm_kb=680732 load_before=[3.7, 2.12, 2.02] load_after=[2.24, 2.45, 2.21]
+[VM t1] L1_long_count step_ms median first128=134.0 mid128=106.0 last128=72.15
+[VM t1] L2_long_pp128: wall=20.0s rc=0 prompt_len=128 gen_n=180/4096 kv=f16 kv_auto=cap4224>=T4096 pp=53.06 dec=27.97 e2e=9.0 tok/s decode_s=6.4 gen_sha=44aeff76ffec eos_stop=True hwm_kb=494100 load_before=[2.24, 2.45, 2.21] load_after=[1.74, 2.33, 2.18]
+checks: {"L1_prefix_eq_S1": true, "L2_prefix_eq_S2": true, "S2_gen_sha": "4a9dee8c4031", "L1_gate_wall_ge_120": true, "L1_gate_decode_ge_120": true, "f32_pin_gen_n": 128, "S2_first_div_vs_f32": 17, "L2_first_div_vs_f32": 17}

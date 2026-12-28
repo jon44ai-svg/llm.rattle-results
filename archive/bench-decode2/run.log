@@ -1,0 +1,19 @@
+{"pp": 38.34, "tg": 34.62, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_shipped", "rc": 0, "load_before": ["0.93", "1.46", "2.04"]}
+{"pp": 45.77, "tg": 35.85, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_decode2", "rc": 0, "load_before": ["0.93", "1.46", "2.04"]}
+{"pp": 67.8, "tg": 29.95, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_shipped", "rc": 0, "load_before": ["0.94", "1.45", "2.04"]}
+{"pp": 65.47, "tg": 32.73, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_decode2", "rc": 0, "load_before": ["0.95", "1.43", "2.03"]}
+{"pp": 66.83, "tg": 33.94, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_decode2", "rc": 0, "load_before": ["0.95", "1.43", "2.02"]}
+{"pp": 67.81, "tg": 31.9, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_shipped", "rc": 0, "load_before": ["0.96", "1.41", "2.01"]}
+{"pp": 67.61, "tg": 31.48, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_shipped", "rc": 0, "load_before": ["0.96", "1.40", "2.00"]}
+{"pp": 66.43, "tg": 33.74, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_decode2", "rc": 0, "load_before": ["0.97", "1.39", "1.99"]}
+{"pp": 62.39, "tg": 34.33, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_decode2", "rc": 0, "load_before": ["0.97", "1.38", "1.99"]}
+{"pp": 68.73, "tg": 32.88, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_shipped", "rc": 0, "load_before": ["1.06", "1.39", "1.98"]}
+{"pp": 66.76, "tg": 31.95, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_shipped", "rc": 0, "load_before": ["1.05", "1.38", "1.98"]}
+{"pp": 66.5, "tg": 33.51, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_decode2", "rc": 0, "load_before": ["1.04", "1.37", "1.97"]}
+[VM t1] shipped pp vals=[67.8, 67.81, 67.61, 68.73, 66.76] median=67.80
+[VM t1] shipped tg vals=[29.95, 31.9, 31.48, 32.88, 31.95] median=31.90
+[VM t1] decode2 pp vals=[65.47, 66.83, 66.43, 62.39, 66.5] median=66.43
+[VM t1] decode2 tg vals=[32.73, 33.94, 33.74, 34.33, 33.51] median=33.74
+[VM t1] ratio decode2/shipped pp paired=[0.9656, 0.9855, 0.9825, 0.9078, 0.9961] paired_median=0.9825
+[VM t1] ratio decode2/shipped tg paired=[1.0928, 1.0639, 1.0718, 1.0441, 1.0488] paired_median=1.0639
+gen_sha=['6f9867799d6f'] paris=[True, True] load=['0.94', '0.95', '0.95', '0.96', '0.96', '0.97', '0.97', '1.06', '1.05', '1.04']

@@ -1,0 +1,12 @@
+{"pp": 14.8, "tg": 8.73, "quant_ns_blk": 2325.0, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_shipped", "rc": 0, "load_before": ["4.62", "8.60", "6.92"]}
+{"pp": 20.99, "tg": 11.01, "quant_ns_blk": 3073.7, "gen_sha": "26fcebf6b3dc", "paris": false, "tag": "pad97_shipped", "rc": 0, "load_before": ["4.55", "8.30", "6.87"]}
+{"pp": 19.05, "tg": 8.03, "quant_ns_blk": 2436.6, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_cand", "rc": 0, "load_before": ["3.69", "7.93", "6.77"]}
+{"pp": 15.69, "tg": 8.49, "quant_ns_blk": 1830.6, "gen_sha": "26fcebf6b3dc", "paris": false, "tag": "pad97_cand", "rc": 0, "load_before": ["3.39", "7.80", "6.73"]}
+{"pp": 16.65, "tg": 7.2, "quant_ns_blk": 3207.6, "gen_sha": "ff4a1374eb22", "paris": false, "tag": "r1_shipped", "rc": 0, "load_before": ["2.64", "7.41", "6.63"]}
+retry r1_cand rc=-9
+{"pp": 20.95, "tg": 6.56, "quant_ns_blk": 1909.5, "gen_sha": "ff4a1374eb22", "paris": false, "tag": "r1_cand", "rc": 0, "load_before": ["4.37", "9.41", "8.31"]}
+{"pp": 13.21, "tg": 11.38, "quant_ns_blk": 4667.4, "gen_sha": "ff4a1374eb22", "paris": false, "tag": "r2_cand", "rc": 0, "load_before": ["3.31", "8.85", "8.15"]}
+{"pp": 15.56, "tg": 6.59, "quant_ns_blk": 1614.8, "gen_sha": "ff4a1374eb22", "paris": false, "tag": "r2_shipped", "rc": 0, "load_before": ["2.37", "8.27", "7.97"]}
+{"pp": 12.94, "tg": 6.54, "quant_ns_blk": 3958.7, "gen_sha": "ff4a1374eb22", "paris": false, "tag": "r3_shipped", "rc": 0, "load_before": ["3.47", "8.03", "7.90"]}
+retry r3_cand rc=-9
+retry r3_cand rc=-9

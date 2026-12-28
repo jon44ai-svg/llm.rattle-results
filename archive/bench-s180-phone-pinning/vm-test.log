@@ -1,0 +1,34 @@
+$ python3 test_pin_bench.py
+PASS test_s1_affinity_probe
+PASS test_s2_homogeneous_degrades
+PASS test_s2_topology_7050
+PASS test_s3_parse
+PASS test_s3_resume_and_s4_dryrun
+PASS test_s3_summary_paired
+all s180 VM tests pass
+
+$ python3 pin_bench.py --dry-run --big 6,7 --little 0-5 --llama-bench /x/llama-bench  (plan head)
+topology: big=[6, 7] little=[0, 1, 2, 3, 4, 5] freq_khz={}
+plan: 13 arms x 3 rounds = 39 runs
+  r1p1 big1 kind=engine t=1 mask=6
+  r1p2 lit1 kind=engine t=1 mask=0
+  r1p3 big2 kind=engine t=2 mask=6,7
+  r1p4 unp2 kind=engine t=2 mask=-
+  r1p5 mix4 kind=engine t=4 mask=0,1,6,7
+  r1p6 unp4 kind=engine t=4 mask=-
+  r1p7 lit4 kind=engine t=4 mask=0,1,2,3
+  r1p8 mix6 kind=engine t=6 mask=0,1,2,3,6,7
+  r1p9 all8 kind=engine t=8 mask=0,1,2,3,4,5,6,7
+  r1p10 G_big2 kind=ggml t=2 mask=6,7
+  r1p11 G_unp4 kind=ggml t=4 mask=-
+  r1p12 G_mix4 kind=ggml t=4 mask=0,1,6,7
+  r1p13 G_all8 kind=ggml t=8 mask=0,1,2,3,4,5,6,7
+  r2p1 lit1 kind=engine t=1 mask=0
+
+$ python3 pin_bench.py --probe-only --big 6,7 --little 0-5  [VM: cpus 6,7 absent]
+  r3p9 lit1 kind=engine t=1 mask=0
+probe mask=0 honored=0
+probe mask=0,1,2,3 honored=0,1,2,3
+probe mask=0,1,2,3,4,5,6,7 honored=0,1,2,3
+ERROR: affinity not honored (cpuset clipping?). Refusing to bench: a silently-unpinned arm would poison every ratio. Foreground Termux, disable power saver, retry.
+exit=3

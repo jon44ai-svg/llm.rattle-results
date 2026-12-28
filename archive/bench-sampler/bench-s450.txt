@@ -1,0 +1,29 @@
+reuse /home/hatch/workspace/llm-rattle-s450/bench-sampler/bin/engine_kvauto_s450 870496 B
+loadavg_start=(1.9453125, 1.357421875, 1.79345703125) cpu=3 rounds=3 pp128 gen128 seed42 kv=f32 [VM t1]
+loadavg_round1_start=(1.9453125, 1.357421875, 1.79345703125)
+[greedy r1] wall=25.3s gen=128 pp=28.46 dec=9.72 gen_sha=6f9867799d6f loadavg=(2.072265625, 1.4267578125, 1.80517578125)
+[t0.7k20 r1] wall=30.3s gen=123 pp=14.61 dec=8.10 gen_sha=7c09491c1956 loadavg=(3.08740234375, 1.73779296875, 1.89794921875)
+[t0.7k40 r1] wall=27.2s gen=128 pp=19.74 dec=7.65 gen_sha=0502eed405a8 loadavg=(3.60791015625, 1.98876953125, 1.97705078125)
+[t1.0k40 r1] wall=27.9s gen=106 pp=13.57 dec=8.47 gen_sha=6b28e4514ae2 loadavg=(3.7255859375, 2.150390625, 2.03173828125)
+[t0.7k0 r1] wall=43.3s gen=128 pp=14.70 dec=4.40 gen_sha=ac594ef7738e loadavg=(3.9248046875, 2.4248046875, 2.1318359375)
+loadavg_round2_start=(3.9248046875, 2.4248046875, 2.1318359375)
+[t0.7k20 r2] wall=28.2s gen=123 pp=14.52 dec=9.00 gen_sha=7c09491c1956 loadavg=(3.87109375, 2.53564453125, 2.177734375)
+[t0.7k40 r2] wall=23.7s gen=128 pp=19.73 dec=10.17 gen_sha=0502eed405a8 loadavg=(3.69775390625, 2.60546875, 2.2109375)
+[t1.0k40 r2] wall=19.5s gen=106 pp=19.59 dec=12.51 gen_sha=6b28e4514ae2 loadavg=(3.4189453125, 2.61474609375, 2.22265625)
+[t0.7k0 r2] wall=22.0s gen=128 pp=28.60 dec=8.87 gen_sha=ac594ef7738e loadavg=(3.01513671875, 2.57421875, 2.216796875)
+[greedy r2] wall=15.5s gen=128 pp=28.57 dec=15.28 gen_sha=6f9867799d6f loadavg=(3.02783203125, 2.6025390625, 2.2333984375)
+loadavg_round3_start=(3.02783203125, 2.6025390625, 2.2333984375)
+[t0.7k40 r3] wall=15.2s gen=128 pp=30.27 dec=15.46 gen_sha=0502eed405a8 loadavg=(2.8798828125, 2.58935546875, 2.23486328125)
+[t1.0k40 r3] wall=13.9s gen=106 pp=29.95 dec=15.34 gen_sha=6b28e4514ae2 loadavg=(2.744140625, 2.5693359375, 2.23193359375)
+[t0.7k0 r3] wall=21.7s gen=128 pp=28.73 dec=8.84 gen_sha=ac594ef7738e loadavg=(2.48876953125, 2.52197265625, 2.224609375)
+[greedy r3] wall=15.7s gen=128 pp=29.34 dec=14.76 gen_sha=6f9867799d6f loadavg=(2.3798828125, 2.49560546875, 2.22021484375)
+[t0.7k20 r3] wall=15.2s gen=123 pp=29.36 dec=15.07 gen_sha=7c09491c1956 loadavg=(2.37548828125, 2.48779296875, 2.2216796875)
+loadavg_end=(2.37548828125, 2.48779296875, 2.2216796875)
+
+== summary [VM t1] absolute medians + paired ratio vs greedy
+greedy    gen_sha=6f9867799d6f pp= 28.57 dec= 14.76 dec_all=[9.72, 15.28, 14.76] paired_dec_vs_greedy median=1.000 ratios=[1.0, 1.0, 1.0] paired_pp median=1.000
+t0.7k20   gen_sha=7c09491c1956 pp= 14.61 dec=  9.00 dec_all=[8.1, 9.0, 15.07] paired_dec_vs_greedy median=0.833 ratios=[0.833, 0.589, 1.021] paired_pp median=0.513
+t0.7k40   gen_sha=0502eed405a8 pp= 19.74 dec= 10.17 dec_all=[7.65, 10.17, 15.46] paired_dec_vs_greedy median=0.787 ratios=[0.787, 0.666, 1.047] paired_pp median=0.694
+t1.0k40   gen_sha=6b28e4514ae2 pp= 19.59 dec= 12.51 dec_all=[8.47, 12.51, 15.34] paired_dec_vs_greedy median=0.871 ratios=[0.871, 0.819, 1.039] paired_pp median=0.686
+t0.7k0    gen_sha=ac594ef7738e pp= 28.60 dec=  8.84 dec_all=[4.4, 8.87, 8.84] paired_dec_vs_greedy median=0.580 ratios=[0.453, 0.58, 0.599] paired_pp median=0.979
+seeded-identical repeat gate: PASS all configs/rounds; greedy gen_sha == 6f9867799d6f

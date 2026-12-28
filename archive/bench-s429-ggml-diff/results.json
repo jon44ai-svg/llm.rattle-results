@@ -1,0 +1,182 @@
+{
+ "meta": {
+  "start_ist": "2026-12-28T02:28:15+02:00",
+  "loadavg_start": [
+   "1.81",
+   "0.88",
+   "0.77"
+  ],
+  "pins": {
+   "Qwen3-0.6B-Q4_K_M.gguf": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+   "llama-b13368-bin-ubuntu-x64.tar.gz": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+   "text.txt": "9e3902db6c85b822bf9929758428036395ad4ea680f56a2faffc60b5f2fe4520"
+  },
+  "A_kvauto": {
+   "sha256": "4f2dc9eb500ee3be7209aa5f2847c9c96cc5a4b58db677cc8b0a3680cef49876",
+   "bytes": 870336,
+   "simplify_notes": 1
+  },
+  "B_v19": {
+   "sha256": "f14dc5d3a9f957054d85e91eb4eeefb12d98c94f95503d7e56f953caff448d03",
+   "bytes": 755808,
+   "simplify_notes": 0
+  },
+  "llref_sha256": "4e7a7779dfc37b7d5d429175695d038a40b0aa37beb17fe47f96e6a817e30945",
+  "end_ist": "2026-12-28T02:31:55+02:00",
+  "loadavg_end": [
+   "2.10",
+   "1.57",
+   "1.08"
+  ]
+ },
+ "ppl": {
+  "A_f32": {
+   "scored": 315,
+   "mean_nll": 3.145201,
+   "ppl": 23.2243,
+   "top1": 129
+  },
+  "A_f16": {
+   "scored": 315,
+   "mean_nll": 3.088904,
+   "ppl": 21.953,
+   "top1": 127
+  },
+  "C_default": {
+   "scored": 315,
+   "mean_nll": 3.107408,
+   "ppl": 22.363,
+   "top1": 131
+  },
+  "C_kvf32": {
+   "scored": 315,
+   "mean_nll": 3.175666,
+   "ppl": 23.9428,
+   "top1": 125
+  },
+  "A_f32_score_lines_identical_to_s83": true,
+  "ids_equal_A_C": true,
+  "A_vs_C_default": {
+   "max_abs_dnll": 2.4135,
+   "mean_abs_dnll": 0.331,
+   "top1_agree": "281/315",
+   "dppl": 0.8613
+  },
+  "A_vs_C_kvf32": {
+   "max_abs_dnll": 2.8435,
+   "mean_abs_dnll": 0.3093,
+   "top1_agree": "280/315",
+   "dppl": -0.7185
+  }
+ },
+ "greedy": [
+  {
+   "prompt": "The capital of France is",
+   "prompt_ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374
+   ],
+   "A_gen_sha": "8e28786c020d",
+   "B_gen_sha": "8e28786c020d",
+   "A_eq_B": true,
+   "ids_eq_B": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "8e28786c020d",
+    "common_prefix": 128,
+    "first_divergence": null
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "645bff9600b8",
+    "common_prefix": 26,
+    "first_divergence": {
+     "pos": 26,
+     "ours": 5429,
+     "ggml": 8585,
+     "ggml_top2_gap": 0.087676
+    }
+   }
+  },
+  {
+   "prompt": "Water is made of hydrogen and",
+   "prompt_ids": [
+    28253,
+    374,
+    1865,
+    315,
+    34684,
+    323
+   ],
+   "A_gen_sha": "c766454f0178",
+   "B_gen_sha": "c766454f0178",
+   "A_eq_B": true,
+   "ids_eq_B": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "8ce245227c18",
+    "common_prefix": 30,
+    "first_divergence": {
+     "pos": 30,
+     "ours": 279,
+     "ggml": 1576,
+     "ggml_top2_gap": 0.197798
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "d5afe0a44922",
+    "common_prefix": 8,
+    "first_divergence": {
+     "pos": 8,
+     "ours": 3015,
+     "ggml": 34684,
+     "ggml_top2_gap": 0.04287
+    }
+   }
+  },
+  {
+   "prompt": "In a shocking finding, scientists discovered a herd of unicorns living in",
+   "prompt_ids": [
+    641,
+    264,
+    33634,
+    9271,
+    11,
+    13923,
+    11105,
+    264,
+    58113,
+    315,
+    87549,
+    43029,
+    5382,
+    304
+   ],
+   "A_gen_sha": "f708b9b5fc16",
+   "B_gen_sha": "f708b9b5fc16",
+   "A_eq_B": true,
+   "ids_eq_B": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "f9ec35cb966f",
+    "common_prefix": 15,
+    "first_divergence": {
+     "pos": 15,
+     "ours": 19809,
+     "ggml": 25385,
+     "ggml_top2_gap": 0.15914
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "f708b9b5fc16",
+    "common_prefix": 128,
+    "first_divergence": null
+   }
+  }
+ ]
+}

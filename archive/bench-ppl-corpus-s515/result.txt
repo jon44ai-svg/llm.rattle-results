@@ -1,0 +1,30 @@
+model sha256 ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
+engine /tmp/s515/engine_v19kvauto sha256 7c70bbd8da00f944bf673a078705d5a1a571019c4dcf499ed7ae94a126be9eef
+anchor gettysburg f32 identical_to_s204=True lines=316
+anchor gettysburg f16 identical_to_s204=True lines=316
+text chinese sha256 1a99c1b6b083b53684fc01ea4b7ca3020b426c3c3f6076eb8716f3f69811271e
+chinese            n=250 f32 mean_nll=2.965208 ppl=19.3987 top1=99/250 | f16 mean_nll=2.987463 ppl=19.8353 top1=100/250 | delta=+0.022255
+text code-python sha256 436bfa144272c08e64087ce036cd43e83eb808454f5c03a439b86c770a8309f9
+code-python        n=422 f32 mean_nll=1.150213 ppl=3.1589 top1=304/422 | f16 mean_nll=1.158490 ppl=3.1851 top1=309/422 | delta=+0.008277
+text dialogue sha256 252962aeaf3180330b0c9d809544dddcdcb3cb0247b9c66cb6209c6bb3cb106b
+dialogue           n=338 f32 mean_nll=3.347794 ppl=28.4399 top1=103/338 | f16 mean_nll=3.357246 ppl=28.7100 top1=105/338 | delta=+0.009452
+text hebrew sha256 784255c2fdf9f6e0097aa3c8479c1dc40ae2f3530312d89790885aa61d0c4ba8
+hebrew             n=313 f32 mean_nll=4.849974 ppl=127.7371 top1=62/313 | f16 mean_nll=4.844676 ppl=127.0621 top1=60/313 | delta=-0.005298
+text math-numbers sha256 0f7f49551ab5e365b3ef80d9f4cc5815bfc8c205e3471bada66dd9782cc4b22d
+math-numbers       n=520 f32 mean_nll=1.260998 ppl=3.5289 top1=361/520 | f16 mean_nll=1.254174 ppl=3.5049 top1=363/520 | delta=-0.006824
+text news-style sha256 6c4d6770f8468c65f148ad75b724e5df45cc0781c3298190a0fde09e2d3cc521
+news-style         n=290 f32 mean_nll=3.309570 ppl=27.3734 top1=105/290 | f16 mean_nll=3.310428 ppl=27.3968 top1=107/290 | delta=+0.000858
+text structured-data sha256 86b5bde7eb341c4030d93a33f359b698ad32b1c7e4e1f9b7ba53ac6f9b69a50b
+structured-data    n=661 f32 mean_nll=1.322004 ppl=3.7509 top1=462/661 | f16 mean_nll=1.320305 ppl=3.7446 top1=461/661 | delta=-0.001699
+text technical-prose sha256 13cb77f8b147ea74e5205f1d6362f98c00cca3abf9190fb867d9217e1be41979
+technical-prose    n=285 f32 mean_nll=4.075418 ppl=58.8751 top1=90/285 | f16 mean_nll=4.081357 ppl=59.2258 top1=89/285 | delta=+0.005939
+AGGREGATE corpus2 f32 n=3079 mean_nll=2.444664 ppl=11.5267 top1=1586/3079 = 0.515
+AGGREGATE corpus2 f16 n=3079 mean_nll=2.447218 ppl=11.5562 top1=1594/3079 = 0.518
+corpus2 delta mean_nll=+0.002554 ppl_ratio=1.0026
+corpus2 per-token dnll median=+0.0000 mean_abs=0.0970 max_abs=1.1667 sd=0.1661 se_mean=0.0030 (autocorrelated: SE understates)
+corpus2 frac|dnll|>0.5=0.021 dnll<0 1497 dnll>0 1537
+corpus2 teacher-forced top1 agreement 2906/3079 = 0.944
+POOLED old+new n=5684 (old 2605 + new 3079) f32 mean_nll=2.887929 ppl=17.9561 top1=2553/5684 | f16 mean_nll=2.882905 ppl=17.8661 top1=2564/5684
+pooled delta mean_nll=-0.005024 ppl_ratio=0.9950
+pooled per-token dnll median=+0.0000 mean_abs=0.1594 max_abs=4.7105 sd=0.2930 se_mean=0.0039 (autocorrelated: SE understates)
+pooled teacher-forced top1 agreement 5241/5684 = 0.922

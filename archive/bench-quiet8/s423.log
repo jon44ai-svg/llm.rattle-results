@@ -1,0 +1,7 @@
+kv=f16 loadavg=(1.27294921875, 1.42822265625, 1.09814453125)
+ round0 base=[29.49, 29.24] cand=[30.12, 28.66] paired_ratio=1.0009 loadavg1=1.27
+ round1 base=[29.61, 28.74] cand=[30.12, 29.9] paired_ratio=1.0286 loadavg1=1.18
+ round2 base=[29.42, 29.35] cand=[29.23, 30.05] paired_ratio=1.0087 loadavg1=1.19
+ round3 base=[28.62, 29.19] cand=[30.34, 30.92] paired_ratio=1.0597 loadavg1=1.34
+ round4 base=[30.15, 29.63] cand=[31.07, 30.27] paired_ratio=1.0261 loadavg1=1.24
+kv=f16 median_paired_ratio=1.0261 ratios=[1.0009, 1.0286, 1.0087, 1.0597, 1.0261] gen_shas=['abee7ac0b291']

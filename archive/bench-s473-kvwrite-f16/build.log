@@ -1,0 +1,9 @@
+/home/hatch/workspace/llm-rattle-s473/bench-s473-kvwrite-f16/../engine-v19-kvauto/engine.rt: OK
+/home/hatch/workspace/llm-rattle-s473/bench-s473-kvwrite-f16/../perf-kvwrite-s423/engine.rt: OK
+note: `engine_s473base::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s473cand::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+total 1716
+-rwxrwx--- 1 root root 870336 Dec 28 01:43 engine_s473base
+-rwxrwx--- 1 root root 882848 Dec 28 01:43 engine_s473cand

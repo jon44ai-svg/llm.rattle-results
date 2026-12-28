@@ -1,0 +1,22 @@
+[VM t1] A_orig64 pp: vals=[67.28, 33.13, 25.08, 15.94, 16.77] median=25.08
+[VM t1] A_orig64 tg: vals=[29.47, 20.23, 11.33, 8.45, 7.39] median=11.33
+[VM t1] A_orig64 peak_hwm_kb: vals=[872988, 872988, 872932, 872936, 872936] median=872936
+[VM t1] A_orig64 load_s: vals=[2.142, 3.396, 7.332, 6.392, 6.304] median=6.304
+[VM t1] A_orig64 repack_s: vals=[1.267, 2.074, 5.427, 3.577, 4.012] median=3.577
+[VM t1] A_orig64 wall_s: vals=[8.49, 13.71, 23.97, 29.98, 31.63] median=23.97
+[VM t1] B_rep128 pp: vals=[27.85, 28.77, 14.69, 20.13, 14.88] median=20.13
+[VM t1] B_rep128 tg: vals=[15.32, 15.21, 7.65, 7.94, 7.44] median=7.94
+[VM t1] B_rep128 peak_hwm_kb: vals=[513372, 513380, 513376, 513440, 513376] median=513376
+[VM t1] B_rep128 load_s: vals=[2.704, 2.591, 7.003, 3.821, 5.432] median=3.821
+[VM t1] B_rep128 repack_s: vals=[2.281, 2.091, 5.69, 2.901, 4.176] median=2.901
+[VM t1] B_rep128 wall_s: vals=[15.74, 15.54, 32.58, 26.5, 31.46] median=26.5
+[VM t1] ratio A_orig64/B_rep128 pp: paired=[2.4158, 1.1515, 1.7073, 0.7919, 1.127] paired_median=1.1515
+[VM t1] ratio A_orig64/B_rep128 tg: paired=[1.9236, 1.33, 1.481, 1.0642, 0.9933] paired_median=1.33
+[VM t1] ratio A_orig64/B_rep128 peak_hwm_kb: paired=[1.7005, 1.7005, 1.7004, 1.7002, 1.7004] paired_median=1.7004
+[VM t1] ratio A_orig64/B_rep128 load_s: paired=[0.7922, 1.3107, 1.047, 1.6729, 1.1605] paired_median=1.1605
+[VM t1] ratio A_orig64/B_rep128 repack_s: paired=[0.5555, 0.9919, 0.9538, 1.233, 0.9607] paired_median=0.9607
+[VM t1] ratio A_orig64/B_rep128 wall_s: paired=[0.5394, 0.8822, 0.7357, 1.1313, 1.0054] paired_median=0.8822
+[VM t1] peak_hwm A-B diff KiB: paired=[359616, 359608, 359556, 359496, 359560] median=359560
+gen_sha gen128: ['6f9867799d6f']
+A end rss_kb med=513896 B end rss_kb med=513376 A after_prefill rss_kb med=487016
+load_before_1m: [1.35, 1.29, 1.95, 2.03, 1.95, 1.9, 3.09, 3.57, 3.73, 3.81] max=3.81 quiet_gate=FAILED

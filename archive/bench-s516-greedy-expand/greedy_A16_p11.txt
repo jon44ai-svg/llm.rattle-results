@@ -1,0 +1,144 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.687
+prompt source=raw prompt_len=7 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 785,53942,4204,374,3881,438,279
+weights mode=repack load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=5.114 load_s=6.931
+rss stage=after_load rss_kb=455204 hwm_kb=475684
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=36352 kv=f16 kv_auto=off kv_bytes_token=114688
+chunk pos=0 n=7 t=32 phase=prefill ms=2816.7 next=74114
+rss stage=after_prefill rss_kb=458568 hwm_kb=475684
+step pos=7 tok=74114 phase=decode ms=120.8 next=315
+step pos=8 tok=315 phase=decode ms=131.3 next=279
+step pos=9 tok=279 phase=decode ms=265.5 next=2779
+step pos=10 tok=2779 phase=decode ms=217.0 next=13
+step pos=11 tok=13 phase=decode ms=271.4 next=15920
+step pos=12 tok=15920 phase=decode ms=149.3 next=315
+step pos=13 tok=315 phase=decode ms=120.9 next=279
+step pos=14 tok=279 phase=decode ms=121.5 next=2701
+step pos=15 tok=2701 phase=decode ms=154.3 next=12239
+step pos=16 tok=12239 phase=decode ms=121.4 next=374
+step pos=17 tok=374 phase=decode ms=150.2 next=4396
+step pos=18 tok=4396 phase=decode ms=121.0 next=30
+step pos=19 tok=30 phase=decode ms=186.2 next=362
+step pos=20 tok=362 phase=decode ms=165.5 next=13
+step pos=21 tok=13 phase=decode ms=121.5 next=576
+step pos=22 tok=576 phase=decode ms=130.9 next=53942
+step pos=23 tok=53942 phase=decode ms=120.0 next=4204
+step pos=24 tok=4204 phase=decode ms=130.6 next=525
+step pos=25 tok=525 phase=decode ms=131.2 next=279
+step pos=26 tok=279 phase=decode ms=190.3 next=1172
+step pos=27 tok=1172 phase=decode ms=121.4 next=7761
+step pos=28 tok=7761 phase=decode ms=130.3 next=448
+step pos=29 tok=448 phase=decode ms=121.0 next=264
+step pos=30 tok=264 phase=decode ms=121.3 next=38554
+step pos=31 tok=38554 phase=decode ms=130.6 next=13
+step pos=32 tok=13 phase=decode ms=146.9 next=425
+step pos=33 tok=425 phase=decode ms=146.3 next=13
+step pos=34 tok=13 phase=decode ms=205.3 next=576
+step pos=35 tok=576 phase=decode ms=122.9 next=53942
+step pos=36 tok=53942 phase=decode ms=129.3 next=4204
+step pos=37 tok=4204 phase=decode ms=120.9 next=525
+step pos=38 tok=525 phase=decode ms=121.5 next=279
+step pos=39 tok=279 phase=decode ms=128.8 next=1172
+step pos=40 tok=1172 phase=decode ms=146.6 next=7761
+step pos=41 tok=7761 phase=decode ms=186.8 next=448
+step pos=42 tok=448 phase=decode ms=124.8 next=264
+step pos=43 tok=264 phase=decode ms=130.9 next=38554
+step pos=44 tok=38554 phase=decode ms=130.6 next=13
+step pos=45 tok=13 phase=decode ms=131.4 next=356
+step pos=46 tok=356 phase=decode ms=129.4 next=13
+step pos=47 tok=13 phase=decode ms=132.1 next=576
+step pos=48 tok=576 phase=decode ms=163.7 next=53942
+step pos=49 tok=53942 phase=decode ms=162.7 next=4204
+step pos=50 tok=4204 phase=decode ms=133.0 next=525
+step pos=51 tok=525 phase=decode ms=128.8 next=279
+step pos=52 tok=279 phase=decode ms=121.4 next=1172
+step pos=53 tok=1172 phase=decode ms=130.8 next=7761
+step pos=54 tok=7761 phase=decode ms=121.9 next=448
+step pos=55 tok=448 phase=decode ms=130.7 next=264
+step pos=56 tok=264 phase=decode ms=161.9 next=38554
+step pos=57 tok=38554 phase=decode ms=187.6 next=13
+step pos=58 tok=13 phase=decode ms=121.9 next=422
+step pos=59 tok=422 phase=decode ms=130.8 next=13
+step pos=60 tok=13 phase=decode ms=121.6 next=576
+step pos=61 tok=576 phase=decode ms=133.7 next=53942
+step pos=62 tok=53942 phase=decode ms=128.0 next=4204
+step pos=63 tok=4204 phase=decode ms=124.4 next=525
+step pos=64 tok=525 phase=decode ms=121.1 next=279
+step pos=65 tok=279 phase=decode ms=200.1 next=1172
+step pos=66 tok=1172 phase=decode ms=123.2 next=7761
+step pos=67 tok=7761 phase=decode ms=130.8 next=448
+step pos=68 tok=448 phase=decode ms=121.5 next=264
+step pos=69 tok=264 phase=decode ms=131.0 next=38554
+gen 0 74114
+gen 1 315
+gen 2 279
+gen 3 2779
+gen 4 13
+gen 5 15920
+gen 6 315
+gen 7 279
+gen 8 2701
+gen 9 12239
+gen 10 374
+gen 11 4396
+gen 12 30
+gen 13 362
+gen 14 13
+gen 15 576
+gen 16 53942
+gen 17 4204
+gen 18 525
+gen 19 279
+gen 20 1172
+gen 21 7761
+gen 22 448
+gen 23 264
+gen 24 38554
+gen 25 13
+gen 26 425
+gen 27 13
+gen 28 576
+gen 29 53942
+gen 30 4204
+gen 31 525
+gen 32 279
+gen 33 1172
+gen 34 7761
+gen 35 448
+gen 36 264
+gen 37 38554
+gen 38 13
+gen 39 356
+gen 40 13
+gen 41 576
+gen 42 53942
+gen 43 4204
+gen 44 525
+gen 45 279
+gen 46 1172
+gen 47 7761
+gen 48 448
+gen 49 264
+gen 50 38554
+gen 51 13
+gen 52 422
+gen 53 13
+gen 54 576
+gen 55 53942
+gen 56 4204
+gen 57 525
+gen 58 279
+gen 59 1172
+gen 60 7761
+gen 61 448
+gen 62 264
+gen 63 38554
+text_begin
+ powerhouse of the cell. Which of the following statements is correct? A. The mitochondria are the only cells with a membrane. B. The mitochondria are the only cells with a membrane. C. The mitochondria are the only cells with a membrane. D. The mitochondria are the only cells with a membrane
+text_end
+checksum 0.0000000000
+timing prefill_tokens=7 prefill_s=2.817 prefill_tok_s=2.49 decode_steps=63 decode_s=9.011 decode_tok_s=6.99 total_s=11.854
+quant calls=7904 blocks=55136 total_ms=109.313 ns_per_block=1982.6 ms_per_step=1.5616 share_of_step_pct=0.924
+rss stage=end rss_kb=463944 hwm_kb=475684
+done gen=64

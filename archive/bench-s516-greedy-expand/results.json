@@ -1,0 +1,790 @@
+{
+ "meta": {
+  "start_ist": "2026-12-28T05:22:06+02:00",
+  "loadavg_start": [
+   "3.32",
+   "5.36",
+   "5.20"
+  ],
+  "pins": {
+   "Qwen3-0.6B-Q4_K_M.gguf": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+   "llama-b13368-bin-ubuntu-x64.tar.gz": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+  },
+  "gen": 64,
+  "A": {
+   "sha256": "01e1f528f6e6c76ba48fb154e32fcb0b3d69376b948d903e77bcaa3ea7937c92",
+   "bytes": 870336,
+   "simplify_notes": 1
+  },
+  "llref_sha256": "4e7a7779dfc37b7d5d429175695d038a40b0aa37beb17fe47f96e6a817e30945",
+  "end_ist": "2026-12-28T05:24:46+02:00",
+  "loadavg_end": [
+   "4.68",
+   "5.30",
+   "5.20"
+  ]
+ },
+ "summary": {
+  "ids_equal_all_arms": true,
+  "C_default": {
+   "prefixes": [
+    64,
+    30,
+    15,
+    27,
+    45,
+    4,
+    16,
+    64,
+    18,
+    3,
+    9,
+    53,
+    5,
+    64,
+    8,
+    10
+   ],
+   "median_prefix": 17.0,
+   "full_matches": 3,
+   "first_token_agree": 16,
+   "max_div_gap": 0.848894,
+   "div_gaps": [
+    0.197798,
+    0.15914,
+    0.159994,
+    0.341805,
+    0.067392,
+    0.181946,
+    0.208797,
+    0.848894,
+    0.194298,
+    0.16153,
+    0.240893,
+    0.085859,
+    0.548534
+   ]
+  },
+  "C_kvf32": {
+   "prefixes": [
+    26,
+    8,
+    64,
+    5,
+    64,
+    12,
+    26,
+    7,
+    64,
+    13,
+    28,
+    20,
+    1,
+    64,
+    8,
+    10
+   ],
+   "median_prefix": 16.5,
+   "full_matches": 4,
+   "first_token_agree": 16,
+   "max_div_gap": 1.166698,
+   "div_gaps": [
+    0.087676,
+    0.04287,
+    0.11734,
+    0.137087,
+    1.166698,
+    0.038378,
+    0.031435,
+    0.060812,
+    0.113638,
+    0.142647,
+    0.262337,
+    0.51408
+   ]
+  },
+  "C_vs_C32_diverge_count": 14,
+  "C_vs_C32_prefixes": [
+   26,
+   8,
+   15,
+   5,
+   45,
+   4,
+   16,
+   7,
+   18,
+   3,
+   9,
+   20,
+   1,
+   64,
+   64,
+   60
+  ],
+  "A16_identical_count": 4,
+  "A16_prefixes": [
+   64,
+   8,
+   6,
+   5,
+   45,
+   4,
+   16,
+   64,
+   2,
+   3,
+   4,
+   18,
+   64,
+   64,
+   8,
+   10
+  ],
+  "repeat_identical": {
+   "p0": true,
+   "p5": true
+  },
+  "anchors": {
+   "p0": {
+    "A_first64_eq_s429": true,
+    "C_default_prefix": 64,
+    "C_kvf32_prefix": 26
+   },
+   "p1": {
+    "A_first64_eq_s429": true,
+    "C_default_prefix": 30,
+    "C_kvf32_prefix": 8
+   },
+   "p2": {
+    "A_first64_eq_s429": true,
+    "C_default_prefix": 15,
+    "C_kvf32_prefix": 64
+   }
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "prompt": "The capital of France is",
+   "prompt_ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374
+   ],
+   "A_gen_sha": "01c49890b025",
+   "A16_gen_sha": "01c49890b025",
+   "A16_prefix": 64,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "01c49890b025",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "d863c2805382",
+    "common_prefix": 26,
+    "first_divergence": {
+     "pos": 26,
+     "ours": 5429,
+     "ggml": 8585,
+     "ggml_top2_gap": 0.087676
+    }
+   },
+   "C_vs_C32_prefix": 26
+  },
+  {
+   "i": 1,
+   "prompt": "Water is made of hydrogen and",
+   "prompt_ids": [
+    28253,
+    374,
+    1865,
+    315,
+    34684,
+    323
+   ],
+   "A_gen_sha": "aa747e227a78",
+   "A16_gen_sha": "1815a3fbfad5",
+   "A16_prefix": 8,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "dd92b80a8e20",
+    "common_prefix": 30,
+    "first_divergence": {
+     "pos": 30,
+     "ours": 279,
+     "ggml": 1576,
+     "ggml_top2_gap": 0.197798
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "12f09844a75d",
+    "common_prefix": 8,
+    "first_divergence": {
+     "pos": 8,
+     "ours": 3015,
+     "ggml": 34684,
+     "ggml_top2_gap": 0.04287
+    }
+   },
+   "C_vs_C32_prefix": 8
+  },
+  {
+   "i": 2,
+   "prompt": "In a shocking finding, scientists discovered a herd of unicorns living in",
+   "prompt_ids": [
+    641,
+    264,
+    33634,
+    9271,
+    11,
+    13923,
+    11105,
+    264,
+    58113,
+    315,
+    87549,
+    43029,
+    5382,
+    304
+   ],
+   "A_gen_sha": "d5396e9d2907",
+   "A16_gen_sha": "dea7112a95cc",
+   "A16_prefix": 6,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "7c9c1b19e4ec",
+    "common_prefix": 15,
+    "first_divergence": {
+     "pos": 15,
+     "ours": 19809,
+     "ggml": 25385,
+     "ggml_top2_gap": 0.15914
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "d5396e9d2907",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_vs_C32_prefix": 15
+  },
+  {
+   "i": 3,
+   "prompt": "The chemical symbol for gold is",
+   "prompt_ids": [
+    785,
+    11483,
+    7735,
+    369,
+    6623,
+    374
+   ],
+   "A_gen_sha": "4afe83cf0321",
+   "A16_gen_sha": "ded4df10b96e",
+   "A16_prefix": 5,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "347395a249b7",
+    "common_prefix": 27,
+    "first_divergence": {
+     "pos": 27,
+     "ours": 31807,
+     "ggml": 15896,
+     "ggml_top2_gap": 0.159994
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "7f7cded5f17c",
+    "common_prefix": 5,
+    "first_divergence": {
+     "pos": 5,
+     "ours": 4396,
+     "ggml": 829,
+     "ggml_top2_gap": 0.11734
+    }
+   },
+   "C_vs_C32_prefix": 5
+  },
+  {
+   "i": 4,
+   "prompt": "def fibonacci(n):",
+   "prompt_ids": [
+    750,
+    75698,
+    1445,
+    1648
+   ],
+   "A_gen_sha": "4b8e73c66147",
+   "A16_gen_sha": "0200185c38f7",
+   "A16_prefix": 45,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "2b1d481cd5be",
+    "common_prefix": 45,
+    "first_divergence": {
+     "pos": 45,
+     "ours": 2398,
+     "ggml": 445,
+     "ggml_top2_gap": 0.341805
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "4b8e73c66147",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_vs_C32_prefix": 45
+  },
+  {
+   "i": 5,
+   "prompt": "17 + 25 =",
+   "prompt_ids": [
+    16,
+    22,
+    488,
+    220,
+    17,
+    20,
+    284
+   ],
+   "A_gen_sha": "e906042f7a28",
+   "A16_gen_sha": "c4677a2b51c0",
+   "A16_prefix": 4,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "3974a0aa44e8",
+    "common_prefix": 4,
+    "first_divergence": {
+     "pos": 4,
+     "ours": 773,
+     "ggml": 323,
+     "ggml_top2_gap": 0.067392
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "13c886c7a9f4",
+    "common_prefix": 12,
+    "first_divergence": {
+     "pos": 12,
+     "ours": 6771,
+     "ggml": 5005,
+     "ggml_top2_gap": 0.137087
+    }
+   },
+   "C_vs_C32_prefix": 4
+  },
+  {
+   "i": 6,
+   "prompt": "The largest planet in the Solar System is",
+   "prompt_ids": [
+    785,
+    7772,
+    11580,
+    304,
+    279,
+    24446,
+    739,
+    374
+   ],
+   "A_gen_sha": "87a48a4acca6",
+   "A16_gen_sha": "a02dc70f6d10",
+   "A16_prefix": 16,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "8f7896375174",
+    "common_prefix": 16,
+    "first_divergence": {
+     "pos": 16,
+     "ours": 510,
+     "ggml": 1447,
+     "ggml_top2_gap": 0.181946
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "7df4c624b62e",
+    "common_prefix": 26,
+    "first_divergence": {
+     "pos": 26,
+     "ours": 44,
+     "ggml": 43824,
+     "ggml_top2_gap": 1.166698
+    }
+   },
+   "C_vs_C32_prefix": 16
+  },
+  {
+   "i": 7,
+   "prompt": "In 1969, the first person to walk on the Moon was",
+   "prompt_ids": [
+    641,
+    220,
+    16,
+    24,
+    21,
+    24,
+    11,
+    279,
+    1156,
+    1697,
+    311,
+    4227,
+    389,
+    279,
+    17330,
+    572
+   ],
+   "A_gen_sha": "1d82f0048980",
+   "A16_gen_sha": "1d82f0048980",
+   "A16_prefix": 64,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "1d82f0048980",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "ac75d395a1bc",
+    "common_prefix": 7,
+    "first_divergence": {
+     "pos": 7,
+     "ours": 374,
+     "ggml": 572,
+     "ggml_top2_gap": 0.038378
+    }
+   },
+   "C_vs_C32_prefix": 7
+  },
+  {
+   "i": 8,
+   "prompt": "Translate 'good morning' to French:",
+   "prompt_ids": [
+    27473,
+    364,
+    18536,
+    6556,
+    6,
+    311,
+    8585,
+    25
+   ],
+   "A_gen_sha": "370a8117e3ab",
+   "A16_gen_sha": "0a28fa64a498",
+   "A16_prefix": 2,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "5cf0f82e311c",
+    "common_prefix": 18,
+    "first_divergence": {
+     "pos": 18,
+     "ours": 785,
+     "ggml": 9454,
+     "ggml_top2_gap": 0.208797
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "370a8117e3ab",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_vs_C32_prefix": 18
+  },
+  {
+   "i": 9,
+   "prompt": "The quick brown fox",
+   "prompt_ids": [
+    785,
+    3974,
+    13876,
+    38835
+   ],
+   "A_gen_sha": "9e5308ca01e3",
+   "A16_gen_sha": "cca4b9622fa4",
+   "A16_prefix": 3,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "5882ce85b092",
+    "common_prefix": 3,
+    "first_divergence": {
+     "pos": 3,
+     "ours": 15678,
+     "ggml": 8251,
+     "ggml_top2_gap": 0.848894
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "84306f531d8d",
+    "common_prefix": 13,
+    "first_divergence": {
+     "pos": 13,
+     "ours": 264,
+     "ggml": 1128,
+     "ggml_top2_gap": 0.031435
+    }
+   },
+   "C_vs_C32_prefix": 3
+  },
+  {
+   "i": 10,
+   "prompt": "int main() { printf(",
+   "prompt_ids": [
+    396,
+    1887,
+    368,
+    314,
+    4100,
+    7
+   ],
+   "A_gen_sha": "0e0748487752",
+   "A16_gen_sha": "30396d04cb92",
+   "A16_prefix": 4,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "cae758668f8c",
+    "common_prefix": 9,
+    "first_divergence": {
+     "pos": 9,
+     "ours": 322,
+     "ggml": 396,
+     "ggml_top2_gap": 0.194298
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "1387a9308790",
+    "common_prefix": 28,
+    "first_divergence": {
+     "pos": 28,
+     "ours": 2038,
+     "ggml": 2025,
+     "ggml_top2_gap": 0.060812
+    }
+   },
+   "C_vs_C32_prefix": 9
+  },
+  {
+   "i": 11,
+   "prompt": "The mitochondria is known as the",
+   "prompt_ids": [
+    785,
+    53942,
+    4204,
+    374,
+    3881,
+    438,
+    279
+   ],
+   "A_gen_sha": "248c47880be1",
+   "A16_gen_sha": "7236921d4725",
+   "A16_prefix": 18,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "6b0ac8ba0187",
+    "common_prefix": 53,
+    "first_divergence": {
+     "pos": 53,
+     "ours": 4710,
+     "ggml": 468,
+     "ggml_top2_gap": 0.16153
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "f20a931efcb6",
+    "common_prefix": 20,
+    "first_divergence": {
+     "pos": 20,
+     "ours": 38554,
+     "ggml": 1990,
+     "ggml_top2_gap": 0.113638
+    }
+   },
+   "C_vs_C32_prefix": 20
+  },
+  {
+   "i": 12,
+   "prompt": "Once upon a time, there was a small robot who",
+   "prompt_ids": [
+    12522,
+    5193,
+    264,
+    882,
+    11,
+    1052,
+    572,
+    264,
+    2613,
+    12305,
+    879
+   ],
+   "A_gen_sha": "0edc4ee538e5",
+   "A16_gen_sha": "0edc4ee538e5",
+   "A16_prefix": 64,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "6c22d71d9a9c",
+    "common_prefix": 5,
+    "first_divergence": {
+     "pos": 5,
+     "ours": 1879,
+     "ggml": 9759,
+     "ggml_top2_gap": 0.240893
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "52e279fc51d0",
+    "common_prefix": 1,
+    "first_divergence": {
+     "pos": 1,
+     "ours": 1602,
+     "ggml": 4460,
+     "ggml_top2_gap": 0.142647
+    }
+   },
+   "C_vs_C32_prefix": 1
+  },
+  {
+   "i": 13,
+   "prompt": "2, 4, 8, 16, 32,",
+   "prompt_ids": [
+    17,
+    11,
+    220,
+    19,
+    11,
+    220,
+    23,
+    11,
+    220,
+    16,
+    21,
+    11,
+    220,
+    18,
+    17,
+    11
+   ],
+   "A_gen_sha": "f26fc2696b61",
+   "A16_gen_sha": "f26fc2696b61",
+   "A16_prefix": 64,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "f26fc2696b61",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "f26fc2696b61",
+    "common_prefix": 64,
+    "first_divergence": null
+   },
+   "C_vs_C32_prefix": 64
+  },
+  {
+   "i": 14,
+   "prompt": "The capital of Japan is",
+   "prompt_ids": [
+    785,
+    6722,
+    315,
+    6323,
+    374
+   ],
+   "A_gen_sha": "f8356fae8d8f",
+   "A16_gen_sha": "41019adc8a89",
+   "A16_prefix": 8,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "41019adc8a89",
+    "common_prefix": 8,
+    "first_divergence": {
+     "pos": 8,
+     "ours": 3881,
+     "ggml": 279,
+     "ggml_top2_gap": 0.085859
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "41019adc8a89",
+    "common_prefix": 8,
+    "first_divergence": {
+     "pos": 8,
+     "ours": 3881,
+     "ggml": 279,
+     "ggml_top2_gap": 0.262337
+    }
+   },
+   "C_vs_C32_prefix": 64
+  },
+  {
+   "i": 15,
+   "prompt": "Water boils at a temperature of",
+   "prompt_ids": [
+    28253,
+    88955,
+    518,
+    264,
+    9315,
+    315
+   ],
+   "A_gen_sha": "84ccc6fc16b2",
+   "A16_gen_sha": "66785d76f30e",
+   "A16_prefix": 10,
+   "ids_eq_A16": true,
+   "C_default": {
+    "ids_eq": true,
+    "gen_sha": "66785d76f30e",
+    "common_prefix": 10,
+    "first_divergence": {
+     "pos": 10,
+     "ours": 315,
+     "ggml": 6672,
+     "ggml_top2_gap": 0.548534
+    }
+   },
+   "C_kvf32": {
+    "ids_eq": true,
+    "gen_sha": "35354554dd59",
+    "common_prefix": 10,
+    "first_divergence": {
+     "pos": 10,
+     "ours": 315,
+     "ggml": 6672,
+     "ggml_top2_gap": 0.51408
+    }
+   },
+   "C_vs_C32_prefix": 60
+  }
+ ]
+}

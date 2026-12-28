@@ -1,0 +1,22 @@
+s493 load-threads scale [VM load tN] contended; paired ratios headline
+session1 pp128 gen16 6 rounds x t1/2/3/4/6/8 + auto warmup
+arm load_s_med repack_s_med residual_med hwm_kb_med repack_share paired_load_vs_t1 rounds
+t1 3.296 2.615 0.641 495308 0.7775 1.0 []
+t2 2.915 2.352 0.564 495194 0.7887 0.9038 [0.9727, 0.5245, 0.8527, 1.0536, 0.8508, 0.9549]
+t3 2.507 1.926 0.558 495128 0.7664 0.756 [0.9429, 0.5972, 0.662, 0.8669, 0.7638, 0.7481]
+t4 2.997 2.418 0.677 495136 0.768 0.9486 [1.099, 0.9082, 0.9873, 1.4692, 0.91, 0.6894]
+t6 2.582 2.013 0.625 495152 0.7905 0.8196 [0.7649, 1.2053, 0.9353, 0.8744, 0.6946, 0.7007]
+t8 2.837 2.126 0.617 495012 0.7675 0.8941 [1.3026, 0.8487, 0.9395, 1.0702, 0.7277, 0.7691]
+extra paired load_s {'t4/t2': 1.1439, 't6/t4': 0.8554, 't8/t4': 0.9431, 't3/t2': 0.8602}
+residual paired {'t8/t1': 0.9142, 't4/t1': 1.0131} hwm_t8-t1 -296.0
+gen_shas ['a029403d25f2'] warmup_auto_load_threads 4 loadavg1m>2 runs 22 /36
+
+addendum 1-token gen1 4 rounds reverse rotation, CPU=user+sys child
+arm load_s_med cpu_s_med user_med sys_med sys_share paired_cpu_vs_t1 paired_load_vs_t1
+t1 2.186 1.944 1.446 0.498 0.2548 1.0 1.0
+t2 1.871 2.038 1.5 0.527 0.2586 1.0484 0.9095
+t3 1.889 2.109 1.536 0.575 0.2776 1.082 0.8501
+t4 2.664 2.181 1.569 0.613 0.2863 1.0993 1.0448
+t6 1.941 2.192 1.543 0.637 0.2943 1.1144 0.8964
+t8 2.348 2.312 1.574 0.745 0.3174 1.2068 0.9868
+extra paired load_s {'t4/t2': 1.2875, 't6/t4': 0.8282, 't8/t4': 0.9244} gen_shas ['1d2028ddcd74']

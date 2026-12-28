@@ -1,0 +1,72 @@
+s473 start loadavg=(13.49072265625, 7.60546875, 5.0400390625) core=2 resumed=0
+f16 r0 s0 base dec=16.49 pre=37.53 sha=4a9dee8c4031 pin_ok=True wall=13.84s load1=13.49
+f16 r0 s1 cand dec=14.42 pre=33.49 sha=4a9dee8c4031 pin_ok=True wall=15.38s load1=12.56
+f16 r0 s2 cand dec=17.66 pre=33.54 sha=4a9dee8c4031 pin_ok=True wall=12.9s load1=11.96
+f16 r0 s3 base dec=17.64 pre=32.79 sha=4a9dee8c4031 pin_ok=True wall=12.96s load1=11.64
+f16 r1 s0 cand dec=18.1 pre=38.95 sha=4a9dee8c4031 pin_ok=True wall=12.14s load1=10.61
+f16 r1 s1 base dec=18.97 pre=39.39 sha=4a9dee8c4031 pin_ok=True wall=12.31s load1=10.13
+f16 r1 s2 base dec=18.86 pre=37.81 sha=4a9dee8c4031 pin_ok=True wall=12.19s load1=9.44
+f16 r1 s3 cand dec=18.63 pre=37.83 sha=4a9dee8c4031 pin_ok=True wall=11.98s load1=9.06
+f32 r0 s0 base dec=20.16 pre=40.14 sha=6f9867799d6f pin_ok=True wall=11.6s load1=8.61
+f32 r0 s1 cand dec=18.42 pre=41.43 sha=6f9867799d6f pin_ok=True wall=11.78s load1=8.36
+f32 r0 s2 cand dec=17.78 pre=40.94 sha=6f9867799d6f pin_ok=True wall=12.34s load1=8.15
+f32 r0 s3 base dec=20.45 pre=41.23 sha=6f9867799d6f pin_ok=True wall=11.4s load1=7.97
+f16 r2 s0 base dec=18.98 pre=38.11 sha=4a9dee8c4031 pin_ok=True wall=12.32s load1=7.74
+f16 r2 s1 cand dec=19.89 pre=40.07 sha=4a9dee8c4031 pin_ok=True wall=11.49s load1=7.51
+f16 r2 s2 cand dec=19.06 pre=40.13 sha=4a9dee8c4031 pin_ok=True wall=11.66s load1=7.67
+f16 r2 s3 base dec=18.74 pre=40.68 sha=4a9dee8c4031 pin_ok=True wall=11.8s load1=7.64
+f16 r3 s0 cand dec=18.13 pre=39.83 sha=4a9dee8c4031 pin_ok=True wall=12.18s load1=7.75
+f16 r3 s1 base dec=19.55 pre=38.97 sha=4a9dee8c4031 pin_ok=True wall=11.72s load1=7.71
+f16 r3 s2 base dec=19.53 pre=40.88 sha=4a9dee8c4031 pin_ok=True wall=11.76s load1=7.6
+f16 r3 s3 cand dec=18.58 pre=34.5 sha=4a9dee8c4031 pin_ok=True wall=13.33s load1=7.59
+f32 r1 s0 cand dec=19.32 pre=37.29 sha=6f9867799d6f pin_ok=True wall=12.01s load1=6.94
+f32 r1 s1 base dec=19.85 pre=40.26 sha=6f9867799d6f pin_ok=True wall=11.48s load1=5.88
+f32 r1 s2 base dec=19.9 pre=41.41 sha=6f9867799d6f pin_ok=True wall=11.42s load1=5.42
+f32 r1 s3 cand dec=14.79 pre=38.8 sha=6f9867799d6f pin_ok=True wall=14.19s load1=4.74
+f16 r4 s0 base dec=12.02 pre=34.54 sha=4a9dee8c4031 pin_ok=True wall=17.11s load1=3.69
+f16 r4 s1 cand dec=12.54 pre=32.22 sha=4a9dee8c4031 pin_ok=True wall=16.73s load1=2.64
+f16 r4 s2 cand dec=14.51 pre=35.14 sha=4a9dee8c4031 pin_ok=True wall=14.36s load1=2.19
+f16 r4 s3 base dec=16.35 pre=26.6 sha=4a9dee8c4031 pin_ok=True wall=16.15s load1=1.71
+f16 r5 s0 cand dec=13.41 pre=29.27 sha=4a9dee8c4031 pin_ok=True wall=16.73s load1=1.56
+f16 r5 s1 base dec=18.45 pre=37.85 sha=4a9dee8c4031 pin_ok=True wall=12.4s load1=1.58
+f16 r5 s2 base dec=17.54 pre=35.18 sha=4a9dee8c4031 pin_ok=True wall=12.57s load1=1.23
+f16 r5 s3 cand dec=18.37 pre=37.62 sha=4a9dee8c4031 pin_ok=True wall=12.2s load1=1.12
+f32 r2 s0 base dec=18.14 pre=35.8 sha=6f9867799d6f pin_ok=True wall=12.4s load1=1.96
+f32 r2 s1 cand dec=18.8 pre=36.46 sha=6f9867799d6f pin_ok=True wall=12.18s load1=2.65
+f32 r2 s2 cand dec=13.66 pre=28.3 sha=6f9867799d6f pin_ok=True wall=16.16s load1=3.39
+f32 r2 s3 base dec=15.36 pre=30.34 sha=6f9867799d6f pin_ok=True wall=14.74s load1=4.91
+f16 r6 s0 base dec=14.81 pre=32.85 sha=4a9dee8c4031 pin_ok=True wall=14.73s load1=7.17
+f16 r6 s1 cand dec=18.44 pre=37.3 sha=4a9dee8c4031 pin_ok=True wall=13.31s load1=7.61
+f16 r6 s2 cand dec=18.41 pre=34.13 sha=4a9dee8c4031 pin_ok=True wall=13.1s load1=7.7
+f16 r6 s3 base dec=17.18 pre=32.53 sha=4a9dee8c4031 pin_ok=True wall=13.81s load1=7.59
+f16 r7 s0 cand dec=17.5 pre=30.54 sha=4a9dee8c4031 pin_ok=True wall=13.7s load1=7.93
+f16 r7 s1 base dec=16.94 pre=28.75 sha=4a9dee8c4031 pin_ok=True wall=14.31s load1=8.08
+f16 r7 s2 base dec=18.26 pre=33.0 sha=4a9dee8c4031 pin_ok=True wall=13.23s load1=9.12
+f16 r7 s3 cand dec=17.99 pre=37.26 sha=4a9dee8c4031 pin_ok=True wall=12.77s load1=9.33
+f32 r3 s0 cand dec=20.37 pre=40.43 sha=6f9867799d6f pin_ok=True wall=11.38s load1=9.77
+f32 r3 s1 base dec=19.67 pre=39.97 sha=6f9867799d6f pin_ok=True wall=12.41s load1=9.65
+f32 r3 s2 base dec=17.24 pre=40.99 sha=6f9867799d6f pin_ok=True wall=12.44s load1=9.4
+f32 r3 s3 cand dec=17.94 pre=36.52 sha=6f9867799d6f pin_ok=True wall=12.95s load1=9.01
+f16 r8 s0 base dec=17.68 pre=33.68 sha=4a9dee8c4031 pin_ok=True wall=12.92s load1=8.57
+f16 r8 s1 cand dec=18.79 pre=39.96 sha=4a9dee8c4031 pin_ok=True wall=11.7s load1=8.47
+f16 r8 s2 cand dec=18.37 pre=40.75 sha=4a9dee8c4031 pin_ok=True wall=12.26s load1=8.16
+f16 r8 s3 base dec=16.66 pre=41.24 sha=4a9dee8c4031 pin_ok=True wall=12.59s load1=7.68
+f16 r9 s0 cand dec=18.99 pre=38.84 sha=4a9dee8c4031 pin_ok=True wall=12.06s load1=7.5
+f16 r9 s1 base dec=18.96 pre=32.81 sha=4a9dee8c4031 pin_ok=True wall=12.4s load1=7.17
+f16 r9 s2 base dec=18.47 pre=29.23 sha=4a9dee8c4031 pin_ok=True wall=13.1s load1=6.91
+f16 r9 s3 cand dec=19.72 pre=40.83 sha=4a9dee8c4031 pin_ok=True wall=11.9s load1=6.2
+f32 r4 s0 base dec=20.2 pre=41.34 sha=6f9867799d6f pin_ok=True wall=11.14s load1=6.17
+f32 r4 s1 cand dec=20.17 pre=41.41 sha=6f9867799d6f pin_ok=True wall=11.24s load1=6.33
+f32 r4 s2 cand dec=19.95 pre=39.38 sha=6f9867799d6f pin_ok=True wall=11.52s load1=6.2
+f32 r4 s3 base dec=20.64 pre=40.98 sha=6f9867799d6f pin_ok=True wall=11.08s load1=6.17
+
+== summary [VM t1] ==
+kv=f16 decode round ratios=[0.9399, 0.9709, 1.0326, 0.9394, 0.9535, 0.883, 1.1519, 1.0082, 1.0821, 1.0342]
+kv=f16 median=0.9896 geomean=0.9968 rounds>=1.005: 5/10 rounds<1.005: 5/10 rounds>=1.0: 5/10
+kv=f16 absolutes median base=17.97 cand=18.37 tok/s; prefill median ratio=1.0476 [0.9532, 0.9946, 1.0179, 0.9309, 1.1017, 0.9159, 1.0925, 1.098, 1.0773, 1.2842]
+kv=f32 decode round ratios=[0.8914, 0.8581, 0.969, 1.0379, 0.9824]
+kv=f32 median=0.9690 geomean=0.9455 rounds>=1.005: 1/5 rounds<1.005: 4/5 rounds>=1.0: 1/5
+kv=f32 absolutes median base=19.88 cand=18.61 tok/s; prefill median ratio=0.9791 [1.0123, 0.9317, 0.9791, 0.9505, 0.9814]
+DiD median_f16/median_f32 = 1.0213
+pins ok 60/60
+loadavg end=(5.65869140625, 6.525390625, 5.7744140625)

@@ -1,0 +1,16 @@
+The capital of France is
+Water is made of hydrogen and
+In a shocking finding, scientists discovered a herd of unicorns living in
+The chemical symbol for gold is
+def fibonacci(n):
+17 + 25 =
+The largest planet in the Solar System is
+In 1969, the first person to walk on the Moon was
+Translate 'good morning' to French:
+The quick brown fox
+int main() { printf(
+The mitochondria is known as the
+Once upon a time, there was a small robot who
+2, 4, 8, 16, 32,
+The capital of Japan is
+Water boils at a temperature of

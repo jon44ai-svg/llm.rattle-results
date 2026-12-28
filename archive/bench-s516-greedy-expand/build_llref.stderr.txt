@@ -1,0 +1,57 @@
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp: In function ‘bool decode_batch(llama_context*, std::vector<int>&, bool)’:
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:32:37: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+   32 |     llama_batch b = llama_batch_init((int)toks.size(), 0, 1);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:9:
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:983:45: note: declared here
+  983 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:39:26: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+   39 |     int rc = llama_decode(ctx, b);
+      |              ~~~~~~~~~~~~^~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:1016:34: note: declared here
+ 1016 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:40:21: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+   40 |     llama_batch_free(b);
+      |     ~~~~~~~~~~~~~~~~^~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:990:31: note: declared here
+  990 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp: In function ‘int main(int, char**)’:
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:113:49: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+  113 |                 llama_batch b = llama_batch_init(1, 0, 1);
+      |                                 ~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:983:45: note: declared here
+  983 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |                                             ^~~~~~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:116:38: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+  116 |                 int rc = llama_decode(ctx, b);
+      |                          ~~~~~~~~~~~~^~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:1016:34: note: declared here
+ 1016 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |                                  ^~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~
+/home/hatch/workspace/llm-rattle-s516/bench-s516-greedy-expand/llref.cpp:117:33: warning: ‘void llama_batch_free(llama_batch)’ is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+  117 |                 llama_batch_free(b);
+      |                 ~~~~~~~~~~~~~~~~^~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:990:31: note: declared here
+  990 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |                               ^~~~~~~~~~~~~~~~
+/home/hatch/workspace/llama.cpp-b13368/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                    ^~~~

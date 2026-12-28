@@ -1,0 +1,37 @@
+{"pp": 4.09, "tg": 3.07, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_a_base", "rc": 0, "load_before": ["13.41", "7.39", "4.94"]}
+{"pp": 4.56, "tg": 3.45, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_b_slice_u4", "rc": 0, "load_before": ["11.78", "7.68", "5.14"]}
+{"pp": 5.09, "tg": 3.21, "ngen": 10, "gen_sha": "1b5d1aac0789", "paris": true, "tag": "verify_c_slice_u8", "rc": 0, "load_before": ["10.61", "7.82", "5.26"]}
+{"pp": 7.53, "tg": 3.42, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_a_base", "rc": 0, "load_before": ["9.44", "7.77", "5.32"]}
+{"pp": 8.02, "tg": 3.9, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_b_slice_u4", "rc": 0, "load_before": ["7.90", "7.63", "5.44"]}
+{"pp": 8.68, "tg": 3.91, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r1_c_slice_u8", "rc": 0, "load_before": ["7.71", "7.60", "5.58"]}
+{"pp": 7.89, "tg": 3.12, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_a_base", "rc": 0, "load_before": ["5.42", "7.06", "5.53"]}
+{"pp": 7.2, "tg": 3.96, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_c_slice_u8", "rc": 0, "load_before": ["1.85", "5.64", "5.14"]}
+{"pp": 8.56, "tg": 3.18, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r2_b_slice_u4", "rc": 0, "load_before": ["1.03", "4.67", "4.84"]}
+{"pp": 8.34, "tg": 2.34, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_c_slice_u8", "rc": 0, "load_before": ["7.15", "5.63", "5.15"]}
+{"pp": 6.25, "tg": 3.39, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_a_base", "rc": 0, "load_before": ["9.27", "6.60", "5.54"]}
+{"pp": 9.21, "tg": 4.29, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r3_b_slice_u4", "rc": 0, "load_before": ["8.47", "7.06", "5.79"]}
+{"pp": 9.32, "tg": 4.19, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_c_slice_u8", "rc": 0, "load_before": ["6.99", "6.89", "5.81"]}
+{"pp": 10.2, "tg": 5.45, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_b_slice_u4", "rc": 0, "load_before": ["6.20", "6.67", "5.80"]}
+{"pp": 30.26, "tg": 8.71, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r4_a_base", "rc": 0, "load_before": ["5.69", "6.44", "5.77"]}
+{"pp": 21.85, "tg": 9.46, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_b_slice_u4", "rc": 0, "load_before": ["5.02", "6.24", "5.72"]}
+{"pp": 21.63, "tg": 9.27, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_c_slice_u8", "rc": 0, "load_before": ["4.39", "5.99", "5.65"]}
+{"pp": 21.16, "tg": 9.96, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r5_a_base", "rc": 0, "load_before": ["3.49", "5.65", "5.54"]}
+{"pp": 21.11, "tg": 8.58, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r6_b_slice_u4", "rc": 0, "load_before": ["3.79", "5.52", "5.51"]}
+{"pp": 12.48, "tg": 3.67, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r6_a_base", "rc": 0, "load_before": ["3.59", "5.34", "5.44"]}
+{"pp": 8.75, "tg": 3.91, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r6_c_slice_u8", "rc": 0, "load_before": ["5.73", "5.61", "5.53"]}
+{"pp": 6.62, "tg": 5.88, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r7_a_base", "rc": 0, "load_before": ["6.26", "5.78", "5.60"]}
+{"pp": 11.01, "tg": 5.13, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r7_b_slice_u4", "rc": 0, "load_before": ["5.96", "5.84", "5.63"]}
+{"pp": 17.04, "tg": 9.94, "ngen": 128, "gen_sha": "6f9867799d6f", "paris": false, "tag": "r7_c_slice_u8", "rc": 0, "load_before": ["5.60", "5.74", "5.61"]}
+[VM t1] a_base pp vals=[7.53, 7.89, 6.25, 30.26, 21.16, 12.48, 6.62] median=7.89
+[VM t1] a_base tg vals=[3.42, 3.12, 3.39, 8.71, 9.96, 3.67, 5.88] median=3.67
+[VM t1] b_slice_u4 pp vals=[8.02, 8.56, 9.21, 10.2, 21.85, 21.11, 11.01] median=10.20
+[VM t1] b_slice_u4 tg vals=[3.9, 3.18, 4.29, 5.45, 9.46, 8.58, 5.13] median=5.13
+[VM t1] c_slice_u8 pp vals=[8.68, 7.2, 8.34, 9.32, 21.63, 8.75, 17.04] median=8.75
+[VM t1] c_slice_u8 tg vals=[3.91, 3.96, 2.34, 4.19, 9.27, 3.91, 9.94] median=3.96
+[VM t1] paired b_slice_u4/a_base pp=[1.0651, 1.0849, 1.4736, 0.3371, 1.0326, 1.6915, 1.6631] median=1.0849 mean=1.1926
+[VM t1] paired b_slice_u4/a_base tg=[1.1404, 1.0192, 1.2655, 0.6257, 0.9498, 2.3379, 0.8724] median=1.0192 mean=1.1730
+[VM t1] paired c_slice_u8/a_base pp=[1.1527, 0.9125, 1.3344, 0.308, 1.0222, 0.7011, 2.574] median=1.0222 mean=1.1436
+[VM t1] paired c_slice_u8/a_base tg=[1.1433, 1.2692, 0.6903, 0.4811, 0.9307, 1.0654, 1.6905] median=1.0654 mean=1.0386
+[VM t1] paired c_slice_u8/b_slice_u4 pp=[1.0823, 0.8411, 0.9055, 0.9137, 0.9899, 0.4145, 1.5477] median=0.9137 mean=0.9564
+[VM t1] paired c_slice_u8/b_slice_u4 tg=[1.0026, 1.2453, 0.5455, 0.7688, 0.9799, 0.4557, 1.9376] median=0.9799 mean=0.9908
+gen_sha=['6f9867799d6f'] paris=[True, True, True] load1m=['9.44', '7.90', '7.71', '5.42', '1.85', '1.03', '7.15', '9.27', '8.47', '6.99', '6.20', '5.69', '5.02', '4.39', '3.49', '3.79', '3.59', '5.73', '6.26', '5.96', '5.60']

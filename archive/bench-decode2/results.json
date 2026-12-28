@@ -1,0 +1,182 @@
+{
+ "verify": [
+  {
+   "pp": 38.34,
+   "tg": 34.62,
+   "gen_sha": "1b5d1aac0789",
+   "paris": true,
+   "tag": "verify_shipped",
+   "rc": 0,
+   "load_before": [
+    "0.93",
+    "1.46",
+    "2.04"
+   ]
+  },
+  {
+   "pp": 45.77,
+   "tg": 35.85,
+   "gen_sha": "1b5d1aac0789",
+   "paris": true,
+   "tag": "verify_decode2",
+   "rc": 0,
+   "load_before": [
+    "0.93",
+    "1.46",
+    "2.04"
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "pp": 67.8,
+   "tg": 29.95,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r1_shipped",
+   "rc": 0,
+   "load_before": [
+    "0.94",
+    "1.45",
+    "2.04"
+   ],
+   "name": "shipped",
+   "round": 1
+  },
+  {
+   "pp": 65.47,
+   "tg": 32.73,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r1_decode2",
+   "rc": 0,
+   "load_before": [
+    "0.95",
+    "1.43",
+    "2.03"
+   ],
+   "name": "decode2",
+   "round": 1
+  },
+  {
+   "pp": 66.83,
+   "tg": 33.94,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r2_decode2",
+   "rc": 0,
+   "load_before": [
+    "0.95",
+    "1.43",
+    "2.02"
+   ],
+   "name": "decode2",
+   "round": 2
+  },
+  {
+   "pp": 67.81,
+   "tg": 31.9,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r2_shipped",
+   "rc": 0,
+   "load_before": [
+    "0.96",
+    "1.41",
+    "2.01"
+   ],
+   "name": "shipped",
+   "round": 2
+  },
+  {
+   "pp": 67.61,
+   "tg": 31.48,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r3_shipped",
+   "rc": 0,
+   "load_before": [
+    "0.96",
+    "1.40",
+    "2.00"
+   ],
+   "name": "shipped",
+   "round": 3
+  },
+  {
+   "pp": 66.43,
+   "tg": 33.74,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r3_decode2",
+   "rc": 0,
+   "load_before": [
+    "0.97",
+    "1.39",
+    "1.99"
+   ],
+   "name": "decode2",
+   "round": 3
+  },
+  {
+   "pp": 62.39,
+   "tg": 34.33,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r4_decode2",
+   "rc": 0,
+   "load_before": [
+    "0.97",
+    "1.38",
+    "1.99"
+   ],
+   "name": "decode2",
+   "round": 4
+  },
+  {
+   "pp": 68.73,
+   "tg": 32.88,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r4_shipped",
+   "rc": 0,
+   "load_before": [
+    "1.06",
+    "1.39",
+    "1.98"
+   ],
+   "name": "shipped",
+   "round": 4
+  },
+  {
+   "pp": 66.76,
+   "tg": 31.95,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r5_shipped",
+   "rc": 0,
+   "load_before": [
+    "1.05",
+    "1.38",
+    "1.98"
+   ],
+   "name": "shipped",
+   "round": 5
+  },
+  {
+   "pp": 66.5,
+   "tg": 33.51,
+   "gen_sha": "6f9867799d6f",
+   "paris": false,
+   "tag": "r5_decode2",
+   "rc": 0,
+   "load_before": [
+    "1.04",
+    "1.37",
+    "1.97"
+   ],
+   "name": "decode2",
+   "round": 5
+  }
+ ]
+}

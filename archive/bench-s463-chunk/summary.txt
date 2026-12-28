@@ -1,0 +1,28 @@
+[VM t1] ship32 pp: vals=[10.91, 16.41, 15.99, 15.39, 15.78] median=15.78
+[VM t1] ship32 tg: vals=[4.83, 7.85, 7.29, 7.62, 7.87] median=7.62
+[VM t1] ship32 peak_hwm_kb: vals=[870376, 870436, 870436, 870432, 870380] median=870432.00
+[VM t1] ship64 pp: vals=[22.57, 15.17, 17.04, 16.73, 15.4] median=16.73
+[VM t1] ship64 tg: vals=[10.38, 7.08, 7.69, 7.78, 7.94] median=7.78
+[VM t1] ship64 peak_hwm_kb: vals=[872868, 872812, 872808, 872808, 872812] median=872812.00
+[VM t1] ship128 pp: vals=[16.45, 15.74, 16.23, 15.69, 16.43] median=16.23
+[VM t1] ship128 tg: vals=[3.91, 7.41, 7.89, 7.66, 8.0] median=7.66
+[VM t1] ship128 peak_hwm_kb: vals=[877412, 877464, 877416, 877480, 877416] median=877416.00
+[VM t1] var128 pp: vals=[14.84, 16.41, 15.88, 16.47, 16.02] median=16.02
+[VM t1] var128 tg: vals=[5.57, 7.84, 7.18, 7.42, 7.88] median=7.42
+[VM t1] var128 peak_hwm_kb: vals=[877484, 877420, 877416, 877480, 877424] median=877424.00
+[VM t1] var256 pp: vals=[10.41, 16.15, 16.04, 16.02, 16.54] median=16.04
+[VM t1] var256 tg: vals=[7.68, 8.05, 7.78, 7.44, 7.79] median=7.78
+[VM t1] var256 peak_hwm_kb: vals=[877416, 877484, 877488, 877420, 877424] median=877424.00
+[VM t1] ratio ship32/ship64 pp: median=0.9432 paired=[0.4834, 1.0817, 0.9384, 0.9199, 1.0247] paired_median=0.9384
+[VM t1] ratio ship32/ship64 tg: median=0.9794 paired=[0.4653, 1.1088, 0.948, 0.9794, 0.9912] paired_median=0.9794
+[VM t1] ratio ship128/ship64 pp: median=0.9701 paired=[0.7288, 1.0376, 0.9525, 0.9378, 1.0669] paired_median=0.9525
+[VM t1] ratio ship128/ship64 tg: median=0.9846 paired=[0.3767, 1.0466, 1.026, 0.9846, 1.0076] paired_median=1.0076
+[VM t1] ratio var128/ship64 pp: median=0.9576 paired=[0.6575, 1.0817, 0.9319, 0.9845, 1.0403] paired_median=0.9845
+[VM t1] ratio var128/ship64 tg: median=0.9537 paired=[0.5366, 1.1073, 0.9337, 0.9537, 0.9924] paired_median=0.9537
+[VM t1] ratio var256/ship64 pp: median=0.9588 paired=[0.4612, 1.0646, 0.9413, 0.9576, 1.074] paired_median=0.9576
+[VM t1] ratio var256/ship64 tg: median=1.0000 paired=[0.7399, 1.137, 1.0117, 0.9563, 0.9811] paired_median=0.9811
+[VM t1] ratio var128/ship128 pp: median=0.9871 paired=[0.9021, 1.0426, 0.9784, 1.0497, 0.975] paired_median=0.9784
+[VM t1] ratio var256/var128 pp: median=1.0012 paired=[0.7015, 0.9842, 1.0101, 0.9727, 1.0325] paired_median=0.9842
+gen_sha all: ['ff4a1374eb22'] gen_n=[32]
+chunks: {'ship32': [(32, 32), (32, 32), (32, 32), (32, 32)], 'ship64': [(64, 64), (64, 64)], 'ship128': [(128, 128)], 'var128': [(128, 128)], 'var256': [(128, 128)]}
+rcs: [0] load_before_1m: ['0.94', '3.68', '4.06', '4.97', '6.26', '8.11', '7.54', '6.53', '5.89', '5.35', '5.04', '4.81', '4.82', '4.59', '4.49', '4.35', '4.33', '4.25', '4.18', '4.13', '4.09', '4.19', '4.15', '4.10', '4.07']

@@ -1,0 +1,4 @@
+start loadavg=(8.5478515625, 6.06591796875, 4.82275390625) memavail_kb=1606312 caps=[512, 1024, 2048] gen=64 rounds=2 [VM t1] cpu=3
+[cap512 r1 f32] start loadavg=(8.5478515625, 6.06591796875, 4.82275390625) memavail_kb=1606312
+[cap512 r1 f32] rc=0 rss_kb=567400 wall_s=91.4 gen_n=2 gen_sha=3b75e378405e pp=5.64 dec=2.51 banner_kv=['kv=f32'] loadavg_end=(9.07470703125, 6.7998046875, 5.1953125)
+[cap512 r1 f16] start loadavg=(9.07470703125, 6.7998046875, 5.1953125) memavail_kb=1185016

@@ -1,0 +1,274 @@
+{
+ "meta": {
+  "git_head": "2ddcad0",
+  "exe": "/tmp/s531/engine_v19kvauto",
+  "exe_sha256": "b1a44b99ac0bab9a7fb286876afd6c43a31091c8d77b9d0799496969c74507f5",
+  "exe_bytes": 870416,
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "loadavg_start": [
+   "14.91",
+   "10.02",
+   "5.30"
+  ]
+ },
+ "warmup": {
+  "mode": "repack",
+  "load_threads": 4,
+  "q4": 168,
+  "q6": 29,
+  "fallback": 0,
+  "arena_bytes": 0,
+  "repack_s": 2.389,
+  "load_s": 3.103,
+  "peak_hwm_kb": 495116,
+  "gen_sha": "a029403d25f2",
+  "gen_n": 16,
+  "tag": "warmup_auto",
+  "rc": 0,
+  "wall_s": 7.308,
+  "load_before": [
+   "14.91",
+   "10.02",
+   "5.30"
+  ],
+  "load_after": [
+   "14.99",
+   "10.12",
+   "5.36"
+  ],
+  "guard_msg": [
+   "$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill repack --chunk 128 --load-threads 0"
+  ]
+ },
+ "median_load_s": {
+  "t1": 1.9314999999999998,
+  "t3": 1.8695,
+  "t4": 1.8615,
+  "auto": 2.094
+ },
+ "median_repack_s": {
+  "t1": 1.5325000000000002,
+  "t3": 1.4655,
+  "t4": 1.415,
+  "auto": 1.637
+ },
+ "median_hwm_kb": {
+  "t1": 495440.0,
+  "t3": 495126.0,
+  "t4": 495208.0,
+  "auto": 495150.0
+ },
+ "paired_load_s": {
+  "t3/t1": {
+   "rounds": [
+    0.322,
+    1.044,
+    0.9033,
+    0.9294,
+    0.9052,
+    1.145
+   ],
+   "median": 0.9173,
+   "rounds_below_1": 4
+  },
+  "t4/t1": {
+   "rounds": [
+    0.5263,
+    0.8488,
+    0.8983,
+    0.888,
+    1.0786,
+    1.0474
+   ],
+   "median": 0.8931,
+   "rounds_below_1": 4
+  },
+  "auto/t1": {
+   "rounds": [
+    0.4558,
+    0.9242,
+    0.9551,
+    1.023,
+    1.2827,
+    1.2388
+   ],
+   "median": 0.989,
+   "rounds_below_1": 3
+  },
+  "auto/t4": {
+   "rounds": [
+    0.866,
+    1.0888,
+    1.0633,
+    1.1521,
+    1.1892,
+    1.1827
+   ],
+   "median": 1.1204,
+   "rounds_below_1": 1
+  },
+  "t4/t3": {
+   "rounds": [
+    1.6347,
+    0.813,
+    0.9945,
+    0.9554,
+    1.1916,
+    0.9148
+   ],
+   "median": 0.9749,
+   "rounds_below_1": 4
+  }
+ },
+ "gen_shas": [
+  "a029403d25f2"
+ ],
+ "orig": [
+  {
+   "mode": "orig-drop",
+   "load_threads": 1,
+   "q4": 168,
+   "q6": 29,
+   "fallback": 0,
+   "arena_bytes": 390753280,
+   "repack_s": 2.841,
+   "load_s": 4.119,
+   "peak_hwm_kb": 872744,
+   "gen_sha": "a029403d25f2",
+   "gen_n": 16,
+   "tag": "orig_t1",
+   "rc": 0,
+   "wall_s": 9.033,
+   "load_before": [
+    "2.46",
+    "7.17",
+    "5.06"
+   ],
+   "load_after": [
+    "2.08",
+    "6.93",
+    "5.01"
+   ],
+   "guard_msg": [
+    "$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill orig-drop --load-threads 1"
+   ]
+  },
+  {
+   "mode": "orig-drop",
+   "load_threads": 4,
+   "q4": 168,
+   "q6": 29,
+   "fallback": 0,
+   "arena_bytes": 390753280,
+   "repack_s": 3.123,
+   "load_s": 4.368,
+   "peak_hwm_kb": 872676,
+   "gen_sha": "a029403d25f2",
+   "gen_n": 16,
+   "tag": "orig_t4",
+   "rc": 0,
+   "wall_s": 9.771,
+   "load_before": [
+    "2.08",
+    "6.93",
+    "5.01"
+   ],
+   "load_after": [
+    "2.23",
+    "6.80",
+    "4.98"
+   ],
+   "guard_msg": [
+    "$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill orig-drop --load-threads 4"
+   ]
+  }
+ ],
+ "guards": [
+  {
+   "mode": null,
+   "load_threads": null,
+   "q4": null,
+   "q6": null,
+   "fallback": null,
+   "arena_bytes": null,
+   "repack_s": null,
+   "load_s": null,
+   "peak_hwm_kb": null,
+   "gen_sha": null,
+   "gen_n": 0,
+   "tag": "guard_9",
+   "rc": 1,
+   "wall_s": 0.002,
+   "load_before": [
+    "2.23",
+    "6.80",
+    "4.98"
+   ],
+   "load_after": [
+    "2.23",
+    "6.80",
+    "4.98"
+   ],
+   "guard_msg": [
+    "$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill repack --load-threads 9",
+    "error: bad --load-threads \"9\" (0..8)"
+   ]
+  },
+  {
+   "mode": null,
+   "load_threads": null,
+   "q4": null,
+   "q6": null,
+   "fallback": null,
+   "arena_bytes": null,
+   "repack_s": null,
+   "load_s": null,
+   "peak_hwm_kb": null,
+   "gen_sha": null,
+   "gen_n": 0,
+   "tag": "guard_abc",
+   "rc": 1,
+   "wall_s": 0.002,
+   "load_before": [
+    "2.23",
+    "6.80",
+    "4.98"
+   ],
+   "load_after": [
+    "2.23",
+    "6.80",
+    "4.98"
+   ],
+   "guard_msg": [
+    "$ /tmp/s531/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 16 --prefill repack --load-threads abc",
+    "error: bad --load-threads \"abc\" (0..8)"
+   ]
+  }
+ ],
+ "loadavg1m_before": [
+  14.99,
+  15.01,
+  13.98,
+  13.58,
+  12.36,
+  11.93,
+  11.45,
+  9.69,
+  8.92,
+  8.2,
+  8.12,
+  7.55,
+  7.18,
+  6.69,
+  6.23,
+  5.27,
+  4.85,
+  4.54,
+  4.26,
+  3.92,
+  3.31,
+  3.21,
+  2.95,
+  2.5
+ ]
+}

@@ -1,0 +1,29 @@
+built kvauto 870496 B, 1 simplify note as gated
+loadavg_start=(2.06640625, 1.60107421875, 1.10400390625) cpu=3 rounds=3 pp128 gen128 seed42 kv=f32 [VM t1]
+loadavg_round1_start=(2.06640625, 1.60107421875, 1.10400390625)
+[greedy r1] wall=8.3s gen=128 pp=59.04 dec=25.90 gen_sha=6f9867799d6f loadavg=(1.98095703125, 1.5908203125, 1.10302734375)
+[t0.7k20 r1] wall=7.8s gen=123 pp=59.47 dec=29.94 gen_sha=7c09491c1956 loadavg=(1.90380859375, 1.58740234375, 1.10693359375)
+[t0.7k40 r1] wall=7.7s gen=128 pp=58.57 dec=29.84 gen_sha=0502eed405a8 loadavg=(1.8310546875, 1.57763671875, 1.10595703125)
+[t1.0k40 r1] wall=7.1s gen=106 pp=59.23 dec=28.70 gen_sha=6b28e4514ae2 loadavg=(1.70263671875, 1.55810546875, 1.10400390625)
+[t0.7k0 r1] wall=10.7s gen=128 pp=57.21 dec=17.56 gen_sha=ac594ef7738e loadavg=(1.59423828125, 1.53955078125, 1.10205078125)
+loadavg_round2_start=(1.59423828125, 1.53955078125, 1.10205078125)
+[t0.7k20 r2] wall=7.6s gen=123 pp=60.04 dec=29.36 gen_sha=7c09491c1956 loadavg=(1.50244140625, 1.52099609375, 1.10009765625)
+[t0.7k40 r2] wall=7.7s gen=128 pp=59.50 dec=29.59 gen_sha=0502eed405a8 loadavg=(1.4619140625, 1.51220703125, 1.09912109375)
+[t1.0k40 r2] wall=7.1s gen=106 pp=58.29 dec=28.62 gen_sha=6b28e4514ae2 loadavg=(1.390625, 1.49462890625, 1.09716796875)
+[t0.7k0 r2] wall=10.7s gen=128 pp=57.68 dec=17.64 gen_sha=ac594ef7738e loadavg=(1.330078125, 1.47802734375, 1.09521484375)
+[greedy r2] wall=7.8s gen=128 pp=57.38 dec=29.47 gen_sha=6f9867799d6f loadavg=(1.30322265625, 1.4697265625, 1.09423828125)
+loadavg_round3_start=(1.30322265625, 1.4697265625, 1.09423828125)
+[t0.7k40 r3] wall=7.8s gen=128 pp=59.37 dec=29.71 gen_sha=0502eed405a8 loadavg=(1.25634765625, 1.4541015625, 1.09228515625)
+[t1.0k40 r3] wall=6.9s gen=106 pp=58.69 dec=30.12 gen_sha=6b28e4514ae2 loadavg=(1.2353515625, 1.4462890625, 1.09130859375)
+[t0.7k0 r3] wall=10.7s gen=128 pp=57.05 dec=17.63 gen_sha=ac594ef7738e loadavg=(1.19873046875, 1.43115234375, 1.08984375)
+[greedy r3] wall=7.7s gen=128 pp=59.33 dec=30.16 gen_sha=6f9867799d6f loadavg=(1.16796875, 1.41650390625, 1.0888671875)
+[t0.7k20 r3] wall=7.5s gen=123 pp=57.16 dec=30.21 gen_sha=7c09491c1956 loadavg=(1.31494140625, 1.44287109375, 1.099609375)
+loadavg_end=(1.31494140625, 1.44287109375, 1.099609375)
+
+== summary [VM t1] absolute medians + paired ratio vs greedy
+greedy    gen_sha=6f9867799d6f pp= 59.04 dec= 29.47 dec_all=[25.9, 29.47, 30.16] paired_dec_vs_greedy median=1.000 ratios=[1.0, 1.0, 1.0] paired_pp median=1.000
+t0.7k20   gen_sha=7c09491c1956 pp= 59.47 dec= 29.94 dec_all=[29.94, 29.36, 30.21] paired_dec_vs_greedy median=1.002 ratios=[1.156, 0.996, 1.002] paired_pp median=1.007
+t0.7k40   gen_sha=0502eed405a8 pp= 59.37 dec= 29.71 dec_all=[29.84, 29.59, 29.71] paired_dec_vs_greedy median=1.004 ratios=[1.152, 1.004, 0.985] paired_pp median=1.001
+t1.0k40   gen_sha=6b28e4514ae2 pp= 58.69 dec= 28.70 dec_all=[28.7, 28.62, 30.12] paired_dec_vs_greedy median=0.999 ratios=[1.108, 0.971, 0.999] paired_pp median=1.003
+t0.7k0    gen_sha=ac594ef7738e pp= 57.21 dec= 17.63 dec_all=[17.56, 17.64, 17.63] paired_dec_vs_greedy median=0.599 ratios=[0.678, 0.599, 0.585] paired_pp median=0.969
+seeded-identical repeat gate: PASS all configs/rounds; greedy gen_sha == 6f9867799d6f

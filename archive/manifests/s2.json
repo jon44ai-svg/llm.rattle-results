@@ -1,0 +1,732 @@
+{
+ "slice": "S2",
+ "kanban": "s663",
+ "base_commit": "be687023b79aaaf9a30edbc62fa36a7a9405d358ec4ee1d358be43ceaba98fc5",
+ "scope": "top-level bench-* minus keep-list minus already-archived",
+ "moved_dirs": 42,
+ "moved_files": 1032,
+ "moved_lines": 223419,
+ "dropped": [
+  "bench-perplexity"
+ ],
+ "excluded_new_post_pin": [],
+ "pointer_edits": {
+  "README.md": 3,
+  "STATUS.md": 1,
+  "docs-bench-method-audit-s548/audit.py": 5,
+  "docs/ADOPTION-2026-12-27.md": 3,
+  "docs/AUDIT-SAMPLER-LOADER-TOKENIZER-2026-12-27.md": 4,
+  "docs/CPU-LLMS-IDEAS.md": 2,
+  "docs/DEAD-ENDS.md": 11,
+  "docs/DECODE-ATTENTION-KV-AUDIT.md": 1,
+  "docs/FINDINGS-2026-12-27.md": 5,
+  "docs/INDEX.md": 12,
+  "docs/LLAMA-RESTORE.md": 13,
+  "docs/OVERNIGHT-2026-12-26.md": 7,
+  "docs/PROMOTION-CHECKLIST-DECODE2-S547.md": 4,
+  "docs/PROMOTION-CHECKLIST.md": 1,
+  "docs/PROMOTION-DECISION.md": 3,
+  "docs/QUEUE-AUDIT.md": 1,
+  "docs/QUEUE-BATCH2.md": 2,
+  "docs/RELEASE-v19-candidate.md": 4,
+  "docs/RUN-SUMMARY-2026-12-27.md": 1,
+  "docs/THREADPOOL-DESIGN.md": 2,
+  "docs/final-report-s102/DRYRUN.md": 3,
+  "docs/final-report-s102/README.md": 3,
+  "notebooks/README.md": 1,
+  "notebooks/S434-STATIC-VALIDATE.md": 1,
+  "notebooks/S556-DECODE2-STATIC.md": 3,
+  "perf-attn-slab-s464/run.py": 1,
+  "perf-embedcache-s477/hits.py": 2,
+  "tools/final_report.py": 4
+ },
+ "codegraph_evidence": {
+  "tool": "official v1.6.7",
+  "telemetry": "CODEGRAPH_TELEMETRY=0",
+  "indexed_files": 621,
+  "indexed_in_moved_dirs": 63,
+  "zero_dependents": 60,
+  "own_test_only": [
+   "bench-s180-phone-pinning/pin_bench.py",
+   "bench-s492-minbytes/autotune.py"
+  ],
+  "external_dependents": [],
+  "false_dependent": "bench-longgen-drift-s527/run.py reported used by moe-cache-sim-s538/probe2.py; no import/path reference exists there (symbol-name collision), verified by grep"
+ },
+ "dirs": [
+  {
+   "dir": "bench-decode2",
+   "files": 17,
+   "lines": 3149,
+   "bytes": 120926,
+   "content_sha256": "c9d1bf263efcb035b12a8e3a6ab7893d5222f82247b016c9da1de08fdc83c0e7",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "live-root": 1,
+    "docs": 4,
+    "other-dir": 4,
+    "tools": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-fair",
+   "files": 16,
+   "lines": 1759,
+   "bytes": 82224,
+   "content_sha256": "c3916790600a0ec0887505b3a023c9c41942c9d3d0189c3beaa6a1077cdd9c29",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "live-root": 1,
+    "scope-bench": 1,
+    "docs": 1,
+    "other-dir": 6
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-fair2",
+   "files": 14,
+   "lines": 2319,
+   "bytes": 92435,
+   "content_sha256": "6eed97b318d1f2cee8c3158526f19bc2606718f6e864c52de163e130859caf53",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 2,
+    "docs": 1,
+    "other-dir": 3
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-fair3",
+   "files": 14,
+   "lines": 2305,
+   "bytes": 91900,
+   "content_sha256": "4fbd4554def3a087c9f11650cec1862a884e60b62d6525279dcd6c5878e77e31",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 2,
+    "docs": 2,
+    "other-dir": 3
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-fair4",
+   "files": 39,
+   "lines": 9148,
+   "bytes": 388820,
+   "content_sha256": "5d1d8f6fc1558e760b2b70607b08dfcbd1d09d9fe667498c2869238b00541d9a",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "live-root": 1,
+    "scope-bench": 2,
+    "docs": 3,
+    "other-dir": 4
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-fair5",
+   "files": 24,
+   "lines": 5218,
+   "bytes": 222755,
+   "content_sha256": "2e561e3da4ff198c316fc4cca7eab45b7b50c65152e85fd0c85ebf2901c44a8f",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "live-root": 1,
+    "other-dir": 16,
+    "docs": 5,
+    "notebooks": 3
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-llama-match",
+   "files": 7,
+   "lines": 1367,
+   "bytes": 41421,
+   "content_sha256": "cf3de70bdc5518c411d5546166d80af8c2e209459324dcdd0da183d73541dc29",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 2,
+    "docs": 2
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-llama-ref",
+   "files": 6,
+   "lines": 686,
+   "bytes": 33449,
+   "content_sha256": "2cca048618b86dba365ee59ecd6b531b792c8a3658edb8f50aac6de23b9a9638",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 1,
+    "docs": 2
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-loadmode",
+   "files": 22,
+   "lines": 5826,
+   "bytes": 221369,
+   "content_sha256": "45aac65ca289ebb3911824a37478c021d48ca3a630f35585ff743a4d51b51c79",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-loadmode-quiet",
+   "files": 16,
+   "lines": 3753,
+   "bytes": 143024,
+   "content_sha256": "c68d07496fe307e5fb2f86356f9e7fba3acb84b713a4c4c9d1ffe8d1c2017e69",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-logits-diff",
+   "files": 6,
+   "lines": 179,
+   "bytes": 9523,
+   "content_sha256": "01a90089862fc08d8cc07a96fcf16510628787bc39f1c7f01fe19a74ef49e6d5",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 2
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-longctx",
+   "files": 3,
+   "lines": 188,
+   "bytes": 12318,
+   "content_sha256": "ed3e42c187758f9ee1a1d0b9a879ac230608e5e6762da90dde898d7d6614e6ac",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 2,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-longgen",
+   "files": 15,
+   "lines": 22610,
+   "bytes": 532789,
+   "content_sha256": "baa28ccd85009e19bda51405c339f204429b5a1cb856603d6931b5354cd505b5",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 2,
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-longgen-drift-s527",
+   "files": 15,
+   "lines": 4154,
+   "bytes": 128104,
+   "content_sha256": "f14056c0ea832113e44372c8d89b1f87d312058e2b579a7eb375035ad8af26a7",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-perplexity",
+   "files": 30,
+   "lines": 11809,
+   "bytes": 678346,
+   "content_sha256": "4c8e0fed7306b803375646dc240843aa2d74c4ce2e17332b9a28d5cc17fd1564",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-kvauto-decode2/check.py",
+    "engine-v19-kvauto/check.py",
+    "engine-v19-kvq8perdim/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py",
+    "q6k-only-s441/check.py"
+   ],
+   "mention_categories": {
+    "scope-bench": 5,
+    "docs": 3,
+    "other-dir": 21
+   },
+   "verdict": "dropped-blocked",
+   "reason": "live corpus/result input read by rollback decode2 check.py, engine check.py family, quality-kl; keep-listed in this PR"
+  },
+  {
+   "dir": "bench-pp512",
+   "files": 34,
+   "lines": 2925,
+   "bytes": 154980,
+   "content_sha256": "0b7275d4bb01fdfbaaa9244e3ce2758c681224a1d4c9a990f8b64842a8e097ad",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 3
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-ppl-corpus-s515",
+   "files": 30,
+   "lines": 14486,
+   "bytes": 829674,
+   "content_sha256": "e55be01f37b22edcf31f3deb0cc0b10d156808472f7523660ff2362a0d7d251c",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-quiet",
+   "files": 16,
+   "lines": 1132,
+   "bytes": 61029,
+   "content_sha256": "a0866b7ffb0f95f4db33eb6161f6bafc49106e28339ad148870e42abcf76cc68",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 2,
+    "docs": 9,
+    "other-dir": 15
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-quiet8",
+   "files": 27,
+   "lines": 4625,
+   "bytes": 181441,
+   "content_sha256": "ca75b07289cc4c14ecde0936e10e334af4240847541345613c9abb43141ae76f",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s180-phone-pinning",
+   "files": 5,
+   "lines": 780,
+   "bytes": 35954,
+   "content_sha256": "7391d2d9c60daea6edf571e628e7f7d081c76327c650cc5c900580580835fbf3",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s420-longctx-kvf16",
+   "files": 2,
+   "lines": 143,
+   "bytes": 6816,
+   "content_sha256": "7fea59d64b37cf5dd9b49172781b603fbd4e1b89f67d28e28261f7f6251b60e9",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s429-ggml-diff",
+   "files": 32,
+   "lines": 4211,
+   "bytes": 199442,
+   "content_sha256": "ce1197db38a02b3841dab67935f979edb566e62abc3d856a59c8ff42a135370e",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "scope-bench": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s446-t124-scaling",
+   "files": 36,
+   "lines": 5813,
+   "bytes": 232248,
+   "content_sha256": "21a1fffc0d51aae50e77919e776d9b0b18175c9e5dc5a9411781ed200ef54230",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s463-chunk",
+   "files": 35,
+   "lines": 11664,
+   "bytes": 476029,
+   "content_sha256": "cc68f58c0bd8d904db8e225f18423e596dddce0289dc9ef0bb79777720a8f744",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s465-gateup",
+   "files": 8,
+   "lines": 1278,
+   "bytes": 44697,
+   "content_sha256": "55bca3890ab7703440e80f23bcc4fa79207dc80750eab247be438f214c8ae518",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s466-swiglu",
+   "files": 21,
+   "lines": 17811,
+   "bytes": 734893,
+   "content_sha256": "de8642d9ee8cbc7ede592e3f23f225fc7d9aec8c7ca186e8c290d4d492bff572",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s470-q4-slice",
+   "files": 55,
+   "lines": 11280,
+   "bytes": 434834,
+   "content_sha256": "c22c5d270dd5687f0ec49595456e00298a3c9281b6d7405d95db3b95f7c03f66",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s473-kvwrite-f16",
+   "files": 6,
+   "lines": 400,
+   "bytes": 29044,
+   "content_sha256": "82fad938481231805ae63673fe40945e94694f03a362f64c9adad3ae6b2034da",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s484-origdrop-load",
+   "files": 22,
+   "lines": 1727,
+   "bytes": 80152,
+   "content_sha256": "2948a8b06a3f18abce17c9134e4e4082891d4f4ccd7a57011c5e017349a2ef38",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s489-t2-decode-confirm",
+   "files": 23,
+   "lines": 2140,
+   "bytes": 105724,
+   "content_sha256": "aa1a874022e24e7ac5a9678a87b8e411684df9c2f6a5be2190853722df5da22f",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s492-minbytes",
+   "files": 102,
+   "lines": 16232,
+   "bytes": 678504,
+   "content_sha256": "708c1d61663e51b77e47acc5286c1983c0c36d6da392528dbc0dcbf94d2a8088",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s493-load-scale",
+   "files": 69,
+   "lines": 5111,
+   "bytes": 219548,
+   "content_sha256": "f33e27695f302e33e62ca39af0d94f1f1f08e9a9d91c345f841fcb4b74388ebb",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s495-gateup-decode",
+   "files": 8,
+   "lines": 1217,
+   "bytes": 41765,
+   "content_sha256": "eb4a659358d3e664ea1ca9c12b77131b5b917bb920fedd3187a26b9e9b1c14e5",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s496-swiglu-quant",
+   "files": 16,
+   "lines": 18530,
+   "bytes": 751123,
+   "content_sha256": "3ca667eb07aa44c7a0b8dd75c87af6336cddea3460681d07a83e0c8dfa748164",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s497-residnorm",
+   "files": 28,
+   "lines": 21808,
+   "bytes": 871320,
+   "content_sha256": "9edcb4f1b8350de029221784afe3b7e1ee592e08f7b266927a266634060c58a8",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s499-kv-f16tail-hybrid",
+   "files": 9,
+   "lines": 684,
+   "bytes": 46753,
+   "content_sha256": "a7239493e16a38d249535a39a143f0e8d51f8061099042b20087d39cf147e6e7",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s503-kv-longctx",
+   "files": 23,
+   "lines": 1848,
+   "bytes": 159381,
+   "content_sha256": "8cff3c19fc21468a076c5e413b38ac9475e236af716143b15c1e49320a5d3965",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s504-kv-threshold",
+   "files": 12,
+   "lines": 1495,
+   "bytes": 82584,
+   "content_sha256": "c385d4f55cc61e1db976fe24de4c8efc79e841ca0acffa92ac992bc4e22e25a2",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s516-greedy-expand",
+   "files": 108,
+   "lines": 6420,
+   "bytes": 257579,
+   "content_sha256": "e480f2d0e8b2ad68375f0cae742d3b2315c925bc7142c970db5ff4ed431a530b",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {},
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s523-decode-ctx2048",
+   "files": 8,
+   "lines": 261,
+   "bytes": 27398,
+   "content_sha256": "78d4973932d7364080a75f943e1660570c9153b6147620a7d7d5c472c272beaf",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1,
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s531-parload-confirm",
+   "files": 53,
+   "lines": 4476,
+   "bytes": 199317,
+   "content_sha256": "57335634fd5d4ac19f20a5f13cc49f2e2c2aaefdafb9a39da978adc595e06770",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "docs": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-s565-q8transpose",
+   "files": 13,
+   "lines": 933,
+   "bytes": 45278,
+   "content_sha256": "0a6c716dc9eb9c1f0ff1c844c17a8b9885fdcd839c647c40c3d50504b3c06bc9",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 1
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  },
+  {
+   "dir": "bench-sampler",
+   "files": 17,
+   "lines": 1328,
+   "bytes": 73405,
+   "content_sha256": "c455450ceff38d4651c7deebf6d2dcbc0c9f8aa0d33a555f6ee75c94fed91a42",
+   "ci_refs": [],
+   "kanban_open_rows": [],
+   "syspath_files": [],
+   "mention_categories": {
+    "other-dir": 5,
+    "scope-bench": 1,
+    "docs": 4
+   },
+   "verdict": "moved",
+   "reason": "bench remainder; doc mentions do not block, pointers updated"
+  }
+ ]
+}

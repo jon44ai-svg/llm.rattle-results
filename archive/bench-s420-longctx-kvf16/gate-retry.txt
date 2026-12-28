@@ -1,0 +1,14 @@
+# s420 retry gate samples [VM] gate_kB=1667236 (1.59 GiB)
+2026-12-28T00:13:11Z MemAvailable_kB=566612 loadavg1=0.04 swap_used_kB=450508
+2026-12-28T00:13:21Z MemAvailable_kB=576544 loadavg1=0.03 swap_used_kB=450352
+2026-12-28T00:13:31Z MemAvailable_kB=569364 loadavg1=0.25 swap_used_kB=453396
+2026-12-28T00:13:41Z MemAvailable_kB=433856 loadavg1=0.21 swap_used_kB=454932
+2026-12-28T00:13:51Z MemAvailable_kB=565004 loadavg1=0.18 swap_used_kB=454904
+2026-12-28T00:14:01Z MemAvailable_kB=570740 loadavg1=0.15 swap_used_kB=454876
+2026-12-28T00:14:11Z MemAvailable_kB=539048 loadavg1=0.13 swap_used_kB=454764
+2026-12-28T00:14:21Z MemAvailable_kB=534024 loadavg1=0.11 swap_used_kB=454716
+2026-12-28T00:14:31Z MemAvailable_kB=502988 loadavg1=0.16 swap_used_kB=454716
+2026-12-28T00:14:41Z MemAvailable_kB=499508 loadavg1=0.14 swap_used_kB=454664
+2026-12-28T00:14:51Z MemAvailable_kB=470028 loadavg1=0.12 swap_used_kB=454660
+2026-12-28T00:15:01Z MemAvailable_kB=470884 loadavg1=0.17 swap_used_kB=457580
+2026-12-28T00:15:11Z MemAvailable_kB=464716 loadavg1=0.23 swap_used_kB=457564

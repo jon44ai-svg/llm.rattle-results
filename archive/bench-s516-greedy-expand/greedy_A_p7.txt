@@ -1,0 +1,144 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.903
+prompt source=raw prompt_len=16 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 641,220,16,24,21,24,11,279,1156,1697,311,4227,389,279,17330,572
+weights mode=repack load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=9.655 load_s=11.715
+rss stage=after_load rss_kb=455204 hwm_kb=475620
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=40960 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=16 t=32 phase=prefill ms=6625.9 next=279
+rss stage=after_prefill rss_kb=461372 hwm_kb=475620
+step pos=16 tok=279 phase=decode ms=379.6 next=3639
+step pos=17 tok=3639 phase=decode ms=293.1 next=4180
+step pos=18 tok=4180 phase=decode ms=228.6 next=13
+step pos=19 tok=13 phase=decode ms=298.4 next=576
+step pos=20 tok=576 phase=decode ms=289.2 next=3639
+step pos=21 tok=3639 phase=decode ms=293.2 next=4180
+step pos=22 tok=4180 phase=decode ms=309.2 next=374
+step pos=23 tok=374 phase=decode ms=295.8 next=279
+step pos=24 tok=279 phase=decode ms=308.3 next=1156
+step pos=25 tok=1156 phase=decode ms=291.8 next=311
+step pos=26 tok=311 phase=decode ms=283.2 next=4227
+step pos=27 tok=4227 phase=decode ms=288.5 next=389
+step pos=28 tok=389 phase=decode ms=194.3 next=279
+step pos=29 tok=279 phase=decode ms=284.7 next=17330
+step pos=30 tok=17330 phase=decode ms=242.7 next=13
+step pos=31 tok=13 phase=decode ms=263.4 next=576
+step pos=32 tok=576 phase=decode ms=303.0 next=3639
+step pos=33 tok=3639 phase=decode ms=288.8 next=4180
+step pos=34 tok=4180 phase=decode ms=308.4 next=374
+step pos=35 tok=374 phase=decode ms=305.0 next=279
+step pos=36 tok=279 phase=decode ms=288.0 next=1156
+step pos=37 tok=1156 phase=decode ms=302.8 next=311
+step pos=38 tok=311 phase=decode ms=289.3 next=4227
+step pos=39 tok=4227 phase=decode ms=307.0 next=389
+step pos=40 tok=389 phase=decode ms=291.7 next=279
+step pos=41 tok=279 phase=decode ms=279.7 next=17330
+step pos=42 tok=17330 phase=decode ms=187.6 next=13
+step pos=43 tok=13 phase=decode ms=183.7 next=576
+step pos=44 tok=576 phase=decode ms=163.3 next=3639
+step pos=45 tok=3639 phase=decode ms=350.6 next=4180
+step pos=46 tok=4180 phase=decode ms=160.1 next=374
+step pos=47 tok=374 phase=decode ms=150.7 next=279
+step pos=48 tok=279 phase=decode ms=149.7 next=1156
+step pos=49 tok=1156 phase=decode ms=148.0 next=311
+step pos=50 tok=311 phase=decode ms=150.8 next=4227
+step pos=51 tok=4227 phase=decode ms=239.4 next=389
+step pos=52 tok=389 phase=decode ms=221.6 next=279
+step pos=53 tok=279 phase=decode ms=149.9 next=17330
+step pos=54 tok=17330 phase=decode ms=149.6 next=13
+step pos=55 tok=13 phase=decode ms=151.1 next=576
+step pos=56 tok=576 phase=decode ms=150.7 next=3639
+step pos=57 tok=3639 phase=decode ms=200.0 next=4180
+step pos=58 tok=4180 phase=decode ms=174.9 next=374
+step pos=59 tok=374 phase=decode ms=239.1 next=279
+step pos=60 tok=279 phase=decode ms=219.4 next=1156
+step pos=61 tok=1156 phase=decode ms=149.7 next=311
+step pos=62 tok=311 phase=decode ms=156.4 next=4227
+step pos=63 tok=4227 phase=decode ms=190.2 next=389
+step pos=64 tok=389 phase=decode ms=170.5 next=279
+step pos=65 tok=279 phase=decode ms=150.4 next=17330
+step pos=66 tok=17330 phase=decode ms=149.1 next=13
+step pos=67 tok=13 phase=decode ms=181.7 next=576
+step pos=68 tok=576 phase=decode ms=199.7 next=3639
+step pos=69 tok=3639 phase=decode ms=149.7 next=4180
+step pos=70 tok=4180 phase=decode ms=153.2 next=374
+step pos=71 tok=374 phase=decode ms=164.8 next=279
+step pos=72 tok=279 phase=decode ms=148.8 next=1156
+step pos=73 tok=1156 phase=decode ms=173.9 next=311
+step pos=74 tok=311 phase=decode ms=293.1 next=4227
+step pos=75 tok=4227 phase=decode ms=164.8 next=389
+step pos=76 tok=389 phase=decode ms=151.6 next=279
+step pos=77 tok=279 phase=decode ms=178.7 next=17330
+step pos=78 tok=17330 phase=decode ms=151.2 next=13
+gen 0 279
+gen 1 3639
+gen 2 4180
+gen 3 13
+gen 4 576
+gen 5 3639
+gen 6 4180
+gen 7 374
+gen 8 279
+gen 9 1156
+gen 10 311
+gen 11 4227
+gen 12 389
+gen 13 279
+gen 14 17330
+gen 15 13
+gen 16 576
+gen 17 3639
+gen 18 4180
+gen 19 374
+gen 20 279
+gen 21 1156
+gen 22 311
+gen 23 4227
+gen 24 389
+gen 25 279
+gen 26 17330
+gen 27 13
+gen 28 576
+gen 29 3639
+gen 30 4180
+gen 31 374
+gen 32 279
+gen 33 1156
+gen 34 311
+gen 35 4227
+gen 36 389
+gen 37 279
+gen 38 17330
+gen 39 13
+gen 40 576
+gen 41 3639
+gen 42 4180
+gen 43 374
+gen 44 279
+gen 45 1156
+gen 46 311
+gen 47 4227
+gen 48 389
+gen 49 279
+gen 50 17330
+gen 51 13
+gen 52 576
+gen 53 3639
+gen 54 4180
+gen 55 374
+gen 56 279
+gen 57 1156
+gen 58 311
+gen 59 4227
+gen 60 389
+gen 61 279
+gen 62 17330
+gen 63 13
+text_begin
+ the United States. The United States is the first to walk on the Moon. The United States is the first to walk on the Moon. The United States is the first to walk on the Moon. The United States is the first to walk on the Moon. The United States is the first to walk on the Moon.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=16 prefill_s=6.626 prefill_tok_s=2.41 decode_steps=63 decode_s=14.126 decode_tok_s=4.46 total_s=20.847
+quant calls=8912 blocks=62192 total_ms=179.920 ns_per_block=2893.0 ms_per_step=2.2775 share_of_step_pct=0.867
+rss stage=end rss_kb=473916 hwm_kb=475620
+done gen=64

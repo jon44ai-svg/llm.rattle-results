@@ -1,0 +1,23 @@
+wrote /tmp/s495/pair.rt mode=pair (331492 bytes)
+wrote /tmp/s495/pairj.rt mode=pairj (339424 bytes)
+=== build ship 2026-12-28T02:19:31+00:00
+note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_ship_s=16
+1:note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 870016 Dec 28 02:19 /tmp/s495/engine_ship
+=== build pair 2026-12-28T02:19:47+00:00
+note: `engine_pair::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_pair_s=18
+1:note: `engine_pair::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 890640 Dec 28 02:20 /tmp/s495/engine_pair
+=== build pairj 2026-12-28T02:20:05+00:00
+note: `engine_pairj::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_pairj_s=19
+1:note: `engine_pairj::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 894768 Dec 28 02:20 /tmp/s495/engine_pairj
+79391e43eaf479b7c0ee2c37922bf42bfc38fcda84e16cdea699fd525b452d70  /tmp/s495/engine_ship
+3592ec0df9214a9167498cac7aeda452e7f11c714d0773b64bea15c22b5c0e4b  /tmp/s495/engine_pair
+ade729d30a005cf80ee6ec1e3c7cdd91a44bea21e20730156664134445fca36f  /tmp/s495/engine_pairj

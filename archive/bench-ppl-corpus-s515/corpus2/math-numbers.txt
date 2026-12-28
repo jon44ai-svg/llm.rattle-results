@@ -1,0 +1,9 @@
+The first ten prime numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23, and 29. Their sum is 129, and their average is 12.9. The squares of the integers from one to eight are 1, 4, 9, 16, 25, 36, 49, and 64, while the cubes are 1, 8, 27, 64, 125, 216, 343, and 512.
+
+A train leaves the station at 08:45 and travels 240 kilometres in 3 hours, so its average speed is 80 kilometres per hour. If it then slows to 60 kilometres per hour for the final 90 kilometres, that leg takes 1.5 hours, and the whole journey of 330 kilometres takes 4.5 hours, for an overall average of about 73.3 kilometres per hour.
+
+The rectangle is 12.5 metres long and 7.2 metres wide. Its area is 90 square metres, and its perimeter is 39.4 metres. A circle with radius 5 centimetres has circumference 31.42 centimetres and area 78.54 square centimetres, using pi approximated as 3.1416.
+
+In the sequence 3, 7, 11, 15, 19, 23, each term is 4 more than the previous one, so the twentieth term is 79. In the sequence 2, 6, 18, 54, 162, each term is 3 times the previous one, so the next term is 486 and the one after that is 1458.
+
+The recipe calls for 250 grams of flour, 125 grams of sugar, 100 grams of butter, and 2 eggs. Doubling it gives 500 grams of flour, 250 grams of sugar, 200 grams of butter, and 4 eggs. The oven should be heated to 180 degrees Celsius, which is 356 degrees Fahrenheit, and the cake bakes for 35 to 40 minutes.

@@ -1,0 +1,64 @@
+plan: candidates=['v17', 'kvauto', 'kvautof16', 'kvautot2', 'kvautot4'] modes=['rep'] rounds=7 pp128 gen=128 cpu=3 [VM t1]
+  v17: engine-v17 (baseline)
+  kvauto: engine-v19-kvauto (shapepolicy+--kv auto (cap<T4096 -> f32), bit-identical; decode neutrality is claim)
+  kvautof16: engine-v19-kvauto (same dir --kv f16, numerics changed; short-ctx f16 cost is claim)
+  kvautot2: engine-v19-kvauto (kvauto --kv auto --load-threads 2 [VM t2 load])
+  kvautot4: engine-v19-kvauto (kvauto --kv auto --load-threads 4 [VM t4 load])
+load gate: loadavg1=0.66 <= 1.5 sustained 60s
+build v17 ...
+build kvauto ...
+build kvautof16 ...
+build kvautot2 ...
+build kvautot4 ...
+load gate: loadavg1=0.48 <= 1.5 sustained 60s
+r1 v17 rep: pp=42.40 dec=21.68 load_s=3.461 gen_sha=6f9867799d6f loadavg1=0.75
+r1 kvauto rep: pp=48.29 dec=23.21 load_s=3.145 gen_sha=6f9867799d6f loadavg1=0.79
+r1 kvautof16 rep: pp=45.20 dec=22.21 load_s=1.726 gen_sha=4a9dee8c4031 loadavg1=0.82
+r1 kvautot2 rep: pp=48.85 dec=24.13 load_s=1.325 gen_sha=6f9867799d6f loadavg1=0.85
+r1 kvautot4 rep: pp=48.46 dec=23.90 load_s=1.428 gen_sha=6f9867799d6f loadavg1=0.87
+load gate: loadavg1=0.36 <= 1.5 sustained 60s
+r2 kvauto rep: pp=48.03 dec=23.91 load_s=2.462 gen_sha=6f9867799d6f loadavg1=0.46
+r2 kvautof16 rep: pp=44.44 dec=21.40 load_s=1.880 gen_sha=4a9dee8c4031 loadavg1=0.62
+r2 kvautot2 rep: pp=48.94 dec=23.19 load_s=2.085 gen_sha=6f9867799d6f loadavg1=0.68
+r2 kvautot4 rep: pp=47.57 dec=23.36 load_s=1.586 gen_sha=6f9867799d6f loadavg1=0.73
+r2 v17 rep: pp=47.24 dec=23.21 load_s=1.763 gen_sha=6f9867799d6f loadavg1=0.77
+load gate: loadavg1=0.43 <= 1.5 sustained 60s
+r3 kvautof16 rep: pp=44.90 dec=21.89 load_s=2.224 gen_sha=4a9dee8c4031 loadavg1=0.52
+r3 kvautot2 rep: pp=47.95 dec=23.36 load_s=2.407 gen_sha=6f9867799d6f loadavg1=0.67
+r3 kvautot4 rep: pp=48.69 dec=23.34 load_s=2.228 gen_sha=6f9867799d6f loadavg1=1.38
+r3 v17 rep: pp=48.31 dec=22.58 load_s=1.892 gen_sha=6f9867799d6f loadavg1=1.32
+r3 kvauto rep: pp=48.98 dec=24.30 load_s=1.544 gen_sha=6f9867799d6f loadavg1=1.27
+load gate: loadavg1=0.47 <= 1.5 sustained 60s
+r4 kvautot2 rep: pp=49.40 dec=23.42 load_s=1.629 gen_sha=6f9867799d6f loadavg1=0.55
+r4 kvautot4 rep: pp=47.71 dec=23.42 load_s=1.944 gen_sha=6f9867799d6f loadavg1=0.62
+r4 v17 rep: pp=47.44 dec=22.90 load_s=2.267 gen_sha=6f9867799d6f loadavg1=0.68
+r4 kvauto rep: pp=46.85 dec=23.96 load_s=2.127 gen_sha=6f9867799d6f loadavg1=0.73
+r4 kvautof16 rep: pp=45.65 dec=21.64 load_s=1.815 gen_sha=4a9dee8c4031 loadavg1=0.79
+load gate: loadavg1=1.50 > 1.5; sustain window reset
+load gate: loadavg1=0.57 <= 1.5 sustained 60s
+r5 kvautot4 rep: pp=48.71 dec=23.41 load_s=1.596 gen_sha=6f9867799d6f loadavg1=0.60
+r5 v17 rep: pp=48.48 dec=22.24 load_s=2.679 gen_sha=6f9867799d6f loadavg1=0.69
+r5 kvauto rep: pp=48.72 dec=22.42 load_s=2.116 gen_sha=6f9867799d6f loadavg1=0.74
+r5 kvautof16 rep: pp=44.61 dec=21.78 load_s=1.607 gen_sha=4a9dee8c4031 loadavg1=0.78
+r5 kvautot2 rep: pp=47.37 dec=22.66 load_s=1.312 gen_sha=6f9867799d6f loadavg1=0.81
+load gate: loadavg1=0.35 <= 1.5 sustained 60s
+r6 v17 rep: pp=47.97 dec=22.75 load_s=2.083 gen_sha=6f9867799d6f loadavg1=0.45
+r6 kvauto rep: pp=47.71 dec=23.65 load_s=1.934 gen_sha=6f9867799d6f loadavg1=0.54
+r6 kvautof16 rep: pp=44.26 dec=21.84 load_s=1.665 gen_sha=4a9dee8c4031 loadavg1=0.61
+r6 kvautot2 rep: pp=47.10 dec=23.44 load_s=1.560 gen_sha=6f9867799d6f loadavg1=0.67
+r6 kvautot4 rep: pp=46.93 dec=23.27 load_s=2.327 gen_sha=6f9867799d6f loadavg1=0.79
+load gate: loadavg1=0.34 <= 1.5 sustained 60s
+r7 v17 rep: pp=47.95 dec=23.30 load_s=2.449 gen_sha=6f9867799d6f loadavg1=0.44
+r7 kvauto rep: pp=48.72 dec=23.97 load_s=1.586 gen_sha=6f9867799d6f loadavg1=0.53
+r7 kvautof16 rep: pp=45.23 dec=22.07 load_s=1.871 gen_sha=4a9dee8c4031 loadavg1=0.60
+r7 kvautot2 rep: pp=49.58 dec=23.36 load_s=1.351 gen_sha=6f9867799d6f loadavg1=0.66
+r7 kvautot4 rep: pp=48.38 dec=23.61 load_s=1.623 gen_sha=6f9867799d6f loadavg1=0.87
+
+gen_sha per-candidate single-valued PASS [VM t1]: v17=6f9867799d6f, kvauto=6f9867799d6f, kvautof16=4a9dee8c4031, kvautot2=6f9867799d6f, kvautot4=6f9867799d6f
+| candidate | mode | pp tok/s med | dec tok/s med | load_s med | paired pp vs v17 med [min,max] | paired dec vs v17 med [min,max] | paired load vs v17 med [min,max] |
+|---|---|---|---|---|---|---|---|
+| v17 | rep | 47.95 | 22.75 | 2.267 | 1.000 (base) | 1.000 (base) | 1.000 (base) |
+| kvauto | rep | 48.29 | 23.91 | 2.116 | 1.014 [0.988,1.139] | 1.040 [1.008,1.076] | 0.909 [0.648,1.396] |
+| kvautof16 | rep | 44.90 | 21.84 | 1.815 | 0.941 [0.920,1.066] | 0.960 [0.922,1.024] | 0.799 [0.499,1.175] |
+| kvautot2 | rep | 48.85 | 23.36 | 1.560 | 1.034 [0.977,1.152] | 1.023 [0.999,1.113] | 0.719 [0.383,1.272] |
+| kvautot4 | rep | 48.38 | 23.41 | 1.623 | 1.007 [0.978,1.143] | 1.023 [1.006,1.102] | 0.858 [0.413,1.178] |

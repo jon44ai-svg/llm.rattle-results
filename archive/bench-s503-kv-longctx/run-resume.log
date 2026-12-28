@@ -1,0 +1,45 @@
+{"start_ist": "2026-12-28T04:58:26+02:00", "engine": "/tmp/bench6/engine_v19kvauto", "engine_sha256": "eedf9f8080c2de0996e9e6dcf17571858fd02e8e9b40513b38739c743f1bce77", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "gen": 32, "ctxs": [128, 512, 1024, 2048], "loadavg_start": ["9.09", "2.70", "0.94"], "mem_avail_start_kb": 1607732}
+resume: 9 prior runs loaded
+{"tag": "r2p2_ctx2048_f16", "rc": -9, "pp": null, "tg": null, "decode_steps": null, "gen_sha": "e3b0c44298fc", "peak_hwm_kb": 857124, "wall_s": 206.38}
+{"tag": "r2p3_ctx1024_f16", "rc": -9, "pp": null, "tg": null, "decode_steps": null, "gen_sha": "e3b0c44298fc", "peak_hwm_kb": 857056, "wall_s": 140.93}
+{"tag": "r2p4_ctx1024_f32", "rc": -9, "pp": null, "tg": null, "decode_steps": null, "gen_sha": "e3b0c44298fc", "peak_hwm_kb": null, "wall_s": 33.68}
+{"tag": "r2p5_ctx512_f32", "rc": -9, "pp": null, "tg": null, "decode_steps": null, "gen_sha": "e3b0c44298fc", "peak_hwm_kb": null, "wall_s": 49.48}
+{"tag": "r2p6_ctx512_f16", "rc": -9, "pp": null, "tg": null, "decode_steps": null, "gen_sha": "e3b0c44298fc", "peak_hwm_kb": null, "wall_s": 34.8}
+{"tag": "r2p7_ctx128_f16", "rc": 0, "pp": 4.48, "tg": 1.42, "decode_steps": 31, "gen_sha": "a9400605ca46", "peak_hwm_kb": 858536, "wall_s": 95.59}
+{"tag": "r2p8_ctx128_f32", "rc": 0, "pp": 6.3, "tg": 2.29, "decode_steps": 31, "gen_sha": "ff4a1374eb22", "peak_hwm_kb": 872808, "wall_s": 59.75}
+[VM t1] s503 runs ok=11/16 blocked=[]
+[VM t1] ctx=128 kv=f32 pp=[6.94, 6.3] tg=[3.14, 2.29] tg_median=2.71 pp_median=6.62 hwm_kb=[872800, 872808] gen_sha=['ff4a1374eb22'] steps=[31, 31]
+[VM t1] ctx=128 kv=f16 pp=[3.85, 4.48] tg=[2.27, 1.42] tg_median=1.84 pp_median=4.17 hwm_kb=[858468, 858536] gen_sha=['a9400605ca46'] steps=[31, 31]
+[VM t1] ctx=512 kv=f32 pp=[9.17] tg=[4.97] tg_median=4.97 pp_median=9.17 hwm_kb=[959156] gen_sha=['d58d6e2e9553'] steps=[17]
+[VM t1] ctx=512 kv=f16 pp=[5.29] tg=[3.23] tg_median=3.23 pp_median=5.29 hwm_kb=[901748] gen_sha=['d58d6e2e9553'] steps=[17]
+[VM t1] ctx=1024 kv=f32 pp=[6.31] tg=[2.46] tg_median=2.46 pp_median=6.31 hwm_kb=[1074112] gen_sha=['d58d6e2e9553'] steps=[17]
+[VM t1] ctx=1024 kv=f16 pp=[5.17] tg=[2.22] tg_median=2.22 pp_median=5.17 hwm_kb=[959356] gen_sha=['d58d6e2e9553'] steps=[17]
+[VM t1] ctx=2048 kv=f32 pp=[16.77, 6.35] tg=[16.84, 3.34] tg_median=10.09 pp_median=11.56 hwm_kb=[1304028, 1304032] gen_sha=['d58d6e2e9553'] steps=[17, 17]
+[VM t1] ctx=2048 kv=f16 pp=[5.78] tg=[4.5] tg_median=4.50 pp_median=5.78 hwm_kb=[1074592] gen_sha=['d58d6e2e9553'] steps=[17]
+[VM t1] ctx=128 paired f16/f32 tg=[0.7229, 0.6201] median=0.6715
+[VM t1] ctx=128 paired f16/f32 pp=[0.5548, 0.7111] median=0.6329
+[VM t1] ctx=128 RSS f16-f32 KiB=[-14332, -14272] predicted=-17920
+[VM t1] ctx=512 paired f16/f32 tg=[0.6499] median=0.6499
+[VM t1] ctx=512 paired f16/f32 pp=[0.5769] median=0.5769
+[VM t1] ctx=512 RSS f16-f32 KiB=[-57408] predicted=-60928
+[VM t1] ctx=1024 paired f16/f32 tg=[0.9024] median=0.9024
+[VM t1] ctx=1024 paired f16/f32 pp=[0.8193] median=0.8193
+[VM t1] ctx=1024 RSS f16-f32 KiB=[-114756] predicted=-118272
+[VM t1] ctx=2048 paired f16/f32 tg=[0.2672] median=0.2672
+[VM t1] ctx=2048 paired f16/f32 pp=[0.3447] median=0.3447
+[VM t1] ctx=2048 RSS f16-f32 KiB=[-229436] predicted=-232960
+[VM t1] kv=f32 tg degradation ctx512/ctx128 per-round=[1.5828] median=1.5828
+[VM t1] kv=f32 tg degradation ctx1024/ctx128 per-round=[0.7834] median=0.7834
+[VM t1] kv=f32 tg degradation ctx2048/ctx128 per-round=[5.3631, 1.4585] median=3.4108
+[VM t1] kv=f32 pp degradation ctx512/ctx128 per-round=[1.3213] median=1.3213
+[VM t1] kv=f32 pp degradation ctx1024/ctx128 per-round=[0.9092] median=0.9092
+[VM t1] kv=f32 pp degradation ctx2048/ctx128 per-round=[2.4164, 1.0079] median=1.7121
+[VM t1] kv=f16 tg degradation ctx512/ctx128 per-round=[1.4229] median=1.4229
+[VM t1] kv=f16 tg degradation ctx1024/ctx128 per-round=[0.978] median=0.9780
+[VM t1] kv=f16 tg degradation ctx2048/ctx128 per-round=[1.9824] median=1.9824
+[VM t1] kv=f16 pp degradation ctx512/ctx128 per-round=[1.374] median=1.3740
+[VM t1] kv=f16 pp degradation ctx1024/ctx128 per-round=[1.3429] median=1.3429
+[VM t1] kv=f16 pp degradation ctx2048/ctx128 per-round=[1.5013] median=1.5013
+[VM t1] kv=f32 decode step ms vs ctx pts=[(128, 368.32), (512, 201.21), (1024, 406.5), (2048, 99.11)] fit slope=-109.95 us/ctx-token intercept=370.82 ms
+[VM t1] kv=f16 decode step ms vs ctx pts=[(128, 542.01), (512, 309.6), (1024, 450.45), (2048, 222.22)] fit slope=-130.14 us/ctx-token intercept=501.84 ms
+[VM t1] load_before_1m=['?', '?', '?', '?', '?', '?', '?', '?', '?', '9.09', '8.96', '1.08', '1.41', '2.67', '4.33', '16.43']

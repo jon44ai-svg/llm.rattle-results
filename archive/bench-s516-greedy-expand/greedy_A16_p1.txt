@@ -1,0 +1,144 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=3.920
+prompt source=raw prompt_len=6 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 28253,374,1865,315,34684,323
+weights mode=repack load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=18.689 load_s=23.188
+rss stage=after_load rss_kb=455204 hwm_kb=475684
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=35840 kv=f16 kv_auto=off kv_bytes_token=114688
+chunk pos=0 n=6 t=32 phase=prefill ms=9521.5 next=23552
+rss stage=after_prefill rss_kb=458460 hwm_kb=475684
+step pos=6 tok=23552 phase=decode ms=475.7 next=13
+step pos=7 tok=13 phase=decode ms=419.7 next=576
+step pos=8 tok=576 phase=decode ms=507.8 next=1372
+step pos=9 tok=1372 phase=decode ms=509.5 next=315
+step pos=10 tok=315 phase=decode ms=592.7 next=4544
+step pos=11 tok=4544 phase=decode ms=523.6 next=642
+step pos=12 tok=642 phase=decode ms=512.6 next=315
+step pos=13 tok=315 phase=decode ms=399.9 next=34684
+step pos=14 tok=34684 phase=decode ms=482.7 next=323
+step pos=15 tok=323 phase=decode ms=588.7 next=23552
+step pos=16 tok=23552 phase=decode ms=683.4 next=304
+step pos=17 tok=304 phase=decode ms=795.9 next=264
+step pos=18 tok=264 phase=decode ms=602.5 next=6077
+step pos=19 tok=6077 phase=decode ms=599.3 next=315
+step pos=20 tok=315 phase=decode ms=584.9 next=3015
+step pos=21 tok=3015 phase=decode ms=690.0 next=374
+step pos=22 tok=374 phase=decode ms=630.5 next=220
+step pos=23 tok=220 phase=decode ms=700.6 next=15
+step pos=24 tok=15 phase=decode ms=699.8 next=13
+step pos=25 tok=13 phase=decode ms=803.7 next=20
+step pos=26 tok=20 phase=decode ms=586.8 next=323
+step pos=27 tok=323 phase=decode ms=501.4 next=220
+step pos=28 tok=220 phase=decode ms=515.1 next=15
+step pos=29 tok=15 phase=decode ms=600.7 next=13
+step pos=30 tok=13 phase=decode ms=599.9 next=17
+step pos=31 tok=17 phase=decode ms=593.3 next=20
+step pos=32 tok=20 phase=decode ms=408.3 next=11
+step pos=33 tok=11 phase=decode ms=490.1 next=15576
+step pos=34 tok=15576 phase=decode ms=469.3 next=13
+step pos=35 tok=13 phase=decode ms=612.6 next=3555
+step pos=36 tok=3555 phase=decode ms=595.4 next=374
+step pos=37 tok=374 phase=decode ms=520.3 next=279
+step pos=38 tok=279 phase=decode ms=510.3 next=3072
+step pos=39 tok=3072 phase=decode ms=504.1 next=315
+step pos=40 tok=315 phase=decode ms=591.2 next=279
+step pos=41 tok=279 phase=decode ms=586.1 next=6077
+step pos=42 tok=6077 phase=decode ms=506.3 next=30
+step pos=43 tok=30 phase=decode ms=496.5 next=320
+step pos=44 tok=320 phase=decode ms=502.5 next=64
+step pos=45 tok=64 phase=decode ms=512.7 next=8
+step pos=46 tok=8 phase=decode ms=494.9 next=220
+step pos=47 tok=220 phase=decode ms=463.9 next=15
+step pos=48 tok=15 phase=decode ms=430.0 next=13
+step pos=49 tok=13 phase=decode ms=409.4 next=17
+step pos=50 tok=17 phase=decode ms=396.6 next=20
+step pos=51 tok=20 phase=decode ms=488.8 next=342
+step pos=52 tok=342 phase=decode ms=497.3 next=11
+step pos=53 tok=11 phase=decode ms=601.1 next=320
+step pos=54 tok=320 phase=decode ms=586.8 next=65
+step pos=55 tok=65 phase=decode ms=504.7 next=8
+step pos=56 tok=8 phase=decode ms=410.3 next=220
+step pos=57 tok=220 phase=decode ms=407.7 next=15
+step pos=58 tok=15 phase=decode ms=412.9 next=13
+step pos=59 tok=13 phase=decode ms=421.2 next=20
+step pos=60 tok=20 phase=decode ms=569.1 next=342
+step pos=61 tok=342 phase=decode ms=498.6 next=11
+step pos=62 tok=11 phase=decode ms=513.9 next=320
+step pos=63 tok=320 phase=decode ms=604.9 next=66
+step pos=64 tok=66 phase=decode ms=510.1 next=8
+step pos=65 tok=8 phase=decode ms=665.0 next=220
+step pos=66 tok=220 phase=decode ms=611.9 next=15
+step pos=67 tok=15 phase=decode ms=607.2 next=13
+step pos=68 tok=13 phase=decode ms=592.9 next=22
+gen 0 23552
+gen 1 13
+gen 2 576
+gen 3 1372
+gen 4 315
+gen 5 4544
+gen 6 642
+gen 7 315
+gen 8 34684
+gen 9 323
+gen 10 23552
+gen 11 304
+gen 12 264
+gen 13 6077
+gen 14 315
+gen 15 3015
+gen 16 374
+gen 17 220
+gen 18 15
+gen 19 13
+gen 20 20
+gen 21 323
+gen 22 220
+gen 23 15
+gen 24 13
+gen 25 17
+gen 26 20
+gen 27 11
+gen 28 15576
+gen 29 13
+gen 30 3555
+gen 31 374
+gen 32 279
+gen 33 3072
+gen 34 315
+gen 35 279
+gen 36 6077
+gen 37 30
+gen 38 320
+gen 39 64
+gen 40 8
+gen 41 220
+gen 42 15
+gen 43 13
+gen 44 17
+gen 45 20
+gen 46 342
+gen 47 11
+gen 48 320
+gen 49 65
+gen 50 8
+gen 51 220
+gen 52 15
+gen 53 13
+gen 54 20
+gen 55 342
+gen 56 11
+gen 57 320
+gen 58 66
+gen 59 8
+gen 60 220
+gen 61 15
+gen 62 13
+gen 63 22
+text_begin
+ oxygen. The number of moles of hydrogen and oxygen in a sample of water is 0.5 and 0.25, respectively. What is the mass of the sample? (a) 0.25 g, (b) 0.5 g, (c) 0.7
+text_end
+checksum 0.0000000000
+timing prefill_tokens=6 prefill_s=9.521 prefill_tok_s=0.63 decode_steps=63 decode_s=34.206 decode_tok_s=1.84 total_s=44.621
+quant calls=7792 blocks=54352 total_ms=686.572 ns_per_block=12632.0 ms_per_step=9.9503 share_of_step_pct=1.570
+rss stage=end rss_kb=463836 hwm_kb=475684
+done gen=64

@@ -1,0 +1,16 @@
+[VM t1] ship prefill: vals=[9.47, 4.94, 7.49, 8.16, 7.57, 8.98, 8.26] median=8.16
+[VM t1] ship decode: vals=[2.43, 1.88, 3.27, 3.69, 2.74, 3.78, 3.36] median=3.27
+[VM t1] ship peak_hwm_kb: vals=[872872, 872808, 872856, 872868, 872808, 872876, 872808] median=872856.00
+[VM t1] quad prefill: vals=[8.77, 11.09, 7.46, 7.71, 8.51, 6.95, 4.78] median=7.71
+[VM t1] quad decode: vals=[5.04, 5.31, 3.49, 4.19, 4.18, 3.23, 2.11] median=4.18
+[VM t1] quad peak_hwm_kb: vals=[873648, 873580, 873580, 873640, 873584, 873636, 873580] median=873584.00
+[VM t1] inner prefill: vals=[5.52, 8.92, 5.59, 8.07, 8.72, 6.82, 6.1] median=6.82
+[VM t1] inner decode: vals=[2.98, 3.68, 2.61, 4.34, 3.2, 4.04, 2.94] median=3.20
+[VM t1] inner peak_hwm_kb: vals=[873676, 873676, 873680, 873672, 873664, 873664, 873680] median=873676.00
+[VM t1] ratio quad/ship prefill: paired=[0.9261, 2.2449, 0.996, 0.9449, 1.1242, 0.7739, 0.5787] paired_median=0.9449
+[VM t1] ratio quad/ship decode: paired=[2.0741, 2.8245, 1.0673, 1.1355, 1.5255, 0.8545, 0.628] paired_median=1.1355
+[VM t1] ratio inner/ship prefill: paired=[0.5829, 1.8057, 0.7463, 0.989, 1.1519, 0.7595, 0.7385] paired_median=0.7595
+[VM t1] ratio inner/ship decode: paired=[1.2263, 1.9574, 0.7982, 1.1762, 1.1679, 1.0688, 0.875] paired_median=1.1679
+exact: [('ship', 128, 'orig-drop', '6f9867799d6f'), ('ship', 32, 'repack', 'ff4a1374eb22'), ('quad', 128, 'orig-drop', '6f9867799d6f'), ('quad', 32, 'repack', 'ff4a1374eb22'), ('inner', 128, 'orig-drop', '6f9867799d6f'), ('inner', 32, 'repack', 'ff4a1374eb22')]
+bench gen_sha all: ['ff4a1374eb22']
+load_before_1m: ['4.00', '4.05', '4.16', '2.41', '4.06', '3.45', '12.44', '12.04', '9.44', '8.25', '7.56', '7.46', '7.73', '5.89', '3.12', '1.57', '1.23', '2.65', '6.31', '7.65', '9.33']

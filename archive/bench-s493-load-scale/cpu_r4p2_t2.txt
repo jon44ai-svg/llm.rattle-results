@@ -1,0 +1,20 @@
+$ /tmp/s458/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids 151644 --gen 1 --prefill repack --chunk 128 --load-threads 2
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.303
+prompt source=ids prompt_len=1 gen_count=1 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644
+weights mode=repack load_threads=2 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=1.608 load_s=1.930
+rss stage=after_load rss_kb=455140 hwm_kb=475748
+v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=1024 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=1 t=32 phase=prefill ms=1183.8 next=397
+rss stage=after_prefill rss_kb=456280 hwm_kb=475748
+gen 0 397
+text_begin
+>
+
+text_end
+checksum 0.0000000000
+timing prefill_tokens=1 prefill_s=1.184 prefill_tok_s=0.84 decode_steps=0 decode_s=0.000 decode_tok_s=0.00 total_s=1.185
+quant calls=113 blocks=788 total_ms=10.376 ns_per_block=13167.2 ms_per_step=10.3758 share_of_step_pct=0.876
+rss stage=end rss_kb=456280 hwm_kb=475748
+done gen=1
