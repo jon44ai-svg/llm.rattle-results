@@ -1,0 +1,49 @@
+loadavg_start=(6.2705078125, 6.7119140625, 5.86669921875) [VM t1/t2/t4 load]
+[pp128gen128 kv=f32 lt=1] rc=0 wall_s=24.0 gen_n=128 gen_sha=6f9867799d6f banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376'] weights=('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=1 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=1 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=1 weights load_threads ('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=1 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f32 lt=2] rc=0 wall_s=17.3 gen_n=128 gen_sha=6f9867799d6f banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=2 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=2 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=2 weights load_threads ('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=2 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f32 lt=4] rc=0 wall_s=17.8 gen_n=128 gen_sha=6f9867799d6f banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376'] weights=('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=4 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=4 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=4 weights load_threads ('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=4 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=1] rc=0 wall_s=27.3 gen_n=128 gen_sha=4a9dee8c4031 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688'] weights=('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=1 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=1 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=1 weights load_threads ('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=1 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=2] rc=0 wall_s=13.9 gen_n=128 gen_sha=4a9dee8c4031 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=2 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=2 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=2 weights load_threads ('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=2 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=4] rc=0 wall_s=13.1 gen_n=128 gen_sha=4a9dee8c4031 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688'] weights=('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=4 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=4 banner ['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=4 weights load_threads ('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=4 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[paris default] rc=0 wall_s=4.9 gen_n=10 gen_sha=1b5d1aac0789 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=36864 kv=f32 kv_bytes_token=229376'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+[paris f16] rc=0 wall_s=4.3 gen_n=10 gen_sha=1b5d1aac0789 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS paris default 'The capital of France is **Paris**.'
+  PASS paris f16 'The capital of France is **Paris**.'
+  PASS paris ids identical both modes ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645'] vs ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645']
+[paris f16 --attn w] rc=0 wall_s=5.0 gen_n=10 gen_sha=1b5d1aac0789 banner=['v19-full-kvflag-parload2 attn=w debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS f16 --attn w paris 'The capital of France is **Paris**.'
+[paris f16 --attn exact] rc=0 wall_s=4.6 gen_n=10 gen_sha=1b5d1aac0789 banner=['v19-full-kvflag-parload2 attn=exact debug=false chunk=128 rope_table_bytes=36864 kv=f16 kv_bytes_token=114688'] weights=('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS f16 --attn exact paris 'The capital of France is **Paris**.'
+[seeded default] rc=0 wall_s=6.6 gen_n=19 gen_sha=be6313cde0d2 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=32768 kv=f32 kv_bytes_token=229376'] weights=('repack', '1', '168', '29', '0', '390491136', '457668608')
+[seeded explicit f32] rc=0 wall_s=6.1 gen_n=19 gen_sha=be6313cde0d2 banner=['v19-full-kvflag-parload2 attn=simd debug=false chunk=128 rope_table_bytes=32768 kv=f32 kv_bytes_token=229376'] weights=('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS seeded default == explicit f32 
+  PASS seeded sha == s234 seeded be6313cde0d2
+[bad --kv] rc=1 wall_s=0.0 gen_n=0 gen_sha=e3b0c44298fc banner=[] weights=None
+  PASS bad --kv rejected loudly 
+loadavg_end=(2.67724609375, 5.17626953125, 5.41796875)
+
+ALL GATES PASS

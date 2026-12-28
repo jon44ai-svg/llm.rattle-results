@@ -1,0 +1,6 @@
+engine-v19-full-kvflag-score: 7971 lines sha256=3d058035a382c7c53762cdd899767fc016f1248df3858a6d2997b9532eb28658
+engine-v19-full-combine: 7970 lines sha256=79fa7c0a54af5907724e7cf9d41563cc70f135ce786e901b8bf3fa5f1a51a6ba
+test_guards.rt written from engine.rt extraction
+note: `engine_v19fullcombine::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: this build checks no proof, so no theorem covers it

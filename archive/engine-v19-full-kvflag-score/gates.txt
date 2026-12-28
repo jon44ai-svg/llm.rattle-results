@@ -1,0 +1,11 @@
+loadavg=(9.3583984375, 7.10595703125, 5.9287109375) [VM t1]
+engine-v19-full-kvflag-score: 7803 lines sha256=b9a891416183b17a8fff2992d11f172f51292c834ddd634ab9f2ead3e880fef2
+build rc=0 simplify_notes=1 binary_bytes=867512
+  note: `engine_v19fullkvflagscore::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+f32 score_lines mine=316 ref=316 identical=True
+ppl tokens_scored=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+f16 score_lines mine=316 ref=316 identical=True
+ppl tokens_scored=315 mean_nll=3.088904 ppl=21.9530 top1=127/315
+f32 pp128/gen128 gen_sha=6f9867799d6f (expect 6f9867799d6f)
+f16 pp128/gen128 gen_sha=4a9dee8c4031 (expect 4a9dee8c4031)
+ALL GATES PASS

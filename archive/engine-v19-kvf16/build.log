@@ -1,0 +1,27 @@
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+== stage engine-v18-i16fix
+engine.rt written: 6461 lines
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+v18-i16fix sha256=8e782093d86aababf7d8d109e92b3de0da9171b3e7e3a126f7e40512526dfc00
+== stage engine-v18-fusedrope
+engine.rt written: 6528 lines (v17 6461)
+v17 sha256=ef26a5fe992706c847acc1904542b399e33886fe85e53a0b152940dc72daabef
+v18 sha256=3063b900501135637f1e0c2ebe4b1ee559909dfd4d76f858c9ad9a6c1c01db5e
+== stage engine-v18-argmax
+engine.rt 6597 lines sha256 1abc64ae941f457baa6362ea22e22e846ae0a4f3acc4ad4daaa2ea01fa63688b
+== stage engine-v18-simdquant
+engine.rt written: 6681 lines (v17 6594)
+v17 sha256=e1bc0ab693442862cdee13c52184064afb84ab01b614d0b1313195d1d58e3601
+v18 sha256=25e837f3aee1e0133c2a628bff8e1737c3f0e5d4570200b3c565d083ca00e63e
+== stage engine-v18-topk
+engine.rt 6762 lines sha256 64175086d366
+== stage engine-v18-kvf16
+skip prefill writer (adapted in qk_norm_rope_kv)
+skip decode writer (adapted in qk_norm_rope_kv)
+v17 sha256 f04050add8c801dd6523eb2c3fa16819c1b638e0d8a9e2450e692d2bcf63a4b6
+v18 lines 6825 sha256 5c2aea5f35bb2e620b21a45e713cc1633ae4cc212fbee967df0e35ff41f23318
+engine.rt written: 6826 lines
+v19-kvf16 sha256=1291e11cc64a2b9bf21ffdcc44c232463c6f5e00e10501603687525f058bbb16
+note: `engine_v19kv::attn_head_prefill_simd` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: this build checks no proof, so no theorem covers it

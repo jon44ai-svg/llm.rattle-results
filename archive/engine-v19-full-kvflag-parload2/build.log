@@ -1,0 +1,29 @@
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+engine.rt written: 6461 lines
+v17 sha256=5a2c35ff28bbc8410828bab3a278904b41ae336ec9c89791bea9ffec7f5d3307
+v18-i16fix sha256=8e782093d86aababf7d8d109e92b3de0da9171b3e7e3a126f7e40512526dfc00
+stage engine-v18-i16fix: 6461 lines
+engine.rt written: 6528 lines (v17 6461)
+v17 sha256=ef26a5fe992706c847acc1904542b399e33886fe85e53a0b152940dc72daabef
+v18 sha256=3063b900501135637f1e0c2ebe4b1ee559909dfd4d76f858c9ad9a6c1c01db5e
+stage engine-v18-fusedrope: 6528 lines
+engine.rt 6600 lines sha256 30f0bc1e025f5088b1a42e3169ad6716531743c8a22b9b1052c09b6d5ac2aeae
+stage engine-v18-argmax: 6600 lines
+engine.rt written: 6687 lines (v17 6600)
+v17 sha256=c7bb006722f8a0f662e3f7e13b984dc45c7d8f7cb81836940ac7e92230db8cc0
+v18 sha256=dde4141bcb28a3ccb2216aad1d4b0ca0595fa0ee5bcbf5217888bad881828209
+stage engine-v18-simdquant: 6687 lines
+engine.rt 6768 lines sha256 029f034c362e
+stage engine-v18-topk: 6768 lines
+v17 sha256=827a2f46d4b005633fd42c546442c1e88f5729799012874b06953f64458d23de
+engine.rt 7073 lines sha256=a44a4a2423ab68f6762ad649197beccb07637073ca6539e745a94c5681d274f0
+stage engine-v18-parload2: 7073 lines
+engine.rt 7138 lines sha256 d6de4359fc50f8609da40917c1e9ef94e86b0a1b3813f1fecaf7e959f3b60d4d
+full-parload2 intermediate 7138 lines sha256 d6de4359fc50f8609da40917c1e9ef94e86b0a1b3813f1fecaf7e959f3b60d4d
+v19-full sha256 d6de4359fc50f8609da40917c1e9ef94e86b0a1b3813f1fecaf7e959f3b60d4d
+engine.rt 7932 lines sha256 7993a0364c98a622ffdf273fdbd424181fe85f94cdbdab1c7cba399f6c53aaec
+engine.rt 7934 lines sha256 eadcbd290e33780bafb8812393660d3ff87cc55fb47048a8ce8d6c49f184bc6b
+test_guards.rt written from engine.rt extraction
+note: `engine_v19fullkvflagparload2::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: this build checks no proof, so no theorem covers it

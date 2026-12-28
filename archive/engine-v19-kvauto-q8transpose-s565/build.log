@@ -1,0 +1,4 @@
+src sha256 544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4
+wrote /home/hatch/workspace/llm-rattle-s565/engine-v19-kvauto-q8transpose-s565/engine.rt 329673
+note: `engine_q8transpose::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

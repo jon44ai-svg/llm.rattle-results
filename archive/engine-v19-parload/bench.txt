@@ -1,0 +1,20 @@
+loadavg=(6.3974609375, 7.1357421875, 6.20654296875) rounds=3 gen1 paris
+[round1 v19topk-serial] load_s=10.060 repack_s=7.198 wall=17.83 gen_sha=9e04a49e5786
+[round1 v19parload-t1] load_s=11.600 repack_s=9.163 wall=18.35 gen_sha=9e04a49e5786
+[round1 v19parload-t2] load_s=5.900 repack_s=4.939 wall=9.76 gen_sha=9e04a49e5786
+[round1 v19parload-t4] load_s=4.332 repack_s=3.427 wall=8.32 gen_sha=9e04a49e5786
+[round2 v19parload-t1] load_s=6.529 repack_s=5.524 wall=10.81 gen_sha=9e04a49e5786
+[round2 v19parload-t2] load_s=3.903 repack_s=3.013 wall=7.09 gen_sha=9e04a49e5786
+[round2 v19parload-t4] load_s=3.683 repack_s=2.868 wall=7.32 gen_sha=9e04a49e5786
+[round2 v19topk-serial] load_s=5.507 repack_s=3.843 wall=12.50 gen_sha=9e04a49e5786
+[round3 v19parload-t2] load_s=7.409 repack_s=6.268 wall=12.28 gen_sha=9e04a49e5786
+[round3 v19parload-t4] load_s=6.381 repack_s=5.191 wall=11.59 gen_sha=9e04a49e5786
+[round3 v19topk-serial] load_s=10.706 repack_s=8.094 wall=16.42 gen_sha=9e04a49e5786
+[round3 v19parload-t1] load_s=6.879 repack_s=5.494 wall=11.54 gen_sha=9e04a49e5786
+
+== paired vs v19topk-serial same round (ratio <1 = faster)
+v19topk-serial: load_s med=10.060 paired_load med=1.000 [1.000..1.000] repack_s med=7.198 paired_repack med=1.000 [1.000..1.000]
+v19parload-t1: load_s med=6.879 paired_load med=1.153 [0.643..1.186] repack_s med=5.524 paired_repack med=1.273 [0.679..1.437]
+v19parload-t2: load_s med=5.900 paired_load med=0.692 [0.586..0.709] repack_s med=4.939 paired_repack med=0.774 [0.686..0.784]
+v19parload-t4: load_s med=4.332 paired_load med=0.596 [0.431..0.669] repack_s med=3.427 paired_repack med=0.641 [0.476..0.746]
+ALL GATES PASS

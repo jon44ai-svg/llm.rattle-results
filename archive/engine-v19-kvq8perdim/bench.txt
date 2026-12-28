@@ -1,0 +1,10 @@
+loadavg_start=(6.4814453125, 5.5771484375, 5.072265625) [VM t1] pp512 gen48 ABBA
+[bench kv=f16] rc=0 wall_s=54.4 prefill_tok_s=12.03 decode_tok_s=7.01 kv_bytes_token=114688 gen_n=18 loadavg=(5.13671875, 5.3916015625, 5.0390625)
+[bench kv=q8tail] rc=0 wall_s=94.7 prefill_tok_s=6.12 decode_tok_s=3.91 kv_bytes_token=72487 gen_n=18 loadavg=(4.69580078125, 5.13330078125, 4.9775390625)
+  q8tail bytes check: 72487 == 72487 True
+[bench kv=q8tail] rc=0 wall_s=65.2 prefill_tok_s=9.20 decode_tok_s=5.33 kv_bytes_token=72487 gen_n=18 loadavg=(3.70068359375, 4.7568359375, 4.8564453125)
+  q8tail bytes check: 72487 == 72487 True
+[bench kv=f16] rc=0 wall_s=44.8 prefill_tok_s=13.97 decode_tok_s=6.69 kv_bytes_token=114688 gen_n=18 loadavg=(4.3427734375, 4.73779296875, 4.84228515625)
+f16: prefill med=13.00 decode med=6.85 runs=[(12.03, 7.01), (13.97, 6.69)]
+q8tail: prefill med=7.66 decode med=4.62 runs=[(6.12, 3.91), (9.2, 5.33)]
+RATIO decode q8tail/f16 = 0.6745 prefill = 0.5892 gen_agree=18/18 [VM t1 paired ABBA]

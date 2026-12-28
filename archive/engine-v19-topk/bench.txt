@@ -1,0 +1,29 @@
+loadavg_start=(2.43798828125, 4.0458984375, 4.66796875) cpu=3 rounds=3 [VM t1]
+loadavg_round1_start=(2.43798828125, 4.0458984375, 4.66796875)
+[round1 v17greedy] wall_s=7.4 pp=46.17 dec=22.94 gen_n=64 gen_sha=ce659502ff46
+[round1 v19greedy] wall_s=6.9 pp=49.58 dec=23.20 gen_n=64 gen_sha=ce659502ff46
+[round1 v17temp] wall_s=10.0 pp=40.63 dec=12.40 gen_n=64 gen_sha=9a53b78eec31
+[round1 v19temp] wall_s=7.5 pp=46.86 dec=19.87 gen_n=64 gen_sha=9a53b78eec31
+loadavg_round2_start=(2.30517578125, 3.83349609375, 4.57275390625)
+[round2 v19greedy] wall_s=7.6 pp=46.30 dec=19.01 gen_n=64 gen_sha=ce659502ff46
+[round2 v17temp] wall_s=12.1 pp=44.76 dec=8.97 gen_n=64 gen_sha=9a53b78eec31
+[round2 v19temp] wall_s=7.1 pp=48.38 dec=20.93 gen_n=64 gen_sha=9a53b78eec31
+[round2 v17greedy] wall_s=7.2 pp=48.46 dec=22.87 gen_n=64 gen_sha=ce659502ff46
+loadavg_round3_start=(2.37109375, 3.705078125, 4.505859375)
+[round3 v17temp] wall_s=9.2 pp=46.40 dec=12.93 gen_n=64 gen_sha=9a53b78eec31
+[round3 v19temp] wall_s=7.4 pp=41.69 dec=21.56 gen_n=64 gen_sha=9a53b78eec31
+[round3 v17greedy] wall_s=9.7 pp=28.16 dec=17.92 gen_n=64 gen_sha=ce659502ff46
+[round3 v19greedy] wall_s=10.0 pp=34.47 dec=16.70 gen_n=64 gen_sha=ce659502ff46
+loadavg_end=(2.90185546875, 3.66650390625, 4.4560546875)
+
+== greedy gen_sha set=['ce659502ff46'] [VM t1]
+
+== temp gen_sha set=['9a53b78eec31'] [VM t1]
+  v17greedy  pp med  46.17 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0]
+             dec med  22.87 paired_dec median=1.000 ratios=[1.0, 1.0, 1.0]
+  v19greedy  pp med  46.30 paired_pp median=1.074 ratios=[1.074, 0.955, 1.224]
+             dec med  19.01 paired_dec median=0.932 ratios=[1.011, 0.831, 0.932]
+  v17temp    pp med  44.76 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0]
+             dec med  12.40 paired_dec median=1.000 ratios=[1.0, 1.0, 1.0]
+  v19temp    pp med  46.86 paired_pp median=1.081 ratios=[1.153, 1.081, 0.898]
+             dec med  20.93 paired_dec median=1.667 ratios=[1.602, 2.333, 1.667]

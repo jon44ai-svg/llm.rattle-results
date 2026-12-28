@@ -1,0 +1,15 @@
+PASS quant_normal (exit 0)
+PASS quant_zero (exit 0)
+PASS quant_amax_edge (exit 0)
+PASS denom_ok (exit 0)
+PASS ss_ok (exit 0)
+PASS quant_nan rejects: error: guard: quantize_block activation not finite
+PASS quant_inf rejects: error: guard: quantize_block activation not finite
+PASS quant_tiny rejects: error: guard: quantize_block amax tiny nonzero
+PASS denom_zero rejects: error: guard: softmax denom not positive finite
+PASS denom_nan rejects: error: guard: softmax denom not positive finite
+PASS denom_inf rejects: error: guard: softmax denom not positive finite
+PASS ss_inf rejects: error: guard: ss not finite
+PASS ss_nan rejects: error: guard: ss not finite
+PASS cli --temp nan rejects loudly: error: bad --temp "nan"
+ALL GUARD TESTS PASS

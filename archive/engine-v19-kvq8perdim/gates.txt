@@ -1,0 +1,43 @@
+loadavg_start=(1.55908203125, 3.9921875, 4.0419921875) [VM t1]
+[run --gen 150 --kv q8tail] rc=0 wall_s=0.1 loadavg=(1.55908203125, 3.9921875, 4.0419921875)
+  PASS tiny q8tail rc 
+  PASS tiny q8tail banner v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=77312 kv=q8tail kv_auto=off kv_bytes_token=480
+  PASS tiny q8tail gen count n=150 sha=70318f1d9feb
+[run --kv q8tail --kv f16] rc=0 wall_s=0.0 loadavg=(1.55908203125, 3.9921875, 4.0419921875)
+  PASS override q8tail then f16 v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=1024 kv=f16 kv_auto=off kv_bytes_token=512
+[run --kv f16 --kv q8tail] rc=0 wall_s=0.0 loadavg=(1.55908203125, 3.9921875, 4.0419921875)
+  PASS override f16 then q8tail v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=1024 kv=q8tail kv_auto=off kv_bytes_token=24833
+[run --gen 1 --kv q8] rc=1 wall_s=0.0 loadavg=(1.55908203125, 3.9921875, 4.0419921875)
+  PASS bad --kv q8 rejects rc=1
+[run --gen 1 --kv q8tail2] rc=1 wall_s=0.0 loadavg=(1.55908203125, 3.9921875, 4.0419921875)
+  PASS bad --kv q8tail2 rejects rc=1
+[run --gen 20 --kv q8tail] rc=0 wall_s=20.9 loadavg=(2.373046875, 4.01123046875, 4.04638671875)
+[paris kv=q8tail] sha=1b5d1aac0789 text='The capital of France is **Paris**.'
+  PASS paris q8tail rc+Paris 
+[run --gen 20 --kv f16] rc=0 wall_s=20.9 loadavg=(4.05078125, 4.287109375, 4.13720703125)
+[paris kv=f16] sha=1b5d1aac0789 text='The capital of France is **Paris**.'
+  PASS paris f16 rc+Paris 
+  PASS paris q8tail ids == f16 ids (tail exact) q8=1b5d1aac0789 f16=1b5d1aac0789
+[run --chunk 128 --kv f32] rc=0 wall_s=50.2 loadavg=(6.86279296875, 5.05419921875, 4.40966796875)
+[pp128gen128 kv=f32] sha=6f9867799d6f banner=v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_auto=off kv_bytes_token=229376
+  PASS pp128 f32 rc 
+  PASS pp128 f32 shipped pin 6f9867799d6f
+[run --chunk 128 --kv f16] rc=0 wall_s=52.9 loadavg=(8.9755859375, 5.9287109375, 4.74560546875)
+[pp128gen128 kv=f16] sha=4a9dee8c4031 banner=v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_auto=off kv_bytes_token=114688
+  PASS pp128 f16 rc 
+  PASS pp128 f16 shipped pin 4a9dee8c4031
+[run --chunk 128 --kv q8tail] rc=0 wall_s=76.7 loadavg=(8.1962890625, 6.33935546875, 4.9814453125)
+[pp128gen128 kv=q8tail] sha=736eaa9c48b4 banner=v19-kvq8perdim attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=q8tail kv_auto=off kv_bytes_token=87696
+  PASS pp128 q8tail rc 
+[pp128 agreement] q8tail vs f16 66/128 first_diff_idx=65
+  FAIL pp128 q8tail agreement >=90% vs f16 66/128
+  PASS banner kv_bytes_token cap256 == 87696 got=87696
+[run Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this. But, in a larger sense, we can not dedicate -- we can not consecrate -- we can not hallow -- this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us -- that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion -- that we here highly resolve that these dead shall not have died in vain -- that this nation, under God, shall have a new birth of freedom -- and that government of the people, by the people, for the people, shall not perish from the earth. --score --kv f16] rc=0 wall_s=126.9 loadavg=(6.64208984375, 6.50244140625, 5.228515625)
+[score kv=f16] ['ppl tokens_scored=315 mean_nll=3.088904 ppl=21.9530 top1=127/315']
+  PASS score f16 rc+ppl line 
+[run Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this. But, in a larger sense, we can not dedicate -- we can not consecrate -- we can not hallow -- this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us -- that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion -- that we here highly resolve that these dead shall not have died in vain -- that this nation, under God, shall have a new birth of freedom -- and that government of the people, by the people, for the people, shall not perish from the earth. --score --kv q8tail] rc=0 wall_s=105.3 loadavg=(2.5341796875, 5.2451171875, 4.92822265625)
+[score kv=q8tail] ['ppl tokens_scored=315 mean_nll=3.098277 ppl=22.1597 top1=127/315']
+  PASS score q8tail rc+ppl line 
+[score delta] dnll=+0.009373 f16_ppl=21.953 q8_ppl=22.1597
+  PASS score |dnll| <= 0.01 vs f16 dnll=+0.009373
+FAILURES: ['pp128 q8tail agreement >=90% vs f16 66/128']

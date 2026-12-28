@@ -1,0 +1,48 @@
+loadavg_start=(2.396484375, 3.0703125, 2.7802734375) [VM t1 gen]
+probes: 106 s236 cases (17 flipped to reject) + 5 extra
+  PASS gap cases flipped (6 s240 + 11 s276) 17
+[pp128gen128 kv=f32 lt=1] rc=0 wall_s=9.6 gen_sha=6f9867799d6f banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=1 rc 
+  PASS kv=f32 lt=1 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=1 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=1 weights load_threads ('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=1 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f32 lt=2] rc=0 wall_s=9.2 gen_sha=6f9867799d6f banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=2 rc 
+  PASS kv=f32 lt=2 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=2 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=2 weights load_threads ('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=2 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f32 lt=4] rc=0 wall_s=9.2 gen_sha=6f9867799d6f banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=4 rc 
+  PASS kv=f32 lt=4 gen_sha 6f9867799d6f
+  PASS kv=f32 lt=4 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_bytes_token=229376']
+  PASS kv=f32 lt=4 weights load_threads ('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f32 lt=4 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=1] rc=0 wall_s=10.0 gen_sha=4a9dee8c4031 banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=1 rc 
+  PASS kv=f16 lt=1 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=1 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=1 weights load_threads ('repack', '1', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=1 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=2] rc=0 wall_s=9.9 gen_sha=4a9dee8c4031 banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=2 rc 
+  PASS kv=f16 lt=2 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=2 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=2 weights load_threads ('repack', '2', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=2 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+[pp128gen128 kv=f16 lt=4] rc=0 wall_s=10.2 gen_sha=4a9dee8c4031 banner=['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=4 rc 
+  PASS kv=f16 lt=4 gen_sha 4a9dee8c4031
+  PASS kv=f16 lt=4 banner ['v19-optstrict-kvguard attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_bytes_token=114688']
+  PASS kv=f16 lt=4 weights load_threads ('repack', '4', '168', '29', '0', '390491136', '457668608')
+  PASS kv=f16 lt=4 weights identical modulo lt ('repack', '168', '29', '0', '390491136', '457668608') vs ('repack', '168', '29', '0', '390491136', '457668608')
+  PASS score f32 byte-identical lines=316/316 ppl tokens_scored=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+  PASS score f16 byte-identical lines=316/316 ppl tokens_scored=315 mean_nll=3.088904 ppl=21.9530 top1=127/315
+  PASS paris default 'The capital of France is **Paris**.'
+  PASS paris f16 'The capital of France is **Paris**.'
+  PASS paris ids identical both modes ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645'] vs ['785', '6722', '315', '9625', '374', '3070', '59604', '334', '13', '151645']
+  PASS bad --kv rejected 
+loadavg_end=(1.76318359375, 2.65087890625, 2.65576171875)
+
+ALL GATES PASS

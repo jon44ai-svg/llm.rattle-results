@@ -1,0 +1,34 @@
+rounds=5 loadavg_start=(1.06103515625, 0.8388671875, 1.18505859375)
+[round1 t1] wall_s=9.5 pp=42.38 dec=27.07 gen_sha=6f9867799d6f
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58291.7 ser_wall_ms=4148.4 ser_GBs=14.05
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=196 ser_MB=37111.2 ser_wall_ms=2690.1 ser_GBs=13.80
+[round1 t2] wall_s=6.8 pp=86.08 dec=31.22 gen_sha=6f9867799d6f
+  pool decode par_calls=10796 par_MB=44105.0 par_wall_ms=2359.0 par_GBs=18.70 dispatch_us_per_call=3.13 wait_us_per_call=64.03 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1137.6 ser_GBs=12.47
+  pool prefill par_calls=196 par_MB=37111.2 par_wall_ms=1185.1 par_GBs=31.31 dispatch_us_per_call=9.39 wait_us_per_call=481.60 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+[round2 t2] wall_s=10.6 pp=50.28 dec=21.52 gen_sha=6f9867799d6f
+  pool decode par_calls=10796 par_MB=44105.0 par_wall_ms=4017.7 par_GBs=10.98 dispatch_us_per_call=13.41 wait_us_per_call=141.29 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1277.5 ser_GBs=11.11
+  pool prefill par_calls=196 par_MB=37111.2 par_wall_ms=2025.3 par_GBs=18.32 dispatch_us_per_call=18.29 wait_us_per_call=2161.74 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+[round2 t1] wall_s=10.4 pp=43.31 dec=23.51 gen_sha=6f9867799d6f
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58291.7 ser_wall_ms=4744.8 ser_GBs=12.29
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=196 ser_MB=37111.2 ser_wall_ms=2519.6 ser_GBs=14.73
+[round3 t1] wall_s=10.9 pp=41.66 dec=21.18 gen_sha=6f9867799d6f
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58291.7 ser_wall_ms=5241.9 ser_GBs=11.12
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=196 ser_MB=37111.2 ser_wall_ms=2493.1 ser_GBs=14.89
+[round3 t2] wall_s=10.4 pp=53.62 dec=20.46 gen_sha=6f9867799d6f
+  pool decode par_calls=10796 par_MB=44105.0 par_wall_ms=4020.7 par_GBs=10.97 dispatch_us_per_call=21.99 wait_us_per_call=158.20 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1260.5 ser_GBs=11.25
+  pool prefill par_calls=196 par_MB=37111.2 par_wall_ms=1938.3 par_GBs=19.15 dispatch_us_per_call=8.92 wait_us_per_call=1905.61 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+[round4 t2] wall_s=10.8 pp=49.27 dec=20.19 gen_sha=6f9867799d6f
+  pool decode par_calls=10796 par_MB=44105.0 par_wall_ms=4051.7 par_GBs=10.89 dispatch_us_per_call=10.26 wait_us_per_call=159.33 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1539.8 ser_GBs=9.21
+  pool prefill par_calls=196 par_MB=37111.2 par_wall_ms=2130.1 par_GBs=17.42 dispatch_us_per_call=14.86 wait_us_per_call=1743.49 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+[round4 t1] wall_s=11.3 pp=39.63 dec=20.44 gen_sha=6f9867799d6f
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58291.7 ser_wall_ms=5305.9 ser_GBs=10.99
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=196 ser_MB=37111.2 ser_wall_ms=2679.8 ser_GBs=13.85
+[round5 t1] wall_s=9.7 pp=57.90 dec=20.29 gen_sha=6f9867799d6f
+  pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58291.7 ser_wall_ms=5468.6 ser_GBs=10.66
+  pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=196 ser_MB=37111.2 ser_wall_ms=1919.1 ser_GBs=19.34
+[round5 t2] wall_s=10.5 pp=49.28 dec=20.59 gen_sha=6f9867799d6f
+  pool decode par_calls=10796 par_MB=44105.0 par_wall_ms=3975.6 par_GBs=11.09 dispatch_us_per_call=12.58 wait_us_per_call=136.79 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1476.2 ser_GBs=9.61
+  pool prefill par_calls=196 par_MB=37111.2 par_wall_ms=2248.1 par_GBs=16.51 dispatch_us_per_call=12.02 wait_us_per_call=1449.01 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00
+loadavg_end=(2.41064453125, 1.32958984375, 1.32373046875)
+pp128: t1_med=42.38 t2_med=50.28 paired_t2_t1=[2.031, 1.161, 1.287, 1.243, 0.851] paired_med=1.243
+decode: t1_med=21.18 t2_med=20.59 paired_t2_t1=[1.153, 0.915, 0.966, 0.988, 1.015] paired_med=0.988

@@ -1,0 +1,10 @@
+loadavg=(9.28076171875, 6.10107421875, 5.56103515625) [VM t1/t2/t4 load]
+gate pp128/gen128 load_threads=1 gen_sha=6f9867799d6f weights=('1', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=2 gen_sha=6f9867799d6f weights=('2', '168', '29', '0', '390491136', '457668608')
+gate pp128/gen128 load_threads=4 gen_sha=6f9867799d6f weights=('4', '168', '29', '0', '390491136', '457668608')
+gate paris auto-threads text='The capital of France is **Paris**.' weights=('4', '168', '29', '0', '390491136', '457668608')
+gate seeded temp=0.7 k=20 seed=42 sha=be6313cde0d2 ids_identical=True
+gate seeded temp=0.7 k=40 seed=7 sha=94904a8ebd79 ids_identical=True
+gate seeded temp=1.0 k=5 seed=123 sha=d3983acc679b ids_identical=True
+GATES PASS
+ALL GATES PASS

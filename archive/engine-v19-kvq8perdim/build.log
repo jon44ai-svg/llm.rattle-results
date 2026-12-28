@@ -1,0 +1,3 @@
+kvq8perdim: base 544fb7dfb174 -> 4c9747918405, 8632 lines
+note: `engine_v19kvq8::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

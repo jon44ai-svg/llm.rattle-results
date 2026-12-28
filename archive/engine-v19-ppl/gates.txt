@@ -1,0 +1,8 @@
+loadavg=(2.61962890625, 3.005859375, 4.38623046875) [VM t1]
+engine.rt 6535 lines sha256=beaf0f34dfc63afcd2b7443e38bc857dddbc5bf97c60c4cacd80a02b2f41b78a
+engine-v19-ppl: 6807 lines sha256=9e2a02be69a4e49cb010a1c007ff30ff97d7d47e9501b05aa778d2559169f47c
+build rc=0 simplify_notes=0
+score_lines mine=316 v17=316 identical=True
+ppl tokens_scored=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+pp128/gen128 gen_sha=6f9867799d6f (expect 6f9867799d6f)
+ALL GATES PASS

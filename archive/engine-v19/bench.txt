@@ -1,0 +1,37 @@
+loadavg_start=(5.9384765625, 5.81201171875, 5.25146484375) cpu=3 rounds=5 gen=32 [VM t1]
+loadavg_round1_start=(5.9384765625, 5.81201171875, 5.25146484375)
+[round1 v17rep] rc=0 wall_s=12.5 pp=21.20 dec=11.10 gen_n=32 gen_sha=ff4a1374eb22
+[round1 v19rep] rc=0 wall_s=12.6 pp=20.39 dec=10.10 gen_n=32 gen_sha=ff4a1374eb22
+[round1 v17orig] rc=0 wall_s=13.4 pp=22.30 dec=9.94 gen_n=32 gen_sha=ff4a1374eb22
+[round1 v19orig] rc=0 wall_s=21.0 pp=12.96 dec=5.17 gen_n=32 gen_sha=ff4a1374eb22
+loadavg_round2_start=(4.06640625, 5.2958984375, 5.10791015625)
+[round2 v19rep] rc=0 wall_s=20.5 pp=13.58 dec=5.01 gen_n=32 gen_sha=ff4a1374eb22
+[round2 v17orig] rc=0 wall_s=19.4 pp=20.10 dec=9.26 gen_n=32 gen_sha=ff4a1374eb22
+[round2 v19orig] rc=0 wall_s=16.9 pp=17.02 dec=9.59 gen_n=32 gen_sha=ff4a1374eb22
+[round2 v17rep] rc=0 wall_s=11.3 pp=23.10 dec=11.65 gen_n=32 gen_sha=ff4a1374eb22
+loadavg_round3_start=(3.4189453125, 4.86669921875, 4.97265625)
+[round3 v17orig] rc=0 wall_s=11.4 pp=25.87 dec=11.54 gen_n=32 gen_sha=ff4a1374eb22
+[round3 v19orig] rc=0 wall_s=11.5 pp=24.88 dec=12.09 gen_n=32 gen_sha=ff4a1374eb22
+[round3 v17rep] rc=0 wall_s=11.1 pp=23.99 dec=10.78 gen_n=32 gen_sha=ff4a1374eb22
+[round3 v19rep] rc=0 wall_s=11.7 pp=22.18 dec=11.28 gen_n=32 gen_sha=ff4a1374eb22
+loadavg_round4_start=(2.59423828125, 4.447265625, 4.82470703125)
+[round4 v19orig] rc=0 wall_s=12.1 pp=23.86 dec=11.86 gen_n=32 gen_sha=ff4a1374eb22
+[round4 v17rep] rc=0 wall_s=12.1 pp=23.92 dec=8.47 gen_n=32 gen_sha=ff4a1374eb22
+[round4 v19rep] rc=0 wall_s=18.1 pp=14.41 dec=8.00 gen_n=32 gen_sha=ff4a1374eb22
+[round4 v17orig] rc=0 wall_s=18.9 pp=15.29 dec=8.35 gen_n=32 gen_sha=ff4a1374eb22
+loadavg_round5_start=(4.3388671875, 4.56103515625, 4.837890625)
+[round5 v17rep] rc=0 wall_s=23.4 pp=11.33 dec=6.92 gen_n=32 gen_sha=ff4a1374eb22
+[round5 v19rep] rc=0 wall_s=46.0 pp=5.16 dec=2.13 gen_n=32 gen_sha=ff4a1374eb22
+[round5 v17orig] rc=0 wall_s=36.3 pp=9.17 dec=3.65 gen_n=32 gen_sha=ff4a1374eb22
+[round5 v19orig] rc=0 wall_s=32.7 pp=8.91 dec=4.24 gen_n=32 gen_sha=ff4a1374eb22
+loadavg_end=(6.4375, 5.59375, 5.2021484375)
+
+== summary [VM t1] gen_sha set=['ff4a1374eb22']
+  v17rep   pp med  23.10 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+           dec med  10.78 paired_dec median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+  v19rep   pp med  14.41 paired_pp median=0.602 ratios=[0.962, 0.588, 0.925, 0.602, 0.455]
+           dec med   8.00 paired_dec median=0.910 ratios=[0.91, 0.43, 1.046, 0.945, 0.308]
+  v17orig  pp med  20.10 paired_pp median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+           dec med   9.26 paired_dec median=1.000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0]
+  v19orig  pp med  17.02 paired_pp median=0.962 ratios=[0.581, 0.847, 0.962, 1.56, 0.972]
+           dec med   9.59 paired_dec median=1.048 ratios=[0.52, 1.036, 1.048, 1.42, 1.162]

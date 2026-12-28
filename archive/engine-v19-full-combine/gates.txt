@@ -1,0 +1,14 @@
+loadavg=(1.7890625, 4.06982421875, 4.84228515625) [VM t1/t2/t4 load]
+  PASS score f32 byte-identical lines=316/316 ppl tokens_scored=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+  PASS score f16 byte-identical lines=316/316 ppl tokens_scored=315 mean_nll=3.088904 ppl=21.9530 top1=127/315
+  PASS gen kv=f32 lt=1 6f9867799d6f
+  PASS gen kv=f32 lt=2 6f9867799d6f
+  PASS gen kv=f32 lt=4 6f9867799d6f
+  PASS gen kv=f16 lt=1 4a9dee8c4031
+  PASS gen kv=f16 lt=2 4a9dee8c4031
+  PASS gen kv=f16 lt=4 4a9dee8c4031
+  PASS paris default 
+  PASS paris f16 
+  PASS bad --kv rejected 
+
+ALL GATES PASS

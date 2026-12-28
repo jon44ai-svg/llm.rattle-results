@@ -1,0 +1,11 @@
+loadavg=(3.541015625, 3.61767578125, 4.21435546875) [VM t1]
+paris greedy gen20: gen_n=10 sha=1b5d1aac0789 ids_identical_vs_kvf16=True top5_identical=True
+paris text: 'The capital of France is **Paris**.'
+pp128 gen128 greedy: gen_n=128 sha=4a9dee8c4031 ids_identical_vs_kvf16=True top5_identical=True
+seeded t0.7 k20 s42: gen_n=10 sha=1b5d1aac0789 ids_identical_vs_kvf16=True top5_identical=True
+seeded t0.7 k40 s7: gen_n=10 sha=1b5d1aac0789 ids_identical_vs_kvf16=True top5_identical=True
+seeded t1.0 k5 s123: gen_n=10 sha=1b5d1aac0789 ids_identical_vs_kvf16=True top5_identical=True
+pp128 seeded t0.7 k40 gen64: gen_n=64 sha=764f786ac1f0 ids_identical_vs_kvf16=True top5_identical=True
+debug k3: gen_n=8 sha=ab26743971af ids_identical_vs_kvf16=True top5_identical=True
+ppl spot: ['ppl tokens_scored=315 mean_nll=3.088904 ppl=21.9530 top1=127/315'] (s188 kvf16 expect 21.9530)
+ALL GATES PASS

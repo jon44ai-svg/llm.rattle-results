@@ -1,0 +1,18 @@
+loadavg=(10.3251953125, 7.158203125, 5.97802734375) cpu=3 [VM t1]
+paris greedy gen20: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+paris text: 'The capital of France is **Paris**.'
+pp128 gen128 greedy: gen_n=128 sha=6f9867799d6f ids_identical=True top5_identical=True
+prompt0 temp=0.7 k=20 seed=42: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+prompt0 temp=0.7 k=40 seed=7: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+prompt0 temp=1.0 k=5 seed=123: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+prompt1 temp=0.7 k=20 seed=42: gen_n=19 sha=be6313cde0d2 ids_identical=True top5_identical=True
+prompt1 temp=0.7 k=40 seed=7: gen_n=24 sha=94904a8ebd79 ids_identical=True top5_identical=True
+prompt1 temp=1.0 k=5 seed=123: gen_n=19 sha=d3983acc679b ids_identical=True top5_identical=True
+prompt2 temp=0.7 k=20 seed=42: gen_n=23 sha=9cf386b5f327 ids_identical=True top5_identical=True
+prompt2 temp=0.7 k=40 seed=7: gen_n=19 sha=e621906a6f42 ids_identical=True top5_identical=True
+prompt2 temp=1.0 k=5 seed=123: gen_n=24 sha=b21418671e75 ids_identical=True top5_identical=True
+edge temp=0.9 k=1 seed=99: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+edge temp=0.7 k=300 seed=42: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+edge temp=0.7 k=0 seed=42: gen_n=10 sha=1b5d1aac0789 ids_identical=True top5_identical=True
+debug temp=0.7 k=3 seed=42 gen8: gen_n=8 sha=ab26743971af ids_identical=True top5_identical=True
+ALL GATES PASS

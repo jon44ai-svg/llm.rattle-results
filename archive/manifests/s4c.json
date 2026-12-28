@@ -1,0 +1,145 @@
+{
+ "slice": "S4c",
+ "kanban": "s667",
+ "base_commit": "b0271f95da15659af33a6534acf9707b516fd16cd6496ebc4eeb02ebb554b0b4",
+ "scope": "top-level engine-v19* non-keep variants (18) minus keep kvauto+kvauto-decode2 minus archived; v20/v17/v15/synth untouched",
+ "moved_dirs": 18,
+ "moved_files": 209,
+ "moved_lines": 158966,
+ "dropped": [],
+ "excluded_new_post_pin": [],
+ "pointer_edits": {
+  "files": 22,
+  "note": "bench.yml v19 arm -> archive/engine-v19; kvauto transform SRC -> archive/engine-v19-shapepolicy; notebook 35 specs dir -> archive/ (kvauto trio live); check_transforms/check_threadpool_audit/audit readers; live docs path strings. Provenance comments, kanban history, archived content untouched."
+ },
+ "blockers": {
+  "ci_refs": "bench.yml dispatch v19 arm only, pointer-updated; ci.yml none in scope",
+  "open_kanban_rows": 0,
+  "sys_path_live_readers": 0,
+  "live_readers_pointer_updated": [
+   ".github/workflows/bench.yml",
+   "engine-v19-kvauto/transform.py",
+   "notebooks candidate specs",
+   "tools/check_threadpool_audit.py",
+   "audit-false-sharing-s491/audit.py",
+   "audit-i16-s488/audit.py"
+  ]
+ },
+ "codegraph": {
+  "telemetry": "off",
+  "indexed_files": 772,
+  "in_scope_files": 69,
+  "external_dependent_edges": 0,
+  "note": "dynamic stage-loading graph-invisible, covered by grep+check_transforms (2/2 live)"
+ },
+ "dirs": [
+  {
+   "dir": "engine-v19",
+   "files": 32,
+   "lines": 9393,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full",
+   "files": 10,
+   "lines": 7618,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-combine",
+   "files": 10,
+   "lines": 8586,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-combine-strict",
+   "files": 10,
+   "lines": 8830,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-kvflag",
+   "files": 10,
+   "lines": 8704,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-kvflag-parload2",
+   "files": 10,
+   "lines": 8709,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-kvflag-parload2-strict",
+   "files": 7,
+   "lines": 8446,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-full-kvflag-score",
+   "files": 5,
+   "lines": 8014,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-guards",
+   "files": 10,
+   "lines": 7669,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-kvauto-q8transpose-s565",
+   "files": 6,
+   "lines": 8366,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-kvauto-threaded",
+   "files": 44,
+   "lines": 19081,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-kvf16",
+   "files": 7,
+   "lines": 7253,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-kvq8perdim",
+   "files": 10,
+   "lines": 9915,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-optstrict-kvguard",
+   "files": 7,
+   "lines": 8473,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-parload",
+   "files": 9,
+   "lines": 7293,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-ppl",
+   "files": 5,
+   "lines": 6975,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-shapepolicy",
+   "files": 7,
+   "lines": 8440,
+   "verdict": "moved"
+  },
+  {
+   "dir": "engine-v19-topk",
+   "files": 10,
+   "lines": 7201,
+   "verdict": "moved"
+  }
+ ]
+}
