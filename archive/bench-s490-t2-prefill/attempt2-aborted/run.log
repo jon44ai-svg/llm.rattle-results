@@ -1,0 +1,52 @@
+quiet-wait load1=3.96 siblings=4 calm=0 waited=0s
+quiet-wait load1=5.40 siblings=4 calm=0 waited=20s
+quiet-wait load1=5.61 siblings=4 calm=0 waited=40s
+quiet-wait load1=4.43 siblings=4 calm=0 waited=60s
+quiet-wait load1=3.31 siblings=3 calm=0 waited=80s
+quiet-wait load1=2.45 siblings=3 calm=0 waited=100s
+quiet-wait load1=1.88 siblings=3 calm=0 waited=120s
+quiet-wait load1=1.47 siblings=3 calm=0 waited=140s
+quiet-wait load1=1.19 siblings=3 calm=0 waited=160s
+quiet-wait load1=0.85 siblings=3 calm=0 waited=180s
+quiet-wait load1=0.61 siblings=3 calm=0 waited=200s
+quiet-wait load1=0.67 siblings=1 calm=0 waited=220s
+quiet-wait load1=1.09 siblings=2 calm=0 waited=240s
+quiet-wait load1=0.78 siblings=2 calm=0 waited=260s
+quiet-wait load1=1.03 siblings=3 calm=0 waited=280s
+quiet-wait load1=0.73 siblings=3 calm=0 waited=300s
+quiet-wait load1=2.42 siblings=3 calm=0 waited=320s
+quiet-wait load1=3.81 siblings=3 calm=0 waited=340s
+quiet-wait load1=5.53 siblings=3 calm=0 waited=360s
+quiet-wait load1=5.83 siblings=3 calm=0 waited=380s
+quiet-wait load1=5.99 siblings=3 calm=0 waited=400s
+quiet-wait load1=6.27 siblings=3 calm=0 waited=420s
+quiet-wait load1=6.41 siblings=3 calm=0 waited=440s
+quiet-wait load1=6.35 siblings=3 calm=0 waited=460s
+quiet-wait load1=6.88 siblings=3 calm=0 waited=480s
+quiet-wait load1=7.75 siblings=3 calm=0 waited=500s
+quiet-wait load1=7.45 siblings=3 calm=0 waited=520s
+quiet-wait load1=6.21 siblings=3 calm=0 waited=540s
+quiet-wait load1=4.59 siblings=1 calm=0 waited=560s
+quiet-wait load1=4.01 siblings=3 calm=0 waited=580s
+quiet-wait load1=6.09 siblings=3 calm=0 waited=600s
+quiet-wait load1=5.71 siblings=4 calm=0 waited=620s
+quiet-wait load1=10.67 siblings=3 calm=0 waited=640s
+quiet-wait load1=7.64 siblings=5 calm=0 waited=660s
+quiet-wait load1=5.54 siblings=5 calm=0 waited=680s
+quiet-wait load1=4.04 siblings=5 calm=0 waited=700s
+quiet-wait load1=3.04 siblings=3 calm=0 waited=720s
+quiet-wait load1=2.80 siblings=4 calm=0 waited=740s
+quiet-wait load1=2.00 siblings=2 calm=0 waited=760s
+quiet-wait load1=1.43 siblings=3 calm=0 waited=780s
+quiet-wait load1=2.82 siblings=3 calm=0 waited=800s
+quiet-wait load1=4.37 siblings=3 calm=0 waited=820s
+quiet-wait load1=6.39 siblings=2 calm=0 waited=840s
+quiet-wait load1=6.68 siblings=2 calm=0 waited=860s
+quiet-wait load1=6.67 siblings=2 calm=0 waited=880s
+{"branch": "quill/s490", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "E_sha256": "7657c30bc44070292176191577188eccf03488caef218c7bd66be10df58f5839", "nproc": 4, "loadavg_start": ["3.96", "3.45", "3.98"], "quota_caveat": "VM ~1.5-CPU shared quota, 4 vCPU visible; not unquota'd", "quiet_wait_s": 900, "load1_after_wait": 8.52, "start_ist": "2026-12-28T04:33:24+02:00"}
+round1 pause siblings=2 load1=8.52
+round1 pause siblings=2 load1=9.15
+round1 pause siblings=2 load1=8.76
+round1 pause siblings=2 load1=8.55
+round1 pause siblings=4 load1=8.34
+round1 pause siblings=4 load1=8.04

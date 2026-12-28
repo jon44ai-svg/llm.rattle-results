@@ -1,0 +1,30 @@
+$ taskset -c 3 /tmp/s578/engine_s578base <model> --ids <ids> --gen 4 --debug --prefill orig-drop --chunk 64
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=6.084
+prompt source=ids prompt_len=16 gen_count=4 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=true
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=20.033 load_s=31.029
+rss stage=after_load rss_kb=836508 hwm_kb=856980
+v19-kvauto attn=simd debug=true chunk=64 rope_table_bytes=10240 kv=f32 kv_auto=off kv_bytes_token=229376
+top5 pos=15 4128:17.4238 3460:17.0158 10950:16.6242 6584:16.2544 1614:15.7151
+chunk pos=0 n=16 t=32 phase=prefill ms=10187.2 next=4128
+arena dropped after prefill
+rss stage=after_prefill rss_kb=460900 hwm_kb=856980
+top5 pos=16 1614:22.7374 8692:17.2690 323:17.1814 17847:16.6822 6832:16.1617
+step pos=16 tok=4128 phase=decode ms=885.4 next=1614
+top5 pos=17 429:18.3124 13:17.7456 448:17.5733 7881:17.4328 11:17.1499
+step pos=17 tok=1614 phase=decode ms=889.3 next=429
+top5 pos=18 646:18.7424 374:17.3025 5711:16.8120 702:16.5892 5707:16.4793
+step pos=18 tok=429 phase=decode ms=818.6 next=646
+gen 0 4128
+gen 1 1614
+gen 2 429
+gen 3 646
+text_begin
+ language model that can
+text_end
+checksum -2325573542267.2080078125
+timing prefill_tokens=16 prefill_s=10.187 prefill_tok_s=1.57 decode_steps=3 decode_s=2.593 decode_tok_s=1.16 total_s=12.893
+quant calls=2132 blocks=14912 total_ms=366.110 ns_per_block=24551.4 ms_per_step=19.2690 share_of_step_pct=2.865
+rss stage=end rss_kb=460916 hwm_kb=856980
+done gen=4

@@ -1,0 +1,82 @@
+$ taskset -c 3 /tmp/s578/engine_s578base <model> --ids <ids> --gen 32 --temp 0.7 --seed 42 --prefill orig-drop --chunk 64
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=7.283
+prompt source=ids prompt_len=16 gen_count=32 temp=0.700 top_k=0 seed=42 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=15.524 load_s=37.586
+rss stage=after_load rss_kb=836588 hwm_kb=857060
+v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=24576 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=16 t=32 phase=prefill ms=10094.5 next=4128
+arena dropped after prefill
+rss stage=after_prefill rss_kb=463608 hwm_kb=857060
+step pos=16 tok=4128 phase=decode ms=1166.0 next=1614
+step pos=17 tok=1614 phase=decode ms=1020.7 next=11
+step pos=18 tok=11 phase=decode ms=1482.4 next=7881
+step pos=19 tok=7881 phase=decode ms=1003.4 next=553
+step pos=20 tok=553 phase=decode ms=1150.6 next=54364
+step pos=21 tok=54364 phase=decode ms=1232.1 next=14817
+step pos=22 tok=14817 phase=decode ms=1267.9 next=13
+step pos=23 tok=13 phase=decode ms=1206.9 next=1446
+step pos=24 tok=1446 phase=decode ms=1169.5 next=525
+step pos=25 tok=525 phase=decode ms=1049.3 next=264
+step pos=26 tok=264 phase=decode ms=1003.2 next=6584
+step pos=27 tok=6584 phase=decode ms=1074.9 next=448
+step pos=28 tok=448 phase=decode ms=995.9 next=264
+step pos=29 tok=264 phase=decode ms=1077.3 next=3746
+step pos=30 tok=3746 phase=decode ms=1310.3 next=6540
+step pos=31 tok=6540 phase=decode ms=1501.4 next=2331
+step pos=32 tok=2331 phase=decode ms=1415.1 next=304
+step pos=33 tok=304 phase=decode ms=1127.7 next=25185
+step pos=34 tok=25185 phase=decode ms=1079.5 next=323
+step pos=35 tok=323 phase=decode ms=1129.6 next=821
+step pos=36 tok=821 phase=decode ms=933.1 next=8038
+step pos=37 tok=8038 phase=decode ms=1163.1 next=13
+step pos=38 tok=13 phase=decode ms=1093.2 next=1446
+step pos=39 tok=1446 phase=decode ms=1197.5 next=525
+step pos=40 tok=525 phase=decode ms=1125.8 next=264
+step pos=41 tok=264 phase=decode ms=1179.4 next=10950
+step pos=42 tok=10950 phase=decode ms=1482.4 next=323
+step pos=43 tok=323 phase=decode ms=1302.3 next=35581
+step pos=44 tok=35581 phase=decode ms=1324.8 next=5298
+step pos=45 tok=5298 phase=decode ms=1202.4 next=15235
+step pos=46 tok=15235 phase=decode ms=1280.7 next=17847
+gen 0 4128
+gen 1 1614
+gen 2 11
+gen 3 7881
+gen 4 553
+gen 5 54364
+gen 6 14817
+gen 7 13
+gen 8 1446
+gen 9 525
+gen 10 264
+gen 11 6584
+gen 12 448
+gen 13 264
+gen 14 3746
+gen 15 6540
+gen 16 2331
+gen 17 304
+gen 18 25185
+gen 19 323
+gen 20 821
+gen 21 8038
+gen 22 13
+gen 23 1446
+gen 24 525
+gen 25 264
+gen 26 10950
+gen 27 323
+gen 28 35581
+gen 29 5298
+gen 30 15235
+gen 31 17847
+text_begin
+ language model, developed by Alibaba Cloud. You are a professional with a strong knowledge base in algorithms and data science. You are a helpful and empathetic AI assistant
+text_end
+checksum 0.0000000000
+timing prefill_tokens=16 prefill_s=10.094 prefill_tok_s=1.59 decode_steps=31 decode_s=36.749 decode_tok_s=0.84 total_s=47.174
+quant calls=5296 blocks=36976 total_ms=532.874 ns_per_block=14411.4 ms_per_step=11.3377 share_of_step_pct=1.138
+rss stage=end rss_kb=468984 hwm_kb=857060
+done gen=32

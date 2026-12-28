@@ -1,0 +1,29 @@
+resuming: ['r1_A', 'r1_A2', 'r1_B', 'r2_B', 'verify_A', 'verify_B']
+r2_A2 attempt 1 failed rc=-9, retry in 20s
+{"pp": 1.25, "tg": 1.64, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r2_A2", "rc": 0, "load_before": ["14.44", "11.43", "9.24"], "attempt": 2, "resumed": true}
+{"pp": 2.07, "tg": 1.69, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r2_A", "rc": 0, "load_before": ["11.93", "11.46", "9.41"], "attempt": 1, "resumed": true}
+{"pp": 3.29, "tg": 4.02, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r3_A2", "rc": 0, "load_before": ["6.56", "10.02", "9.04"], "attempt": 1, "resumed": true}
+{"pp": 4.65, "tg": 4.8, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r3_A", "rc": 0, "load_before": ["5.68", "9.35", "8.85"], "attempt": 1, "resumed": true}
+{"pp": 4.48, "tg": 4.84, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r3_B", "rc": 0, "load_before": ["5.78", "9.08", "8.77"], "attempt": 1, "resumed": true}
+{"pp": 4.93, "tg": 5.28, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r4_A", "rc": 0, "load_before": ["6.61", "9.01", "8.76"], "attempt": 1, "resumed": true}
+{"pp": 5.62, "tg": 5.37, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r4_B", "rc": 0, "load_before": ["6.44", "8.81", "8.70"], "attempt": 1, "resumed": true}
+{"pp": 5.54, "tg": 4.93, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r4_A2", "rc": 0, "load_before": ["6.31", "8.63", "8.64"], "attempt": 1, "resumed": true}
+{"pp": 5.46, "tg": 5.65, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r5_B", "rc": 0, "load_before": ["6.22", "8.46", "8.58"], "attempt": 1, "resumed": true}
+{"pp": 5.61, "tg": 5.3, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r5_A2", "rc": 0, "load_before": ["6.20", "8.27", "8.52"], "attempt": 1, "resumed": true}
+{"pp": 5.44, "tg": 5.02, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r5_A", "rc": 0, "load_before": ["6.31", "8.16", "8.47"], "attempt": 1, "resumed": true}
+{"pp": 5.32, "tg": 5.01, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r6_A2", "rc": 0, "load_before": ["6.51", "8.08", "8.44"], "attempt": 1, "resumed": true}
+{"pp": 4.93, "tg": 4.36, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r6_A", "rc": 0, "load_before": ["6.36", "7.95", "8.39"], "attempt": 1, "resumed": true}
+{"pp": 4.35, "tg": 4.94, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r6_B", "rc": 0, "load_before": ["6.92", "7.95", "8.38"], "attempt": 1, "resumed": true}
+[VM t1] A pp vals=[2.11, 2.07, 4.65, 4.93, 5.44, 4.93] median=4.79
+[VM t1] A tg vals=[2.05, 1.69, 4.8, 5.28, 5.02, 4.36] median=4.58
+[VM t1] B pp vals=[2.16, 0.94, 4.48, 5.62, 5.46, 4.35] median=4.42
+[VM t1] B tg vals=[1.77, 0.86, 4.84, 5.37, 5.65, 4.94] median=4.89
+[VM t1] A2 pp vals=[1.43, 1.25, 3.29, 5.54, 5.61, 5.32] median=4.30
+[VM t1] A2 tg vals=[1.49, 1.64, 4.02, 4.93, 5.3, 5.01] median=4.47
+[VM t1] ratio B/A tg paired=[0.8634, 0.5089, 1.0083, 1.017, 1.1255, 1.133] paired_median=1.0126 wins=4/6
+[VM t1] ratio B/A pp paired=[1.0237, 0.4541, 0.9634, 1.14, 1.0037, 0.8824] paired_median=0.9836 wins=3/6
+[VM t1] ratio A2/A tg paired=[0.7268, 0.9704, 0.8375, 0.9337, 1.0558, 1.1491] paired_median=0.9521 wins=2/6
+[VM t1] ratio A2/A pp paired=[0.6777, 0.6039, 0.7075, 1.1237, 1.0312, 1.0791] paired_median=0.8693 wins=3/6
+[VM t1] ratio B/A2 tg paired=[1.1879, 0.5244, 1.204, 1.0892, 1.066, 0.986] paired_median=1.0776 wins=4/6
+[VM t1] ratio B/A2 pp paired=[1.5105, 0.752, 1.3617, 1.0144, 0.9733, 0.8177] paired_median=0.9939 wins=3/6
+gen_sha=['b99d06514774'] rc=[0] paris_verify=[True, True] load1m=['15.18', '12.43', '9.45', '4.37', '14.44', '11.93', '6.56', '5.68', '5.78', '6.61', '6.44', '6.31', '6.22', '6.20', '6.31', '6.51', '6.36', '6.92']

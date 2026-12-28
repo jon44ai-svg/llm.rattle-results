@@ -1,0 +1,17 @@
+{"pp": 2.14, "tg": 2.57, "gen_sha": "1b5d1aac0789", "paris": true, "ngen": 10, "tag": "verify_A", "rc": 0, "load_before": ["16.61", "10.48", "7.79"]}
+{"pp": 3.15, "tg": 1.7, "gen_sha": "1b5d1aac0789", "paris": true, "ngen": 10, "tag": "verify_B", "rc": 0, "load_before": ["16.42", "11.70", "8.42"]}
+{"pp": 2.11, "tg": 2.05, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r1_A", "rc": 0, "load_before": ["15.18", "12.01", "8.68"]}
+{"pp": 2.16, "tg": 1.77, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r1_B", "rc": 0, "load_before": ["12.43", "11.76", "8.77"]}
+{"pp": 1.43, "tg": 1.49, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r1_A2", "rc": 0, "load_before": ["9.45", "11.21", "8.76"]}
+{"pp": 0.94, "tg": 0.86, "gen_sha": "b99d06514774", "paris": false, "ngen": 32, "tag": "r2_B", "rc": 0, "load_before": ["4.37", "9.41", "8.31"]}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/llm-rattle-s570/bench-s570-q6-hoist/run.py", line 35, in <module>
+    r = run(f"r{i+1}_{name}", CMDS[name]); r.update(name=name, round=i + 1); res.append(r)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/llm-rattle-s570/bench-s570-q6-hoist/run.py", line 25, in run
+    r = parse(open(out).read()); r.update(tag=tag, rc=rc, load_before=l0)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/llm-rattle-s570/bench-s570-q6-hoist/run.py", line 15, in parse
+    return {"pp": float(m.group(1)), "tg": float(m.group(2)),
+                        ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

@@ -1,0 +1,3 @@
+$ taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 0 -n 64 -d 512 -r 1 -t 1 -ngl 0
+load_backend: loaded RPC backend from /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/libggml-rpc.so
+load_backend: loaded CPU backend from /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/libggml-cpu-zen4.so

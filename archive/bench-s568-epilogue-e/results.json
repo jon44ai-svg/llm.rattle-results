@@ -1,0 +1,7 @@
+{"completed": [
+ {"tag": "pp512_t1_r1p1_ship_attempt1", "pp": 7.11, "tg": 3.42, "gen_sha": "63db45683bfb", "gen_n": 8, "rc": 0, "load_before": ["7.37", "5.05", "4.10"]},
+ {"tag": "pp512_t1_r1p2_ereg_attempt1", "pp": 6.5, "tg": 3.54, "gen_sha": "63db45683bfb", "gen_n": 8, "rc": 0, "load_before": ["8.31", "5.95", "4.51"]}],
+ "paired_pp512_pp_ereg_over_ship": [0.9142],
+ "paired_pp512_tg_ereg_over_ship": [1.0351],
+ "aborted": "pp512 r2 ereg rc=-9 (OOM/loadavg 10.9); pp128 r1 ship rc=-9 (loadavg 14.2-15.5); attempt2 pp512 r1 ship rc=-9 (loadavg spike 2.6->16.7). See run_aborted_load.log, run_pp128.log, run_attempt2.log, *_killed/aborted.txt",
+ "exe_sha256": {"ship": "a08036ce7745148bb72435e63a010e06c65be3c9cf63b6151af049222cc644bf", "ereg": "24c727cecbc62906aef38039b69127f550db3d4f752eceb5eb2c98a29c092afe"}}

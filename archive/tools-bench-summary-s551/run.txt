@@ -1,0 +1,35 @@
+$ python3 -m unittest test_parse  (in tools-bench-summary-s551/)
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.057s
+
+OK
+
+$ python3 tools-bench-summary-s551/parse.py .
+files=33 records=695 unparsed=291 mismatch_records=0
+kinds: {'arm-metric': 183, 'json': 1, 'meta': 63, 'ratio': 118, 'run': 16, 'series': 23, 'unparsed': 291}
+dialects: {'arm-in-label': 12, 'bare': 20, 'ctx-kv': 20, 'json': 1, 'kv-run': 16, 'label-colon': 87, 'meta': 63, 'no-colon': 16, 'ratio-median-only': 10, 'ratio-paired': 108, 'series': 23, 'unparsed': 291, 'vals_by_round': 28}
+unparsed 125  profile2/summary.txt
+unparsed  40  profile/summary.txt
+unparsed  38  perf-logits/summary.txt
+unparsed  20  bench-s493-load-scale/summary.txt
+unparsed  20  kernel-q4-roofline-s479/summary.txt
+unparsed  11  bench-s429-ggml-diff/summary.txt
+unparsed   9  perf-kvf16-gate/summary.txt
+unparsed   7  bench-s523-decode-ctx2048/summary.txt
+unparsed   4  bench-s466-swiglu/summary.txt
+unparsed   4  bench-s516-greedy-expand/summary.txt
+exit=0
+
+$ python3 tools-bench-summary-s551/parse.py bench-fair6 --strict
+files=1 records=14 unparsed=0 mismatch_records=0
+kinds: {'arm-metric': 6, 'meta': 2, 'ratio': 6}
+dialects: {'label-colon': 6, 'meta': 2, 'ratio-paired': 6}
+exit=0
+
+$ python3 tools-bench-summary-s551/parse.py bench-fair6 --tsv | head -5
+source	line	label	kind	arm	metric	n	median	stated
+bench-fair6/summary.txt	1	VM t1	arm-metric	A_kvauto	pp	5	65.75	65.75
+bench-fair6/summary.txt	2	VM t1	arm-metric	A_kvauto	tg	5	30.55	30.55
+bench-fair6/summary.txt	3	VM t1	arm-metric	B_v19	pp	5	65.84	65.84
+bench-fair6/summary.txt	4	VM t1	arm-metric	B_v19	tg	5	29.41	29.41

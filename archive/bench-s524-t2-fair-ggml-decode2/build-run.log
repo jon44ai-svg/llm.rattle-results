@@ -1,0 +1,17 @@
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s524/engine-v19-kvauto/engine.rt
+09b60057bb0a5ccd1f06749d2bc23724c5091af911a4c5970e1fc6c7f90b6fa2  /home/hatch/workspace/llm-rattle-s524/engine-v19-kvauto-decode2/engine.rt
+e5e508eecdbafd68c9807ecff1add812f593bd7c30d4d717a8a1818066b75c11  /home/hatch/workspace/llm-rattle-s524/engine-v19-kvauto-threaded/engine.rt
+note: `engine_v19kvauto::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_decode2::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_v19kvautothreaded::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+total 2576
+-rwxrwx--- 1 root root 866160 Dec 28 03:02 engine_decode2
+-rwxrwx--- 1 root root 870416 Dec 28 03:02 engine_v19kvauto
+-rwxrwx--- 1 root root 893496 Dec 28 03:03 engine_v19kvautothreaded
+3bb32c630b466d66ad6f70f53640cbb5b8f04b7fe111877ac87568dde7920b56  /tmp/s524/engine_decode2
+ebd34e7e74297b4a041e04945dfb088be4d321882ee62783583b13fadf0d4dab  /tmp/s524/engine_v19kvauto
+614f9e1f64db75fcebf3d94516a055a67fbecba41b916811ce71b87f28791f12  /tmp/s524/engine_v19kvautothreaded
+3

@@ -1,0 +1,123 @@
+built kvauto 870496 B, 1 simplify note as gated
+wait_idle t=0s loadavg=(7.92, 6.33, 2.89) ok_streak=0
+wait_idle t=20s loadavg=(5.9, 5.96, 2.85) ok_streak=0
+wait_idle t=40s loadavg=(4.3, 5.59, 2.79) ok_streak=0
+wait_idle t=60s loadavg=(3.08, 5.23, 2.73) ok_streak=0
+wait_idle t=80s loadavg=(2.2, 4.89, 2.67) ok_streak=0
+wait_idle t=100s loadavg=(1.64, 4.59, 2.62) ok_streak=0
+wait_idle t=120s loadavg=(1.18, 4.29, 2.56) ok_streak=0
+wait_idle t=140s loadavg=(1.69, 4.21, 2.57) ok_streak=0
+wait_idle t=160s loadavg=(1.41, 3.98, 2.53) ok_streak=0
+wait_idle t=180s loadavg=(4.28, 4.44, 2.71) ok_streak=0
+wait_idle t=200s loadavg=(3.07, 4.15, 2.65) ok_streak=0
+wait_idle t=220s loadavg=(2.26, 3.9, 2.6) ok_streak=0
+wait_idle t=240s loadavg=(3.05, 3.95, 2.64) ok_streak=0
+wait_idle t=260s loadavg=(7.94, 5.0, 3.02) ok_streak=0
+wait_idle t=280s loadavg=(12.4, 6.22, 3.46) ok_streak=0
+wait_idle t=300s loadavg=(14.65, 7.24, 3.87) ok_streak=0
+wait_idle t=320s loadavg=(16.1, 8.06, 4.21) ok_streak=0
+wait_idle t=340s loadavg=(16.56, 8.68, 4.5) ok_streak=0
+wait_idle t=360s loadavg=(16.67, 9.22, 4.77) ok_streak=0
+wait_idle t=380s loadavg=(16.26, 9.61, 4.99) ok_streak=0
+wait_idle t=400s loadavg=(15.53, 9.88, 5.18) ok_streak=0
+wait_idle t=420s loadavg=(14.99, 10.12, 5.36) ok_streak=0
+wait_idle t=440s loadavg=(14.93, 10.42, 5.56) ok_streak=0
+wait_idle t=460s loadavg=(12.36, 10.12, 5.57) ok_streak=0
+wait_idle t=480s loadavg=(9.69, 9.67, 5.52) ok_streak=0
+wait_idle t=500s loadavg=(8.12, 9.3, 5.48) ok_streak=0
+wait_idle t=520s loadavg=(6.23, 8.8, 5.4) ok_streak=0
+wait_idle t=540s loadavg=(4.54, 8.24, 5.29) ok_streak=0
+wait_idle t=560s loadavg=(3.31, 7.72, 5.18) ok_streak=0
+wait_idle t=580s loadavg=(2.5, 7.25, 5.08) ok_streak=0
+wait_idle t=600s loadavg=(1.99, 6.83, 4.98) ok_streak=0
+wait_idle t=620s loadavg=(2.8, 6.71, 4.98) ok_streak=0
+wait_idle t=640s loadavg=(2.23, 6.32, 4.89) ok_streak=0
+wait_idle t=660s loadavg=(1.6, 5.91, 4.79) ok_streak=0
+wait_idle t=680s loadavg=(1.3, 5.56, 4.7) ok_streak=0
+wait_idle t=700s loadavg=(0.99, 5.22, 4.6) ok_streak=1
+wait_idle t=720s loadavg=(0.95, 4.93, 4.52) ok_streak=2
+wait_idle t=740s loadavg=(3.22, 5.15, 4.6) ok_streak=0
+wait_idle t=760s loadavg=(6.15, 5.69, 4.79) ok_streak=0
+wait_idle t=780s loadavg=(7.7, 6.05, 4.92) ok_streak=0
+wait_idle t=800s loadavg=(9.8, 6.64, 5.14) ok_streak=0
+wait_idle t=820s loadavg=(9.73, 6.82, 5.23) ok_streak=0
+wait_idle t=840s loadavg=(9.15, 6.88, 5.29) ok_streak=0
+wait_idle t=860s loadavg=(8.75, 6.94, 5.34) ok_streak=0
+wait_idle t=880s loadavg=(8.02, 6.89, 5.36) ok_streak=0
+wait_idle t=900s loadavg=(7.67, 6.89, 5.39) ok_streak=0
+wait_idle t=920s loadavg=(6.91, 6.76, 5.38) ok_streak=0
+wait_idle t=940s loadavg=(6.74, 6.73, 5.4) ok_streak=0
+wait_idle t=960s loadavg=(6.24, 6.62, 5.39) ok_streak=0
+wait_idle t=980s loadavg=(5.89, 6.51, 5.38) ok_streak=0
+wait_idle t=1000s loadavg=(6.04, 6.5, 5.4) ok_streak=0
+wait_idle t=1020s loadavg=(6.88, 6.65, 5.47) ok_streak=0
+wait_idle t=1040s loadavg=(7.48, 6.81, 5.55) ok_streak=0
+wait_idle t=1060s loadavg=(7.02, 6.76, 5.56) ok_streak=0
+wait_idle t=1080s loadavg=(6.17, 6.59, 5.53) ok_streak=0
+wait_idle t=1100s loadavg=(5.05, 6.31, 5.46) ok_streak=0
+wait_idle t=1120s loadavg=(4.33, 6.06, 5.39) ok_streak=0
+wait_idle t=1140s loadavg=(4.08, 5.89, 5.35) ok_streak=0
+wait_idle t=1160s loadavg=(4.08, 5.77, 5.32) ok_streak=0
+wait_idle t=1180s loadavg=(3.57, 5.54, 5.26) ok_streak=0
+wait_idle t=1200s loadavg=(3.32, 5.36, 5.2) ok_streak=0
+wait_idle t=1220s loadavg=(2.85, 5.12, 5.13) ok_streak=0
+wait_idle t=1240s loadavg=(2.99, 5.0, 5.09) ok_streak=0
+wait_idle t=1260s loadavg=(4.75, 5.29, 5.18) ok_streak=0
+wait_idle t=1280s loadavg=(5.83, 5.5, 5.25) ok_streak=0
+wait_idle t=1300s loadavg=(6.37, 5.65, 5.3) ok_streak=0
+wait_idle t=1320s loadavg=(5.71, 5.54, 5.28) ok_streak=0
+wait_idle t=1340s loadavg=(5.17, 5.42, 5.24) ok_streak=0
+wait_idle t=1360s loadavg=(4.68, 5.3, 5.2) ok_streak=0
+wait_idle t=1380s loadavg=(4.68, 5.26, 5.19) ok_streak=0
+wait_idle t=1400s loadavg=(4.12, 5.1, 5.14) ok_streak=0
+wait_idle t=1420s loadavg=(3.58, 4.91, 5.08) ok_streak=0
+wait_idle t=1440s loadavg=(3.05, 4.7, 5.01) ok_streak=0
+wait_idle t=1460s loadavg=(2.6, 4.5, 4.93) ok_streak=0
+wait_idle t=1480s loadavg=(2.7, 4.38, 4.88) ok_streak=0
+idle gate TIMEOUT after 25.0min loadavg=(2.85498046875, 4.3232421875, 4.853515625) -- running flagged non-idle
+idle_gate=False loadavg_start=(2.85498046875, 4.3232421875, 4.853515625) cpu=3 rounds=5 pp128 gen128 seed42 kv=f32 [VM t1]
+loadavg_round1_start=(2.85, 4.32, 4.85)
+[greedy r1] wall=15.8s gen=128 pp=26.97 dec=18.65 gen_sha=6f9867799d6f loadavg=(2.99, 4.27, 4.82)
+[greedyAA r1] wall=8.4s gen=128 pp=54.11 dec=28.47 gen_sha=6f9867799d6f loadavg=(2.83, 4.21, 4.8)
+[t0.7k20 r1] wall=8.1s gen=123 pp=54.92 dec=27.98 gen_sha=7c09491c1956 loadavg=(2.78, 4.16, 4.78)
+[t0.7k40 r1] wall=7.7s gen=128 pp=59.03 dec=30.22 gen_sha=0502eed405a8 loadavg=(3.2, 4.22, 4.8)
+[t1.0k40 r1] wall=9.5s gen=106 pp=54.82 dec=19.72 gen_sha=6b28e4514ae2 loadavg=(2.94, 4.13, 4.76)
+[t0.7k0 r1] wall=11.9s gen=128 pp=47.51 dec=17.26 gen_sha=ac594ef7738e loadavg=(2.86, 4.06, 4.73)
+loadavg_round2_start=(2.86, 4.06, 4.73)
+[greedyAA r2] wall=12.8s gen=128 pp=54.08 dec=14.75 gen_sha=6f9867799d6f loadavg=(3.41, 4.14, 4.75)
+[t0.7k20 r2] wall=30.0s gen=123 pp=14.77 dec=7.83 gen_sha=7c09491c1956 loadavg=(3.67, 4.19, 4.75)
+[t0.7k40 r2] wall=19.5s gen=128 pp=26.13 dec=11.16 gen_sha=0502eed405a8 loadavg=(2.96, 4.0, 4.67)
+[t1.0k40 r2] wall=15.2s gen=106 pp=25.76 dec=14.38 gen_sha=6b28e4514ae2 loadavg=(2.97, 3.95, 4.64)
+[t0.7k0 r2] wall=23.1s gen=128 pp=30.22 dec=8.10 gen_sha=ac594ef7738e loadavg=(2.81, 3.84, 4.59)
+[greedy r2] wall=21.9s gen=128 pp=20.44 dec=10.01 gen_sha=6f9867799d6f loadavg=(2.86, 3.78, 4.55)
+loadavg_round3_start=(2.86, 3.78, 4.55)
+[t0.7k20 r3] wall=17.1s gen=123 pp=28.87 dec=15.79 gen_sha=7c09491c1956 loadavg=(2.61, 3.66, 4.5)
+[t0.7k40 r3] wall=15.0s gen=128 pp=30.06 dec=16.07 gen_sha=0502eed405a8 loadavg=(2.55, 3.6, 4.46)
+[t1.0k40 r3] wall=14.3s gen=106 pp=28.98 dec=14.30 gen_sha=6b28e4514ae2 loadavg=(2.46, 3.55, 4.43)
+[t0.7k0 r3] wall=23.2s gen=128 pp=30.27 dec=7.80 gen_sha=ac594ef7738e loadavg=(2.39, 3.44, 4.37)
+[greedy r3] wall=24.4s gen=128 pp=19.21 dec=9.34 gen_sha=6f9867799d6f loadavg=(2.67, 3.42, 4.34)
+[greedyAA r3] wall=21.9s gen=128 pp=19.41 dec=13.28 gen_sha=6f9867799d6f loadavg=(4.05, 3.68, 4.41)
+loadavg_round4_start=(4.05, 3.68, 4.41)
+[t0.7k40 r4] wall=17.8s gen=128 pp=28.16 dec=13.29 gen_sha=0502eed405a8 loadavg=(3.81, 3.65, 4.38)
+[t1.0k40 r4] wall=15.4s gen=106 pp=26.42 dec=14.62 gen_sha=6b28e4514ae2 loadavg=(3.49, 3.59, 4.35)
+[t0.7k0 r4] wall=33.6s gen=128 pp=17.98 dec=6.08 gen_sha=ac594ef7738e loadavg=(3.72, 3.65, 4.34)
+[greedy r4] wall=17.3s gen=128 pp=27.47 dec=14.64 gen_sha=6f9867799d6f loadavg=(3.34, 3.57, 4.31)
+[greedyAA r4] wall=20.4s gen=128 pp=27.90 dec=9.85 gen_sha=6f9867799d6f loadavg=(4.63, 3.83, 4.37)
+[t0.7k20 r4] wall=20.8s gen=123 pp=23.48 dec=10.29 gen_sha=7c09491c1956 loadavg=(4.16, 3.77, 4.34)
+loadavg_round5_start=(4.16, 3.77, 4.34)
+[t1.0k40 r5] wall=24.8s gen=106 pp=16.32 dec=8.87 gen_sha=6b28e4514ae2 loadavg=(5.34, 4.09, 4.44)
+[t0.7k0 r5] wall=23.2s gen=128 pp=28.45 dec=8.06 gen_sha=ac594ef7738e loadavg=(4.41, 3.97, 4.39)
+[greedy r5] wall=16.3s gen=128 pp=28.00 dec=14.00 gen_sha=6f9867799d6f loadavg=(3.88, 3.87, 4.35)
+[greedyAA r5] wall=17.8s gen=128 pp=25.26 dec=12.90 gen_sha=6f9867799d6f loadavg=(3.42, 3.77, 4.3)
+[t0.7k20 r5] wall=24.0s gen=123 pp=17.34 dec=9.43 gen_sha=7c09491c1956 loadavg=(3.97, 3.88, 4.33)
+[t0.7k40 r5] wall=17.7s gen=128 pp=30.40 dec=14.22 gen_sha=0502eed405a8 loadavg=(3.75, 3.84, 4.3)
+loadavg_end=(3.7529296875, 3.83740234375, 4.3037109375)
+
+== summary [VM t1] absolute medians + paired ratio vs greedy
+greedy    gen_sha=['6f9867799d6f'] expect=6f9867799d6f sha_ok=True pp= 26.97 dec= 14.00 dec_all=[18.65, 10.01, 9.34, 14.64, 14.0] pp_all=[26.97, 20.44, 19.21, 27.47, 28.0] paired_dec median=1.0000 ratios=[1.0, 1.0, 1.0, 1.0, 1.0] paired_pp median=1.0000
+greedyAA  gen_sha=['6f9867799d6f'] expect=6f9867799d6f sha_ok=True pp= 27.90 dec= 13.28 dec_all=[28.47, 14.75, 13.28, 9.85, 12.9] pp_all=[54.11, 54.08, 19.41, 27.9, 25.26] paired_dec median=1.4218 ratios=[1.5265, 1.4735, 1.4218, 0.6728, 0.9214] paired_pp median=1.0157
+t0.7k20   gen_sha=['7c09491c1956'] expect=7c09491c1956 sha_ok=True pp= 23.48 dec= 10.29 dec_all=[27.98, 7.83, 15.79, 10.29, 9.43] pp_all=[54.92, 14.77, 28.87, 23.48, 17.34] paired_dec median=0.7822 ratios=[1.5003, 0.7822, 1.6906, 0.7029, 0.6736] paired_pp median=0.8548
+t0.7k40   gen_sha=['0502eed405a8'] expect=0502eed405a8 sha_ok=True pp= 30.06 dec= 14.22 dec_all=[30.22, 11.16, 16.07, 13.29, 14.22] pp_all=[59.03, 26.13, 30.06, 28.16, 30.4] paired_dec median=1.1149 ratios=[1.6204, 1.1149, 1.7206, 0.9078, 1.0157] paired_pp median=1.2784
+t1.0k40   gen_sha=['6b28e4514ae2'] expect=6b28e4514ae2 sha_ok=True pp= 26.42 dec= 14.38 dec_all=[19.72, 14.38, 14.3, 14.62, 8.87] pp_all=[54.82, 25.76, 28.98, 26.42, 16.32] paired_dec median=1.0574 ratios=[1.0574, 1.4366, 1.531, 0.9986, 0.6336] paired_pp median=1.2603
+t0.7k0    gen_sha=['ac594ef7738e'] expect=ac594ef7738e sha_ok=True pp= 30.22 dec=  8.06 dec_all=[17.26, 8.1, 7.8, 6.08, 8.06] pp_all=[47.51, 30.22, 30.27, 17.98, 28.45] paired_dec median=0.8092 ratios=[0.9255, 0.8092, 0.8351, 0.4153, 0.5757] paired_pp median=1.4785
+idle_gate=False

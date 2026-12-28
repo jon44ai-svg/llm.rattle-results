@@ -1,0 +1,598 @@
+{
+ "meta": {
+  "start_utc": "2026-12-28T03:28:17Z",
+  "rounds": 5,
+  "model": "/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf",
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "a_bin": "/tmp/s521/engine_v19kvauto",
+  "a_sha256": "4ce9b661ab0f8cee80312e28c696ef2901f31bb7fd417345d293c06e05347d86",
+  "c_bin": "/home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench",
+  "c_sha256": "f181340cd1623bce3735073c42fc56eb025e15780cd0e4db721a4596c6dd907f",
+  "ids_pp1024_sha256": "6ef1df7796d815ce8e879be4678196495ba45570a2490aa21522bdb80ed09ee6",
+  "cpu_model": "AMD EPYC 9D64 88-Core Processor",
+  "nproc": 4,
+  "loadavg_start": [
+   "3.27",
+   "4.12",
+   "4.74"
+  ],
+  "end_utc": "2026-12-28T03:37:28Z",
+  "loadavg_end": [
+   "2.12",
+   "3.32",
+   "4.09"
+  ]
+ },
+ "verify": {
+  "q1": {
+   "pp": 20.4,
+   "tg": 14.68,
+   "prefill_tokens": 40,
+   "decode_steps": 9,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 1.958,
+   "load_s": 4.241,
+   "peak_hwm_kb": 856996,
+   "gen_n": 10,
+   "gen_sha": "1b5d1aac0789",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=36864 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": true,
+   "steal_allcpu_pct": 0.68,
+   "steal_cpu3_pct": 0.85,
+   "tag": "verify_q1",
+   "rc": 0,
+   "peak_rss_kb": 856996,
+   "wall_s": 7.03,
+   "load_before": [
+    "3.27",
+    "4.12",
+    "4.74"
+   ],
+   "load_after": [
+    "3.41",
+    "4.14",
+    "4.75"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is the capital of France? --gen 32 --prefill orig-drop",
+   "start_utc": "2026-12-28T03:28:18Z",
+   "expect_gen_sha": "1b5d1aac0789",
+   "pass": true
+  },
+  "pp128": {
+   "pp": 17.26,
+   "tg": 7.75,
+   "prefill_tokens": 128,
+   "decode_steps": 127,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 3.818,
+   "load_s": 6.11,
+   "peak_hwm_kb": 872936,
+   "gen_n": 128,
+   "gen_sha": "6f9867799d6f",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=131072 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.85,
+   "steal_cpu3_pct": 0.86,
+   "tag": "verify_pp128",
+   "rc": 0,
+   "peak_rss_kb": 872936,
+   "wall_s": 30.24,
+   "load_before": [
+    "3.41",
+    "4.14",
+    "4.75"
+   ],
+   "load_after": [
+    "3.67",
+    "4.19",
+    "4.75"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp128.csv> --gen 128 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:28:25Z",
+   "expect_gen_sha": "6f9867799d6f",
+   "pass": true
+  }
+ },
+ "results": [
+  {
+   "pp": 20.84,
+   "tg": 10.94,
+   "prefill_tokens": 1024,
+   "decode_steps": 17,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 2.597,
+   "load_s": 5.947,
+   "peak_hwm_kb": 1074044,
+   "gen_n": 18,
+   "gen_sha": "d58d6e2e9553",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=540672 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.46,
+   "steal_cpu3_pct": 0.86,
+   "tag": "r1p1_A",
+   "rc": 0,
+   "peak_rss_kb": 1074044,
+   "wall_s": 56.95,
+   "load_before": [
+    "3.67",
+    "4.19",
+    "4.75"
+   ],
+   "load_after": [
+    "2.81",
+    "3.84",
+    "4.59"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp1024.csv> --gen 32 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:28:55Z",
+   "round": 1,
+   "pos": 1,
+   "name": "A"
+  },
+  {
+   "pp": 45.82,
+   "tg": 21.85,
+   "backend": "libggml-cpu-zen4.so",
+   "build": "7b923e60a (13368)",
+   "steal_allcpu_pct": 0.38,
+   "steal_cpu3_pct": 0.76,
+   "tag": "r1p2_C",
+   "rc": 0,
+   "peak_rss_kb": 802808,
+   "wall_s": 56.58,
+   "load_before": [
+    "2.81",
+    "3.84",
+    "4.59"
+   ],
+   "load_after": [
+    "2.55",
+    "3.60",
+    "4.46"
+   ],
+   "cmd": "taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 1024 -n 32 -r 1 -t 1 -ngl 0",
+   "start_utc": "2026-12-28T03:29:52Z",
+   "round": 1,
+   "pos": 2,
+   "name": "C"
+  },
+  {
+   "pp": 32.96,
+   "tg": 14.88,
+   "backend": "libggml-cpu-zen4.so",
+   "build": "7b923e60a (13368)",
+   "steal_allcpu_pct": 0.49,
+   "steal_cpu3_pct": 1.05,
+   "tag": "r2p1_C",
+   "rc": 0,
+   "peak_rss_kb": 802628,
+   "wall_s": 57.82,
+   "load_before": [
+    "2.55",
+    "3.60",
+    "4.46"
+   ],
+   "load_after": [
+    "2.64",
+    "3.42",
+    "4.35"
+   ],
+   "cmd": "taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 1024 -n 32 -r 1 -t 1 -ngl 0",
+   "start_utc": "2026-12-28T03:30:48Z",
+   "round": 2,
+   "pos": 1,
+   "name": "C"
+  },
+  {
+   "pp": 21.54,
+   "tg": 9.94,
+   "prefill_tokens": 1024,
+   "decode_steps": 17,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 3.922,
+   "load_s": 6.476,
+   "peak_hwm_kb": 1074096,
+   "gen_n": 18,
+   "gen_sha": "d58d6e2e9553",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=540672 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.81,
+   "steal_cpu3_pct": 0.88,
+   "tag": "r2p2_A",
+   "rc": 0,
+   "peak_rss_kb": 1074096,
+   "wall_s": 56.04,
+   "load_before": [
+    "2.64",
+    "3.42",
+    "4.35"
+   ],
+   "load_after": [
+    "3.49",
+    "3.59",
+    "4.35"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp1024.csv> --gen 32 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:31:46Z",
+   "round": 2,
+   "pos": 2,
+   "name": "A"
+  },
+  {
+   "pp": 19.71,
+   "tg": 10.27,
+   "prefill_tokens": 1024,
+   "decode_steps": 17,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 3.46,
+   "load_s": 4.85,
+   "peak_hwm_kb": 1074044,
+   "gen_n": 18,
+   "gen_sha": "d58d6e2e9553",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=540672 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.47,
+   "steal_cpu3_pct": 0.87,
+   "tag": "r3p1_A",
+   "rc": 0,
+   "peak_rss_kb": 1074044,
+   "wall_s": 58.79,
+   "load_before": [
+    "3.49",
+    "3.59",
+    "4.35"
+   ],
+   "load_after": [
+    "3.31",
+    "3.56",
+    "4.30"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp1024.csv> --gen 32 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:32:42Z",
+   "round": 3,
+   "pos": 1,
+   "name": "A"
+  },
+  {
+   "pp": 29.5,
+   "tg": 20.05,
+   "backend": "libggml-cpu-zen4.so",
+   "build": "7b923e60a (13368)",
+   "steal_allcpu_pct": 0.86,
+   "steal_cpu3_pct": 1.24,
+   "tag": "r3p2_C",
+   "rc": 0,
+   "peak_rss_kb": 802664,
+   "wall_s": 70.12,
+   "load_before": [
+    "3.31",
+    "3.56",
+    "4.30"
+   ],
+   "load_after": [
+    "4.91",
+    "4.04",
+    "4.41"
+   ],
+   "cmd": "taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 1024 -n 32 -r 1 -t 1 -ngl 0",
+   "start_utc": "2026-12-28T03:33:41Z",
+   "round": 3,
+   "pos": 2,
+   "name": "C"
+  },
+  {
+   "pp": 39.06,
+   "tg": 11.73,
+   "backend": "libggml-cpu-zen4.so",
+   "build": "7b923e60a (13368)",
+   "steal_allcpu_pct": 0.54,
+   "steal_cpu3_pct": 0.86,
+   "tag": "r4p1_C",
+   "rc": 0,
+   "peak_rss_kb": 802368,
+   "wall_s": 55.56,
+   "load_before": [
+    "4.91",
+    "4.04",
+    "4.41"
+   ],
+   "load_after": [
+    "4.14",
+    "3.91",
+    "4.34"
+   ],
+   "cmd": "taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 1024 -n 32 -r 1 -t 1 -ngl 0",
+   "start_utc": "2026-12-28T03:34:51Z",
+   "round": 4,
+   "pos": 1,
+   "name": "C"
+  },
+  {
+   "pp": 27.0,
+   "tg": 20.33,
+   "prefill_tokens": 1024,
+   "decode_steps": 17,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 2.845,
+   "load_s": 5.089,
+   "peak_hwm_kb": 1074100,
+   "gen_n": 18,
+   "gen_sha": "d58d6e2e9553",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=540672 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.4,
+   "steal_cpu3_pct": 0.86,
+   "tag": "r4p2_A",
+   "rc": 0,
+   "peak_rss_kb": 1074100,
+   "wall_s": 44.03,
+   "load_before": [
+    "4.14",
+    "3.91",
+    "4.34"
+   ],
+   "load_after": [
+    "3.33",
+    "3.74",
+    "4.27"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp1024.csv> --gen 32 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:35:47Z",
+   "round": 4,
+   "pos": 2,
+   "name": "A"
+  },
+  {
+   "pp": 46.13,
+   "tg": 21.77,
+   "prefill_tokens": 1024,
+   "decode_steps": 17,
+   "mode": "orig-drop",
+   "fallback": 0,
+   "repack_s": 1.124,
+   "load_s": 1.896,
+   "peak_hwm_kb": 1074044,
+   "gen_n": 18,
+   "gen_sha": "d58d6e2e9553",
+   "banner": "v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=540672 kv=f32 kv_auto=off kv_bytes_token=229376",
+   "paris": false,
+   "steal_allcpu_pct": 0.47,
+   "steal_cpu3_pct": 0.96,
+   "tag": "r5p1_A",
+   "rc": 0,
+   "peak_rss_kb": 1074044,
+   "wall_s": 25.0,
+   "load_before": [
+    "3.33",
+    "3.74",
+    "4.27"
+   ],
+   "load_after": [
+    "2.67",
+    "3.55",
+    "4.19"
+   ],
+   "cmd": "taskset -c 3 /tmp/s521/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids_pp1024.csv> --gen 32 --prefill orig-drop --chunk 64",
+   "start_utc": "2026-12-28T03:36:31Z",
+   "round": 5,
+   "pos": 1,
+   "name": "A"
+  },
+  {
+   "pp": 59.94,
+   "tg": 41.59,
+   "backend": "libggml-cpu-zen4.so",
+   "build": "7b923e60a (13368)",
+   "steal_allcpu_pct": 0.46,
+   "steal_cpu3_pct": 0.93,
+   "tag": "r5p2_C",
+   "rc": 0,
+   "peak_rss_kb": 802696,
+   "wall_s": 32.38,
+   "load_before": [
+    "2.67",
+    "3.55",
+    "4.19"
+   ],
+   "load_after": [
+    "2.12",
+    "3.32",
+    "4.09"
+   ],
+   "cmd": "taskset -c 3 /home/hatch/workspace/llm-test-vm/llama-b13368/llama-b13368/llama-bench -m /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf -p 1024 -n 32 -r 1 -t 1 -ngl 0",
+   "start_utc": "2026-12-28T03:36:56Z",
+   "round": 5,
+   "pos": 2,
+   "name": "C"
+  }
+ ],
+ "summary": {
+  "medians": {
+   "A_pp": {
+    "vals_by_round": [
+     20.84,
+     21.54,
+     19.71,
+     27.0,
+     46.13
+    ],
+    "median": 21.54,
+    "min": 19.71,
+    "max": 46.13,
+    "spread_pct": 122.7
+   },
+   "A_tg": {
+    "vals_by_round": [
+     10.94,
+     9.94,
+     10.27,
+     20.33,
+     21.77
+    ],
+    "median": 10.94,
+    "min": 9.94,
+    "max": 21.77,
+    "spread_pct": 108.1
+   },
+   "C_pp": {
+    "vals_by_round": [
+     45.82,
+     32.96,
+     29.5,
+     39.06,
+     59.94
+    ],
+    "median": 39.06,
+    "min": 29.5,
+    "max": 59.94,
+    "spread_pct": 77.9
+   },
+   "C_tg": {
+    "vals_by_round": [
+     21.85,
+     14.88,
+     20.05,
+     11.73,
+     41.59
+    ],
+    "median": 20.05,
+    "min": 11.73,
+    "max": 41.59,
+    "spread_pct": 148.9
+   }
+  },
+  "ratios": {
+   "A/C_pp": {
+    "median_ratio": 0.5515,
+    "paired_by_round": [
+     0.4548,
+     0.6535,
+     0.6681,
+     0.6912,
+     0.7696
+    ],
+    "paired_median": 0.6681,
+    "paired_spread_pct": 47.1,
+    "c_lead_x": 1.813
+   },
+   "A/C_tg": {
+    "median_ratio": 0.5456,
+    "paired_by_round": [
+     0.5007,
+     0.668,
+     0.5122,
+     1.7332,
+     0.5234
+    ],
+    "paired_median": 0.5234,
+    "paired_spread_pct": 235.5,
+    "c_lead_x": 1.833
+   }
+  },
+  "rss": {
+   "A": {
+    "vals_by_round_kb": [
+     1074044,
+     1074096,
+     1074044,
+     1074100,
+     1074044
+    ],
+    "median_kb": 1074044,
+    "median_mib": 1048.9
+   },
+   "C": {
+    "vals_by_round_kb": [
+     802808,
+     802628,
+     802664,
+     802368,
+     802696
+    ],
+    "median_kb": 802664,
+    "median_mib": 783.9
+   },
+   "A/C_median_ratio": 1.3381,
+   "gate_A_le_1.50x_C": true,
+   "a_self_hwm_kb": [
+    1074044,
+    1074096,
+    1074044,
+    1074100,
+    1074044
+   ],
+   "a_ru_vs_hwm_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "steal_cpu3_pct": [
+   0.86,
+   0.76,
+   1.05,
+   0.88,
+   0.87,
+   1.24,
+   0.86,
+   0.86,
+   0.96,
+   0.93
+  ],
+  "steal_allcpu_pct": [
+   0.46,
+   0.38,
+   0.49,
+   0.81,
+   0.47,
+   0.86,
+   0.54,
+   0.4,
+   0.47,
+   0.46
+  ],
+  "load_before_1m": [
+   "3.67",
+   "2.81",
+   "2.55",
+   "2.64",
+   "3.49",
+   "3.31",
+   "4.91",
+   "4.14",
+   "3.33",
+   "2.67"
+  ],
+  "a_gen_sha_set": [
+   "d58d6e2e9553"
+  ],
+  "a_fallback_set": [
+   0
+  ],
+  "a_prefill_tokens_set": [
+   1024
+  ],
+  "a_gen_n": [
+   18,
+   18,
+   18,
+   18,
+   18
+  ],
+  "a_decode_steps": [
+   17,
+   17,
+   17,
+   17,
+   17
+  ]
+ }
+}

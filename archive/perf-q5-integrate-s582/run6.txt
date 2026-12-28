@@ -1,0 +1,30 @@
+loadavg before: 9.81 8.18 7.92 20/536 81981
+reject type12    rc=-1 want=-1 ok
+reject type14    rc=-1 want=-1 ok
+reject type99    rc=-1 want=-1 ok
+reject cols1000  rc=-2 want=-2 ok
+reject rows0     rc=-2 want=-2 ok
+reject cols0     rc=-2 want=-2 ok
+reject bytes175  rc=-3 want=-3 ok
+reject bytes352  rc=-3 want=-3 ok
+reject nullw     rc=-4 want=-4 ok
+reject no-partial-write ok
+resolve valid rc=0 fn=q5_r1
+exact 37x512 resolved=IDENTICAL switch=IDENTICAL
+exact 1x256 resolved=IDENTICAL switch=IDENTICAL
+exact 3072x1024 resolved=IDENTICAL switch=IDENTICAL
+exact 1024x3072 resolved=IDENTICAL switch=IDENTICAL
+exact 256x1024 resolved=IDENTICAL switch=IDENTICAL
+bench 3072x1024 reps=50 [VM t1] direct 8.81 resolved 2.19 switch 2.18 Gelem/s paired resolved/direct 0.9122 switch/direct 0.4503 sink=15743.4
+bench 256x1024 reps=200 [VM t1] direct 9.82 resolved 10.01 switch 9.95 Gelem/s paired resolved/direct 0.9877 switch/direct 0.9833 sink=186507
+exact layer tensor0 quantize-once vs per-tensor IDENTICAL
+exact layer tensor1 quantize-once vs per-tensor IDENTICAL
+exact layer tensor2 quantize-once vs per-tensor IDENTICAL
+exact layer tensor3 quantize-once vs per-tensor IDENTICAL
+exact layer tensor4 quantize-once vs per-tensor IDENTICAL
+exact layer tensor5 quantize-once vs per-tensor IDENTICAL
+exact layer tensor6 quantize-once vs per-tensor IDENTICAL
+bench layer-sim 7 matvecs 13.63 Melem [VM t1] per-tensor 1.708 ms/layer quantize-once 3.033 ms/layer paired once/per-tensor 0.5454 (4.49 Gelem/s once) sink=-30158.8
+quantize 1024 elems: 10.335 us each [VM t1]
+loadavg after: 11.99 8.70 8.09 18/536 81997
+ALL GATES PASS

@@ -1,0 +1,4 @@
+[VM t1] pp512 attempt1 r1 ship pp=7.11 tg=3.42 gen_sha=63db45683bfb (loadavg 7.37)
+[VM t1] pp512 attempt1 r1 ereg pp=6.50 tg=3.54 gen_sha=63db45683bfb (loadavg 8.31)
+[VM t1] paired ereg/ship pp=0.9142 tg=1.0351 (1 round only; absolutes steal-affected)
+Further rounds OOM-killed rc=-9 at loadavg 10.9-16.7; speed inconclusive per H5, ship gate not met.

@@ -1,0 +1,19 @@
+03:09:40 wait 1 load1=13.98 avail_kb=3134484
+03:09:50 wait 2 load1=12.65 avail_kb=3720188
+03:10:00 wait 3 load1=11.93 avail_kb=3558836
+03:10:10 wait 4 load1=10.54 avail_kb=3209684
+03:10:20 wait 5 load1=8.92 avail_kb=3901660
+03:10:30 wait 6 load1=8.83 avail_kb=3099468
+03:10:40 wait 7 load1=7.55 avail_kb=2976124
+03:10:50 wait 8 load1=6.69 avail_kb=4171516
+03:11:00 wait 9 load1=5.73 avail_kb=2928448
+03:11:10 wait 10 load1=4.85 avail_kb=3272128
+03:11:20 wait 11 load1=4.26 avail_kb=3151028
+03:11:30 wait 12 load1=3.60 avail_kb=3062764
+03:11:41 wait 13 load1=3.21 avail_kb=3255952
+03:11:51 wait 14 load1=2.72 avail_kb=3298744
+03:12:01 wait 15 load1=2.46 avail_kb=3307584
+{"start_ist": "2026-12-28T05:12:01+02:00", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "A_sha256": "43b352623ea2b6713009cdee02926712f48a597cd350b0a0ca9f4bfe2ac5bc42", "engine_rt_sha256": "544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4", "loadavg_start": ["2.26", "7.05", "5.03"]}
+{"pp": 7.87, "tg": 5.35, "decode_steps": 9, "gen_sha": "1b5d1aac0789", "gen_n": 10, "peak_hwm_kb": 856984, "paris": true, "tag": "verify_A_paris", "rc": 0, "wall_s": 25.16, "load_before": ["2.26", "7.05", "5.03"], "load_after": ["2.96", "6.81", "5.01"], "start_ist": "2026-12-28T05:12:02+02:00"}
+{"pp": 5.6, "tg": 2.13, "decode_steps": 17, "gen_sha": "d58d6e2e9553", "gen_n": 18, "peak_hwm_kb": 959156, "paris": false, "tag": "t1_r1p1_A_kvauto", "rc": 0, "wall_s": 111.1, "load_before": ["2.96", "6.81", "5.01"], "load_after": ["0.88", "4.85", "4.49"], "start_ist": "2026-12-28T05:12:27+02:00"}
+{"tg": 13.84, "pp": 13.12, "backend": "libggml-cpu-zen4.so", "build": "7b923e60a (13368)", "tag": "t1_r1p2_C_ggml", "rc": 0, "wall_s": 205.46, "load_before": ["0.88", "4.85", "4.49"], "load_after": ["6.63", "6.71", "5.38"], "start_ist": "2026-12-28T05:14:18+02:00"}

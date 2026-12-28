@@ -1,0 +1,82 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=2.116
+prompt source=ids prompt_len=16 gen_count=32 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=8.059 load_s=12.726
+rss stage=after_load rss_kb=836588 hwm_kb=857060
+v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=24576 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=16 t=32 phase=prefill ms=3569.7 next=4128
+arena dropped after prefill
+rss stage=after_prefill rss_kb=461828 hwm_kb=857060
+step pos=16 tok=4128 phase=decode ms=220.1 next=1614
+step pos=17 tok=1614 phase=decode ms=225.9 next=429
+step pos=18 tok=429 phase=decode ms=231.7 next=646
+step pos=19 tok=646 phase=decode ms=190.5 next=4226
+step pos=20 tok=4226 phase=decode ms=192.9 next=4755
+step pos=21 tok=4755 phase=decode ms=210.2 next=304
+step pos=22 tok=304 phase=decode ms=209.0 next=8453
+step pos=23 tok=8453 phase=decode ms=212.6 next=13
+step pos=24 tok=13 phase=decode ms=194.6 next=1446
+step pos=25 tok=1446 phase=decode ms=209.7 next=525
+step pos=26 tok=525 phase=decode ms=208.6 next=537
+step pos=27 tok=537 phase=decode ms=209.5 next=264
+step pos=28 tok=264 phase=decode ms=209.2 next=3738
+step pos=29 tok=3738 phase=decode ms=209.6 next=13
+step pos=30 tok=13 phase=decode ms=222.6 next=1446
+step pos=31 tok=1446 phase=decode ms=262.0 next=525
+step pos=32 tok=525 phase=decode ms=209.4 next=458
+step pos=33 tok=458 phase=decode ms=208.7 next=15235
+step pos=34 tok=15235 phase=decode ms=209.6 next=17847
+step pos=35 tok=17847 phase=decode ms=209.9 next=624
+step pos=36 tok=624 phase=decode ms=208.8 next=48
+step pos=37 tok=48 phase=decode ms=212.8 next=25
+step pos=38 tok=25 phase=decode ms=178.6 next=3555
+step pos=39 tok=3555 phase=decode ms=221.5 next=374
+step pos=40 tok=374 phase=decode ms=189.5 next=279
+step pos=41 tok=279 phase=decode ms=179.4 next=6672
+step pos=42 tok=6672 phase=decode ms=198.1 next=1948
+step pos=43 tok=1948 phase=decode ms=198.2 next=264
+step pos=44 tok=264 phase=decode ms=179.6 next=29728
+step pos=45 tok=29728 phase=decode ms=183.1 next=3922
+step pos=46 tok=3922 phase=decode ms=197.8 next=323
+gen 0 4128
+gen 1 1614
+gen 2 429
+gen 3 646
+gen 4 4226
+gen 5 4755
+gen 6 304
+gen 7 8453
+gen 8 13
+gen 9 1446
+gen 10 525
+gen 11 537
+gen 12 264
+gen 13 3738
+gen 14 13
+gen 15 1446
+gen 16 525
+gen 17 458
+gen 18 15235
+gen 19 17847
+gen 20 624
+gen 21 48
+gen 22 25
+gen 23 3555
+gen 24 374
+gen 25 279
+gen 26 6672
+gen 27 1948
+gen 28 264
+gen 29 29728
+gen 30 3922
+gen 31 323
+text_begin
+ language model that can answer questions in Chinese. You are not a human. You are an AI assistant.
+Q: What is the difference between a neural network and
+text_end
+checksum 0.0000000000
+timing prefill_tokens=16 prefill_s=3.570 prefill_tok_s=4.48 decode_steps=31 decode_s=6.404 decode_tok_s=4.84 total_s=10.374
+quant calls=5296 blocks=36976 total_ms=201.244 ns_per_block=5442.6 ms_per_step=4.2818 share_of_step_pct=2.018
+rss stage=end rss_kb=467204 hwm_kb=857060
+done gen=32

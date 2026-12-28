@@ -1,0 +1,32 @@
+loadavg_start=(1.50537109375, 6.65234375, 7.431640625) [VM t1] rounds=5
+[gate cand f16] gen_sha=4a9dee8c4031 want=4a9dee8c4031 pp=2.83 tg=1.24 PASS
+[r0 base] sha=6f9867799d6f PASS pp=2.99 tg=1.88 wall=147.8s load=5.6
+[r0 cand] sha=6f9867799d6f PASS pp=8.13 tg=3.80 wall=60.0s load=6.6
+[r0 aa] sha=6f9867799d6f PASS pp=9.88 tg=4.86 wall=48.8s load=6.2
+[r0 cand/base] pp=2.7191 tg=2.0213
+[r0 aa/base] pp=3.3043 tg=2.5851
+[r1 cand] sha=6f9867799d6f PASS pp=9.58 tg=4.25 wall=52.2s load=6.3
+[r1 aa] sha=6f9867799d6f PASS pp=9.59 tg=4.74 wall=49.6s load=6.8
+[r1 base] sha=6f9867799d6f PASS pp=8.89 tg=5.12 wall=49.9s load=6.5
+[r1 cand/base] pp=1.0776 tg=0.8301
+[r1 aa/base] pp=1.0787 tg=0.9258
+[r2 aa] sha=6f9867799d6f PASS pp=10.28 tg=4.63 wall=47.8s load=6.7
+[r2 base] sha=6f9867799d6f PASS pp=9.94 tg=5.03 wall=47.0s load=6.6
+[r2 cand] sha=6f9867799d6f PASS pp=9.73 tg=4.41 wall=51.6s load=6.3
+[r2 cand/base] pp=0.9789 tg=0.8767
+[r2 aa/base] pp=1.0342 tg=0.9205
+[r3 base] sha=6f9867799d6f PASS pp=9.11 tg=4.35 wall=53.1s load=6.9
+[r3 cand] sha=6f9867799d6f PASS pp=8.68 tg=3.98 wall=59.3s load=6.6
+[r3 aa] sha=6f9867799d6f PASS pp=8.68 tg=4.64 wall=52.1s load=6.8
+[r3 cand/base] pp=0.9528 tg=0.9149
+[r3 aa/base] pp=0.9528 tg=1.0667
+[r4 cand] sha=6f9867799d6f PASS pp=8.78 tg=3.97 wall=57.5s load=5.5
+[r4 aa] sha=6f9867799d6f PASS pp=9.03 tg=4.73 wall=50.7s load=5.8
+[r4 base] sha=6f9867799d6f PASS pp=9.69 tg=4.91 wall=49.0s load=6.4
+[r4 cand/base] pp=0.9061 tg=0.8086
+[r4 aa/base] pp=0.9319 tg=0.9633
+RESULT cand/base pp paired median=0.9789 min=0.9061 max=2.7191 n=5 [VM t1]
+RESULT cand/base tg paired median=0.8767 min=0.8086 max=2.0213 n=5 [VM t1]
+RESULT aa/base pp paired median=1.0342 min=0.9319 max=3.3043 n=5 [VM t1]
+RESULT aa/base tg paired median=0.9633 min=0.9205 max=2.5851 n=5 [VM t1]
+loadavg_end=(6.43798828125, 6.59130859375, 7.5107421875)

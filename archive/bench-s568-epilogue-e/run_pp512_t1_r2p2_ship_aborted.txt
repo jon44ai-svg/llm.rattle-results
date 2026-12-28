@@ -1,0 +1,2 @@
+$ taskset -c 3 /tmp/s568/engine_ship /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --ids <ids> --gen 8 --prefill orig-drop --chunk 64
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645

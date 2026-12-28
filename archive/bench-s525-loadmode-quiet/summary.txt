@@ -1,0 +1,24 @@
+[VM t1] A_orig64 pp: vals=[16.91, 23.36, 16.93, 22.06] median=19.494999999999997
+[VM t1] A_orig64 tg: vals=[7.73, 10.05, 8.68, 10.15] median=9.365
+[VM t1] A_orig64 peak_hwm_kb: vals=[872992, 872936, 872940, 872932] median=872938.0
+[VM t1] A_orig64 load_s: vals=[5.958, 5.519, 7.049, 5.493] median=5.7385
+[VM t1] A_orig64 repack_s: vals=[3.882, 3.78, 3.121, 3.381] median=3.5805
+[VM t1] A_orig64 wall_s: vals=[30.24, 23.99, 29.54, 24.21] median=26.875
+[VM t1] B_rep128 pp: vals=[4.96, 26.35, 20.12, 17.83, 29.16] median=20.12
+[VM t1] B_rep128 tg: vals=[2.23, 14.35, 9.88, 8.84, 15.74] median=9.88
+[VM t1] B_rep128 peak_hwm_kb: vals=[513432, 513420, 513428, 513440, 513444] median=513432
+[VM t1] B_rep128 load_s: vals=[17.382, 1.878, 5.553, 5.194, 3.667] median=5.194
+[VM t1] B_rep128 repack_s: vals=[13.997, 1.594, 4.548, 4.251, 3.102] median=4.251
+[VM t1] B_rep128 wall_s: vals=[101.08, 15.76, 24.99, 27.05, 16.25] median=24.99
+[VM t1] ratio A_orig64/B_rep128 pp: paired=[0.6417, 1.161, 0.9495, 0.7565] paired_median=0.853 spread=0.5193
+[VM t1] ratio A_orig64/B_rep128 tg: paired=[0.5387, 1.0172, 0.9819, 0.6449] paired_median=0.8134 spread=0.4785
+[VM t1] ratio A_orig64/B_rep128 peak_hwm_kb: paired=[1.7003, 1.7002, 1.7002, 1.7002] paired_median=1.7002 spread=0.0001
+[VM t1] ratio A_orig64/B_rep128 load_s: paired=[3.1725, 0.9939, 1.3571, 1.498] paired_median=1.4276 spread=2.1786
+[VM t1] ratio A_orig64/B_rep128 repack_s: paired=[2.4354, 0.8311, 0.7342, 1.0899] paired_median=0.9605 spread=1.7012
+[VM t1] ratio A_orig64/B_rep128 wall_s: paired=[1.9188, 0.96, 1.0921, 1.4898] paired_median=1.291 spread=0.9588
+[VM t1] peak_hwm A-B diff KiB: paired=[359572, 359508, 359500, 359488] median=359504.0
+gen_sha completed: ['6f9867799d6f'] completed=9/10
+A end rss_kb med=513900.0 B end rss_kb med=513432
+load_before_1m: [1.39, 1.32, 2.85, 3.41, 2.81, 2.33, 3.49, 4.26, 3.42, 2.41] max=4.26 idle_waits_s=[90.0, 530.2, 720.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0] total_wait_s=1760.2 timeouts=8 quiet_gate=FAILED
+steal_delta_ticks: [113, 308, 38, 102, 39, 55, 66, 90, 55, 32]
+rc: [-9, 0, 0, 0, 0, 0, 0, 0, 0, 0]

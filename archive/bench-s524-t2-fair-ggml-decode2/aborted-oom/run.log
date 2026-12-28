@@ -1,0 +1,7 @@
+{"start_ist": "2026-12-28T05:03:13+02:00", "branch": "quill/s524", "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a", "bin_sha256": {"S_t1": "ebd34e7e74297b4a041e04945dfb088be4d321882ee62783583b13fadf0d4dab", "D_t1": "3bb32c630b466d66ad6f70f53640cbb5b8f04b7fe111877ac87568dde7920b56", "T_t2": "614f9e1f64db75fcebf3d94516a055a67fbecba41b916811ce71b87f28791f12"}, "loadavg_start": ["2.60", "5.06", "2.70"]}
+gate round1: load1=2.60 >= 1.8, waited 0s
+gate round1: load1=2.03 >= 1.8, waited 15s
+gate round1: load1=1.64 thresh=1.8 ok=True waited=30s
+{"pp": null, "tg": null, "gen_sha": "e3b0c44298fc", "gen_n": 0, "tag": "r1p1_S_t1", "rc": -9, "wall_s": 51.49, "load_before": ["1.64", "4.59", "2.62"], "load_after": ["1.67", "4.12", "2.56"]}
+{"pp": null, "tg": null, "gen_sha": "e3b0c44298fc", "gen_n": 0, "tag": "r1p2_D_t1", "rc": -9, "wall_s": 21.88, "load_before": ["1.67", "4.12", "2.56"], "load_after": ["2.47", "4.12", "2.59"]}
+{"pp": null, "tg": null, "gen_sha": "e3b0c44298fc", "gen_n": 0, "tag": "r1p3_T_t2", "rc": -9, "wall_s": 15.42, "load_before": ["2.47", "4.12", "2.59"], "load_after": ["3.94", "4.37", "2.70"]}

@@ -1,0 +1,7 @@
+loadavg_start=(4.365234375, 9.40869140625, 8.30908203125) [VM t1]
+[paris cand] rc=0 wall_s=86.0 {'sha': '1b5d1aac0789', 'n': 10, 'pp': 1.08, 'dec': 0.91, 'hits': 15, 'misses': 34, 'rss_lines': ['rss stage=after_load rss_kb=455200 hwm_kb=475680', 'rss stage=after_prefill rss_kb=466872 hwm_kb=475680', 'rss stage=end rss_kb=468680 hwm_kb=475680']}
+  PASS paris rc 
+  PASS paris answer 
+[r0 ship] rc=0 wall_s=194.3 sha=6f9867799d6f pp=2.59 dec=1.42 hits=None misses=None rss=['rss stage=end rss_kb=513444 hwm_kb=513444'] load=(15.7568359375, 11.31494140625, 9.12744140625)
+  PASS r0 ship rc 
+  PASS r0 ship gen_sha pin 6f9867799d6f

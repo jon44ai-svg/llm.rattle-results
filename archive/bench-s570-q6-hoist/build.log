@@ -1,0 +1,9 @@
+OK variant /home/hatch/workspace/llm-rattle-s570/bench-s570-q6-hoist/engine_q6hoist.rt bytes=328538 ship=328237 old_fn=1289 new_fn=1590
+note: `engine_s570ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+-rwxrwx--- 1 root root 870336 Dec 28 03:57 /tmp/s570-ship/engine_s570ship
+note: `engine_s570q6::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+-rwxrwx--- 1 root root 870176 Dec 28 03:58 /tmp/s570-q6/engine_s570q6
+21fada8456269397db28d3b57f66cf6e96c3c86bc34c89328b39db4523d92524  /tmp/s570-ship/engine_s570ship
+33770cdd6e8e08f77d2e7192242a2772aaea67753a308044ff5ff5f7805f0049  /tmp/s570-q6/engine_s570q6

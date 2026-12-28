@@ -1,0 +1,51 @@
+$ taskset -c 3 /tmp/s578/engine_s578cand <model> --ids <ids> --gen 1 --score --prefill orig-drop --chunk 64
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=5.695
+prompt source=ids prompt_len=16 gen_count=1 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=17.829 load_s=29.620
+rss stage=after_load rss_kb=836528 hwm_kb=856932
+v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=8704 kv=f32 kv_auto=off kv_bytes_token=229376
+arena dropped after prefill
+rss stage=after_prefill rss_kb=455464 hwm_kb=856932
+score pos=0 tok=151644 target=8948 nll=18.902550 top1=397
+step pos=0 tok=151644 phase=prefill ms=505.6 next=397
+score pos=1 tok=8948 target=198 nll=8.377329 top1=53710
+step pos=1 tok=8948 phase=prefill ms=425.9 next=53710
+score pos=2 tok=198 target=2610 nll=20.113277 top1=42824
+step pos=2 tok=198 phase=prefill ms=501.9 next=42824
+score pos=3 tok=2610 target=525 nll=0.022545 top1=525
+step pos=3 tok=2610 phase=prefill ms=562.5 next=525
+score pos=4 tok=525 target=1207 nll=11.304406 top1=264
+step pos=4 tok=525 phase=prefill ms=461.2 next=264
+score pos=5 tok=1207 target=16948 nll=1.008562 top1=16948
+step pos=5 tok=1207 phase=prefill ms=401.8 next=16948
+score pos=6 tok=16948 target=11 nll=0.203844 top1=11
+step pos=6 tok=16948 phase=prefill ms=574.7 next=11
+score pos=7 tok=11 target=3465 nll=9.199788 top1=264
+step pos=7 tok=11 phase=prefill ms=407.9 next=264
+score pos=8 tok=3465 target=553 nll=0.199018 top1=553
+step pos=8 tok=3465 phase=prefill ms=455.3 next=553
+score pos=9 tok=553 target=54364 nll=0.126390 top1=54364
+step pos=9 tok=553 phase=prefill ms=407.4 next=54364
+score pos=10 tok=54364 target=14817 nll=1.579344 top1=5737
+step pos=10 tok=54364 phase=prefill ms=440.2 next=5737
+score pos=11 tok=14817 target=13 nll=1.565174 top1=11
+step pos=11 tok=14817 phase=prefill ms=405.2 next=11
+score pos=12 tok=13 target=1446 nll=2.458504 top1=358
+step pos=12 tok=13 phase=prefill ms=386.2 next=358
+score pos=13 tok=1446 target=525 nll=0.251474 top1=525
+step pos=13 tok=1446 phase=prefill ms=386.1 next=525
+score pos=14 tok=525 target=264 nll=0.995548 top1=264
+step pos=14 tok=525 phase=prefill ms=404.2 next=264
+step pos=15 tok=264 phase=prefill ms=494.3 next=4128
+gen 0 4128
+text_begin
+ language
+text_end
+checksum 0.0000000000
+timing prefill_tokens=16 prefill_s=7.220 prefill_tok_s=2.22 decode_steps=0 decode_s=0.000 decode_tok_s=0.00 total_s=7.403
+quant calls=1808 blocks=12608 total_ms=61.915 ns_per_block=4910.7 ms_per_step=3.8697 share_of_step_pct=0.857
+rss stage=end rss_kb=459984 hwm_kb=856932
+ppl tokens_scored=15 mean_nll=5.087184 ppl=161.9331 top1=7/15
+done gen=1

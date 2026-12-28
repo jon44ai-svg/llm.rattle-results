@@ -1,0 +1,17 @@
+s520 build 2026-12-28T02:56:57+00:00 root=/home/hatch/workspace/openrattle-01736db1/rattle
+== engine_v19kvauto from engine-v19-kvauto/engine.rt
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s520/engine-v19-kvauto/engine.rt
+VM restarted during first build (no binary, no bench runs); rebuilding 2026-12-28T02:57:30+00:00
+== engine_v19kvauto from engine-v19-kvauto/engine.rt
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s520/engine-v19-kvauto/engine.rt
+note: `engine_v19kvauto::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+== engine_decode2 from engine-v19-kvauto-decode2/engine.rt
+09b60057bb0a5ccd1f06749d2bc23724c5091af911a4c5970e1fc6c7f90b6fa2  /home/hatch/workspace/llm-rattle-s520/engine-v19-kvauto-decode2/engine.rt
+note: `engine_decode2::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+total 1700
+-rwxrwx--- 1 root root 866160 Dec 28 02:57 engine_decode2
+-rwxrwx--- 1 root root 870416 Dec 28 02:57 engine_v19kvauto
+a626c1b3ef6f65bb7bd24a9abf2cc0d093f746fab5a14fa2a4049205b51f4f3a  /tmp/s520/engine_decode2
+2c385064284e7386e8d590fcc4741d4469a99e6b55011b0ec2f46ec607504035  /tmp/s520/engine_v19kvauto

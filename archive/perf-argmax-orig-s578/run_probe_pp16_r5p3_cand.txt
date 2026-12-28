@@ -1,0 +1,20 @@
+$ taskset -c 3 /tmp/s578/engine_s578candprobe <model> ... attempt1
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.626
+prompt source=ids prompt_len=16 gen_count=1 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=4.954 load_s=8.383
+rss stage=after_load rss_kb=836596 hwm_kb=857064
+v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=8704 kv=f32 kv_auto=off kv_bytes_token=229376
+chunk pos=0 n=16 t=32 phase=prefill ms=3190.6 next=4128
+arena dropped after prefill
+rss stage=after_prefill rss_kb=459660 hwm_kb=857064
+gen 0 4128
+text_begin
+ language
+text_end
+checksum 0.0000000000
+timing prefill_tokens=16 prefill_s=3.191 prefill_tok_s=5.01 decode_steps=0 decode_s=0.000 decode_tok_s=0.00 total_s=3.415
+quant calls=1812 blocks=12624 total_ms=49.218 ns_per_block=3898.8 ms_per_step=3.0761 share_of_step_pct=1.543
+rss stage=end rss_kb=459660 hwm_kb=857064
+done gen=1

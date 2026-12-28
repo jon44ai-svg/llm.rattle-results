@@ -1,0 +1,7 @@
+CURVE normal interleaved-across-k rounds=31 median ms, paired x vs threshold
+  normal k=128 threshold=min0.176/p250.178/med0.181ms(pairedx1.00) binsert=min0.181/p250.183/med0.185ms(pairedx0.98) heap=min0.185/p250.188/med0.192ms(pairedx0.95)
+  normal k=256 threshold=min0.319/p250.321/med0.329ms(pairedx1.00) binsert=min0.271/p250.276/med0.285ms(pairedx1.18) heap=min0.270/p250.274/med0.284ms(pairedx1.17)
+  normal k=512 threshold=min0.816/p250.825/med0.831ms(pairedx1.00) binsert=min0.475/p250.483/med0.489ms(pairedx1.72) heap=min0.435/p250.447/med0.453ms(pairedx1.86)
+  normal k=1024 threshold=min2.545/p2517.522/med17.554ms(pairedx1.00) binsert=min0.927/p250.947/med0.956ms(pairedx18.07) heap=min0.753/p250.769/med0.776ms(pairedx22.47)
+  normal k=2048 threshold=min38.360/p2578.505/med82.394ms(pairedx1.00) binsert=min2.070/p252.113/med17.129ms(pairedx5.30) heap=min1.345/p251.370/med1.424ms(pairedx56.83)
+  normal k=4096 threshold=min219.345/p25225.236/med238.082ms(pairedx1.00) binsert=min20.246/p2535.307/med35.685ms(pairedx6.30) heap=min2.446/p252.561/med17.503ms(pairedx14.85)

@@ -1,0 +1,12 @@
+rounds=1220 trimmed_rounds=0 exact_all=1
+A_base       min_ms=2.424 med_ms=46.565 paired_vs_A_med=1.0000 trimmed_med=nan min_ratio=1.0000 clean_n=96 clean_med_ms=2.566 clean_ratio=1.0000
+A2_ctrl      min_ms=2.481 med_ms=37.325 paired_vs_A_med=1.0001 trimmed_med=nan min_ratio=0.9772 clean_n=106 clean_med_ms=2.599 clean_ratio=0.9872
+B_hoist_u4   min_ms=2.392 med_ms=34.388 paired_vs_A_med=1.0012 trimmed_med=nan min_ratio=1.0135 clean_n=101 clean_med_ms=2.580 clean_ratio=0.9942
+C_hoist_u8   min_ms=2.401 med_ms=37.357 paired_vs_A_med=1.0009 trimmed_med=nan min_ratio=1.0099 clean_n=123 clean_med_ms=2.572 clean_ratio=0.9974
+D_hoist_u16  min_ms=2.473 med_ms=35.998 paired_vs_A_med=0.9956 trimmed_med=nan min_ratio=0.9803 clean_n=66 clean_med_ms=2.671 clean_ratio=0.9605
+G_u8_nohoist min_ms=2.410 med_ms=34.931 paired_vs_A_med=1.0011 trimmed_med=nan min_ratio=1.0062 clean_n=96 clean_med_ms=2.584 clean_ratio=0.9929
+speed C_hoist_u8 vs B_hoist_u4 med=1.0010 clean=1.0032 min=0.9964
+speed D_hoist_u16 vs C_hoist_u8 med=0.9902 clean=0.9629 min=0.9707
+speed C_hoist_u8 vs G_u8_nohoist med=1.0004 clean=1.0046 min=1.0037
+speed A2_ctrl vs A_base med=1.0001 clean=0.9872 min=0.9772
+CHECK PASS

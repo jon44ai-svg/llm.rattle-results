@@ -1,0 +1,8 @@
+$ taskset -c 3 /tmp/s522/engine_v19kvauto /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is the capital of France? --gen 32 --prefill orig-drop
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=9.509
+prompt source=chatml prompt_len=40 gen_count=32 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6722,315,9625,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=orig-drop load_threads=1 q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=21.502 load_s=43.603
+rss stage=after_load rss_kb=836524 hwm_kb=856996
+v19-kvauto attn=simd debug=false chunk=64 rope_table_bytes=36864 kv=f32 kv_auto=off kv_bytes_token=229376

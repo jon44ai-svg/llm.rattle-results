@@ -1,0 +1,3 @@
+verbatim gates PASS: A=shipped q4_sm_nib64, C=decode2 q4_sm_nib64
+wrote probe.rt 917 lines
+note: this build checks no proof, so no theorem covers it

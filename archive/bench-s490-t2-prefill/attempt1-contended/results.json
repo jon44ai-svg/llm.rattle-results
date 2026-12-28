@@ -1,0 +1,488 @@
+{
+ "meta": {
+  "branch": "quill/s490",
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "E_sha256": "7657c30bc44070292176191577188eccf03488caef218c7bd66be10df58f5839",
+  "nproc": 4,
+  "loadavg_start": [
+   "3.34",
+   "3.65",
+   "4.54"
+  ],
+  "quota_caveat": "VM ~1.5-CPU shared quota, 4 vCPU visible; not unquota'd",
+  "quiet_wait_s": 105,
+  "load1_after_wait": 1.48,
+  "start_ist": "2026-12-28T04:12:44+02:00",
+  "end_ist": "2026-12-28T04:18:12+02:00",
+  "loadavg_end": [
+   "3.86",
+   "3.41",
+   "3.98"
+  ]
+ },
+ "runs": [
+  {
+   "pp": 14.23,
+   "tg": 5.74,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=19789.9 ser_GBs=2.94",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=7401.1 ser_GBs=4.55"
+   ],
+   "tag": "r1p1_E_t1",
+   "name": "E_t1",
+   "round": 1,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 46.5,
+   "load_before": [
+    "1.48",
+    "2.92",
+    "4.18"
+   ],
+   "load_after": [
+    "2.29",
+    "3.03",
+    "4.17"
+   ]
+  },
+  {
+   "pp": 20.35,
+   "tg": 8.57,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=12572.3 par_GBs=3.50 dispatch_us_per_call=560.17 wait_us_per_call=253.61 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1579.3 ser_GBs=8.98",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=5371.9 par_GBs=6.26 dispatch_us_per_call=3244.97 wait_us_per_call=955.43 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r1p2_E_t2",
+   "name": "E_t2",
+   "round": 1,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 27.72,
+   "load_before": [
+    "2.29",
+    "3.03",
+    "4.17"
+   ],
+   "load_after": [
+    "1.39",
+    "2.74",
+    "4.03"
+   ]
+  },
+  {
+   "pp": 17.37,
+   "tg": 6.77,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=16731.0 par_GBs=2.63 dispatch_us_per_call=577.74 wait_us_per_call=532.90 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1439.9 ser_GBs=9.85",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=6390.5 par_GBs=5.27 dispatch_us_per_call=3049.22 wait_us_per_call=2056.69 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r2p1_E_t2",
+   "name": "E_t2",
+   "round": 2,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 32.58,
+   "load_before": [
+    "1.39",
+    "2.74",
+    "4.03"
+   ],
+   "load_after": [
+    "1.01",
+    "2.52",
+    "3.92"
+   ]
+  },
+  {
+   "pp": 20.96,
+   "tg": 10.39,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=10767.4 ser_GBs=5.41",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=5058.6 ser_GBs=6.65"
+   ],
+   "tag": "r2p2_E_t1",
+   "name": "E_t1",
+   "round": 2,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 29.42,
+   "load_before": [
+    "1.01",
+    "2.52",
+    "3.92"
+   ],
+   "load_after": [
+    "0.66",
+    "2.30",
+    "3.80"
+   ]
+  },
+  {
+   "pp": 28.46,
+   "tg": 12.71,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=8877.5 ser_GBs=6.56",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=3947.3 ser_GBs=8.52"
+   ],
+   "tag": "r3p1_E_t1",
+   "name": "E_t1",
+   "round": 3,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 19.2,
+   "load_before": [
+    "0.66",
+    "2.30",
+    "3.80"
+   ],
+   "load_after": [
+    "1.94",
+    "2.47",
+    "3.82"
+   ]
+  },
+  {
+   "pp": 27.13,
+   "tg": 10.68,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=9646.0 par_GBs=4.57 dispatch_us_per_call=295.47 wait_us_per_call=278.33 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1245.9 ser_GBs=11.39",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=4222.8 par_GBs=7.97 dispatch_us_per_call=1912.53 wait_us_per_call=1921.25 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r3p2_E_t2",
+   "name": "E_t2",
+   "round": 3,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 20.9,
+   "load_before": [
+    "1.94",
+    "2.47",
+    "3.82"
+   ],
+   "load_after": [
+    "3.17",
+    "2.72",
+    "3.88"
+   ]
+  },
+  {
+   "pp": 24.51,
+   "tg": 11.45,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=8751.6 par_GBs=5.04 dispatch_us_per_call=361.55 wait_us_per_call=219.93 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1473.5 ser_GBs=9.63",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=4738.2 par_GBs=7.10 dispatch_us_per_call=2028.25 wait_us_per_call=3636.37 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r4p1_E_t2",
+   "name": "E_t2",
+   "round": 4,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 20.88,
+   "load_before": [
+    "3.17",
+    "2.72",
+    "3.88"
+   ],
+   "load_after": [
+    "4.04",
+    "2.94",
+    "3.92"
+   ]
+  },
+  {
+   "pp": 23.72,
+   "tg": 12.9,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=8829.0 ser_GBs=6.60",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=4566.7 ser_GBs=7.37"
+   ],
+   "tag": "r4p2_E_t1",
+   "name": "E_t1",
+   "round": 4,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 19.32,
+   "load_before": [
+    "4.04",
+    "2.94",
+    "3.92"
+   ],
+   "load_after": [
+    "4.09",
+    "3.02",
+    "3.93"
+   ]
+  },
+  {
+   "pp": 27.31,
+   "tg": 11.54,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=9560.1 ser_GBs=6.09",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=3992.4 ser_GBs=8.43"
+   ],
+   "tag": "r5p1_E_t1",
+   "name": "E_t1",
+   "round": 5,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 20.0,
+   "load_before": [
+    "4.09",
+    "3.02",
+    "3.93"
+   ],
+   "load_after": [
+    "4.67",
+    "3.22",
+    "3.97"
+   ]
+  },
+  {
+   "pp": 26.13,
+   "tg": 9.61,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=11134.6 par_GBs=3.96 dispatch_us_per_call=440.52 wait_us_per_call=241.83 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1344.4 ser_GBs=10.55",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=4308.8 par_GBs=7.81 dispatch_us_per_call=2236.47 wait_us_per_call=1613.75 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r5p2_E_t2",
+   "name": "E_t2",
+   "round": 5,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 22.68,
+   "load_before": [
+    "4.67",
+    "3.22",
+    "3.97"
+   ],
+   "load_after": [
+    "5.03",
+    "3.42",
+    "4.02"
+   ]
+  },
+  {
+   "pp": 24.64,
+   "tg": 9.71,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=10569.3 par_GBs=4.17 dispatch_us_per_call=381.45 wait_us_per_call=339.47 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1712.8 ser_GBs=8.28",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=4503.0 par_GBs=7.47 dispatch_us_per_call=2622.35 wait_us_per_call=1800.12 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r6p1_E_t2",
+   "name": "E_t2",
+   "round": 6,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 23.3,
+   "load_before": [
+    "5.03",
+    "3.42",
+    "4.02"
+   ],
+   "load_after": [
+    "4.81",
+    "3.48",
+    "4.03"
+   ]
+  },
+  {
+   "pp": 27.07,
+   "tg": 16.49,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=6734.1 ser_GBs=8.65",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=3998.4 ser_GBs=8.42"
+   ],
+   "tag": "r6p2_E_t1",
+   "name": "E_t1",
+   "round": 6,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 16.8,
+   "load_before": [
+    "4.81",
+    "3.48",
+    "4.03"
+   ],
+   "load_after": [
+    "4.37",
+    "3.46",
+    "4.01"
+   ]
+  },
+  {
+   "pp": 39.67,
+   "tg": 17.4,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=25020 ser_MB=58251.5 ser_wall_ms=6390.5 ser_GBs=9.12",
+    "pool prefill par_calls=0 par_MB=0.0 par_wall_ms=0.0 par_GBs=0.00 dispatch_us_per_call=0.00 wait_us_per_call=0.00 ser_calls=392 ser_MB=33646.7 ser_wall_ms=2719.8 ser_GBs=12.37"
+   ],
+   "tag": "r7p1_E_t1",
+   "name": "E_t1",
+   "round": 7,
+   "pos": 1,
+   "rc": 0,
+   "wall_s": 13.5,
+   "load_before": [
+    "4.37",
+    "3.46",
+    "4.01"
+   ],
+   "load_after": [
+    "4.08",
+    "3.43",
+    "3.99"
+   ]
+  },
+  {
+   "pp": 42.54,
+   "tg": 14.9,
+   "gen_sha": "6f9867799d6f",
+   "gen_n": 128,
+   "pool": [
+    "pool decode par_calls=10796 par_MB=44064.9 par_wall_ms=6336.1 par_GBs=6.95 dispatch_us_per_call=182.01 wait_us_per_call=195.79 ser_calls=14224 ser_MB=14186.7 ser_wall_ms=1405.1 ser_GBs=10.10",
+    "pool prefill par_calls=392 par_MB=33646.7 par_wall_ms=2491.8 par_GBs=13.50 dispatch_us_per_call=1281.46 wait_us_per_call=1264.16 ser_calls=0 ser_MB=0.0 ser_wall_ms=0.0 ser_GBs=0.00"
+   ],
+   "tag": "r7p2_E_t2",
+   "name": "E_t2",
+   "round": 7,
+   "pos": 2,
+   "rc": 0,
+   "wall_s": 14.8,
+   "load_before": [
+    "4.08",
+    "3.43",
+    "3.99"
+   ],
+   "load_after": [
+    "3.86",
+    "3.41",
+    "3.98"
+   ]
+  }
+ ],
+ "summary": {
+  "medians": {
+   "E_t1_pp": {
+    "vals": [
+     14.23,
+     20.96,
+     28.46,
+     23.72,
+     27.31,
+     27.07,
+     39.67
+    ],
+    "median": 27.07
+   },
+   "E_t1_tg": {
+    "vals": [
+     5.74,
+     10.39,
+     12.71,
+     12.9,
+     11.54,
+     16.49,
+     17.4
+    ],
+    "median": 12.71
+   },
+   "E_t2_pp": {
+    "vals": [
+     20.35,
+     17.37,
+     27.13,
+     24.51,
+     26.13,
+     24.64,
+     42.54
+    ],
+    "median": 24.64
+   },
+   "E_t2_tg": {
+    "vals": [
+     8.57,
+     6.77,
+     10.68,
+     11.45,
+     9.61,
+     9.71,
+     14.9
+    ],
+    "median": 9.71
+   }
+  },
+  "paired": {
+   "E_t2/E_t1_pp": {
+    "paired": [
+     1.4301,
+     0.8287,
+     0.9533,
+     1.0333,
+     0.9568,
+     0.9102,
+     1.0723
+    ],
+    "paired_median": 0.9568,
+    "min": 0.8287,
+    "max": 1.4301
+   },
+   "E_t2/E_t1_tg": {
+    "paired": [
+     1.493,
+     0.6516,
+     0.8403,
+     0.8876,
+     0.8328,
+     0.5888,
+     0.8563
+    ],
+    "paired_median": 0.8403,
+    "min": 0.5888,
+    "max": 1.493
+   }
+  },
+  "load_before_1m": [
+   1.48,
+   2.29,
+   1.39,
+   1.01,
+   0.66,
+   1.94,
+   3.17,
+   4.04,
+   4.09,
+   4.67,
+   5.03,
+   4.81,
+   4.37,
+   4.08
+  ],
+  "load_before_1m_median": 3.605
+ }
+}

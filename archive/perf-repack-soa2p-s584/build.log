@@ -1,0 +1,5 @@
+wrote /home/hatch/workspace/llm-rattle-s584/perf-repack-soa2p-s584/engine.rt 380796
+note: `engine_s584_cand::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s584_base::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

@@ -1,0 +1,90 @@
+ok   S1 engine pp/tg {'pp': 60.83, 'tg': 30.55, 'gen_sha': '6f9867799d6f', 'gen_n': 128, 'peak_hwm_kb': 873000, 'paris': False}
+ok   S1 engine sha/n 
+ok   S1 engine hwm 
+ok   S1 ggml pp/tg {'pp': 119.43, 'tg': 39.5, 'gen_sha': None, 'gen_n': None, 'peak_hwm_kb': None, 'paris': None, 'backend': 'libggml-cpu-zen4.so', 'build': '7b923e60a (13368)'}
+ok   S1 ggml build/backend 
+ok   S1 junk -> None 
+ok   S1 junk ggml -> None 
+ok   S2 plan rc0 le >= max(2 GiB, 3x model), GGUF magic, 128 ids
+ WARN: engine is a script wrapper; arch unverified
+ WARN: llama-bench is a script wrapper; arch unverified
+plan only: nothing spawned, nothing written.
+
+ok   S2 plan arms/runs 
+ok   S2 plan wrote nothing 
+ok   S3 elf parse 
+ok   S3 x86 ELF on aarch64 refused rc3 REFUSED rc=3: engine is x86-64 ELF but host is aarch64; refusing to exec-probe it. Engine aarch64 codegen is gated upstream (s553/s179).
+
+ok   S3 /sdcard refused rc5 REFUSED rc=5: model under noexec storage: /sdcard/model.gguf (move to Termux home, not /sdcard)
+
+ok   S3 low mem refused rc6 REFUSED rc=6: MemAvailable 1024 KiB < budget 2097152 KiB (max(2 GiB, 3x model); repack copies, Android OOM-kills Termux whole). Close apps or re-run when idle.
+
+ok   S3 ids!=128 refused rc2 REFUSED rc=2: ids file must hold exactly 128 ids, got 3
+
+ok   S3 refusals spawned/wrote nothing 
+ok   S4 go rc0 ct=outside A/A noise
+[VM paired] E_t2/G_t2 tg: ratios=[0.8, 0.8] median=0.8000 verdict=outside A/A noise
+[VM paired] E_t4/G_t4 pp: ratios=[0.5, 0.5] median=0.5000 verdict=outside A/A noise
+[VM paired] E_t4/G_t4 tg: ratios=[0.8, 0.8] median=0.8000 verdict=outside A/A noise
+[VM thermal] round2/round1 pp median=1.0000 n=7
+[VM thermal] round2/round1 tg median=1.0000 n=7
+gen_sha set: ['5bb35cd796bc'] (H1 wants exactly one bench sha; verify sha differs by prompt)
+
+done: send back /home/hatch/workspace/llm-rattle-s555/phone-s555-bench-harness/test-fixtures-tmp/out/results.jsonl summary.txt meta.json
+
+ok   S4 rows 15 rows
+ok   S4 rotation 
+ok   S4 one gen_sha 
+ok   S4 resume skips all pp median=1.0000 n=7
+[VM thermal] round2/round1 tg median=1.0000 n=7
+gen_sha set: ['5bb35cd796bc'] (H1 wants exactly one bench sha; verify sha differs by prompt)
+
+done: send back /home/hatch/workspace/llm-rattle-s555/phone-s555-bench-harness/test-fixtures-tmp/out/results.jsonl summary.txt meta.json
+
+ok   S4 changed binary resume refused rc7 WARN: engine is a script wrapper; arch unverified
+WARN: llama-bench is a script wrapper; arch unverified
+WARN: engine is a script wrapper; arch unverified
+WARN: llama-bench is a script wrapper; arch unverified
+REFUSED rc=7: resume refused: ['engine_sha256'] changed since results in /home/hatch/workspace/llm-rattle-s555/phone-s555-bench-harness/test-fixtures-tmp/out were recorded; use a fresh --outdir (never mix binaries in one results file)
+
+ok   S4b failed arm rc8 not recorded ]
+[1/7] r1 E_t1 t1 elapsed=0s eta=0s battery=None thermal=None
+REFUSED rc=8: arm E_t1 round 1 failed rc=3 pp=None tg=None gen_n=0; stopping, not recorded as done. Fix and re-run to resume here. See /home/hatch/workspace/llm-rattle-s555/phone-s555-bench-harness/test-fixtures-tmp/out2/run_E_t1_r1.txt
+
+ok   S5 paired E/G median [VM E_t4] pp: vals=[100, 110] median=105.00
+[VM E_t4] tg: vals=[20, 20] median=20.00
+[VM E_t4b] pp: vals=[102, 108] median=105.00
+[VM E_t4b] tg: vals=[20, 20] median=20.00
+[VM G_t4] pp: vals=[200, 210] median=205.00
+[VM G_t4] tg: vals=[25, 25] median=25.00
+[VM paired] E_t4/E_t4b pp (A/A): ratios=[0.9804, 1.0185] median=0.9994 spread=0.0196
+[VM paired] E_t4/E_t4b tg (A/A): ratios=[1.0, 1.0] median=1.0000 spread=0.0000
+[VM paired] E_t4/G_t4 pp: ratios=[0.5, 0.5238] median=0.5119 verdict=outside A/A noise
+[VM paired] E_t4/G_t4 tg: ratios=[0.8, 0.8] median=0.8000 verdict=outside A/A noise
+[VM thermal] round2/round1 pp median=1.0588 n=3
+[VM thermal] round2/round1 tg median=1.0000 n=3
+gen_sha set: ['abc'] (H1 wants exactly one bench sha; verify sha differs by prompt)
+
+ok   S5 A/A spread [VM E_t4] pp: vals=[100, 110] median=105.00
+[VM E_t4] tg: vals=[20, 20] median=20.00
+[VM E_t4b] pp: vals=[102, 108] median=105.00
+[VM E_t4b] tg: vals=[20, 20] median=20.00
+[VM G_t4] pp: vals=[200, 210] median=205.00
+[VM G_t4] tg: vals=[25, 25] median=25.00
+[VM paired] E_t4/E_t4b pp (A/A): ratios=[0.9804, 1.0185] median=0.9994 spread=0.0196
+[VM paired] E_t4/E_t4b tg (A/A): ratios=[1.0, 1.0] median=1.0000 spread=0.0000
+[VM paired] E_t4/G_t4 pp: ratios=[0.5, 0.5238] median=0.5119 verdict=outside A/A noise
+[VM paired] E_t4/G_t4 tg: ratios=[0.8, 0.8] median=0.8000 verdict=outside A/A noise
+[VM thermal] round2/round1 pp median=1.0588 n=3
+[VM thermal] round2/round1 tg median=1.0000 n=3
+gen_sha set: ['abc'] (H1 wants exactly one bench sha; verify sha differs by prompt)
+
+ok   S5 outside-noise verdict 
+ok   S5 within-noise verdict 
+ok   S5 thermal line 
+ok   S5 summary mode 
+ok   S6 second lock refused 
+ok   S6 lock released 
+ok   arms engine-only 
+
+32/32 pass

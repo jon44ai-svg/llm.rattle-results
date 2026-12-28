@@ -1,0 +1,8 @@
+[VM t1] cur median=4.192 us/op range=[3.883,4.514]
+[VM t1] curAA median=4.106 us/op range=[3.858,4.746]
+[VM t1] lru_hit median=0.069 us/op range=[0.068,0.115]
+[VM t1] lru_missfill median=4.519 us/op range=[4.013,5.064]
+[VM t1] paired curAA/cur median=0.9935 range=[0.8994,1.0790]
+[VM t1] paired lru_hit/cur median=0.0171 range=[0.0154,0.0280]
+[VM t1] paired lru_missfill/cur median=1.0607 range=[0.9203,1.1754]
+sink=-19473.030916

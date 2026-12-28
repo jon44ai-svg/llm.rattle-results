@@ -1,0 +1,7 @@
+verify verify_pp128gen128_base rc=0 gen_sha=6f9867799d6f paris=False
+verify verify_paris32_base rc=0 gen_sha=1b5d1aac0789 paris=True
+verify verify_paris32_cand rc=0 gen_sha=1b5d1aac0789 paris=True
+verify verify_temp07_cand rc=0 gen_sha=89682ec887ad paris=False
+[VM t1] probe pp16 cand/base paired=[0.7002, 0.6211, 0.6407, 0.6286, 0.6187] median=0.6286 per-head delta_ms contended=[-95.0, -114.5, -108.0, -112.7, -98.4] median=-108.0
+[VM t1] probe pp16 baseAA/base paired=[0.967, 1.0134, 1.0058, 1.0148, 0.9802] median=1.0058 per-head delta_ms contended=[-10.4, 4.1, 1.8, 4.5, -5.1] median=1.8
+probe gen_shas=['133806ca086f']

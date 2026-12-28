@@ -1,0 +1,24 @@
+exactness checks=400 fails=0 PASS
+round 1 cur=4.507 curAA=4.505 lru_hit=0.072 lru_missfill=5.384 us/op
+round 2 cur=4.589 curAA=4.823 lru_hit=0.068 lru_missfill=4.964 us/op
+round 3 cur=4.358 curAA=4.884 lru_hit=0.070 lru_missfill=4.496 us/op
+round 4 cur=5.359 curAA=4.775 lru_hit=0.070 lru_missfill=4.884 us/op
+round 5 cur=4.741 curAA=4.891 lru_hit=0.068 lru_missfill=5.178 us/op
+round 6 cur=4.834 curAA=5.079 lru_hit=0.071 lru_missfill=5.246 us/op
+round 7 cur=5.186 curAA=4.738 lru_hit=0.072 lru_missfill=5.034 us/op
+round 8 cur=5.539 curAA=5.025 lru_hit=0.068 lru_missfill=5.661 us/op
+round 9 cur=5.289 curAA=4.769 lru_hit=0.070 lru_missfill=5.091 us/op
+round 10 cur=4.510 curAA=4.663 lru_hit=0.075 lru_missfill=5.061 us/op
+round 11 cur=4.754 curAA=4.601 lru_hit=0.071 lru_missfill=4.831 us/op
+round 12 cur=4.414 curAA=4.572 lru_hit=0.071 lru_missfill=4.829 us/op
+round 13 cur=4.466 curAA=4.447 lru_hit=0.068 lru_missfill=5.209 us/op
+round 14 cur=5.291 curAA=4.687 lru_hit=0.092 lru_missfill=4.943 us/op
+round 15 cur=5.072 curAA=5.321 lru_hit=0.114 lru_missfill=5.926 us/op
+[VM t1] cur median=4.754 us/op range=[4.358,5.539]
+[VM t1] curAA median=4.769 us/op range=[4.447,5.321]
+[VM t1] lru_hit median=0.071 us/op range=[0.068,0.114]
+[VM t1] lru_missfill median=5.061 us/op range=[4.496,5.926]
+[VM t1] paired curAA/cur median=0.9996 range=[0.8859,1.1209]
+[VM t1] paired lru_hit/cur median=0.0149 range=[0.0123,0.0224]
+[VM t1] paired lru_missfill/cur median=1.0817 range=[0.9113,1.1945]
+sink=-19473.030916

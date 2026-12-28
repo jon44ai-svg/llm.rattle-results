@@ -1,0 +1,83 @@
+s572 start loadavg=(16.193359375, 10.26220703125, 6.5810546875) core=2 resumed=0
+f16 r0 s0 shipped dec=12.69 pre=28.94 sha=4a9dee8c4031 pin_ok=True wall=19.38s load1=16.19
+f16 r0 s1 decode2 dec=11.31 pre=27.98 sha=4a9dee8c4031 pin_ok=True wall=24.0s load1=15.36
+f16 r0 s2 bundle dec=12.64 pre=21.25 sha=4a9dee8c4031 pin_ok=True wall=20.28s load1=15.57
+f16 r1 s0 shipped dec=14.73 pre=30.49 sha=4a9dee8c4031 pin_ok=True wall=16.13s load1=14.46
+f16 r1 s1 bundle dec=17.07 pre=34.3 sha=4a9dee8c4031 pin_ok=True wall=13.6s load1=13.7
+f16 r1 s2 decode2 dec=16.04 pre=34.35 sha=4a9dee8c4031 pin_ok=True wall=14.1s load1=12.81
+f32 r0 s0 decode2 dec=14.99 pre=35.64 sha=6f9867799d6f pin_ok=True wall=14.21s load1=12.3
+f32 r0 s1 bundle dec=18.83 pre=37.66 sha=6f9867799d6f pin_ok=True wall=12.94s load1=11.07
+f32 r0 s2 bundle dec=17.38 pre=37.79 sha=6f9867799d6f pin_ok=True wall=12.85s load1=10.68
+f32 r0 s3 decode2 dec=16.91 pre=33.7 sha=6f9867799d6f pin_ok=True wall=13.5s load1=10.67
+f16 r2 s0 decode2 dec=17.39 pre=29.01 sha=4a9dee8c4031 pin_ok=True wall=14.82s load1=9.92
+f16 r2 s1 shipped dec=18.09 pre=33.85 sha=4a9dee8c4031 pin_ok=True wall=12.97s load1=8.47
+f16 r2 s2 bundle dec=17.62 pre=34.04 sha=4a9dee8c4031 pin_ok=True wall=13.2s load1=8.25
+f16 r3 s0 decode2 dec=17.95 pre=33.6 sha=4a9dee8c4031 pin_ok=True wall=13.01s load1=6.49
+f16 r3 s1 bundle dec=16.74 pre=35.62 sha=4a9dee8c4031 pin_ok=True wall=13.3s load1=5.94
+f16 r3 s2 shipped dec=12.34 pre=29.17 sha=4a9dee8c4031 pin_ok=True wall=17.51s load1=4.62
+f32 r1 s0 bundle dec=13.31 pre=21.7 sha=6f9867799d6f pin_ok=True wall=18.49s load1=4.62
+f32 r1 s1 decode2 dec=11.88 pre=32.44 sha=6f9867799d6f pin_ok=True wall=17.2s load1=5.38
+f32 r1 s2 decode2 dec=8.49 pre=23.15 sha=6f9867799d6f pin_ok=True wall=26.27s load1=3.92
+f32 r1 s3 bundle dec=10.99 pre=15.97 sha=6f9867799d6f pin_ok=True wall=24.79s load1=2.64
+f16 r4 s0 bundle dec=7.17 pre=15.23 sha=4a9dee8c4031 pin_ok=True wall=34.74s load1=2.21
+f16 r4 s1 shipped dec=6.06 pre=13.03 sha=4a9dee8c4031 pin_ok=True wall=43.46s load1=9.21
+f16 r4 s2 decode2 dec=9.64 pre=16.56 sha=4a9dee8c4031 pin_ok=True wall=28.62s load1=15.17
+f16 r5 s0 bundle dec=14.65 pre=23.83 sha=4a9dee8c4031 pin_ok=True wall=20.2s load1=16.64
+f16 r5 s1 decode2 dec=14.57 pre=27.95 sha=4a9dee8c4031 pin_ok=True wall=20.22s load1=16.58
+f16 r5 s2 shipped dec=15.3 pre=29.54 sha=4a9dee8c4031 pin_ok=True wall=15.39s load1=16.31
+f32 r2 s0 decode2 dec=16.56 pre=35.4 sha=6f9867799d6f pin_ok=True wall=24.1s load1=16.1
+f32 r2 s1 bundle dec=16.55 pre=32.02 sha=6f9867799d6f pin_ok=True wall=27.46s load1=15.66
+f32 r2 s2 bundle dec=16.54 pre=34.82 sha=6f9867799d6f pin_ok=True wall=13.94s load1=15.18
+f32 r2 s3 decode2 dec=15.31 pre=37.42 sha=6f9867799d6f pin_ok=True wall=14.3s load1=14.18
+f16 r6 s0 shipped dec=15.69 pre=33.57 sha=4a9dee8c4031 pin_ok=True wall=14.2s load1=13.61
+f16 r6 s1 decode2 dec=14.77 pre=32.04 sha=4a9dee8c4031 pin_ok=True wall=14.67s load1=12.88
+f16 r6 s2 bundle dec=15.5 pre=36.38 sha=4a9dee8c4031 pin_ok=True wall=13.9s load1=12.32
+f16 r7 s0 shipped dec=16.27 pre=33.86 sha=4a9dee8c4031 pin_ok=True wall=13.8s load1=12.54
+f16 r7 s1 bundle dec=17.17 pre=35.98 sha=4a9dee8c4031 pin_ok=True wall=13.19s load1=12.89
+f16 r7 s2 decode2 dec=12.16 pre=25.3 sha=4a9dee8c4031 pin_ok=True wall=18.2s load1=10.99
+f32 r3 s0 bundle dec=16.49 pre=23.48 sha=6f9867799d6f pin_ok=True wall=17.74s load1=8.71
+f32 r3 s1 decode2 dec=11.25 pre=21.47 sha=6f9867799d6f pin_ok=True wall=20.83s load1=6.31
+f32 r3 s2 decode2 dec=10.54 pre=25.68 sha=6f9867799d6f pin_ok=True wall=21.49s load1=5.51
+f32 r3 s3 bundle dec=8.5 pre=19.13 sha=6f9867799d6f pin_ok=True wall=26.16s load1=4.26
+f16 r8 s0 decode2 dec=5.59 pre=13.46 sha=4a9dee8c4031 pin_ok=True wall=46.69s load1=2.8
+f16 r8 s1 shipped dec=5.47 pre=7.39 sha=4a9dee8c4031 pin_ok=True wall=51.14s load1=3.0
+f16 r8 s2 bundle dec=10.97 pre=32.49 sha=4a9dee8c4031 pin_ok=True wall=37.12s load1=3.15
+f16 r9 s0 decode2 dec=10.07 pre=32.14 sha=4a9dee8c4031 pin_ok=True wall=19.69s load1=11.99
+f16 r9 s1 bundle dec=16.11 pre=30.29 sha=4a9dee8c4031 pin_ok=True wall=23.4s load1=14.66
+f16 r9 s2 shipped dec=14.0 pre=27.19 sha=4a9dee8c4031 pin_ok=True wall=16.59s load1=15.08
+f32 r4 s0 decode2 dec=17.17 pre=23.27 sha=6f9867799d6f pin_ok=True wall=16.47s load1=15.25
+f32 r4 s1 bundle dec=15.15 pre=33.77 sha=6f9867799d6f pin_ok=True wall=15.54s load1=15.39
+f32 r4 s2 bundle dec=17.62 pre=32.97 sha=6f9867799d6f pin_ok=True wall=15.0s load1=15.71
+f32 r4 s3 decode2 dec=16.13 pre=33.71 sha=6f9867799d6f pin_ok=True wall=18.94s load1=16.0
+f16 r10 s0 bundle dec=14.64 pre=33.05 sha=4a9dee8c4031 pin_ok=True wall=15.72s load1=15.23
+f16 r10 s1 shipped dec=16.66 pre=31.27 sha=4a9dee8c4031 pin_ok=True wall=14.32s load1=14.44
+f16 r10 s2 decode2 dec=12.85 pre=28.95 sha=4a9dee8c4031 pin_ok=True wall=17.79s load1=13.9
+f16 r11 s0 bundle dec=13.02 pre=25.04 sha=4a9dee8c4031 pin_ok=True wall=18.57s load1=13.63
+f16 r11 s1 decode2 dec=9.17 pre=18.05 sha=4a9dee8c4031 pin_ok=True wall=28.57s load1=13.95
+f16 r11 s2 shipped dec=12.52 pre=29.42 sha=4a9dee8c4031 pin_ok=True wall=18.55s load1=10.17
+f32 r5 s0 bundle dec=13.96 pre=28.53 sha=6f9867799d6f pin_ok=True wall=16.27s load1=8.05
+f32 r5 s1 decode2 dec=15.19 pre=25.63 sha=6f9867799d6f pin_ok=True wall=16.09s load1=8.34
+f32 r5 s2 decode2 dec=14.99 pre=27.22 sha=6f9867799d6f pin_ok=True wall=15.37s load1=6.84
+f32 r5 s3 bundle dec=17.66 pre=30.67 sha=6f9867799d6f pin_ok=True wall=13.48s load1=5.56
+
+== summary [VM t1] ==
+f16 bundle/decode2 dec: rounds=[1.1176, 1.0642, 1.0132, 0.9326, 0.7438, 1.0055, 1.0494, 1.412, 1.9624, 1.5998, 1.1393, 1.4198]
+f16 bundle/decode2 dec: median=1.0909 geomean=1.1662 logSD=0.2632 >=1.005:10/12 <1.005:2/12 >=1.0:10/12
+f16 bundle/shipped dec: rounds=[0.9961, 1.1589, 0.974, 1.3566, 1.1832, 0.9575, 0.9879, 1.0553, 2.0055, 1.1507, 0.8788, 1.0399]
+f16 bundle/shipped dec: median=1.0476 geomean=1.1176 logSD=0.2179 >=1.005:7/12 <1.005:5/12 >=1.0:7/12
+f16 decode2/shipped dec: rounds=[0.8913, 1.0889, 0.9613, 1.4546, 1.5908, 0.9523, 0.9414, 0.7474, 1.0219, 0.7193, 0.7713, 0.7324]
+f16 decode2/shipped dec: median=0.9468 geomean=0.9584 logSD=0.2559 >=1.005:4/12 <1.005:8/12 >=1.0:4/12
+f32 bundle/decode2 dec (control): rounds=[1.1351, 1.1929, 1.0383, 1.1469, 0.9841, 1.0477]
+f32 bundle/decode2 dec (control): median=1.0914 geomean=1.0884 logSD=0.0731 >=1.005:5/6 <1.005:1/6 >=1.0:5/6
+f16 bundle/shipped prefill: rounds=[0.7343, 1.125, 1.0056, 1.2211, 1.1688, 0.8067, 1.0837, 1.0626, 4.3965, 1.114, 1.0569, 0.8511]
+f16 bundle/shipped prefill: median=1.0732 geomean=1.1407 logSD=0.4528 >=1.005:9/12 <1.005:3/12 >=1.0:9/12
+f16 bundle/decode2 prefill: rounds=[0.7595, 0.9985, 1.1734, 1.0601, 0.9197, 0.8526, 1.1355, 1.4221, 2.4138, 0.9424, 1.1416, 1.3873]
+f16 bundle/decode2 prefill: median=1.0978 geomean=1.1293 logSD=0.3022 >=1.005:7/12 <1.005:5/12 >=1.0:7/12
+DiD median_f16/median_f32 = 0.9995
+abs f16 shipped decode median=14.37 tok/s n=12
+abs f16 decode2 decode median=12.50 tok/s n=12
+abs f16 bundle decode median=15.07 tok/s n=12
+abs f32 decode2 decode median=15.09 tok/s n=12
+abs f32 bundle decode median=16.52 tok/s n=12
+pins ok 60/60
+loadavg end=(5.439453125, 9.427734375, 8.8720703125)

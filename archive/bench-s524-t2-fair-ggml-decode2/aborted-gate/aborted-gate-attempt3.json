@@ -1,0 +1,11 @@
+{
+ "aborted_gate": {
+  "label": "round1",
+  "thresh": 1.8,
+  "mem_mb": 2000,
+  "ok": false,
+  "waited_s": 3603,
+  "load1": 6.04,
+  "mem_avail_mb": 2296
+ }
+}

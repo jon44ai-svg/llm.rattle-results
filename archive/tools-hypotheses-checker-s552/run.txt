@@ -1,0 +1,130 @@
+$ python3 -m unittest test_check_hypotheses
+Ran 24 tests in 0.007s
+
+OK
+
+$ python3 check_hypotheses.py .. --exclude tools-hypotheses-checker-s552 --exclude ../README.md
+warn  ../bench-fair/README.md: missing-both
+warn  ../bench-fair2/README.md: missing-both
+warn  ../bench-fair3/README.md: missing-both
+warn  ../bench-fair4/README.md: missing-both
+warn  ../bench-fair5/README.md: missing-both
+warn  ../bench-llama-match/README.md: missing-both
+warn  ../bench-logits-diff/README.md: missing-both
+warn  ../bench-longctx/README.md: missing-both
+warn  ../bench-perplexity/README.md: missing-both
+warn  ../bench-qa/README.md: missing-both
+warn  ../bench-quiet/README.md: missing-both
+warn  ../engine-prefill/README.md: missing-both
+warn  ../engine-real/README.md: missing-both
+warn  ../engine-synth/README.md: missing-both
+warn  ../engine-threaded2/README.md: missing-both
+warn  ../engine-v10/README.md: missing-both
+warn  ../engine-v11/README.md: missing-both
+warn  ../engine-v13/README.md: missing-both
+warn  ../engine-v14/README.md: missing-both
+warn  ../engine-v15/README.md: missing-both
+warn  ../engine-v16/README.md: missing-both
+warn  ../engine-v17/README.md: missing-both
+warn  ../engine-v18-argmax/README.md: missing-both
+warn  ../engine-v18-fusedgateup/README.md: missing-both
+warn  ../engine-v18-fusedrope/README.md: missing-both
+warn  ../engine-v18-fusedswiglu/README.md: missing-both
+warn  ../engine-v18-ggufstrict/README.md: missing-both
+warn  ../engine-v18-guards/README.md: missing-both
+warn  ../engine-v18-i16fix/README.md: missing-both
+warn  ../engine-v18-kvf16/README.md: missing-both
+warn  ../engine-v18-kvflag/README.md: missing-both
+warn  ../engine-v18-parload/README.md: missing-both
+warn  ../engine-v18-parload2/README.md: missing-both
+warn  ../engine-v18-ppl/README.md: missing-both
+warn  ../engine-v18-simdquant/README.md: missing-both
+warn  ../engine-v18-topk/README.md: missing-both
+warn  ../engine-v19/README.md: missing-both
+warn  ../engine-v19-full/README.md: missing-both
+warn  ../engine-v19-full-combine/README.md: missing-both
+warn  ../engine-v19-full-combine-strict/README.md: missing-both
+warn  ../engine-v19-full-kvflag/README.md: missing-both
+warn  ../engine-v19-full-kvflag-parload2/README.md: missing-both
+warn  ../engine-v19-full-kvflag-parload2-strict/README.md: missing-both
+warn  ../engine-v19-full-kvflag-score/README.md: missing-both
+warn  ../engine-v19-guards/README.md: missing-both
+warn  ../engine-v19-kvauto-decode2/README.md: missing-both
+warn  ../engine-v19-kvf16/README.md: missing-both
+warn  ../engine-v19-optstrict-kvguard/README.md: missing-both
+warn  ../engine-v19-parload/README.md: missing-both
+warn  ../engine-v19-ppl/README.md: missing-both
+warn  ../engine-v19-shapepolicy/README.md: missing-both
+warn  ../engine-v19-topk/README.md: missing-both
+warn  ../engine-v4/README.md: missing-both
+warn  ../engine-v5/README.md: missing-both
+warn  ../engine-v6/README.md: missing-both
+warn  ../engine-v7/README.md: missing-both
+warn  ../engine-v8/README.md: missing-both
+warn  ../fuzz-gguf/README.md: missing-both
+warn  ../fuzz-tokenizer/README.md: missing-both
+warn  ../notebooks/README.md: missing-both
+warn  ../perf-arena/README.md: missing-both
+warn  ../perf-attention/README.md: missing-both
+warn  ../perf-attention-next/README.md: missing-both
+warn  ../perf-autotune/README.md: missing-both
+warn  ../perf-cacheblock/README.md: missing-both
+warn  ../perf-decode-next/README.md: missing-both
+warn  ../perf-decode-q6/README.md: missing-both
+warn  ../perf-decode2/README.md: missing-both
+warn  ../perf-dispatch/README.md: missing-both
+warn  ../perf-dispatch-integrate/README.md: missing-both
+warn  ../perf-fusedqkv/README.md: missing-both
+warn  ../perf-hugepages/README.md: missing-both
+warn  ../perf-intdot/README.md: missing-both
+warn  ../perf-kchan/README.md: missing-both
+warn  ../perf-kvf16-gate/README.md: missing-both
+warn  ../perf-kvq8/README.md: missing-both
+warn  ../perf-loadtime/README.md: missing-both
+warn  ../perf-logits/README.md: missing-both
+warn  ../perf-longctx-kvf16/README.md: missing-both
+warn  ../perf-madvise/README.md: missing-both
+warn  ../perf-neon/README.md: missing-both
+warn  ../perf-neon-repack/README.md: missing-both
+warn  ../perf-next/README.md: missing-both
+warn  ../perf-prefetch/README.md: missing-both
+warn  ../perf-prefill/README.md: missing-both
+warn  ../perf-q4asm-spike/README.md: missing-both
+warn  ../perf-q6asm-spike/README.md: missing-both
+warn  ../perf-q8quant/README.md: missing-both
+warn  ../perf-real-kv/README.md: missing-both
+ERROR ../perf-regime-dispatch-s417/README.md: missing-checked
+warn  ../perf-repack/README.md: missing-both
+warn  ../perf-repack-q6n8/README.md: missing-both
+warn  ../perf-roofline/README.md: missing-both
+warn  ../perf-slimq6/README.md: missing-both
+warn  ../perf-speculative/README.md: missing-both
+warn  ../perf-thread-overhead/README.md: missing-both
+warn  ../perf-threads/README.md: missing-both
+warn  ../perf-topk/README.md: missing-both
+warn  ../perf-verify/README.md: missing-both
+warn  ../perf-verify-vnni/README.md: missing-both
+warn  ../profile/README.md: missing-both
+warn  ../profile2/README.md: missing-both
+warn  ../proof-f32/README.md: missing-both
+warn  ../proof-q8quant/README.md: missing-both
+warn  ../proof-repack/README.md: missing-both
+warn  ../proof-rmsnorm/README.md: missing-both
+warn  ../proof-softmax/README.md: missing-both
+warn  ../qa-bench/README.md: missing-both
+warn  ../qa-final/README.md: missing-both
+warn  ../qa-final-exact/README.md: missing-both
+warn  ../qa-thinkfix/README.md: missing-both
+warn  ../sampler/README.md: missing-both
+warn  ../transformer-s0/README.md: missing-both
+warn  ../transformer-s1/README.md: missing-both
+checked 241 files: 127 with both sections, 1 errors, 113 warnings
+exit=1
+
+$ python3 check_hypotheses.py ../bench-fair6 --require-both
+checked 1 files: 1 with both sections, 0 errors, 0 warnings
+exit=0
+
+$ python3 check_hypotheses.py . --require-both
+checked 1 files: 1 with both sections, 0 errors, 0 warnings
+exit=0

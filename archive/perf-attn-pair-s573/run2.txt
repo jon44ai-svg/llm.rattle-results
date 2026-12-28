@@ -1,0 +1,195 @@
+== run1 loadavg: 15.49 10.57 6.78 16/516 74271 ==
+EXACT f32 ctx1 norm pairshare      PASS
+EXACT f32 ctx1 norm pairfused      PASS
+EXACT f32 ctx1 norm scalar_dot pair PASS
+EXACT f32 ctx1 adv pairshare       PASS
+EXACT f32 ctx1 adv pairfused       PASS
+EXACT f32 ctx1 adv scalar_dot pair PASS
+EXACT f16 ctx1 norm pairshare      PASS
+EXACT f16 ctx1 norm pairfused      PASS
+EXACT f16 ctx1 adv pairshare       PASS
+EXACT f16 ctx1 adv pairfused       PASS
+EXACT f32 ctx3 norm pairshare      PASS
+EXACT f32 ctx3 norm pairfused      PASS
+EXACT f32 ctx3 norm scalar_dot pair PASS
+EXACT f32 ctx3 adv pairshare       PASS
+EXACT f32 ctx3 adv pairfused       PASS
+EXACT f32 ctx3 adv scalar_dot pair PASS
+EXACT f16 ctx3 norm pairshare      PASS
+EXACT f16 ctx3 norm pairfused      PASS
+EXACT f16 ctx3 adv pairshare       PASS
+EXACT f16 ctx3 adv pairfused       PASS
+EXACT f32 ctx37 norm pairshare     PASS
+EXACT f32 ctx37 norm pairfused     PASS
+EXACT f32 ctx37 norm scalar_dot pair PASS
+EXACT f32 ctx37 adv pairshare      PASS
+EXACT f32 ctx37 adv pairfused      PASS
+EXACT f32 ctx37 adv scalar_dot pair PASS
+EXACT f16 ctx37 norm pairshare     PASS
+EXACT f16 ctx37 norm pairfused     PASS
+EXACT f16 ctx37 adv pairshare      PASS
+EXACT f16 ctx37 adv pairfused      PASS
+EXACT f32 ctx1023 norm pairshare   PASS
+EXACT f32 ctx1023 norm pairfused   PASS
+EXACT f32 ctx1023 norm scalar_dot pair PASS
+EXACT f32 ctx1023 adv pairshare    PASS
+EXACT f32 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1023 adv scalar_dot pair PASS
+EXACT f16 ctx1023 norm pairshare   PASS
+EXACT f16 ctx1023 norm pairfused   PASS
+EXACT f16 ctx1023 adv pairshare    PASS
+EXACT f16 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1024 pairshare        PASS
+EXACT f32 ctx1024 pairfused        PASS
+CONFIG f32 ctx1024 nbuf8 iters32 footprintMiB64
+  perhead      layer_us median 554.68 [530.42..592.58] ms/token28 15.531
+  pairshare    layer_us median 412.07 [388.86..504.95] ms/token28 11.538
+  pairfused    layer_us median 398.01 [380.05..431.57] ms/token28 11.144
+  pairfusedAA  layer_us median 398.82 [370.62..661.83] ms/token28 11.167
+  PAIRED pairfused/perhead    median 1.3835 [1.2919..1.4966]
+  PAIRED pairshare/perhead    median 1.3526 [1.0922..1.4431]
+  PAIRED pairfused/pairshare  median 1.0314 [0.9715..1.2596]
+  PAIRED AA/pairfused         median 0.9987 [0.5905..1.1006]
+EXACT f16 ctx1024 pairshare        PASS
+EXACT f16 ctx1024 pairfused        PASS
+CONFIG f16 ctx1024 nbuf16 iters32 footprintMiB64
+  perhead      layer_us median 404.46 [392.16..491.29] ms/token28 11.325
+  pairshare    layer_us median 315.09 [292.02..411.76] ms/token28 8.823
+  pairfused    layer_us median 313.37 [286.15..352.20] ms/token28 8.774
+  pairfusedAA  layer_us median 298.89 [289.62..341.37] ms/token28 8.369
+  PAIRED pairfused/perhead    median 1.3327 [1.1457..1.5563]
+  PAIRED pairshare/perhead    median 1.3360 [0.9823..1.5325]
+  PAIRED pairfused/pairshare  median 1.0055 [0.8457..1.3066]
+  PAIRED AA/pairfused         median 1.0490 [0.9021..1.1944]
+EXACT_FAILS 0 sink -0.054535
+== run1 done loadavg: 14.76 10.96 7.05 11/517 74375 ==
+== run2 loadavg: 14.76 10.96 7.05 12/517 74376 ==
+EXACT f32 ctx1 norm pairshare      PASS
+EXACT f32 ctx1 norm pairfused      PASS
+EXACT f32 ctx1 norm scalar_dot pair PASS
+EXACT f32 ctx1 adv pairshare       PASS
+EXACT f32 ctx1 adv pairfused       PASS
+EXACT f32 ctx1 adv scalar_dot pair PASS
+EXACT f16 ctx1 norm pairshare      PASS
+EXACT f16 ctx1 norm pairfused      PASS
+EXACT f16 ctx1 adv pairshare       PASS
+EXACT f16 ctx1 adv pairfused       PASS
+EXACT f32 ctx3 norm pairshare      PASS
+EXACT f32 ctx3 norm pairfused      PASS
+EXACT f32 ctx3 norm scalar_dot pair PASS
+EXACT f32 ctx3 adv pairshare       PASS
+EXACT f32 ctx3 adv pairfused       PASS
+EXACT f32 ctx3 adv scalar_dot pair PASS
+EXACT f16 ctx3 norm pairshare      PASS
+EXACT f16 ctx3 norm pairfused      PASS
+EXACT f16 ctx3 adv pairshare       PASS
+EXACT f16 ctx3 adv pairfused       PASS
+EXACT f32 ctx37 norm pairshare     PASS
+EXACT f32 ctx37 norm pairfused     PASS
+EXACT f32 ctx37 norm scalar_dot pair PASS
+EXACT f32 ctx37 adv pairshare      PASS
+EXACT f32 ctx37 adv pairfused      PASS
+EXACT f32 ctx37 adv scalar_dot pair PASS
+EXACT f16 ctx37 norm pairshare     PASS
+EXACT f16 ctx37 norm pairfused     PASS
+EXACT f16 ctx37 adv pairshare      PASS
+EXACT f16 ctx37 adv pairfused      PASS
+EXACT f32 ctx1023 norm pairshare   PASS
+EXACT f32 ctx1023 norm pairfused   PASS
+EXACT f32 ctx1023 norm scalar_dot pair PASS
+EXACT f32 ctx1023 adv pairshare    PASS
+EXACT f32 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1023 adv scalar_dot pair PASS
+EXACT f16 ctx1023 norm pairshare   PASS
+EXACT f16 ctx1023 norm pairfused   PASS
+EXACT f16 ctx1023 adv pairshare    PASS
+EXACT f16 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1024 pairshare        PASS
+EXACT f32 ctx1024 pairfused        PASS
+CONFIG f32 ctx1024 nbuf8 iters32 footprintMiB64
+  perhead      layer_us median 613.40 [570.64..668.33] ms/token28 17.175
+  pairshare    layer_us median 458.03 [415.32..567.07] ms/token28 12.825
+  pairfused    layer_us median 434.45 [401.31..724.88] ms/token28 12.165
+  pairfusedAA  layer_us median 456.39 [404.13..511.98] ms/token28 12.779
+  PAIRED pairfused/perhead    median 1.4387 [0.9020..1.5431]
+  PAIRED pairshare/perhead    median 1.3740 [1.1529..1.4642]
+  PAIRED pairfused/pairshare  median 1.0319 [0.7823..1.2575]
+  PAIRED AA/pairfused         median 0.9930 [0.8419..1.4222]
+EXACT f16 ctx1024 pairshare        PASS
+EXACT f16 ctx1024 pairfused        PASS
+CONFIG f16 ctx1024 nbuf16 iters32 footprintMiB64
+  perhead      layer_us median 387.42 [375.44..460.68] ms/token28 10.848
+  pairshare    layer_us median 289.02 [284.12..314.25] ms/token28 8.092
+  pairfused    layer_us median 287.96 [282.07..339.27] ms/token28 8.063
+  pairfusedAA  layer_us median 288.18 [282.02..326.81] ms/token28 8.069
+  PAIRED pairfused/perhead    median 1.3450 [1.1469..1.5461]
+  PAIRED pairshare/perhead    median 1.3469 [1.2302..1.6051]
+  PAIRED pairfused/pairshare  median 1.0105 [0.9012..1.0202]
+  PAIRED AA/pairfused         median 0.9946 [0.9669..1.1043]
+EXACT_FAILS 0 sink -0.054535
+== run2 done loadavg: 13.40 10.94 7.15 11/512 74548 ==
+== run3 loadavg: 13.40 10.94 7.15 11/512 74549 ==
+EXACT f32 ctx1 norm pairshare      PASS
+EXACT f32 ctx1 norm pairfused      PASS
+EXACT f32 ctx1 norm scalar_dot pair PASS
+EXACT f32 ctx1 adv pairshare       PASS
+EXACT f32 ctx1 adv pairfused       PASS
+EXACT f32 ctx1 adv scalar_dot pair PASS
+EXACT f16 ctx1 norm pairshare      PASS
+EXACT f16 ctx1 norm pairfused      PASS
+EXACT f16 ctx1 adv pairshare       PASS
+EXACT f16 ctx1 adv pairfused       PASS
+EXACT f32 ctx3 norm pairshare      PASS
+EXACT f32 ctx3 norm pairfused      PASS
+EXACT f32 ctx3 norm scalar_dot pair PASS
+EXACT f32 ctx3 adv pairshare       PASS
+EXACT f32 ctx3 adv pairfused       PASS
+EXACT f32 ctx3 adv scalar_dot pair PASS
+EXACT f16 ctx3 norm pairshare      PASS
+EXACT f16 ctx3 norm pairfused      PASS
+EXACT f16 ctx3 adv pairshare       PASS
+EXACT f16 ctx3 adv pairfused       PASS
+EXACT f32 ctx37 norm pairshare     PASS
+EXACT f32 ctx37 norm pairfused     PASS
+EXACT f32 ctx37 norm scalar_dot pair PASS
+EXACT f32 ctx37 adv pairshare      PASS
+EXACT f32 ctx37 adv pairfused      PASS
+EXACT f32 ctx37 adv scalar_dot pair PASS
+EXACT f16 ctx37 norm pairshare     PASS
+EXACT f16 ctx37 norm pairfused     PASS
+EXACT f16 ctx37 adv pairshare      PASS
+EXACT f16 ctx37 adv pairfused      PASS
+EXACT f32 ctx1023 norm pairshare   PASS
+EXACT f32 ctx1023 norm pairfused   PASS
+EXACT f32 ctx1023 norm scalar_dot pair PASS
+EXACT f32 ctx1023 adv pairshare    PASS
+EXACT f32 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1023 adv scalar_dot pair PASS
+EXACT f16 ctx1023 norm pairshare   PASS
+EXACT f16 ctx1023 norm pairfused   PASS
+EXACT f16 ctx1023 adv pairshare    PASS
+EXACT f16 ctx1023 adv pairfused    PASS
+EXACT f32 ctx1024 pairshare        PASS
+EXACT f32 ctx1024 pairfused        PASS
+CONFIG f32 ctx1024 nbuf8 iters32 footprintMiB64
+  perhead      layer_us median 521.85 [488.28..559.94] ms/token28 14.612
+  pairshare    layer_us median 386.69 [341.68..430.00] ms/token28 10.827
+  pairfused    layer_us median 381.39 [336.44..418.84] ms/token28 10.679
+  pairfusedAA  layer_us median 384.60 [335.71..405.06] ms/token28 10.769
+  PAIRED pairfused/perhead    median 1.3806 [1.3041..1.4884]
+  PAIRED pairshare/perhead    median 1.3733 [1.2405..1.4656]
+  PAIRED pairfused/pairshare  median 1.0184 [0.9496..1.0533]
+  PAIRED AA/pairfused         median 0.9905 [0.9442..1.0979]
+EXACT f16 ctx1024 pairshare        PASS
+EXACT f16 ctx1024 pairfused        PASS
+CONFIG f16 ctx1024 nbuf16 iters32 footprintMiB64
+  perhead      layer_us median 402.74 [385.92..439.60] ms/token28 11.277
+  pairshare    layer_us median 300.79 [288.43..354.86] ms/token28 8.422
+  pairfused    layer_us median 295.51 [287.07..493.57] ms/token28 8.274
+  pairfusedAA  layer_us median 297.07 [286.04..328.66] ms/token28 8.318
+  PAIRED pairfused/perhead    median 1.3634 [0.8308..1.4697]
+  PAIRED pairshare/perhead    median 1.3294 [1.1555..1.4408]
+  PAIRED pairfused/pairshare  median 1.0177 [0.7190..1.1071]
+  PAIRED AA/pairfused         median 0.9967 [0.9148..1.7075]
+EXACT_FAILS 0 sink -0.054535
+== run3 done loadavg: 12.30 10.88 7.24 9/524 74612 ==

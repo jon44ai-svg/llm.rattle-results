@@ -1,0 +1,30 @@
+$ python3 test_pin_prep.py
+PASS test_s1_mask_hex
+PASS test_s2_ggml_only_and_preflight_refusals
+PASS test_s3_cpu_mask_feature_detect
+PASS test_s4_resume_fingerprint
+PASS test_s5_decision_summary
+PASS test_s6_plan_purity_and_lock
+all s554 VM tests pass (6/6)
+
+$ zsh -n run.zsh && echo OK
+OK
+
+$ python3 pin_prep.py --dry-run --big 6,7 --little 0-5 (head)
+topology: big=[6, 7] little=[0, 1, 2, 3, 4, 5] freq_khz={}
+plan: 9 arms x 3 rounds = 27 runs (ggml-only, no engine)
+  r1p1 G_big1 t=1 mask=6
+  r1p2 G_lit1 t=1 mask=0
+  r1p3 G_big2 t=2 mask=6,7
+  r1p4 G_unp2 t=2 mask=-
+  r1p5 G_mix4 t=4 mask=0,1,6,7
+  r1p6 G_unp4 t=4 mask=-
+  r1p7 G_lit4 t=4 mask=0,1,2,3
+  r1p8 G_mix6 t=6 mask=0,1,2,3,6,7
+  r1p9 G_all8 t=8 mask=0,1,2,3,4,5,6,7
+  r2p1 G_lit1 t=1 mask=0
+  r2p2 G_big2 t=2 mask=6,7
+
+$ S7 real ggml smoke [VM t2, loadavg ~3 contended, absolutes not a claim]
+llama-bench b13368 -p 32 -n 32 -t 2 -ngl 0 -C 0x3 --cpu-strict 1, mask {0,1} probed honored
+rc=0 pp=79.02 tg=17.83 parsed; cpu_mask_native=true

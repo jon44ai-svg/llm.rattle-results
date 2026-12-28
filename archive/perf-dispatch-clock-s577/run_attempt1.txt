@@ -1,0 +1,57 @@
+== run1 loadavg: 7.45 10.64 8.63 15/517 79889 ==
+EXACT cur PASS calls=113 blocks=676 pairs/step=284 stats_ns/step=83135873
+EXACT percall PASS calls=113 blocks=676 pairs/step=113 stats_ns/step=637783
+EXACT sampled16 PASS calls=113 blocks=676 pairs/step=18 stats_ns/step=410192
+EXACT clock1 PASS calls=113 blocks=676 pairs/step=1 stats_ns/step=77949776
+EXACT clock0 PASS calls=113 blocks=676 pairs/step=0 stats_ns/step=0
+EXACT clock0AA PASS calls=113 blocks=676 pairs/step=0 stats_ns/step=0
+EXACT_FAILS 0
+ARM cur median_us_per_step=700.444 stats_us_per_step=11732.628
+ARM percall median_us_per_step=701.582 stats_us_per_step=11270.888
+ARM sampled16 median_us_per_step=674.662 stats_us_per_step=462.687
+ARM clock1 median_us_per_step=702.716 stats_us_per_step=12186.582
+ARM clock0 median_us_per_step=691.247 stats_us_per_step=0.000
+ARM clock0AA median_us_per_step=697.163 stats_us_per_step=0.000
+PAIRED cur-clock0 median_us=20.003 range=[-39.336,45.333] ratio_median=1.0296
+PAIRED percall-clock0 median_us=20.099 range=[-73.824,95.951] ratio_median=1.0303
+PAIRED sampled16-clock0 median_us=6.597 range=[-89.462,61.935] ratio_median=1.0100
+PAIRED clock1-clock0 median_us=10.055 range=[-80.394,124.913] ratio_median=1.0155
+PAIRED clock0AA-clock0 median_us=14.306 range=[-54.947,47.406] ratio_median=1.0202
+SAMPLED_STATS_RATIO median=0.041
+PERCALL_STATS_RATIO median=0.997
+POOL poolcur median_us_per_step=9.836
+POOL pooloff median_us_per_step=0.331
+POOL pooloffAA median_us_per_step=0.357
+POOL_PAIRED poolcur-pooloff median_us=9.517 ratio_median=29.4241
+POOL_PAIRED pooloffAA-pooloff median_us=0.011 ratio_median=1.0345
+POOL_STATS_SINK 48636735793
+== run1 done loadavg: 2.21 7.86 7.84 26/541 81298 ==
+== run2 loadavg: 2.21 7.86 7.84 24/541 81299 ==
+EXACT cur PASS calls=113 blocks=676 pairs/step=284 stats_ns/step=982302
+EXACT percall PASS calls=113 blocks=676 pairs/step=113 stats_ns/step=91674314
+EXACT sampled16 PASS calls=113 blocks=676 pairs/step=18 stats_ns/step=411872
+EXACT clock1 PASS calls=113 blocks=676 pairs/step=1 stats_ns/step=630557
+EXACT clock0 PASS calls=113 blocks=676 pairs/step=0 stats_ns/step=0
+EXACT clock0AA PASS calls=113 blocks=676 pairs/step=0 stats_ns/step=0
+EXACT_FAILS 0
+ARM cur median_us_per_step=730.623 stats_us_per_step=20269.385
+ARM percall median_us_per_step=710.359 stats_us_per_step=22742.495
+ARM sampled16 median_us_per_step=708.691 stats_us_per_step=476.215
+ARM clock1 median_us_per_step=696.843 stats_us_per_step=20908.701
+ARM clock0 median_us_per_step=675.399 stats_us_per_step=0.000
+ARM clock0AA median_us_per_step=698.033 stats_us_per_step=0.000
+PAIRED cur-clock0 median_us=60.596 range=[-261.856,257.895] ratio_median=1.0882
+PAIRED percall-clock0 median_us=8.072 range=[-196.255,177.490] ratio_median=1.0122
+PAIRED sampled16-clock0 median_us=33.180 range=[-269.733,774.957] ratio_median=1.0491
+PAIRED clock1-clock0 median_us=26.133 range=[-280.526,82.542] ratio_median=1.0396
+PAIRED clock0AA-clock0 median_us=28.663 range=[-247.568,97.516] ratio_median=1.0432
+SAMPLED_STATS_RATIO median=0.028
+PERCALL_STATS_RATIO median=1.011
+POOL poolcur median_us_per_step=9.625
+POOL pooloff median_us_per_step=0.325
+POOL pooloffAA median_us_per_step=0.330
+POOL_PAIRED poolcur-pooloff median_us=9.286 ratio_median=29.5455
+POOL_PAIRED pooloffAA-pooloff median_us=-0.004 ratio_median=0.9886
+POOL_STATS_SINK 44322342152
+== run2 done loadavg: 15.01 9.68 8.43 13/532 82226 ==
+== run3 loadavg: 15.01 9.68 8.43 15/532 82227 ==

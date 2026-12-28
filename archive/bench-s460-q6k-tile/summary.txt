@@ -1,0 +1,21 @@
+[VM t1] n1 pp vals=[15.93, 15.83, 20.91, 32.92, 31.96] median=20.91
+[VM t1] n1 tg vals=[7.18, 7.6, 10.55, 16.23, 15.93] median=10.55
+[VM t1] n2 pp vals=[16.31, 16.48, 22.18, 32.94, 32.69] median=22.18
+[VM t1] n2 tg vals=[7.62, 7.43, 10.61, 16.24, 16.07] median=10.61
+[VM t1] n4 pp vals=[16.81, 16.03, 16.98, 33.61, 33.43] median=16.98
+[VM t1] n4 tg vals=[7.89, 7.25, 7.61, 15.83, 15.91] median=7.89
+[VM t1] n8 pp vals=[16.63, 16.88, 20.88, 30.6, 27.54] median=20.88
+[VM t1] n8 tg vals=[7.23, 7.54, 9.27, 13.09, 15.12] median=9.27
+[VM t1] n16 pp vals=[16.63, 16.71, 21.89, 33.99, 31.52] median=21.89
+[VM t1] n16 tg vals=[7.68, 7.48, 9.25, 15.12, 15.67] median=9.25
+[VM t1] ratio n1/n8 pp paired=[0.9579, 0.9378, 1.0014, 1.0758, 1.1605] paired_median=1.0014
+[VM t1] ratio n1/n8 tg paired=[0.9931, 1.008, 1.1381, 1.2399, 1.0536] paired_median=1.0536
+[VM t1] ratio n2/n8 pp paired=[0.9808, 0.9763, 1.0623, 1.0765, 1.187] paired_median=1.0623
+[VM t1] ratio n2/n8 tg paired=[1.0539, 0.9854, 1.1446, 1.2406, 1.0628] paired_median=1.0628
+[VM t1] ratio n4/n8 pp paired=[1.0108, 0.9496, 0.8132, 1.0984, 1.2139] paired_median=1.0108
+[VM t1] ratio n4/n8 tg paired=[1.0913, 0.9615, 0.8209, 1.2093, 1.0522] paired_median=1.0522
+[VM t1] ratio n8/n8 pp paired=[1.0, 1.0, 1.0, 1.0, 1.0] paired_median=1.0000
+[VM t1] ratio n8/n8 tg paired=[1.0, 1.0, 1.0, 1.0, 1.0] paired_median=1.0000
+[VM t1] ratio n16/n8 pp paired=[1.0, 0.9899, 1.0484, 1.1108, 1.1445] paired_median=1.0484
+[VM t1] ratio n16/n8 tg paired=[1.0622, 0.992, 0.9978, 1.1551, 1.0364] paired_median=1.0364
+gen_sha=['6f9867799d6f'] ngen=[128] paris=[True, True, True, True, True] verify_sha=['1b5d1aac0789', '1b5d1aac0789', '1b5d1aac0789', '1b5d1aac0789', '1b5d1aac0789'] load1=['6.75', '5.60', '5.04', '4.63', '4.58', '4.35', '4.28', '4.15', '4.09', '4.15', '4.09', '4.13', '4.14', '4.03', '3.68', '3.45', '3.12', '2.93', '2.72', '2.70', '2.69', '2.56', '2.51', '2.39', '2.31']

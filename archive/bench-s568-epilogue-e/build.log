@@ -1,0 +1,9 @@
+wrote /home/hatch/workspace/llm-rattle-s568/bench-s568-epilogue-e/engine_ereg.rt: 327349 bytes (ship 328237)
+note: `engine_s568ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s568ereg::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+a08036ce7745148bb72435e63a010e06c65be3c9cf63b6151af049222cc644bf  /tmp/s568/engine_ship
+24c727cecbc62906aef38039b69127f550db3d4f752eceb5eb2c98a29c092afe  /tmp/s568/engine_ereg
+544fb7dfb174c3fe8b807cda1460bd64d64b338062841067551d1434ad6813e4  /home/hatch/workspace/llm-rattle-s568/bench-s568-epilogue-e/../engine-v19-kvauto/engine.rt
+853fdc2a0d6a19e6abe0247bea695ee2dc6bc30c2d0d217c320f3804f59b012e  /home/hatch/workspace/llm-rattle-s568/bench-s568-epilogue-e/engine_ereg.rt

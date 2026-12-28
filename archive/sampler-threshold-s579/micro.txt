@@ -1,0 +1,16 @@
+normal    k=256   bad=0 fullsort_med=410.409ms threshold_med=0.251ms heap_med=0.335ms speedup_thr=1637.9x heap=1225.6x
+normal    k=300   bad=0 fullsort_med=418.621ms threshold_med=0.292ms heap_med=0.354ms speedup_thr=1433.3x heap=1182.2x
+normal    k=512   bad=0 fullsort_med=382.025ms threshold_med=0.566ms heap_med=0.489ms speedup_thr=674.9x heap=781.9x
+normal    k=1024  bad=0 fullsort_med=389.357ms threshold_med=28.582ms heap_med=0.799ms speedup_thr=13.6x heap=487.3x
+normal    k=2048  bad=0 fullsort_med=367.905ms threshold_med=97.571ms heap_med=1.372ms speedup_thr=3.8x heap=268.1x
+ties      k=256   bad=0 fullsort_med=241.867ms threshold_med=0.142ms heap_med=0.320ms speedup_thr=1708.8x heap=756.5x
+ties      k=300   bad=0 fullsort_med=255.653ms threshold_med=0.179ms heap_med=0.338ms speedup_thr=1430.5x heap=755.8x
+ties      k=512   bad=0 fullsort_med=280.413ms threshold_med=0.307ms heap_med=0.438ms speedup_thr=913.8x heap=640.5x
+ties      k=1024  bad=0 fullsort_med=203.867ms threshold_med=0.820ms heap_med=0.576ms speedup_thr=248.6x heap=353.7x
+ties      k=2048  bad=0 fullsort_med=210.214ms threshold_med=27.571ms heap_med=0.969ms speedup_thr=7.6x heap=217.0x
+ascending k=256   bad=0 fullsort_med=94.335ms threshold_med=299.724ms heap_med=91.447ms speedup_thr=0.3x heap=1.0x
+ascending k=300   bad=0 fullsort_med=88.741ms threshold_med=377.165ms heap_med=94.407ms speedup_thr=0.2x heap=0.9x
+ascending k=512   bad=0 fullsort_med=105.236ms threshold_med=613.577ms heap_med=97.393ms speedup_thr=0.2x heap=1.1x
+ascending k=1024  bad=0 fullsort_med=105.625ms threshold_med=1198.549ms heap_med=148.518ms speedup_thr=0.1x heap=0.7x
+ascending k=2048  bad=0 fullsort_med=101.435ms threshold_med=2849.774ms heap_med=197.374ms speedup_thr=0.0x heap=0.5x
+ALL DONE

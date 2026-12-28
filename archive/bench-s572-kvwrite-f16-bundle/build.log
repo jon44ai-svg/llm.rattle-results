@@ -1,0 +1,8 @@
+base decode2 sha256 09b60057bb0a -> engine.rt fdf47d83aa38 8174 lines
+fdf47d83aa3822fb91b27afa4ba313b93c59a368f4e0b3d6585339258feddc60  /home/hatch/workspace/llm-rattle-s572/bench-s572-kvwrite-f16-bundle/engine.rt
+note: `engine_s572shipped::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s572decode2::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s572bundle::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

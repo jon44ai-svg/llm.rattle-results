@@ -1,0 +1,6 @@
+wrote engine.rt 8592 lines
+note: `engine_v19kvautothreaded::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+2:note: `engine_v19kvautothreaded::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+total 876
+-rwxrwx--- 1 root root 893496 Dec 28 02:58 engine_v19kvautothreaded

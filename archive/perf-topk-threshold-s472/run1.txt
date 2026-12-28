@@ -1,0 +1,45 @@
+EXACT bad=0 checked=219600 ALL EXACT
+COUNTS set0: dist k inserts moves replacements
+  normal k=20 inserts=188 moves=1845 heap_repl=188
+  normal k=64 inserts=515 moves=16942 heap_repl=515
+  normal k=128 inserts=921 moves=62933 heap_repl=921
+  normal k=256 inserts=1635 moves=227633 heap_repl=1635
+  normal k=512 inserts=2899 moves=803196 heap_repl=2899
+  normal k=1024 inserts=5070 moves=2850634 heap_repl=5070
+  normal k=4096 inserts=15095 moves=34785699 heap_repl=15095
+  ties k=20 inserts=89 moves=843 heap_repl=89
+  ties k=64 inserts=283 moves=9090 heap_repl=283
+  ties k=128 inserts=538 moves=35644 heap_repl=538
+  ties k=256 inserts=961 moves=132188 heap_repl=961
+  ties k=512 inserts=1823 moves=488256 heap_repl=1823
+  ties k=1024 inserts=3243 moves=1808013 heap_repl=3243
+  ties k=4096 inserts=10536 moves=23756066 heap_repl=10536
+  ascending k=20 inserts=151596 moves=2880514 heap_repl=151596
+  ascending k=64 inserts=151552 moves=9549792 heap_repl=151552
+  ascending k=128 inserts=151488 moves=19247104 heap_repl=151488
+  ascending k=256 inserts=151360 moves=38629440 heap_repl=151360
+  ascending k=512 inserts=151104 moves=77344960 heap_repl=151104
+  ascending k=1024 inserts=150592 moves=154579392 heap_repl=150592
+  ascending k=4096 inserts=147520 moves=612480960 heap_repl=147520
+TIMING median ms/call, paired ratio vs threshold (same round), rounds=9
+  normal k=20 threshold=0.112ms(x1.00) binsert=0.116ms(x0.97) heap=0.117ms(x0.97)
+  normal k=64 threshold=0.131ms(x1.00) binsert=0.140ms(x0.93) heap=0.145ms(x0.89)
+  normal k=128 threshold=0.178ms(x1.00) binsert=0.184ms(x0.99) heap=0.195ms(x0.92)
+  normal k=256 threshold=0.336ms(x1.00) binsert=0.276ms(x1.22) heap=0.287ms(x1.19) fullsort=200.872ms(x0.00)
+  normal k=512 threshold=0.831ms(x1.00) binsert=0.488ms(x1.70) heap=0.454ms(x1.82)
+  normal k=1024 threshold=17.537ms(x1.00) binsert=0.955ms(x17.34) heap=0.779ms(x21.33) fullsort=202.072ms(x0.08)
+  normal k=4096 threshold=301.771ms(x1.00) binsert=64.057ms(x4.12) heap=17.490ms(x16.63)
+  ties k=20 threshold=0.110ms(x1.00) binsert=0.115ms(x0.95) heap=0.113ms(x0.96)
+  ties k=64 threshold=0.120ms(x1.00) binsert=0.129ms(x0.94) heap=0.129ms(x0.93)
+  ties k=128 threshold=0.147ms(x1.00) binsert=0.151ms(x0.99) heap=0.154ms(x0.96)
+  ties k=256 threshold=0.243ms(x1.00) binsert=0.206ms(x1.18) heap=0.212ms(x1.13) fullsort=123.763ms(x0.00)
+  ties k=512 threshold=0.553ms(x1.00) binsert=0.331ms(x1.67) heap=0.326ms(x1.72)
+  ties k=1024 threshold=16.705ms(x1.00) binsert=0.618ms(x25.94) heap=0.548ms(x29.28) fullsort=123.797ms(x0.12)
+  ties k=4096 threshold=185.593ms(x1.00) binsert=30.779ms(x5.87) heap=16.859ms(x8.43)
+  ascending k=20 threshold=17.609ms(x1.00) binsert=17.001ms(x1.04) heap=16.801ms(x1.62)
+  ascending k=64 threshold=81.074ms(x1.00) binsert=33.590ms(x3.07) heap=65.112ms(x1.35)
+  ascending k=128 threshold=135.642ms(x1.00) binsert=18.791ms(x6.37) heap=56.449ms(x2.93)
+  ascending k=256 threshold=305.480ms(x1.00) binsert=48.134ms(x6.50) heap=62.305ms(x4.90) fullsort=36.504ms(x7.88)
+  ascending k=512 threshold=577.447ms(x1.00) binsert=84.990ms(x6.73) heap=80.905ms(x6.94)
+  ascending k=1024 threshold=1180.608ms(x1.00) binsert=132.902ms(x8.90) heap=89.206ms(x14.05) fullsort=67.330ms(x17.19)
+  ascending k=4096 threshold=4588.708ms(x1.00) binsert=547.777ms(x8.38) heap=104.020ms(x43.64)

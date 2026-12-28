@@ -1,0 +1,6023 @@
+{
+ "base_commit": "46a628ee9ea0b6540ef42ea5870a145e57959d7922aa316826ce3423efa3f611",
+ "dirs": [
+  {
+   "bytes": 35201253,
+   "content_sha256": "f98fdee4297a92cd74ffc96cb8e7d7be27ef8f5cac6ee76d36900b68096e2370",
+   "dir": ".codegraph",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 124517,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 52137,
+   "content_sha256": "3471718e7ed33127a970115d527e22d843ca1b0a58f03ed2c35e1f19e124a664",
+   "dir": ".github",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 1066,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [
+    "CI workflows"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 703442,
+   "content_sha256": "89fa93da6fa7107075ebcfff7f1b86ece834a5da921d3107a1c66a4ab2b6d964",
+   "dir": ".kanban",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 2819,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [
+    "shared agent board, source of truth"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 17116,
+   "content_sha256": "8804d56ceb51c573564a5d21c66861df0f68d10b04a0fc9d9b90da2381b11c27",
+   "dir": "arch-audit",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 288,
+   "mention_count": 7,
+   "mention_examples": [
+    "correctness-arch-synthetic-s519/README.md",
+    "docs/design/qwen4-expert-shelf/README.md",
+    "kernels-q5k/README.md",
+    "loader-qwen35/README.md",
+    "loader-qwen35/qwen35_validate.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files",
+    "sys.path wiring in ['loader-qwen35/qwen35_validate.py', 'loader-qwen38/qwen38_validate.py']"
+   ],
+   "syspath_files": [
+    "loader-qwen35/qwen35_validate.py",
+    "loader-qwen38/qwen38_validate.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 30827,
+   "content_sha256": "b03cba8c93bc17dd30c63b6be6289d9622410e13759726b4e2bc2e8c772552bb",
+   "dir": "arch-qwen38",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 629,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 2804,
+   "content_sha256": "105156da95f2ec1c1379ae0cf646e8c759d400b3d78e4b8c916988b644bd956a",
+   "dir": "archive",
+   "files": 1,
+   "kanban_open_rows": [
+    "s662",
+    "s663",
+    "s664",
+    "s665",
+    "s666",
+    "s667",
+    "s668",
+    "s669"
+   ],
+   "lines": 58,
+   "mention_count": 20,
+   "mention_examples": [
+    "CLAUDE.md",
+    ".github/workflows/ci.yml",
+    "colab-cache-manifest-s557/README.md",
+    "docs/CACHE-REEXPORT-S98.md",
+    "docs/COLAB-PROVED-CACHE-REEXPORT-S177.md"
+   ],
+   "reasons": [
+    "the archive itself"
+   ],
+   "syspath_files": [
+    "tools/test_archive_manifest.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 17467,
+   "content_sha256": "8f37a4b1f010d6090b1254654e80a6f9c5e06f965d8fd33517a53c5417b6990f",
+   "dir": "audit-false-sharing-s491",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 331,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 14343,
+   "content_sha256": "dc895a1c2d82c554b2406821c201ec2801d69ce44420b038584a4607c73ab507",
+   "dir": "audit-i16-s488",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 342,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 32462,
+   "content_sha256": "026bd05a59d24d1c0b97241237c79d83a4ef885ea22ff8bd840448803857245e",
+   "dir": "audit-loader-metadata-s529",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 870,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 4888,
+   "content_sha256": "e5e51d438a7cdd4acd35fc0698b5c4e7b4cad622946e7dc6ef2764235a69e9d3",
+   "dir": "audit-proved-q4k-s507",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 84,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 11465,
+   "content_sha256": "116bc919a242fabc0510d2b2e0274bc3b212342938c322659911c01a572b970a",
+   "dir": "audit-proved-sampler-topk-s513",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 213,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 21033,
+   "content_sha256": "cbc8ab3ddf50ca1837e3fe78dfe7060dde4a8d41eca37eff8b0a63ecb6927f21",
+   "dir": "audit-q6k-ci-s508",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 377,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 16006,
+   "content_sha256": "9c3ac47712ba1ee5b406110f3462a97a7a4ff253a0faa80ba795ee53470024cf",
+   "dir": "audit-tokenizer-added-s532",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 301,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 14073,
+   "content_sha256": "a4619de133f552958c96965e7b502613ca744ca0dd868c7146c43635f55808de",
+   "dir": "audit-tokenizer-byte-fallback-s533",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 251,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 25830,
+   "content_sha256": "de3bd87fc8b02304880d8e5ac57191c09e6dcdb40bfabf6fd167aac601fffc50",
+   "dir": "audit-tokenizer-chat-template-s534",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 446,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 22871,
+   "content_sha256": "91deb8be85c4c66dceb55d29425dad65606d9023fdc2da8a4a7d47c863b25975",
+   "dir": "bench-actions",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 489,
+   "mention_count": 3,
+   "mention_examples": [
+    "STATUS.md",
+    ".github/workflows/bench.yml",
+    "engine-v20-vnni/build-actions.sh"
+   ],
+   "reasons": [
+    "live CI bench lane"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 120926,
+   "content_sha256": "c9d1bf263efcb035b12a8e3a6ab7893d5222f82247b016c9da1de08fdc83c0e7",
+   "dir": "bench-decode2",
+   "files": 17,
+   "kanban_open_rows": [],
+   "lines": 3149,
+   "mention_count": 16,
+   "mention_examples": [
+    "STATUS.md",
+    "bench-s460-q6k-tile/README.md",
+    "bench-s520-pp256/README.md",
+    "bench-s524-t2-fair-ggml-decode2/README.md",
+    "bench-s570-q6-hoist/README.md"
+   ],
+   "reasons": [
+    "mentioned by 16 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 82224,
+   "content_sha256": "c3916790600a0ec0887505b3a023c9c41942c9d3d0189c3beaa6a1077cdd9c29",
+   "dir": "bench-fair",
+   "files": 16,
+   "kanban_open_rows": [],
+   "lines": 1759,
+   "mention_count": 12,
+   "mention_examples": [
+    "README.md",
+    "bench-fair2/README.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/README.md",
+    "docs-bench-method-audit-s548/audit.py"
+   ],
+   "reasons": [
+    "mentioned by 12 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 92435,
+   "content_sha256": "6eed97b318d1f2cee8c3158526f19bc2606718f6e864c52de163e130859caf53",
+   "dir": "bench-fair2",
+   "files": 14,
+   "kanban_open_rows": [],
+   "lines": 2319,
+   "mention_count": 8,
+   "mention_examples": [
+    "bench-fair3/README.md",
+    "bench-fair4/README.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/audit.py",
+    "docs-bench-method-audit-s548/results.json"
+   ],
+   "reasons": [
+    "mentioned by 8 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 91900,
+   "content_sha256": "4fbd4554def3a087c9f11650cec1862a884e60b62d6525279dcd6c5878e77e31",
+   "dir": "bench-fair3",
+   "files": 14,
+   "kanban_open_rows": [],
+   "lines": 2305,
+   "mention_count": 9,
+   "mention_examples": [
+    "bench-fair4/README.md",
+    "bench-fair4/run.py",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/audit.py"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 388820,
+   "content_sha256": "5d1d8f6fc1558e760b2b70607b08dfcbd1d09d9fe667498c2869238b00541d9a",
+   "dir": "bench-fair4",
+   "files": 39,
+   "kanban_open_rows": [],
+   "lines": 9148,
+   "mention_count": 13,
+   "mention_examples": [
+    "README.md",
+    "bench-fair5/README.md",
+    "bench-fair5/run.py",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md"
+   ],
+   "reasons": [
+    "mentioned by 13 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 222755,
+   "content_sha256": "2e561e3da4ff198c316fc4cca7eab45b7b50c65152e85fd0c85ebf2901c44a8f",
+   "dir": "bench-fair5",
+   "files": 24,
+   "kanban_open_rows": [],
+   "lines": 5218,
+   "mention_count": 27,
+   "mention_examples": [
+    "README.md",
+    "bench-runpod/WORKFLOW.md",
+    "bench-runpod/pod_bench.py",
+    "bench-runpod/report.py",
+    "bench-runpod/runs/2026-12-27-52161328594/README.md"
+   ],
+   "reasons": [
+    "mentioned by 27 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 143112,
+   "content_sha256": "b3bf0f3a059789663b1a9fb5eb65642d675c9f2d098d75daa56c527f892a0643",
+   "dir": "bench-fair6",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 3692,
+   "mention_count": 48,
+   "mention_examples": [
+    "STATUS.md",
+    "bench-actions/README.md",
+    "bench-actions/run.py",
+    "bench-decode2/README.md",
+    "bench-longgen/run.py"
+   ],
+   "reasons": [
+    "live fair-bench; numbers back current ratios"
+   ],
+   "syspath_files": [
+    "phone-s555-bench-harness/test_bench_harness.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 41421,
+   "content_sha256": "cf3de70bdc5518c411d5546166d80af8c2e209459324dcdd0da183d73541dc29",
+   "dir": "bench-llama-match",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1367,
+   "mention_count": 6,
+   "mention_examples": [
+    "bench-s429-ggml-diff/README.md",
+    "bench-s429-ggml-diff/run.py",
+    "docs/INDEX.md",
+    "docs/LLAMA-RESTORE.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 33449,
+   "content_sha256": "2cca048618b86dba365ee59ecd6b531b792c8a3658edb8f50aac6de23b9a9638",
+   "dir": "bench-llama-ref",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 686,
+   "mention_count": 3,
+   "mention_examples": [
+    "bench-perplexity/LLAMA-COMPARE.md",
+    "docs/INDEX.md",
+    "docs/LLAMA-RESTORE.md"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 221369,
+   "content_sha256": "45aac65ca289ebb3911824a37478c021d48ca3a630f35585ff743a4d51b51c79",
+   "dir": "bench-loadmode",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 5826,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 143024,
+   "content_sha256": "c68d07496fe307e5fb2f86356f9e7fba3acb84b713a4c4c9d1ffe8d1c2017e69",
+   "dir": "bench-loadmode-quiet",
+   "files": 16,
+   "kanban_open_rows": [],
+   "lines": 3753,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 9523,
+   "content_sha256": "01a90089862fc08d8cc07a96fcf16510628787bc39f1c7f01fe19a74ef49e6d5",
+   "dir": "bench-logits-diff",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 179,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/INDEX.md",
+    "docs/LLAMA-RESTORE.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 12318,
+   "content_sha256": "ed3e42c187758f9ee1a1d0b9a879ac230608e5e6762da90dde898d7d6614e6ac",
+   "dir": "bench-longctx",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 188,
+   "mention_count": 6,
+   "mention_examples": [
+    "bench-s522-decode-ctx512/README.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 532789,
+   "content_sha256": "baa28ccd85009e19bda51405c339f204429b5a1cb856603d6931b5354cd505b5",
+   "dir": "bench-longgen",
+   "files": 15,
+   "kanban_open_rows": [],
+   "lines": 22610,
+   "mention_count": 5,
+   "mention_examples": [
+    "bench-longgen-drift-s527/README.md",
+    "bench-s504-kv-threshold/README.md",
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 128104,
+   "content_sha256": "f14056c0ea832113e44372c8d89b1f87d312058e2b579a7eb375035ad8af26a7",
+   "dir": "bench-longgen-drift-s527",
+   "files": 15,
+   "kanban_open_rows": [],
+   "lines": 4154,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 678346,
+   "content_sha256": "4c8e0fed7306b803375646dc240843aa2d74c4ce2e17332b9a28d5cc17fd1564",
+   "dir": "bench-perplexity",
+   "files": 30,
+   "kanban_open_rows": [],
+   "lines": 11809,
+   "mention_count": 31,
+   "mention_examples": [
+    "bench-logits-diff/README.md",
+    "bench-ppl-corpus-s515/README.md",
+    "bench-ppl-corpus-s515/run.py",
+    "bench-s429-ggml-diff/README.md",
+    "bench-s429-ggml-diff/run.py"
+   ],
+   "reasons": [
+    "mentioned by 31 external files",
+    "sys.path wiring in ['engine-v19-full-combine-strict/check.py', 'engine-v19-kvauto-decode2/check.py', 'engine-v19-kvauto/check.py', 'engine-v19-kvq8perdim/check.py', 'engine-v19-optstrict-kvguard/check.py', 'engine-v19-shapepolicy/check.py', 'q6k-only-s441/check.py']"
+   ],
+   "syspath_files": [
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-kvauto-decode2/check.py",
+    "engine-v19-kvauto/check.py",
+    "engine-v19-kvq8perdim/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py",
+    "q6k-only-s441/check.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 154980,
+   "content_sha256": "0b7275d4bb01fdfbaaa9244e3ce2758c681224a1d4c9a990f8b64842a8e097ad",
+   "dir": "bench-pp512",
+   "files": 34,
+   "kanban_open_rows": [],
+   "lines": 2925,
+   "mention_count": 7,
+   "mention_examples": [
+    "bench-s520-pp256/README.md",
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-attn-slab-s464/README.md",
+    "perf-attn-slab-s464/run.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 829674,
+   "content_sha256": "e55be01f37b22edcf31f3deb0cc0b10d156808472f7523660ff2362a0d7d251c",
+   "dir": "bench-ppl-corpus-s515",
+   "files": 30,
+   "kanban_open_rows": [],
+   "lines": 14486,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 84530,
+   "content_sha256": "e76c34e49b7c436fe2e7756f09f933f7592856101a0b93426d8d5adbcb211d36",
+   "dir": "bench-qa",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 1513,
+   "mention_count": 13,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "correctness-qwen38/README.md",
+    "correctness-qwen38/check_qa.py",
+    "correctness-qwen38/qa_harness.py",
+    "correctness-qwen38/qwen38_ref.py"
+   ],
+   "reasons": [
+    "live QA bench lane"
+   ],
+   "syspath_files": [
+    "correctness-qwen38/check_qa.py",
+    "correctness-qwen38/qa_harness.py",
+    "qwen4-synth-s115/qa.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 61029,
+   "content_sha256": "a0866b7ffb0f95f4db33eb6161f6bafc49106e28339ad148870e42abcf76cc68",
+   "dir": "bench-quiet",
+   "files": 16,
+   "kanban_open_rows": [],
+   "lines": 1132,
+   "mention_count": 28,
+   "mention_examples": [
+    "bench-s504-kv-threshold/README.md",
+    "bench-sampler/README.md",
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 28 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 181441,
+   "content_sha256": "ca75b07289cc4c14ecde0936e10e334af4240847541345613c9abb43141ae76f",
+   "dir": "bench-quiet8",
+   "files": 27,
+   "kanban_open_rows": [],
+   "lines": 4625,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 107674,
+   "content_sha256": "26387e8284448eee8372cc2220db359468babb5b210777637d546f5425b4e801",
+   "dir": "bench-runpod",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 2031,
+   "mention_count": 4,
+   "mention_examples": [
+    ".github/workflows/bench.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/runpod-bench.yml",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "live bench lane"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 35954,
+   "content_sha256": "7391d2d9c60daea6edf571e628e7f7d081c76327c650cc5c900580580835fbf3",
+   "dir": "bench-s180-phone-pinning",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 780,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "phone-s554-pinning-prep/README.md",
+    "phone-s554-pinning-prep/pin_prep.py",
+    "phone-s554-pinning-prep/run.zsh",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 6816,
+   "content_sha256": "7fea59d64b37cf5dd9b49172781b603fbd4e1b89f67d28e28261f7f6251b60e9",
+   "dir": "bench-s420-longctx-kvf16",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 143,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 199442,
+   "content_sha256": "ce1197db38a02b3841dab67935f979edb566e62abc3d856a59c8ff42a135370e",
+   "dir": "bench-s429-ggml-diff",
+   "files": 32,
+   "kanban_open_rows": [],
+   "lines": 4211,
+   "mention_count": 3,
+   "mention_examples": [
+    "bench-s516-greedy-expand/run.py",
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 232248,
+   "content_sha256": "21a1fffc0d51aae50e77919e776d9b0b18175c9e5dc5a9411781ed200ef54230",
+   "dir": "bench-s446-t124-scaling",
+   "files": 36,
+   "kanban_open_rows": [],
+   "lines": 5813,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 619812,
+   "content_sha256": "8edda7cc7e59d0e7ca53846cafeced3c4ba754d880245bee991851281c7aa968",
+   "dir": "bench-s460-q6k-tile",
+   "files": 142,
+   "kanban_open_rows": [],
+   "lines": 13401,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 476029,
+   "content_sha256": "cc68f58c0bd8d904db8e225f18423e596dddce0289dc9ef0bb79777720a8f744",
+   "dir": "bench-s463-chunk",
+   "files": 35,
+   "kanban_open_rows": [],
+   "lines": 11664,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 44697,
+   "content_sha256": "55bca3890ab7703440e80f23bcc4fa79207dc80750eab247be438f214c8ae518",
+   "dir": "bench-s465-gateup",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 1278,
+   "mention_count": 4,
+   "mention_examples": [
+    "bench-s563-gateup-quad/README.md",
+    "bench-s563-gateup-quad/build.sh",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 734893,
+   "content_sha256": "de8642d9ee8cbc7ede592e3f23f225fc7d9aec8c7ca186e8c290d4d492bff572",
+   "dir": "bench-s466-swiglu",
+   "files": 21,
+   "kanban_open_rows": [],
+   "lines": 17811,
+   "mention_count": 4,
+   "mention_examples": [
+    "bench-s564-swiglu-staging/README.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 434834,
+   "content_sha256": "c22c5d270dd5687f0ec49595456e00298a3c9281b6d7405d95db3b95f7c03f66",
+   "dir": "bench-s470-q4-slice",
+   "files": 55,
+   "kanban_open_rows": [],
+   "lines": 11280,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 29044,
+   "content_sha256": "82fad938481231805ae63673fe40945e94694f03a362f64c9adad3ae6b2034da",
+   "dir": "bench-s473-kvwrite-f16",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 400,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 80152,
+   "content_sha256": "2948a8b06a3f18abce17c9134e4e4082891d4f4ccd7a57011c5e017349a2ef38",
+   "dir": "bench-s484-origdrop-load",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 1727,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 105724,
+   "content_sha256": "aa1a874022e24e7ac5a9678a87b8e411684df9c2f6a5be2190853722df5da22f",
+   "dir": "bench-s489-t2-decode-confirm",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 2140,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 205214,
+   "content_sha256": "61d428044dd79613135089ce54c3e8610501e85ae107afe6422cf86c1684562d",
+   "dir": "bench-s490-t2-prefill",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 5030,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 678504,
+   "content_sha256": "708c1d61663e51b77e47acc5286c1983c0c36d6da392528dbc0dcbf94d2a8088",
+   "dir": "bench-s492-minbytes",
+   "files": 102,
+   "kanban_open_rows": [],
+   "lines": 16232,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 219548,
+   "content_sha256": "f33e27695f302e33e62ca39af0d94f1f1f08e9a9d91c345f841fcb4b74388ebb",
+   "dir": "bench-s493-load-scale",
+   "files": 69,
+   "kanban_open_rows": [],
+   "lines": 5111,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 41765,
+   "content_sha256": "eb4a659358d3e664ea1ca9c12b77131b5b917bb920fedd3187a26b9e9b1c14e5",
+   "dir": "bench-s495-gateup-decode",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 1217,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 751123,
+   "content_sha256": "3ca667eb07aa44c7a0b8dd75c87af6336cddea3460681d07a83e0c8dfa748164",
+   "dir": "bench-s496-swiglu-quant",
+   "files": 16,
+   "kanban_open_rows": [],
+   "lines": 18530,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 871320,
+   "content_sha256": "9edcb4f1b8350de029221784afe3b7e1ee592e08f7b266927a266634060c58a8",
+   "dir": "bench-s497-residnorm",
+   "files": 28,
+   "kanban_open_rows": [],
+   "lines": 21808,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 46753,
+   "content_sha256": "a7239493e16a38d249535a39a143f0e8d51f8061099042b20087d39cf147e6e7",
+   "dir": "bench-s499-kv-f16tail-hybrid",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 684,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 159381,
+   "content_sha256": "8cff3c19fc21468a076c5e413b38ac9475e236af716143b15c1e49320a5d3965",
+   "dir": "bench-s503-kv-longctx",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 1848,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 82584,
+   "content_sha256": "c385d4f55cc61e1db976fe24de4c8efc79e841ca0acffa92ac992bc4e22e25a2",
+   "dir": "bench-s504-kv-threshold",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 1495,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 257579,
+   "content_sha256": "e480f2d0e8b2ad68375f0cae742d3b2315c925bc7142c970db5ff4ed431a530b",
+   "dir": "bench-s516-greedy-expand",
+   "files": 108,
+   "kanban_open_rows": [],
+   "lines": 6420,
+   "mention_count": 2,
+   "mention_examples": [
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 260390,
+   "content_sha256": "0821e3d1b1a6dd330de891b04dca05c256b9aa472905c019b76a00b25c36aa65",
+   "dir": "bench-s520-pp256",
+   "files": 54,
+   "kanban_open_rows": [],
+   "lines": 5460,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 322287,
+   "content_sha256": "d0513c69c683b200c76976532a09cc65fd3b106a6b012dd627ae28393e8451f4",
+   "dir": "bench-s521-pp1024",
+   "files": 62,
+   "kanban_open_rows": [],
+   "lines": 4465,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 44387,
+   "content_sha256": "3fec2e2f79f4a1108dca1feca60f1cb41e876fe916a7ed70a9d15cda1443e0ec",
+   "dir": "bench-s522-decode-ctx512",
+   "files": 20,
+   "kanban_open_rows": [],
+   "lines": 562,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 27398,
+   "content_sha256": "78d4973932d7364080a75f943e1660570c9153b6147620a7d7d5c472c272beaf",
+   "dir": "bench-s523-decode-ctx2048",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 261,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 48435,
+   "content_sha256": "b57c621ff8cd82bd0f74fc0c1e74c25a50b953eea3833c41d5a82446a7482ae3",
+   "dir": "bench-s524-t2-fair-ggml-decode2",
+   "files": 14,
+   "kanban_open_rows": [],
+   "lines": 683,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 153490,
+   "content_sha256": "10b6280305dbec14c733248a848763691267fc1e7ce955bd257dc5c6f6b595a5",
+   "dir": "bench-s525-loadmode-quiet",
+   "files": 18,
+   "kanban_open_rows": [],
+   "lines": 4249,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 20940,
+   "content_sha256": "50ad8d073af338d8b143b6594f78a0830baabd624791c6e9094484f6c1f4548e",
+   "dir": "bench-s526-sampler-quiet",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 331,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 199317,
+   "content_sha256": "57335634fd5d4ac19f20a5f13cc49f2e2c2aaefdafb9a39da978adc595e06770",
+   "dir": "bench-s531-parload-confirm",
+   "files": 53,
+   "kanban_open_rows": [],
+   "lines": 4476,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 44087,
+   "content_sha256": "bb7c7f70f5b2cf91eb6320ff1409e8c87f5503d7043c321d5789b9958d2ba7ed",
+   "dir": "bench-s560-q4-tile-confirm",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 1441,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 38969,
+   "content_sha256": "034e1e531d41dab56704dcee19c9c2c622bc627ee6c0b9db92483e67503be483",
+   "dir": "bench-s563-gateup-quad",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 887,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 942556,
+   "content_sha256": "dcb4279a17669c215d714c0365762609516dc1a2f0e8cdcb959f29ef9a2869a3",
+   "dir": "bench-s564-swiglu-staging",
+   "files": 58,
+   "kanban_open_rows": [],
+   "lines": 21494,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 45278,
+   "content_sha256": "0a6c716dc9eb9c1f0ff1c844c17a8b9885fdcd839c647c40c3d50504b3c06bc9",
+   "dir": "bench-s565-q8transpose",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 933,
+   "mention_count": 1,
+   "mention_examples": [
+    "engine-v19-kvauto-q8transpose-s565/README.md"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 376401,
+   "content_sha256": "c97101031a5d4c7bfec1f7e1b8dae8d765bbe06c41c5567d501aea464cde9026",
+   "dir": "bench-s568-epilogue-e",
+   "files": 19,
+   "kanban_open_rows": [],
+   "lines": 8636,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 422862,
+   "content_sha256": "e7307730fce5eb3ace46b8e62222e2dc657148a4fbed1054d3dcdeb45eb0573c",
+   "dir": "bench-s570-q6-hoist",
+   "files": 31,
+   "kanban_open_rows": [],
+   "lines": 10377,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 428916,
+   "content_sha256": "e7c05c0192f485aa6c67fb37dab6a4904ea32cc4d10b9abcd12106d45a680db9",
+   "dir": "bench-s571-q4-hoist",
+   "files": 27,
+   "kanban_open_rows": [],
+   "lines": 8828,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 376713,
+   "content_sha256": "05e08b4e3c45e7b8e449ed6921eb317f56cb5f95e89b1c3cdcb8740e018fc2f4",
+   "dir": "bench-s572-kvwrite-f16-bundle",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 8849,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 73405,
+   "content_sha256": "c455450ceff38d4651c7deebf6d2dcbc0c9f8aa0d33a555f6ee75c94fed91a42",
+   "dir": "bench-sampler",
+   "files": 17,
+   "kanban_open_rows": [],
+   "lines": 1328,
+   "mention_count": 13,
+   "mention_examples": [
+    "audit-proved-sampler-topk-s513/README.md",
+    "bench-qa/results-final.txt",
+    "bench-qa/results-final2.txt",
+    "bench-quiet/runs-2026-12-27-attempt7.md",
+    "correctness-sampler-s518/README.md"
+   ],
+   "reasons": [
+    "mentioned by 13 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17598,
+   "content_sha256": "4e0f5b223e7c89bda35d6f13870809e9bda0a02ae6545b0795754bc99ebd4a53",
+   "dir": "colab-cache-manifest-s557",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 397,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [
+    "audit-reported validate_manifest.py dependency; fold into tools/ in S5 and re-verify before archiving"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 30541,
+   "content_sha256": "42d6f6129a23770e536bd9283bcec1e19884e430c22d8204681723d22a28c4ab",
+   "dir": "correctness-arch-synthetic-s519",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 524,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 16230,
+   "content_sha256": "68e9b1c70a54e7f2bc78b0df7f3c6092833a788a98cab6fa88821a7db731009c",
+   "dir": "correctness-kl-outliers-s514",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 258,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 45830,
+   "content_sha256": "048719288d84399b493110647a6e9f1c5bb91715ebab28a3317eab6b848adb83",
+   "dir": "correctness-qwen38",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1032,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 93520,
+   "content_sha256": "6f1987c225796fcd87a08830a5d42aa7431f4c49ea414773a5e5f7548cd58803",
+   "dir": "correctness-sampler-s518",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 884,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 685839,
+   "content_sha256": "a9b51461200bc0a38039b0ae8ccac23fd3602eb3243bd9c946baafe9ba12ac80",
+   "dir": "crates",
+   "files": 61,
+   "kanban_open_rows": [
+    "s284",
+    "s444"
+   ],
+   "lines": 15262,
+   "mention_count": 62,
+   "mention_examples": [
+    "README.md",
+    ".github/workflows/ci.yml",
+    "audit-i16-s488/README.md",
+    "audit-i16-s488/audit.py",
+    "audit-proved-q4k-s507/README.md"
+   ],
+   "reasons": [
+    "proved crates, proof surface"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 498514,
+   "content_sha256": "23c56a492e2792eea43b28decf7785cc3e8bec3d0f60035b00a2b3495ae610ce",
+   "dir": "docs",
+   "files": 69,
+   "kanban_open_rows": [
+    "s669"
+   ],
+   "lines": 8833,
+   "mention_count": 110,
+   "mention_examples": [
+    "CLAUDE.md",
+    "README.md",
+    ".github/workflows/ci.yml",
+    "audit-false-sharing-s491/README.md",
+    "audit-false-sharing-s491/audit.py"
+   ],
+   "reasons": [
+    "live docs generations (superseded families move in S6, not the dir)"
+   ],
+   "syspath_files": [
+    "fuzz-gguf/metadata_probes.py",
+    "perf-copy-acceptance/study.py",
+    "tools/test_archive_manifest.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 64752,
+   "content_sha256": "68b1e8d7aa3ee23b4a87be2ae7786c1b52ca9128d928bcf3d768fa8a3bc4e675",
+   "dir": "docs-bench-method-audit-s548",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 2617,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 6376,
+   "content_sha256": "7c7737dbe1012f5d575418b110213682a1ebe3da6a5e1963be3acbe7573af8a6",
+   "dir": "docs-security-s558",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 111,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 141539,
+   "content_sha256": "2d0c8384bfd9df20a09a7a63cc8db615b212b0679972c8ebaf7636aafa2c4ee0",
+   "dir": "engine-intdot",
+   "files": 21,
+   "kanban_open_rows": [],
+   "lines": 3420,
+   "mention_count": 95,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 95 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 162953,
+   "content_sha256": "c079905b1e964903743b83077fc53647392c9976f886191ed48652abe8996960",
+   "dir": "engine-prefill",
+   "files": 20,
+   "kanban_open_rows": [],
+   "lines": 3931,
+   "mention_count": 99,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 99 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 410535,
+   "content_sha256": "52728952515d2e3391e5b558401dcc648b6e9307e629a96f6e06a4b3a69849dc",
+   "dir": "engine-real",
+   "files": 39,
+   "kanban_open_rows": [],
+   "lines": 9791,
+   "mention_count": 95,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 95 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 231027,
+   "content_sha256": "a31c7fa014c709277c8e96ef649708fe84506f4be6b0503af10a1432d661eff1",
+   "dir": "engine-repack",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 5395,
+   "mention_count": 105,
+   "mention_examples": [
+    "bench-fair/README.md",
+    "bench-fair/run.py",
+    "bench-fair/run_r1p2_engine.txt",
+    "bench-fair/run_r2p1_engine.txt",
+    "bench-fair/run_r3p3_engine.txt"
+   ],
+   "reasons": [
+    "mentioned by 105 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 67444,
+   "content_sha256": "b3589391b4bf6b11cdb5e00c587d7c10f2033e791e13955451e2d4567931f3f5",
+   "dir": "engine-synth",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 1849,
+   "mention_count": 10,
+   "mention_examples": [
+    "README.md",
+    ".github/requirements-unproved.txt",
+    ".github/workflows/ci.yml",
+    "docs/CI-AUDIT-FINAL2-2026-12-27.md",
+    "docs/GITHUB-ACTIONS.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 342480,
+   "content_sha256": "456aac54a1369c4bc159b728cfae3376f2184d7fff6e819ea6c0ed11824df417",
+   "dir": "engine-threaded",
+   "files": 37,
+   "kanban_open_rows": [],
+   "lines": 7429,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs/THREADPOOL-DESIGN.md",
+    "engine-threaded2/README.md",
+    "engine-threaded2/engine.rt"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 798669,
+   "content_sha256": "2abf5005da26b3821cb3ee260b1ed4d2a0b7f34ef7bd7f6613096fd7ef591557",
+   "dir": "engine-threaded2",
+   "files": 76,
+   "kanban_open_rows": [],
+   "lines": 18980,
+   "mention_count": 28,
+   "mention_examples": [
+    "README.md",
+    "audit-false-sharing-s491/README.md",
+    "audit-false-sharing-s491/audit.py",
+    "bench-fair4/README.md",
+    "bench-fair4/results.json"
+   ],
+   "reasons": [
+    "mentioned by 28 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 577381,
+   "content_sha256": "07d7f787d1cf21da9dc5a0e2d51c4441f6c97ad5431e55d094ec1366f74ca975",
+   "dir": "engine-v10",
+   "files": 40,
+   "kanban_open_rows": [],
+   "lines": 13901,
+   "mention_count": 84,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 84 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 553295,
+   "content_sha256": "07c06cb9fb85d1eafbf1b7f31a7b16262802725a7ebfcca4e4423b31a2f653ba",
+   "dir": "engine-v11",
+   "files": 37,
+   "kanban_open_rows": [],
+   "lines": 13422,
+   "mention_count": 101,
+   "mention_examples": [
+    "bench-fair3/README.md",
+    "bench-fair3/run.py",
+    "bench-fair3/run_r1p2_v11orig.txt",
+    "bench-fair3/run_r1p3_v11rep.txt",
+    "bench-fair3/run_r2p1_v11orig.txt"
+   ],
+   "reasons": [
+    "mentioned by 101 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 374519,
+   "content_sha256": "88a816756ec34a93c40f4f67d0edb20b05c1b38fcfac9bdf933e1199c6542af7",
+   "dir": "engine-v12",
+   "files": 30,
+   "kanban_open_rows": [],
+   "lines": 8855,
+   "mention_count": 130,
+   "mention_examples": [
+    "README.md",
+    "bench-fair4/README.md",
+    "bench-fair4/results.json",
+    "bench-fair4/run.py",
+    "bench-fair4/run_t1_r1p2_v12orig.txt"
+   ],
+   "reasons": [
+    "mentioned by 130 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 680284,
+   "content_sha256": "ee87274c398373bbce57b15aee2e4c5db95fb71cbb5436954cb000c1957e8c35",
+   "dir": "engine-v13",
+   "files": 66,
+   "kanban_open_rows": [],
+   "lines": 16014,
+   "mention_count": 87,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 87 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 1241823,
+   "content_sha256": "714cd0aaad35cac7c82ebb1a2e3c557802db38a57db4e5172c67e44128699f67",
+   "dir": "engine-v14",
+   "files": 157,
+   "kanban_open_rows": [],
+   "lines": 27590,
+   "mention_count": 19,
+   "mention_examples": [
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v15/README.md",
+    "engine-v15/bench.py"
+   ],
+   "reasons": [
+    "mentioned by 19 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 728934,
+   "content_sha256": "716a8649e840491c5a2c7e2ba622f18cf70c26a425484e7853966d228f0b63ec",
+   "dir": "engine-v15",
+   "files": 97,
+   "kanban_open_rows": [],
+   "lines": 16110,
+   "mention_count": 95,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 95 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 358891,
+   "content_sha256": "72237baf6f87641b2cf86fa6384b93dba12dfa7f9f25fac74e7cb13f471a0a29",
+   "dir": "engine-v16",
+   "files": 14,
+   "kanban_open_rows": [],
+   "lines": 7897,
+   "mention_count": 7,
+   "mention_examples": [
+    "README.md",
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/results.json"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 355195,
+   "content_sha256": "a0b6163e84020d1403564f26024ce1134ea943d1a1e69fab853267de1568889f",
+   "dir": "engine-v17",
+   "files": 20,
+   "kanban_open_rows": [],
+   "lines": 7917,
+   "mention_count": 294,
+   "mention_examples": [
+    "README.md",
+    ".github/workflows/ci.yml",
+    ".github/workflows/runpod-bench.yml",
+    "audit-loader-metadata-s529/README.md",
+    "bench-fair5/README.md"
+   ],
+   "reasons": [
+    "CI-referenced, ids_pp128.txt live input, gen_sha anchor"
+   ],
+   "syspath_files": [
+    "engine-v18-ggufstrict/check.py",
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-full-kvflag-parload2-strict/check.py",
+    "engine-v19-kvauto-decode2/check.py",
+    "engine-v19-kvauto/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py",
+    "fuzz-gguf/metadata_probes.py",
+    "perf-copy-acceptance/study.py",
+    "proof-repack/harness.py",
+    "proof-softmax/test_softmax_props.py",
+    "q6k-only-s441/check.py",
+    "tokenizer-fix/check.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 418455,
+   "content_sha256": "e7694671a90069f9a425454257eecd76e09f39eb0fba674c30be2dccf9c014fb",
+   "dir": "engine-v18-argmax",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 10362,
+   "mention_count": 22,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 22 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 391572,
+   "content_sha256": "195eed193947ce0d5bd687eb607d7aa2b610d40eb215f25100c4adcd12618af6",
+   "dir": "engine-v18-fusedgateup",
+   "files": 19,
+   "kanban_open_rows": [],
+   "lines": 9703,
+   "mention_count": 11,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "bench-s495-gateup-decode/README.md",
+    "docs/DEAD-ENDS.md"
+   ],
+   "reasons": [
+    "mentioned by 11 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 433198,
+   "content_sha256": "92e9b95a0c9dbcbb110e0aefcb9dd956bafd4f2932c2dc3785092065d44a1d03",
+   "dir": "engine-v18-fusedrope",
+   "files": 27,
+   "kanban_open_rows": [],
+   "lines": 10037,
+   "mention_count": 21,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 21 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 350104,
+   "content_sha256": "4d4856b47ca8675a90f712677086c19bbac5273b0225fe94c8ee1142377cf139",
+   "dir": "engine-v18-fusedswiglu",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 8455,
+   "mention_count": 14,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "bench-s466-swiglu/README.md",
+    "bench-s496-swiglu-quant/README.md"
+   ],
+   "reasons": [
+    "mentioned by 14 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 277643,
+   "content_sha256": "e582c8243bc731241eccee66004b7895ad40f5c743d9d22820e5cdf3df720351",
+   "dir": "engine-v18-ggufstrict",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 6832,
+   "mention_count": 14,
+   "mention_examples": [
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-full-combine-strict/transform.py",
+    "engine-v19-full-kvflag-parload2-strict/README.md"
+   ],
+   "reasons": [
+    "mentioned by 14 external files",
+    "sys.path wiring in ['engine-v19-full-combine-strict/check.py', 'engine-v19-full-kvflag-parload2-strict/check.py', 'engine-v19-optstrict-kvguard/check.py', 'engine-v19-shapepolicy/check.py', 'tools/check_fuzz.py']"
+   ],
+   "syspath_files": [
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-full-kvflag-parload2-strict/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py",
+    "tools/check_fuzz.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 290658,
+   "content_sha256": "732a36ff42222b0b27b81fbe6c4f340aeffebdacf5608cb9ce5e0a8ce5dd0ff9",
+   "dir": "engine-v18-guards",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 7162,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/PRODUCER-OBLIGATIONS.md",
+    "tools/check_producers.py",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 285049,
+   "content_sha256": "f5e8429affb3c5f74740ceb8522e1c96b3fd74c2213018377b5745ffc97d8d77",
+   "dir": "engine-v18-i16fix",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 6970,
+   "mention_count": 19,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "mentioned by 19 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 336359,
+   "content_sha256": "89d3285a427597e2e0b252ebec01dca2361237a5fc162f24ddbdaafc3dd77ef9",
+   "dir": "engine-v18-kvf16",
+   "files": 15,
+   "kanban_open_rows": [],
+   "lines": 7993,
+   "mention_count": 18,
+   "mention_examples": [
+    "bench-qa/README.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v18-kvflag/README.md"
+   ],
+   "reasons": [
+    "mentioned by 18 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 327734,
+   "content_sha256": "eb158a6691a76bf51781c16e2daeb630e86b67bf624256509a8facb00f61cd60",
+   "dir": "engine-v18-kvflag",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 7892,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full-kvflag/README.md",
+    "engine-v19-full-kvflag/transform.py",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 292932,
+   "content_sha256": "0854dfde56ebf9493d669f6b2461631909b82423c4e1098656420e2909fe9698",
+   "dir": "engine-v18-parload",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 7197,
+   "mention_count": 18,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "mentioned by 18 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 308853,
+   "content_sha256": "9f8a6b1b25ea30229e5fac89c661879e8abceaa2e4138dc22d70967426f9e749",
+   "dir": "engine-v18-parload2",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 7556,
+   "mention_count": 15,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/runs-2026-12-27-attempt6.txt",
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/DEAD-ENDS.md"
+   ],
+   "reasons": [
+    "mentioned by 15 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 271679,
+   "content_sha256": "e00e40a3727849ab7ef7d3711fe0097317ec98c416058d69e488c5acf7b2eafa",
+   "dir": "engine-v18-ppl",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 6653,
+   "mention_count": 20,
+   "mention_examples": [
+    "bench-perplexity/LLAMA-COMPARE.md",
+    "bench-perplexity/README.md",
+    "bench-perplexity/corpus_gate.py",
+    "bench-perplexity/run.sh",
+    "bench-quiet/README.md"
+   ],
+   "reasons": [
+    "mentioned by 20 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 351567,
+   "content_sha256": "e2d2d878490a46adba474d961dd3c5537f249dd5f4b03b4c389ac192903ecffe",
+   "dir": "engine-v18-simdquant",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 8652,
+   "mention_count": 24,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/test.txt",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 24 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 360313,
+   "content_sha256": "dda781727d9b23dd75f2e6e982f9571bb7a1f30a07632b8a0bfcadac383d1b5c",
+   "dir": "engine-v18-topk",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 8757,
+   "mention_count": 18,
+   "mention_examples": [
+    "audit-proved-sampler-topk-s513/README.md",
+    "bench-sampler/README.md",
+    "bench-sampler/bench.py",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "mentioned by 18 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 395696,
+   "content_sha256": "0bfaa9f04c37cb19c407cdcc80aee4a46d50390c58193f0085adfd0e18e06b1c",
+   "dir": "engine-v19",
+   "files": 32,
+   "kanban_open_rows": [],
+   "lines": 9393,
+   "mention_count": 23,
+   "mention_examples": [
+    "STATUS.md",
+    ".github/workflows/bench.yml",
+    "bench-actions/README.md",
+    "bench-actions/run.py",
+    "bench-fair6/README.md"
+   ],
+   "reasons": [
+    "mentioned by 23 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 306890,
+   "content_sha256": "0411a748707390d005339146825b5d6d925cea96b78e65fc8f9847679624a75c",
+   "dir": "engine-v19-full",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 7618,
+   "mention_count": 14,
+   "mention_examples": [
+    "docs/DOCS-AUDIT-2026-12-27.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/RELEASE-v19-candidate.md",
+    "engine-v19-full-kvflag/README.md"
+   ],
+   "reasons": [
+    "mentioned by 14 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 346863,
+   "content_sha256": "5715272452a92dc41220ebafe71d10969908e392b68d5bfe3b28de9803438283",
+   "dir": "engine-v19-full-combine",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 8586,
+   "mention_count": 8,
+   "mention_examples": [
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full-combine-strict/README.md",
+    "engine-v19-full-combine-strict/transform.py",
+    "notebooks/README.md"
+   ],
+   "reasons": [
+    "mentioned by 8 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 358782,
+   "content_sha256": "741b167ebc839f483a6bdf4d5b9f6807c39d848572a303095cb11e38b65c14cf",
+   "dir": "engine-v19-full-combine-strict",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 8830,
+   "mention_count": 27,
+   "mention_examples": [
+    "audit-false-sharing-s491/README.md",
+    "audit-false-sharing-s491/audit.py",
+    "bench-perplexity/README.md",
+    "bench-qa/README.md",
+    "bench-quiet/README.md"
+   ],
+   "reasons": [
+    "mentioned by 27 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 356884,
+   "content_sha256": "ff50957bf66e2e78bcc39f5ba052ffde60f2fc5d823d65a3e95f93c0e50e0141",
+   "dir": "engine-v19-full-kvflag",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 8704,
+   "mention_count": 16,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/runs-2026-12-27-attempt3.md",
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/DOCS-AUDIT-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 16 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 357627,
+   "content_sha256": "289616d43e52c48d2a04a2e926d935473ccc735cd79e10c3d1c2333e9bc7e791",
+   "dir": "engine-v19-full-kvflag-parload2",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 8709,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full-combine/README.md",
+    "engine-v19-full-combine/transform.py",
+    "engine-v19-full-kvflag-parload2-strict/README.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 344993,
+   "content_sha256": "19ee9749ddc357068ab880e43590ede5b2e63bf946ba5140b193766727b248c8",
+   "dir": "engine-v19-full-kvflag-parload2-strict",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 8446,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/INDEX.md",
+    "notebooks/README.md",
+    "notebooks/llm-rattle-bench-colab.ipynb",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 325678,
+   "content_sha256": "6f094da2af6bd3dffce0efaf1c779742b61b30ac7e2cd584d0cbccef9325b0c0",
+   "dir": "engine-v19-full-kvflag-score",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 8014,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/ADOPTION-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full-combine/transform.py",
+    "notebooks/README.md",
+    "notebooks/llm-rattle-bench-colab.ipynb"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 310048,
+   "content_sha256": "2290ffe6b96f23b7d3f942e47c8649233e5fa885e7b75e78591376b9abe5a222",
+   "dir": "engine-v19-guards",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 7669,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/DOCS-AUDIT-2026-12-27.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full/README.md",
+    "engine-v19-full/transform.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 344545,
+   "content_sha256": "46a00271d5a3cd68d4c6d36f4229f3f44b20ea8f08fa1615a68d768d5bbc0228",
+   "dir": "engine-v19-kvauto",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 8427,
+   "mention_count": 279,
+   "mention_examples": [
+    "README.md",
+    "STATUS.md",
+    ".github/workflows/bench.yml",
+    "arch-audit/README.md",
+    "audit-false-sharing-s491/README.md"
+   ],
+   "reasons": [
+    "previous rollback; decode2 transform.py builds from its engine.rt (lineage)"
+   ],
+   "syspath_files": [
+    "audit-loader-metadata-s529/probes.py",
+    "audit-tokenizer-added-s532/audit.py",
+    "audit-tokenizer-byte-fallback-s533/check.py",
+    "audit-tokenizer-chat-template-s534/check.py",
+    "correctness-arch-synthetic-s519/check.py",
+    "engine-v19-kvauto-ropehoist-s574/bench.py",
+    "probe-sampler-topp-s536/probe.py",
+    "q6k-only-s441/check.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 346979,
+   "content_sha256": "cedca497de3a935e43de73ae7b2eeb142a83eb52d5800306cf79a68e08679b79",
+   "dir": "engine-v19-kvauto-decode2",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 8427,
+   "mention_count": 51,
+   "mention_examples": [
+    "README.md",
+    "STATUS.md",
+    ".github/workflows/bench.yml",
+    ".github/workflows/ci.yml",
+    "audit-i16-s488/README.md"
+   ],
+   "reasons": [
+    "rollback pointer for engine-v20-vnni (PR #307)"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 367797,
+   "content_sha256": "706feb6b1a54deb79f48334818f195451113171a4d8d74f18807162422fe8f9f",
+   "dir": "engine-v19-kvauto-embedcache",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 9064,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 340609,
+   "content_sha256": "5375c8d96905e79d838736a011d851583037d67a8bc1aed6f031aa932974ae62",
+   "dir": "engine-v19-kvauto-q8transpose-s565",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 8366,
+   "mention_count": 1,
+   "mention_examples": [
+    "bench-s565-q8transpose/README.md"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 345905,
+   "content_sha256": "2523f676ec43d48b4ebdb7415d96f303e80265dc385d739d870dd51802998be7",
+   "dir": "engine-v19-kvauto-ropehoist-s574",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 8476,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 778792,
+   "content_sha256": "8f84bee261f9fcf514c506586ded94f7d68e39a3d5c5dc6bc1f0e60c76ff12fd",
+   "dir": "engine-v19-kvauto-threaded",
+   "files": 44,
+   "kanban_open_rows": [],
+   "lines": 19081,
+   "mention_count": 15,
+   "mention_examples": [
+    "audit-false-sharing-s491/README.md",
+    "audit-false-sharing-s491/audit.py",
+    "audit-i16-s488/audit.py",
+    "audit-i16-s488/run.txt",
+    "bench-s446-t124-scaling/README.md"
+   ],
+   "reasons": [
+    "mentioned by 15 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 293863,
+   "content_sha256": "b069714d1b647d1896f4efcc07476d75fef69152e6b68eeee49ad28ba46a6792",
+   "dir": "engine-v19-kvf16",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 7253,
+   "mention_count": 12,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/RELEASE-v19-candidate.md"
+   ],
+   "reasons": [
+    "mentioned by 12 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 407471,
+   "content_sha256": "a6ef0b32e67bb332892bf11af335bb27de1d499e4fe391594153f025426c37d8",
+   "dir": "engine-v19-kvq8perdim",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 9915,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 348428,
+   "content_sha256": "1b3ff8020e46e3f9d201b399192f6f37e2d49b5444129e75eeeccf853dc274bc",
+   "dir": "engine-v19-optstrict-kvguard",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 8473,
+   "mention_count": 19,
+   "mention_examples": [
+    "bench-perplexity/README.md",
+    "bench-qa/README.md",
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-quiet/runs-2026-12-27-attempt6.txt"
+   ],
+   "reasons": [
+    "mentioned by 19 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 297220,
+   "content_sha256": "8bd0c229c9b9220b9b710251501f7720824b47d0d7741af22cfc26fb2852f45a",
+   "dir": "engine-v19-parload",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 7293,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "engine-v19-full/README.md",
+    "engine-v19-full/transform.py",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 282998,
+   "content_sha256": "1638811c69022c3961edad77dcdef17bcaf9d437a89d0419bf9dab679f49bf36",
+   "dir": "engine-v19-ppl",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 6975,
+   "mention_count": 6,
+   "mention_examples": [
+    "bench-s429-ggml-diff/README.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/RELEASE-v19-candidate.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 346250,
+   "content_sha256": "28813de7f75edaa9cc9b0a30b3183ce830b7872934b5ccab282cbeff22b22965",
+   "dir": "engine-v19-shapepolicy",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 8440,
+   "mention_count": 13,
+   "mention_examples": [
+    "bench-perplexity/README.md",
+    "bench-qa/README.md",
+    "docs/INDEX.md",
+    "docs/PROMOTION-DECISION.md",
+    "docs/RELEASE-v19-candidate.md"
+   ],
+   "reasons": [
+    "mentioned by 13 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 294026,
+   "content_sha256": "988ae826eee508fd4c54aba25a2b0a0cb825351f7b8d19eb516e11c7ec70677f",
+   "dir": "engine-v19-topk",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 7201,
+   "mention_count": 26,
+   "mention_examples": [
+    "bench-qa/README.md",
+    "bench-qa/run_qa.py",
+    "bench-quiet/README.md",
+    "bench-quiet/quiet_bench.py",
+    "bench-sampler/README.md"
+   ],
+   "reasons": [
+    "mentioned by 26 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 364133,
+   "content_sha256": "f9b1936a2e1992e2d38b351b185e522b8ad622b5aee92de669a013f1351050c5",
+   "dir": "engine-v2",
+   "files": 27,
+   "kanban_open_rows": [],
+   "lines": 8435,
+   "mention_count": 92,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 92 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 392644,
+   "content_sha256": "ad6316598f116eebbd20fad9668526663541134ef6325d0ffe55b37b83088843",
+   "dir": "engine-v20-vnni",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 9537,
+   "mention_count": 8,
+   "mention_examples": [
+    "README.md",
+    "STATUS.md",
+    ".github/workflows/bench.yml",
+    "bench-actions/README.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "shipped engine (PR #307)"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 257136,
+   "content_sha256": "9f362b83ddfb56fd6802dce01f39d01916ba27907e70df72a4c04a3e6ebd855e",
+   "dir": "engine-v3",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 6288,
+   "mention_count": 87,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 87 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 435100,
+   "content_sha256": "555c27b66439c378f4859b0266520f29cedcef37bf0e114d4143748a5bbfc56e",
+   "dir": "engine-v4",
+   "files": 30,
+   "kanban_open_rows": [],
+   "lines": 9877,
+   "mention_count": 89,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 89 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 597195,
+   "content_sha256": "d1f152a33440af49379e3368689ae7518b91683708c56a622ee4a046cb6621ce",
+   "dir": "engine-v5",
+   "files": 36,
+   "kanban_open_rows": [],
+   "lines": 13746,
+   "mention_count": 88,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 88 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 474622,
+   "content_sha256": "6bb9207daf7937870cf5866d33037752e7bde25982cce4ec8983d6de0c42a5e7",
+   "dir": "engine-v6",
+   "files": 29,
+   "kanban_open_rows": [],
+   "lines": 11448,
+   "mention_count": 88,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 88 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 464313,
+   "content_sha256": "a4832e385cc8a414c9d5b7ab844d0b0027905398c7fbfb5ba81a085ebbf4db7d",
+   "dir": "engine-v7",
+   "files": 32,
+   "kanban_open_rows": [],
+   "lines": 11511,
+   "mention_count": 99,
+   "mention_examples": [
+    "bench-fair2/README.md",
+    "bench-fair2/run.py",
+    "bench-fair2/run_r1p2_v7origdrop.txt",
+    "bench-fair2/run_r1p3_v7repack.txt",
+    "bench-fair2/run_r2p1_v7origdrop.txt"
+   ],
+   "reasons": [
+    "mentioned by 99 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 716170,
+   "content_sha256": "297f9650d32db7169975307d9725888ff981583b5f7111690d1533e2cbe3b405",
+   "dir": "engine-v8",
+   "files": 130,
+   "kanban_open_rows": [],
+   "lines": 12032,
+   "mention_count": 87,
+   "mention_examples": [
+    "bench-pp512/README.md",
+    "bench-s463-chunk/README.md",
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 87 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 424659,
+   "content_sha256": "e25eb44d5f27412c829919c1227f54b90cba30c1a0ed2419984d3f809af302ff",
+   "dir": "engine-v9",
+   "files": 29,
+   "kanban_open_rows": [],
+   "lines": 10661,
+   "mention_count": 1,
+   "mention_examples": [
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 88429,
+   "content_sha256": "ec6cadfd2c6b9d3f4cc279a594a1bb9c227ece5edc4f02064210b3bc8b33a519",
+   "dir": "fuzz-gguf",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 2330,
+   "mention_count": 27,
+   "mention_examples": [
+    "arch-audit/README.md",
+    "arch-audit/check.py",
+    "audit-loader-metadata-s529/README.md",
+    "audit-loader-metadata-s529/probes.py",
+    "correctness-arch-synthetic-s519/README.md"
+   ],
+   "reasons": [
+    "metadata_probes.py sys.path-imported by shipped check.py"
+   ],
+   "syspath_files": [
+    "arch-audit/check.py",
+    "audit-loader-metadata-s529/probes.py",
+    "correctness-arch-synthetic-s519/check.py",
+    "engine-v18-ggufstrict/check.py",
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-full-kvflag-parload2-strict/check.py",
+    "engine-v19-kvauto-decode2/check.py",
+    "engine-v19-kvauto-ropehoist-s574/bench.py",
+    "engine-v19-kvauto/check.py",
+    "engine-v19-kvq8perdim/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py",
+    "fuzz-gguf-s528/fuzz3.py",
+    "q6k-only-s441/check.py",
+    "tools/check_fuzz.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 79130,
+   "content_sha256": "2de4d5d6a789e0986a1a34dacc66e731f09686800ad4fd2ad66859d9caebb4a4",
+   "dir": "fuzz-gguf-s528",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 3332,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 20380,
+   "content_sha256": "8f32be4bab7157972d4577bdbb02303e3b81e136ffed243ccae076ba58a27d8d",
+   "dir": "fuzz-tokenizer",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 415,
+   "mention_count": 12,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "perf-copy-acceptance/README.md",
+    "tokenizer-fix/check.py"
+   ],
+   "reasons": [
+    "mentioned by 12 external files",
+    "sys.path wiring in ['tokenizer-fix/check.py', 'tokenizer-golden-s517/run_expand.py', 'tokenizer-golden/run_golden.py', 'tools/check_fuzz.py']"
+   ],
+   "syspath_files": [
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/run_expand.py",
+    "tokenizer-golden/run_golden.py",
+    "tools/check_fuzz.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 6891,
+   "content_sha256": "e82d7d1d0eaa6079768246b6a156c1a5124893cb3fba7ecac8c4223880c95613",
+   "dir": "handoffs",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 57,
+   "mention_count": 3,
+   "mention_examples": [
+    "audit-false-sharing-s491/README.md",
+    "docs/INDEX.md",
+    "tools/check_threadpool_audit.py"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 32951,
+   "content_sha256": "1bda798011937d5650835447815c82d540b321f61a1d8f2be634284778341978",
+   "dir": "hybrid-engine-s542",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 717,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28756,
+   "content_sha256": "2b3602891e1cbf516a3a5d1258b877f738e3f6919a24841d4182c650ea3e13d1",
+   "dir": "hybrid-s436",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 651,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "hybrid-engine-s542/README.md",
+    "hybrid-engine-s542/hybrid_engine.py",
+    "qwen4-synth-s115/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files",
+    "sys.path wiring in ['hybrid-engine-s542/hybrid_engine.py']"
+   ],
+   "syspath_files": [
+    "hybrid-engine-s542/hybrid_engine.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 66721,
+   "content_sha256": "cfc142da824df96452471dd206e9d64a0d72b14a66745c35ab61dbc64de1b852",
+   "dir": "kernel-q4-roofline-s479",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 1579,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-bench-summary-s551/run.txt",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 103610,
+   "content_sha256": "9242ed24875af767e04f360b278badcd02b5dd1cc19359d0cf07263c4c8a1190",
+   "dir": "kernel-q4-roofline2-s580",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 2252,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 126659,
+   "content_sha256": "3c441e41c19a725decec3976967d9562f72a5c3f6dda7b03c6a2c7a11cbef390",
+   "dir": "kernels",
+   "files": 25,
+   "kanban_open_rows": [
+    "s38",
+    "s42"
+   ],
+   "lines": 3150,
+   "mention_count": 205,
+   "mention_examples": [
+    "CLAUDE.md",
+    "README.md",
+    ".github/workflows/ci.yml",
+    "audit-i16-s488/README.md",
+    "audit-proved-q4k-s507/README.md"
+   ],
+   "reasons": [
+    "CI-referenced shared kernels"
+   ],
+   "syspath_files": [
+    "kernels-q5k/oracle.py",
+    "loader-qwen35/qwen35_validate.py",
+    "loader-qwen38-s543/check.py",
+    "loader-qwen38/qwen38_validate.py",
+    "loader-qwen4-s544/check.py",
+    "proof-softmax/test_softmax_props.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 54836,
+   "content_sha256": "0bea3aeef468b50ea2448495730cf5ed4fcbc7c711cbb41a4d81934972d4960a",
+   "dir": "kernels-moe",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 1322,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "moe-q4-probe-s540/README.md",
+    "moe-q6-probe-s541/README.md",
+    "moe-topk-s539/README.md",
+    "moe-topk-s539/build.sh"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 36623,
+   "content_sha256": "9185d4c84bf58d2a57b0935b848a325f4116e0a04d95fc0a97e6959a9644e1a3",
+   "dir": "kernels-q5k",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 889,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "kernels-q8/README.md",
+    "kernels-q8/oracle.py",
+    "perf-q5-integrate-s582/README.md",
+    "perf-q5-integrate-s582/build.sh"
+   ],
+   "reasons": [
+    "mentioned by 10 external files",
+    "sys.path wiring in ['kernels-q8/oracle.py']"
+   ],
+   "syspath_files": [
+    "kernels-q8/oracle.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 40761,
+   "content_sha256": "7b3f2a18d4e93612ed5b4d279e9aa85fee2adc29109bd8d1ab11ff42b638a261",
+   "dir": "kernels-q8",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 929,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "perf-q8matvec-s482/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 139344,
+   "content_sha256": "c59c3c6a60bb1a20d3cee1e924cfe58e3a9c2d162f8900b3ac5910481ff056c5",
+   "dir": "loader",
+   "files": 13,
+   "kanban_open_rows": [
+    "s442",
+    "s625",
+    "s668"
+   ],
+   "lines": 3674,
+   "mention_count": 125,
+   "mention_examples": [
+    "CLAUDE.md",
+    "README.md",
+    ".github/workflows/ci.yml",
+    "arch-audit/README.md",
+    "arch-qwen38/DIFF.md"
+   ],
+   "reasons": [
+    "shared loader incl. gguf/gguf_ref.py hotspot"
+   ],
+   "syspath_files": [
+    "audit-loader-metadata-s529/probes.py",
+    "audit-tokenizer-added-s532/audit.py",
+    "audit-tokenizer-byte-fallback-s533/check.py",
+    "audit-tokenizer-chat-template-s534/check.py",
+    "fuzz-gguf/metadata_probes.py",
+    "fuzz-tokenizer/fuzz_roundtrip.py",
+    "fuzz-tokenizer/golden_prep.py",
+    "kernels/dequant-real/oracle.py",
+    "kernels/ref/test_matvec.py",
+    "loader-qwen35/qwen35_validate.py",
+    "loader-qwen38-s543/qwen38_engine_plan.py",
+    "loader-qwen38/qwen38_validate.py",
+    "loader-qwen4-s544/qwen4_engine_plan.py",
+    "loader-qwen4/qwen4_validate.py",
+    "perf-copy-acceptance/study.py",
+    "perf-intdot/oracle.py",
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/run_expand.py",
+    "tokenizer-golden/run_golden.py",
+    "tokenizer-qwen35/check.py",
+    "tokenizer/real/extract_and_encode.py",
+    "tools/check_fuzz.py",
+    "tools/overnight_sync.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 37795,
+   "content_sha256": "4b38addfec8da72cdf8e4ccf995d8ee95ffae01fce65d759357d859321feafcf",
+   "dir": "loader-mmap-s530",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 871,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 35647,
+   "content_sha256": "3152df2f8def5a878f22250709e906e579a277f1bdbd10f73ff0361f7bc272f3",
+   "dir": "loader-qwen35",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 818,
+   "mention_count": 6,
+   "mention_examples": [
+    "arch-qwen38/README.md",
+    "hybrid-engine-s542/README.md",
+    "hybrid-engine-s542/hybrid_engine.py",
+    "qa-qwen35-s108/README.md",
+    "tokenizer-qwen35/README.md"
+   ],
+   "reasons": [
+    "mentioned by 6 external files",
+    "sys.path wiring in ['hybrid-engine-s542/hybrid_engine.py']"
+   ],
+   "syspath_files": [
+    "hybrid-engine-s542/hybrid_engine.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 60678,
+   "content_sha256": "4a30f0608dae664c2781d65b5601b0f68ea218397feaa96600eae7d3d0412842",
+   "dir": "loader-qwen38",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 1298,
+   "mention_count": 5,
+   "mention_examples": [
+    "correctness-qwen38/README.md",
+    "loader-qwen38-s543/README.md",
+    "loader-qwen38-s543/check.py",
+    "loader-qwen38-s543/qwen38_engine_plan.py",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files",
+    "sys.path wiring in ['loader-qwen38-s543/check.py', 'loader-qwen38-s543/qwen38_engine_plan.py']"
+   ],
+   "syspath_files": [
+    "loader-qwen38-s543/check.py",
+    "loader-qwen38-s543/qwen38_engine_plan.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 24049,
+   "content_sha256": "4c8d139d407be04970f4256efd4698a548582b41e4b17a7e28990bd2e78bdb5b",
+   "dir": "loader-qwen38-s543",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 524,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 54117,
+   "content_sha256": "3cc9bb5ae4e8c71cfdd4129a4d1fa830d248bacb05e2ae306ea086958a987d49",
+   "dir": "loader-qwen4",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 1159,
+   "mention_count": 5,
+   "mention_examples": [
+    "loader-qwen4-s544/README.md",
+    "loader-qwen4-s544/check.py",
+    "loader-qwen4-s544/qwen4_engine_plan.py",
+    "qwen4-synth-s115/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files",
+    "sys.path wiring in ['loader-qwen4-s544/check.py', 'loader-qwen4-s544/qwen4_engine_plan.py']"
+   ],
+   "syspath_files": [
+    "loader-qwen4-s544/check.py",
+    "loader-qwen4-s544/qwen4_engine_plan.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 26423,
+   "content_sha256": "0a9c3b8f1ecfe64185a01831187865aa19b3afd856c20eec863f487138aef357",
+   "dir": "loader-qwen4-s544",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 588,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 39310,
+   "content_sha256": "ccfb67c4cca0d270846db00fce3bb17ec7f4f6a636f6ac22a688e6589285319e",
+   "dir": "moe-cache-sim-s538",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 760,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/README.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 40434,
+   "content_sha256": "aae8952dc498aedf5c5074df15644cab78614972306b5646a300f84e87e1954d",
+   "dir": "moe-q4-probe-s540",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 781,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 41304,
+   "content_sha256": "f01971de66c67ac8a24a5facbfb4413697a4fdc368e6341c5a0f4b2991a955ca",
+   "dir": "moe-q6-probe-s541",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 853,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 54096,
+   "content_sha256": "01ac24224c959bdba4c7d87451e86d68d9a9b3a51c4620cde89bf2f941b36a65",
+   "dir": "moe-topk-s539",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 1008,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 61473,
+   "content_sha256": "e010be856ac35a4ca554fadede30f4c5a98130a9873e71410f79226fa771289f",
+   "dir": "notebooks",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 1124,
+   "mention_count": 18,
+   "mention_examples": [
+    "CLAUDE.md",
+    "bench-runpod/pod_bench.py",
+    "docs/AUDIT-SAMPLER-LOADER-TOKENIZER-2026-12-27.md",
+    "docs/COLAB-TOKEN-REFRESH.md",
+    "docs/FINAL-GATES-2026-12-27.md"
+   ],
+   "reasons": [
+    "Colab bench notebook, CLAUDE rule 11"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 16215,
+   "content_sha256": "cbb0271f1b4793a421c36b2382898f635f9b0a1eb84ed9356b9b84976ccf8849",
+   "dir": "perf-arena",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 383,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 1201750,
+   "content_sha256": "3dc7c2caea27c6f6f70ae9e11ae2d1c43d21d8be151b7e7b3babc2a217e94581",
+   "dir": "perf-argmax-orig-s578",
+   "files": 85,
+   "kanban_open_rows": [],
+   "lines": 28808,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 30438,
+   "content_sha256": "d689213fe6a7c388eb3e781f8f16606d4f0290cefe1f6a003873118418d5929c",
+   "dir": "perf-argmax-s471",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 610,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 31133,
+   "content_sha256": "8c3ed6679ea18b6aef0a7ece4ad0278d364d13f01b771239ff829f5e924daa25",
+   "dir": "perf-attention",
+   "files": 3,
+   "kanban_open_rows": [
+    "s664"
+   ],
+   "lines": 748,
+   "mention_count": 9,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "docs/CI-AUDIT-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "handoffs/handoff-commandcode-2026-12-27.md"
+   ],
+   "reasons": [
+    "CI-live"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 151590,
+   "content_sha256": "775f7bd9933f0f538e742edbb29157c95eb9e3e2366b9ff8542ca3cc61c99426",
+   "dir": "perf-attention-next",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 2500,
+   "mention_count": 12,
+   "mention_examples": [
+    "bench-longctx/README.md",
+    "bench-s523-decode-ctx2048/README.md",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "engine-v17/README.md"
+   ],
+   "reasons": [
+    "mentioned by 12 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 51896,
+   "content_sha256": "82c07710a1f4e28e2255276e749530c08bcac2edd05c7384af9fd2d03cd64177",
+   "dir": "perf-attn-online-s498",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 801,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 49986,
+   "content_sha256": "e801074e6bec6bae7c901d54df2f4e8df84f56489126d1aaebae2b6c30fdf2fe",
+   "dir": "perf-attn-pair-s474",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 975,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "perf-attn-pair-s573/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 37711,
+   "content_sha256": "e88795f1dd250f3b35b281fad111a2f24a2be80cc759aac9bdf9679f3419e98e",
+   "dir": "perf-attn-pair-s573",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 807,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 126085,
+   "content_sha256": "6e5b64cf521d207e4d97318adeed5fa0c5d52d2f93e6559341d5a6077e67dd40",
+   "dir": "perf-attn-s419",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 2272,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "perf-attn-slab-s464/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 906678,
+   "content_sha256": "17c9ab9be31bb30b535e644353546c9398ba9e3b5b135e5e621222da5819fe48",
+   "dir": "perf-attn-slab-s464",
+   "files": 37,
+   "kanban_open_rows": [],
+   "lines": 20987,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-kvslab-qreg-s502/gen.py",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 27535,
+   "content_sha256": "35a07bd70ba75397089819e8fc4c2acdc6927e8ddbb487474e89a9f99b3507cc",
+   "dir": "perf-autotune",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 583,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "perf-dispatch-integrate/README.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 25004,
+   "content_sha256": "b7e5297fcd7fd494c388db3bec295c39e2fa2ee6344f314aef8091cf01b7c2a0",
+   "dir": "perf-cacheblock",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 502,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs/THREADPOOL-DESIGN.md",
+    "perf-cacheblock-s486/README.md",
+    "perf-prefill-rowgroup-s468/README.md"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 47324,
+   "content_sha256": "2bc6de3ec23d194ffed6bfc29db5f16f3aa2f2914b365c1762cb42f6c8cc9ce7",
+   "dir": "perf-cacheblock-s486",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 981,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 485624,
+   "content_sha256": "6a6e81a0e8255e179cd3611ed7cd57ee664a586145adc35ea777353a2a6e2078",
+   "dir": "perf-copy-acceptance",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 16992,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/CPU-LLMS-IDEAS.md",
+    "perf-copy-chain/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 1602467,
+   "content_sha256": "64de2b2b2ac8f663bc47611aa150103e16a0b652d098a66a77fe1b05458a6588",
+   "dir": "perf-copy-chain",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 55098,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 3232,
+   "content_sha256": "66cabbd05cb3429f6eabd358cbf7a6a53c361f4acbeb71aafbf141dd7d591d77",
+   "dir": "perf-decode-lean51",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 64,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v19-kvauto-decode2/README.md",
+    "perf-q6logits-slice-s469/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 566374,
+   "content_sha256": "2f09dff7a209ef2aa85bcf2a2efc9f95e1a807ffe4aa421ee6ca6b6e07661e77",
+   "dir": "perf-decode-next",
+   "files": 18,
+   "kanban_open_rows": [],
+   "lines": 8318,
+   "mention_count": 16,
+   "mention_examples": [
+    "bench-s470-q4-slice/README.md",
+    "bench-s571-q4-hoist/README.md",
+    "bench-s572-kvwrite-f16-bundle/engine.rt",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md"
+   ],
+   "reasons": [
+    "mentioned by 16 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 430068,
+   "content_sha256": "ae78229d4ba678c2941d3c4269938c9f57433b8b1ac7927fe4931b4c80c84de5",
+   "dir": "perf-decode-q6",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 7321,
+   "mention_count": 91,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 91 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 340282,
+   "content_sha256": "9a82f0bc6c4b487905671dde19ca0c60f73b95060394e138e2229b4b2ef5164a",
+   "dir": "perf-decode2",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 6566,
+   "mention_count": 95,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 95 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28853,
+   "content_sha256": "5656dd4f6a93b91b29656c1df65eb621faaf6324f32a9a044c9df60e31fd4155",
+   "dir": "perf-dispatch",
+   "files": 12,
+   "kanban_open_rows": [],
+   "lines": 627,
+   "mention_count": 20,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/DISPATCH-FOREIGN-TRUST.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/VNNI-PREFILL-DECODE-DISPATCH-FINAL.md"
+   ],
+   "reasons": [
+    "mentioned by 20 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 27690,
+   "content_sha256": "8e08b930177037517f97088cd56a4f81c24c23dd3674f860ec4fa3099fdc4c15",
+   "dir": "perf-dispatch-clock-s577",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 584,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 40106,
+   "content_sha256": "d5f7d16eb372f0e21feb5be9e98df0d15d9ab8248fbf53d049ccb841f31dd67b",
+   "dir": "perf-dispatch-integrate",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 918,
+   "mention_count": 8,
+   "mention_examples": [
+    "docs/DISPATCH-AUTOTUNE-ENGINE.md",
+    "docs/DISPATCH-FOREIGN-TRUST.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json"
+   ],
+   "reasons": [
+    "mentioned by 8 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 23673,
+   "content_sha256": "cdaeca69b6f799eac4f3cf1e9df3afd54153ca5ac7900c353319d550e196f125",
+   "dir": "perf-dispatch-s478",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 475,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-dispatch-clock-s577/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 24848,
+   "content_sha256": "1b602c3a21e84fe69fde734964724a8852e97572f82a4ab12754d27c12c89146",
+   "dir": "perf-embedcache-s477",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 499,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 15173,
+   "content_sha256": "a47d995a31ea692d89b63538d77346a43f494e2a9d53887ceafb7a7dc2b86370",
+   "dir": "perf-epilogue-s461",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 324,
+   "mention_count": 4,
+   "mention_examples": [
+    "bench-s568-epilogue-e/README.md",
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28582,
+   "content_sha256": "3ee91146d2c1b9bd81d2c28fc74c241f9f0f92120ca2c82b64a9245a35294c89",
+   "dir": "perf-f16-norm-rope-s451",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 601,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 4827,
+   "content_sha256": "8d543e2c1f7641b9768b2f9bf0d19e6b8a9978f6f13508d4bfa6ef099f6d2acf",
+   "dir": "perf-fusedqkv",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 98,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17921,
+   "content_sha256": "1dfd30d080a14fb4c272143da9ce9f9a03e0626a98e96f71552c3475c4e885b2",
+   "dir": "perf-hugepages",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 349,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/UPSTREAM-ASKS.md",
+    "docs/upstream/02-advise-pages.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 89479,
+   "content_sha256": "007e41f5097eabe4ffa5a9e45d4095ef2b2e0f757cf5a891d48322b2fe5a34ef",
+   "dir": "perf-intdot",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 1566,
+   "mention_count": 122,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 122 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 34683,
+   "content_sha256": "070ad6312e9899629e4b0f9ea36b6c3350d15121136e111687ee94a0745854dd",
+   "dir": "perf-kchan",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 707,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 356667,
+   "content_sha256": "dde59ae7b4c1a247260ff9aabe353e4e40562311919d1720ca6b98b13b177bc5",
+   "dir": "perf-kvf16-gate",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 8238,
+   "mention_count": 18,
+   "mention_examples": [
+    "bench-perplexity/README.md",
+    "bench-perplexity/corpus_gate.py",
+    "bench-qa/README.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "mentioned by 18 external files",
+    "sys.path wiring in ['engine-v19-full-combine-strict/check.py', 'engine-v19-optstrict-kvguard/check.py', 'engine-v19-shapepolicy/check.py']"
+   ],
+   "syspath_files": [
+    "engine-v19-full-combine-strict/check.py",
+    "engine-v19-optstrict-kvguard/check.py",
+    "engine-v19-shapepolicy/check.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 29559,
+   "content_sha256": "73b8f0d433cbd25c3744e3bb352baea691fdf5f316d2e7a74a4136f58cbf3362",
+   "dir": "perf-kvq8",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 637,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-kvq8tail/README.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 43523,
+   "content_sha256": "2a36c4dcb153146219a11d3ddcfbb9afab9d08b8688aef42e6003cfbc3f3d010",
+   "dir": "perf-kvq8tail",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 635,
+   "mention_count": 5,
+   "mention_examples": [
+    "bench-s499-kv-f16tail-hybrid/README.md",
+    "bench-s499-kv-f16tail-hybrid/replay_hybrid.py",
+    "docs/CPU-LLMS-IDEAS.md",
+    "engine-v19-kvq8perdim/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 78188,
+   "content_sha256": "a677e606208fc7d940aacb11a065e785f28992c03b85f1c74059c5250fa09d86",
+   "dir": "perf-kvread-s506",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 1172,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 85702,
+   "content_sha256": "e3e88c1e603fb1f739dd83f8b5bee804134ed3cc393668ff625633a4298163e3",
+   "dir": "perf-kvslab-qreg-s502",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1776,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 362183,
+   "content_sha256": "6be36c7b33e8407f78e6242f6607a8e1550125d03a7b405edbdf9d00e4fa56b6",
+   "dir": "perf-kvwrite-f32-s505",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 8769,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 360211,
+   "content_sha256": "fd1a7f3054570a8de54f9642e71c27b02b355fa779daa4688f541a018b388294",
+   "dir": "perf-kvwrite-s423",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 8742,
+   "mention_count": 4,
+   "mention_examples": [
+    "bench-s473-kvwrite-f16/README.md",
+    "bench-s473-kvwrite-f16/build.sh",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 16321,
+   "content_sha256": "c753c310c1454219766298d082141820a8d1f2d9710651c8d5127efa41e51817",
+   "dir": "perf-lean52",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 270,
+   "mention_count": 5,
+   "mention_examples": [
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-session-s424/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17684,
+   "content_sha256": "f9a8b50c8ab65c1752160d9fbab648dbe537284649bc97fce41a21dfcd420005",
+   "dir": "perf-loadtime",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 336,
+   "mention_count": 12,
+   "mention_examples": [
+    "bench-s493-load-scale/README.md",
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v18-parload/README.md"
+   ],
+   "reasons": [
+    "mentioned by 12 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 490262,
+   "content_sha256": "85c64c0030abe74ec5c0031340d9da2cc6866c13a48315011f9f718d7a1697d8",
+   "dir": "perf-logits",
+   "files": 23,
+   "kanban_open_rows": [],
+   "lines": 13200,
+   "mention_count": 57,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 57 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 134212,
+   "content_sha256": "c9cbcf5b14e28ecd9926eefa0f9742d50ddd5bcf02e630fce9ea5dc47825d1be",
+   "dir": "perf-longctx-kvf16",
+   "files": 16,
+   "kanban_open_rows": [],
+   "lines": 965,
+   "mention_count": 6,
+   "mention_examples": [
+    "bench-s420-longctx-kvf16/README.md",
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 20906,
+   "content_sha256": "52c2c5bdc7c0c528900d019735f2eb69ce1629585b43be6d061ed1b0eb840cd3",
+   "dir": "perf-madvise",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 423,
+   "mention_count": 12,
+   "mention_examples": [
+    "bench-loadmode/README.md",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/UPSTREAM-ASKS.md"
+   ],
+   "reasons": [
+    "mentioned by 12 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 6298,
+   "content_sha256": "e2816ebd2e3140011d2d1ac1eb0996548095704ea24e027984b2642c23c0b5af",
+   "dir": "perf-mtp",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 115,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "loader-qwen35/README.md"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 25339,
+   "content_sha256": "f60a4a30202eab7aa87bb99c424fe97cf4aa585dcbb510dd204d916b4a56cca5",
+   "dir": "perf-neon",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 582,
+   "mention_count": 13,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/DISPATCH-AUTOTUNE-ENGINE.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/UPSTREAM-ASKS.md"
+   ],
+   "reasons": [
+    "mentioned by 13 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 20653,
+   "content_sha256": "a6a9b71f0b42617b1a0ed8471a7c9251412a221d3adfef2127fc1cd961195ea0",
+   "dir": "perf-neon-engine-s448",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 382,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 22255,
+   "content_sha256": "69db731ba81e90caaa5c429eac59861b0169bb493342d447c367678ba36a49e2",
+   "dir": "perf-neon-repack",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 563,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/upstream/05-aarch64-neon.md",
+    "perf-neon/phone-pack/README.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 579562,
+   "content_sha256": "24887e8b0747faa2436bd6fcc6a946c0f12a4ce6d635ab8edcaeff9b290ae66e",
+   "dir": "perf-next",
+   "files": 17,
+   "kanban_open_rows": [],
+   "lines": 10437,
+   "mention_count": 92,
+   "mention_examples": [
+    "bench-s460-q6k-tile/README.md",
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt"
+   ],
+   "reasons": [
+    "mentioned by 92 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 23088,
+   "content_sha256": "668635c9ea7e991ead311ff0013a948ce951aba766eacf4cf2ee9caa9f448665",
+   "dir": "perf-norm-fuse-s476",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 513,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17230,
+   "content_sha256": "0bb07b592a5286b09cb35740837b3ee3e027f0abd8ac3c3888cf171fca539520",
+   "dir": "perf-prefetch",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 384,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/README.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 53895,
+   "content_sha256": "eb8eb68fec41e7b6618837e13c1366a54a11d344eda460845538b27497a9d0a1",
+   "dir": "perf-prefetch-touch-s485",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1131,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 124597,
+   "content_sha256": "c26236af0fbd537267534c16354e83eeb6ac5e845904edf0b79980b986abc8a4",
+   "dir": "perf-prefill",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 2876,
+   "mention_count": 108,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s495-gateup-decode/transform.py",
+    "bench-s496-swiglu-quant/engine_dfact.rt"
+   ],
+   "reasons": [
+    "mentioned by 108 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 33675,
+   "content_sha256": "43d8fe72480f5ffc23785b3ddb0e98a6f06a42ff801fe9b87fed31d2b43e03d0",
+   "dir": "perf-prefill-rowgroup-s468",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1415,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 29942,
+   "content_sha256": "06e7fd1e9da879c8a3cb5e8cd7a31800fe42c8ac45be1c1046231742fa0761ff",
+   "dir": "perf-prefill-tile-s459",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1153,
+   "mention_count": 5,
+   "mention_examples": [
+    "bench-s560-q4-tile-confirm/README.md",
+    "bench-s560-q4-tile-confirm/build.sh",
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 430230,
+   "content_sha256": "fa71daa43f58e61eb84095eb0c59b24c883f5c566dc503da2efd052f2e700f2e",
+   "dir": "perf-prefill2",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 8502,
+   "mention_count": 93,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 93 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 204900,
+   "content_sha256": "895113331fcfa6ef2f58e2608971e6957229954c8d367388eb59294df4895647",
+   "dir": "perf-prefill3",
+   "files": 15,
+   "kanban_open_rows": [],
+   "lines": 4227,
+   "mention_count": 85,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 85 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 107183,
+   "content_sha256": "a26605b8bde69463b12ed1c3be527993367ac8db67ac861596c971df7cb181e8",
+   "dir": "perf-prefill4",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 2085,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md",
+    "docs/PREFILL-INTEGRATION.md",
+    "docs/QUEUE-FINAL3.md",
+    "docs/RUN-SUMMARY-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28019,
+   "content_sha256": "385fa14e41bc9a2e555afd9be60fe63a151df182f7d280ea9ea7f100542a5842",
+   "dir": "perf-prefill5",
+   "files": 14,
+   "kanban_open_rows": [],
+   "lines": 504,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-prefill-tile-s459/README.md",
+    "perf-prefill-tile-s459/transform_tile.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 375754,
+   "content_sha256": "5d1b27e677090a73431f53b2451900efa0f91d3ec856ce22a50be6dd41c67da4",
+   "dir": "perf-prefix-s501",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 9023,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17833,
+   "content_sha256": "454c3bcc2d7db2cca42cdaee7fb09e6b3a07c2e9c97959eacd980a191b5fde81",
+   "dir": "perf-q4asm-spike",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 449,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/UPSTREAM-ASKS.md",
+    "docs/upstream/03-mixed-verdict-linking.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 27906,
+   "content_sha256": "742682b26bb638bdad69582af6b11c088729be2bfc4a4100b207e2a253d03c6b",
+   "dir": "perf-q5-integrate-s582",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 528,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 39509,
+   "content_sha256": "51f5b8f5559bbd164372223d678c46e78aa5320238ea8a0bf7ca200d41e8a5dc",
+   "dir": "perf-q5-matvec-s481",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 839,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "perf-q5-integrate-s582/README.md",
+    "perf-q5-integrate-s582/build.sh",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 34164,
+   "content_sha256": "3bc70f000abd756a92f827717bf15392fddadbaa18d1d4a7feb3d086131a48af",
+   "dir": "perf-q5k-prefill-s439",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 711,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 68955,
+   "content_sha256": "1193bc0690219d3e61f7de46baab3b96c40c0d6348a5a0769629c7993037a265",
+   "dir": "perf-q6-roofline-s480",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 1465,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 33199,
+   "content_sha256": "62761a029cef0f7b1df2d7aa962b64d0a47af94a4d25b375106e2b87e4ce3650",
+   "dir": "perf-q6asm-spike",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 862,
+   "mention_count": 9,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/UPSTREAM-ASKS.md",
+    "docs/upstream/03-mixed-verdict-linking.md"
+   ],
+   "reasons": [
+    "mentioned by 9 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 87713,
+   "content_sha256": "d503bb601fec28ff70061505efc8b7309451a7797ad332e3e722bb7fd6ac794c",
+   "dir": "perf-q6logits-slice-s469",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 1941,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 25714,
+   "content_sha256": "30c02febc9d053368392b922da54229d2899e14400fc77f0d287d51e3e88a2d5",
+   "dir": "perf-q8_0-matmat",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 542,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "perf-q8matvec-s482/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 50416,
+   "content_sha256": "ca8bba8e2f5671d04da473b22b4ee67c097cc6206c28e49f69988d7ef76c706d",
+   "dir": "perf-q8matvec-s482",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 915,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 21718,
+   "content_sha256": "8b96acecc66e160e67c44a2d367bb4f596133f7504c23e4704d9cbcf262963de",
+   "dir": "perf-q8quant",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 423,
+   "mention_count": 62,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 62 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28746,
+   "content_sha256": "c781dd45224e1f0862cd268a2367e5bc112e3e94254483bcad9bc42cde2fdc8f",
+   "dir": "perf-q8reuse-s467",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 458,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v19-kvauto-q8transpose-s565/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 29941,
+   "content_sha256": "724e7e7a9bc28204663a9166fee9851b0a33d87c019e1caf77e39188a49f563f",
+   "dir": "perf-qkrope-kv-v2-s494",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 616,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 315262,
+   "content_sha256": "c6b1414f5b3423de080bd4b07bd3772fa185b5eb9e5d3a425cfbf19734f0c969",
+   "dir": "perf-real-kv",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 7156,
+   "mention_count": 14,
+   "mention_examples": [
+    "bench-s499-kv-f16tail-hybrid/README.md",
+    "bench-s499-kv-f16tail-hybrid/replay_hybrid.py",
+    "bench-s499-kv-f16tail-hybrid/run.sh",
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 14 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 38821,
+   "content_sha256": "04f12a05169d12cc37e09c6bb5a090cb49d3e7575678d03e0544deae9cc9747e",
+   "dir": "perf-regime-dispatch-s417",
+   "files": 10,
+   "kanban_open_rows": [],
+   "lines": 751,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/README.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 231223,
+   "content_sha256": "18e6784aef62cfaf2d6baa0da4a2c65c0e95ede1aba5c884d798d0d9421ee45f",
+   "dir": "perf-repack",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 5091,
+   "mention_count": 106,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 106 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 259854,
+   "content_sha256": "7b264a4d9c67f7ae9fb919d2e9d3985a86954b8c4270dc546466baa3a9f87395",
+   "dir": "perf-repack-q6n8",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 4792,
+   "mention_count": 75,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 75 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 60885,
+   "content_sha256": "8bf3445a884d102f2935f063d678810c179d594ebe3a1e5e59d4cc93c03cffc0",
+   "dir": "perf-repack-s483",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 1171,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-repack-soa2p-s584/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 398476,
+   "content_sha256": "540feb066e64f4c0d342838abe6bd36957e4b246aa64c83f4ee02a5428ab0d9a",
+   "dir": "perf-repack-soa2p-s584",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 9232,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 21612,
+   "content_sha256": "d1a3c583b4886cdf7f22349c70fb959e18031a6e90823addc4e47a2b1e157f72",
+   "dir": "perf-roofline",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 447,
+   "mention_count": 15,
+   "mention_examples": [
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/design/qwen4-expert-shelf/README.md",
+    "docs-bench-method-audit-s548/results.json",
+    "kernel-q4-roofline-s479/README.md"
+   ],
+   "reasons": [
+    "mentioned by 15 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 24707,
+   "content_sha256": "d446273a224f97f785da80c4e21b37174321ca60f593b8ad1f773e9ee59037cb",
+   "dir": "perf-rope-table-s475",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 498,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "engine-v19-kvauto-ropehoist-s574/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 362438,
+   "content_sha256": "1383bb4fcd25a5c6e682c81ff14e4e17fad6c33d1b8b2295704da127052c9cd4",
+   "dir": "perf-session-s424",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 8758,
+   "mention_count": 4,
+   "mention_examples": [
+    "docs/CPU-LLMS-IDEAS.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-prefix-s501/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 4 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 54569,
+   "content_sha256": "dc3ed5f6a3dbbc95b45e1eb5e3c72249c97b8578db70078388a1afc0558d848e",
+   "dir": "perf-simdquant-s487",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1058,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 11352,
+   "content_sha256": "3be218c3c24538289333a197fc8b233e12923bca56924b7157056f9c7e709134",
+   "dir": "perf-slimq6",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 204,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "perf-q6-roofline-s480/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 202776,
+   "content_sha256": "63104cde2b5e97665c07774b65770f842b34c6420274b19149200d53a818b6ce",
+   "dir": "perf-speculative",
+   "files": 21,
+   "kanban_open_rows": [],
+   "lines": 5619,
+   "mention_count": 11,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-copy-acceptance/README.md"
+   ],
+   "reasons": [
+    "mentioned by 11 external files",
+    "sys.path wiring in ['perf-copy-acceptance/study.py']"
+   ],
+   "syspath_files": [
+    "perf-copy-acceptance/study.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 15136,
+   "content_sha256": "aa9d91186c2d4d53d1b0db0fd4b2264b740e1b206e6b0637f76e6df7b3529ae8",
+   "dir": "perf-thread-overhead",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 314,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FALSE-SHARING-AUDIT.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/THREADPOOL-DESIGN.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 26199,
+   "content_sha256": "6d72d4d245a799ddc095e9c4f1a999c02f3910675614f27d8e73e268380d8fd9",
+   "dir": "perf-threads",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 531,
+   "mention_count": 10,
+   "mention_examples": [
+    "docs/FALSE-SHARING-AUDIT.md",
+    "docs/INDEX.md",
+    "docs/THREADPOOL-DESIGN.md",
+    "handoffs/handoff-commandcode-2026-12-27.md",
+    "perf-fusedqkv/README.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 19186,
+   "content_sha256": "55c805ede301bd73e47d92c3112c21f6b72f3b3b65d65b76e32f1fd4649c4137",
+   "dir": "perf-topk",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 404,
+   "mention_count": 56,
+   "mention_examples": [
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt",
+    "bench-s496-swiglu-quant/engine_dftmp.rt"
+   ],
+   "reasons": [
+    "mentioned by 56 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 22086,
+   "content_sha256": "7f1353d55ebfe33a32b60533e18ce24e4e67940ba3f1401b00a2e73760cabe63",
+   "dir": "perf-topk-threshold-s472",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 449,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 17443,
+   "content_sha256": "2a54a78a73b1a419e192635d24093be16e2ae29a81923d203e95a8243af43e16",
+   "dir": "perf-transpose-s462",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 267,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 23630,
+   "content_sha256": "0ea5f652b67258f80b9762a93a0b1625dbca1ae59033c7662f1cc1db63e34d6d",
+   "dir": "perf-verify",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 471,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs-bench-method-audit-s548/results.json",
+    "perf-verify-curve/README.md"
+   ],
+   "reasons": [
+    "mentioned by 7 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 37880,
+   "content_sha256": "a096c3f48d7a7c90c17ae218e4073b0c7cab6d2ec75e25e6895f31059dd075b7",
+   "dir": "perf-verify-curve",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 707,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "perf-copy-acceptance/README.md",
+    "perf-copy-acceptance/study.py",
+    "perf-copy-chain/README.md",
+    "perf-copy-chain/study.py"
+   ],
+   "reasons": [
+    "mentioned by 6 external files",
+    "sys.path wiring in ['perf-copy-acceptance/study.py']"
+   ],
+   "syspath_files": [
+    "perf-copy-acceptance/study.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 58796,
+   "content_sha256": "ce3896404174db59868e69ba172d4021dee7776c2542eb4718a67196bc9139ea",
+   "dir": "perf-verify-vnni",
+   "files": 11,
+   "kanban_open_rows": [],
+   "lines": 1037,
+   "mention_count": 6,
+   "mention_examples": [
+    "docs/DEAD-ENDS.md",
+    "docs/FINDINGS-2026-12-27.md",
+    "docs/INDEX.md",
+    "perf-vnni-decode/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 34978,
+   "content_sha256": "175f2e22506ff4e37d97475e317f96ea3863990215190299d5f07dcd453d69e2",
+   "dir": "perf-vnni-decode",
+   "files": 9,
+   "kanban_open_rows": [
+    "s664"
+   ],
+   "lines": 752,
+   "mention_count": 11,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "bench-actions/README.md",
+    "docs/CI-AUDIT-FINAL2-2026-12-27.md",
+    "docs/DEAD-ENDS.md",
+    "docs/INDEX.md"
+   ],
+   "reasons": [
+    "CI-live foreign-C lane"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 30980,
+   "content_sha256": "d3541c60eddfcc2a6f8f21a98fcc5ebbba9eed6b076050f0e7d9b6e63fbabd5a",
+   "dir": "phone-s553-termux-build",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 685,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 40499,
+   "content_sha256": "c7dd693de0e87d51379cf558ae4dbc1139f5f2a1c3ef266e7366c85608e41a3f",
+   "dir": "phone-s554-pinning-prep",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 860,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 49983,
+   "content_sha256": "878366be42bdd6cff5a7b6d79139d42dd8bc897f8380999e4af8e2ec64ef0e20",
+   "dir": "phone-s555-bench-harness",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 1108,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 16168,
+   "content_sha256": "6180e0e689c5164a0c37a99b92c1e85f2684b78994e5a7d228a7432db49b6693",
+   "dir": "probe-sampler-topp-s536",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 310,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 254054,
+   "content_sha256": "b4634232cf93c5e7c3e2c0e20a221491219291eb6558c05682351b8135c889f1",
+   "dir": "profile",
+   "files": 20,
+   "kanban_open_rows": [],
+   "lines": 6633,
+   "mention_count": 30,
+   "mention_examples": [
+    "README.md",
+    "bench-s466-swiglu/README.md",
+    "bench-s496-swiglu-quant/README.md",
+    "bench-s503-kv-longctx/README.md",
+    "bench-s503-kv-longctx/run.py"
+   ],
+   "reasons": [
+    "mentioned by 30 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 202956,
+   "content_sha256": "2addee067e762e4281aedf89e1e049657f98f9d97a13af7502e3e929a97daee1",
+   "dir": "profile2",
+   "files": 19,
+   "kanban_open_rows": [],
+   "lines": 5208,
+   "mention_count": 125,
+   "mention_examples": [
+    "bench-quiet/README.md",
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s495-gateup-decode/README.md"
+   ],
+   "reasons": [
+    "mentioned by 125 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 20872,
+   "content_sha256": "bc09751190881102f20fc45ca49f850abf9169d5ab27323faacbb9b7ba0d3ac6",
+   "dir": "proof-f32",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 463,
+   "mention_count": 15,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "crates/q8k-quantize/S445.md",
+    "docs/CI-AUDIT-FINAL3-2026-12-27.md",
+    "docs/CI-PIP-CACHE-PROOF-PARALLEL.md",
+    "docs/CI-SPEED-AUDIT-2026-12-27.md"
+   ],
+   "reasons": [
+    "proof surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 20931,
+   "content_sha256": "ce047249ad5dbd223df7dec6177b188fd2bbe57cccb8370d4eb8808cbd5b65ef",
+   "dir": "proof-q8quant",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 459,
+   "mention_count": 15,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "crates/q8k-quantize/PROOF-GOALS.md",
+    "crates/q8k-quantize/README.md",
+    "crates/q8k-quantize/specs/Lib.antt",
+    "docs/CI-AUDIT-FINAL3-2026-12-27.md"
+   ],
+   "reasons": [
+    "proof surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 22301,
+   "content_sha256": "b2072ce04fd45b07c5e59ab69e4b8ee986fd7bbf02e25fc9b1b190bc536dffe2",
+   "dir": "proof-repack",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 491,
+   "mention_count": 11,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "docs/CI-AUDIT-FINAL2-2026-12-27.md",
+    "docs/CI-SPEED-AUDIT-2026-12-27.md",
+    "docs/FINAL-GATES-2026-12-27.md",
+    "docs/FINDINGS-2026-12-27.md"
+   ],
+   "reasons": [
+    "proof surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 4377,
+   "content_sha256": "63562e0261bfcd5a104f10b0b99167bc2360523199daa89c09755d82d84eb7cc",
+   "dir": "proof-rmsnorm",
+   "files": 2,
+   "kanban_open_rows": [],
+   "lines": 102,
+   "mention_count": 8,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "docs/CI-SPEED-AUDIT-2026-12-27.md",
+    "docs/FINAL-GATES-2026-12-27.md",
+    "docs/INDEX.md",
+    "docs/PROOF-HARNESS-AUDIT.md"
+   ],
+   "reasons": [
+    "proof surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 33346,
+   "content_sha256": "536ea7695764fa39a6d5cccd6971de8e77d1a45175bdab224fe83e616234ea03",
+   "dir": "proof-softmax",
+   "files": 8,
+   "kanban_open_rows": [],
+   "lines": 794,
+   "mention_count": 15,
+   "mention_examples": [
+    ".github/workflows/ci.yml",
+    "docs/CI-AUDIT-FINAL2-2026-12-27.md",
+    "docs/CI-PIP-CACHE-PROOF-PARALLEL.md",
+    "docs/CI-SPEED-AUDIT-2026-12-27.md",
+    "docs/FINAL-GATES-2026-12-27.md"
+   ],
+   "reasons": [
+    "proof surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 6544,
+   "content_sha256": "44d3a590b4e5a58fcb739974c2cc029edbb5313f604c83ce7260398937a6421e",
+   "dir": "proved-attn-softmax-scope-s510",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 114,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "proved surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 10170,
+   "content_sha256": "5ede3752e938226de53f5567f40d65631ed3702816c1524ebd4b18cd82933012",
+   "dir": "proved-loader-gguf-s512",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 166,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "proved surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 17393,
+   "content_sha256": "711ac538e04d3cd75a5f813bd9563cc239ad985ce7f7ff1239d468edd49c04f8",
+   "dir": "proved-q8k-lemmas-s509",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 348,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "proved surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 6762,
+   "content_sha256": "b88d953cd527c5a15b1527b884281856e9475ddf379be24438e252f51eca51e1",
+   "dir": "proved-tokenizer-bpe-s511",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 109,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "proved surface, never weakened or archived"
+   ],
+   "syspath_files": [],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 32796,
+   "content_sha256": "f83fccdec7a45e7c446766fce0e65b8888419217f3bb0b1c54acef45b01c7e0f",
+   "dir": "q6k-only-s441",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 726,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 68322,
+   "content_sha256": "317fb76b34854ef961479723fe26fb5c86d59c9ef978d2f9fd9676a411564d6f",
+   "dir": "qa-bench",
+   "files": 13,
+   "kanban_open_rows": [],
+   "lines": 1323,
+   "mention_count": 16,
+   "mention_examples": [
+    "README.md",
+    ".github/workflows/ci.yml",
+    "bench-qa/README.md",
+    "bench-qa/questions.json",
+    "docs/CI-SPEED-AUDIT-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 16 external files",
+    "sys.path wiring in ['tokenizer/real/extract_and_encode.py']"
+   ],
+   "syspath_files": [
+    "tokenizer/real/extract_and_encode.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 84147,
+   "content_sha256": "6865501b8931a2480a3d8b49b1f25b0b4b4ba6e136d67f19dc72403f0247c1c3",
+   "dir": "qa-final",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 2161,
+   "mention_count": 10,
+   "mention_examples": [
+    "README.md",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/results.json",
+    "qa-bench/QA-FIX-2026-12-27.md"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 79560,
+   "content_sha256": "afdfc87072af553ce7868de2f97579591f7f0d64253683fb9c3cf6e23e7f7e1a",
+   "dir": "qa-final-exact",
+   "files": 22,
+   "kanban_open_rows": [],
+   "lines": 2029,
+   "mention_count": 7,
+   "mention_examples": [
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/results.json",
+    "qa-bench/QA-FIX-2026-12-27.md",
+    "qa-bench/test_scorer.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files",
+    "sys.path wiring in ['qa-bench/test_scorer.py']"
+   ],
+   "syspath_files": [
+    "qa-bench/test_scorer.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 46276,
+   "content_sha256": "7843822fa5e862ef586091323d80d94cac35d88ee158b23ab164e6ff6ea4fdcc",
+   "dir": "qa-qwen35-s108",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 978,
+   "mention_count": 3,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/README.md",
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 3 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 476601,
+   "content_sha256": "c7d242b6bb96711341948928dbf8a4217e645f0e49d6ac882df464cfa6f4f616",
+   "dir": "qa-thinkfix",
+   "files": 31,
+   "kanban_open_rows": [],
+   "lines": 12328,
+   "mention_count": 10,
+   "mention_examples": [
+    "README.md",
+    "bench-longgen/README.md",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "docs-bench-method-audit-s548/results.json"
+   ],
+   "reasons": [
+    "mentioned by 10 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 1124064,
+   "content_sha256": "67e605fa5173d7878c4515ad8cd307ac9de4cdb9105971bd4184badfea5393f8",
+   "dir": "quality-kl",
+   "files": 18,
+   "kanban_open_rows": [],
+   "lines": 1865,
+   "mention_count": 6,
+   "mention_examples": [
+    "correctness-kl-outliers-s514/README.md",
+    "correctness-kl-outliers-s514/analyze.py",
+    "docs/CPU-LLMS-IDEAS.md",
+    "sampler-temp-kl-s535/README.md",
+    "sampler-temp-kl-s535/analyze.py"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 51974,
+   "content_sha256": "359aabdcb58962cd09470c2f22e2c38176786b8a08d7eeeeab3a66a477894590",
+   "dir": "qwen4-synth-s115",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 1267,
+   "mention_count": 2,
+   "mention_examples": [
+    "docs-bench-method-audit-s548/results.json",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 8031,
+   "content_sha256": "0d2882745c35495cdc85be445929ad274f543c1b02164a607be6e730fe05f923",
+   "dir": "release-packaging-s559",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 151,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 17289,
+   "content_sha256": "d0e0b2697119c2ef9ccd303f143f7904f68406995c3a26990b3f00d2ec948ffd",
+   "dir": "runtime-keepalive-s97",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 374,
+   "mention_count": 2,
+   "mention_examples": [
+    "runtime-stop-s100/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 2 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 27476,
+   "content_sha256": "47b050f1252fa57723f5ac1307ff95612da7012fb15961a2fef4e62df841ebd5",
+   "dir": "runtime-stop-s100",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 587,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 44169,
+   "content_sha256": "0506a5989656f520cd13e44b5c21be7757d4554d81f8ab637e1a86892b0af9d0",
+   "dir": "sampler",
+   "files": 4,
+   "kanban_open_rows": [
+    "s609",
+    "s626",
+    "s634",
+    "s646",
+    "s655"
+   ],
+   "lines": 1092,
+   "mention_count": 198,
+   "mention_examples": [
+    "README.md",
+    ".github/workflows/ci.yml",
+    "audit-proved-sampler-topk-s513/README.md",
+    "audit-tokenizer-added-s532/README.md",
+    "audit-tokenizer-added-s532/audit.py"
+   ],
+   "reasons": [
+    "shared sampler reference + tests"
+   ],
+   "syspath_files": [
+    "audit-tokenizer-added-s532/audit.py",
+    "probe-sampler-topp-s536/probe.py",
+    "proof-softmax/test_softmax_props.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 17906,
+   "content_sha256": "32ced00a91376e87adb5419379a658c579209637ce2f971b545e9ae16eaf3205",
+   "dir": "sampler-repetition-s537",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 343,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 18797,
+   "content_sha256": "fb7bd06543dd90231e7e10054e61d76add405c9662525c9995299de9c8ffd00d",
+   "dir": "sampler-temp-kl-s535",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 332,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 21042,
+   "content_sha256": "5e3841e4e6b64676dd115040114ec1d766485f40e05e2f85476c5bababb3d13a",
+   "dir": "sampler-threshold-s579",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 286,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 181287,
+   "content_sha256": "18d032492e774da68ff182a6a50ce8ebc14e6b7baed8b402b6aa24fcc0c91800",
+   "dir": "tokenizer",
+   "files": 19,
+   "kanban_open_rows": [
+    "s624",
+    "s633",
+    "s654"
+   ],
+   "lines": 4823,
+   "mention_count": 2013,
+   "mention_examples": [
+    "CLAUDE.md",
+    "README.md",
+    ".github/workflows/ci.yml",
+    "arch-audit/README.md",
+    "arch-qwen38/README.md"
+   ],
+   "reasons": [
+    "shared tokenizer"
+   ],
+   "syspath_files": [
+    "audit-tokenizer-byte-fallback-s533/check.py",
+    "audit-tokenizer-chat-template-s534/check.py",
+    "fuzz-gguf-s528/fuzz3.py",
+    "fuzz-gguf/metadata_probes.py",
+    "fuzz-tokenizer/fuzz_roundtrip.py",
+    "fuzz-tokenizer/golden_prep.py",
+    "loader-qwen35/check.py",
+    "loader-qwen38/check.py",
+    "loader-qwen4/check.py",
+    "loader-qwen4/qwen4_validate.py",
+    "loader/gguf-rattle/check_qwen3.py",
+    "perf-copy-acceptance/audit.py",
+    "perf-copy-acceptance/study.py",
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/run_expand.py",
+    "tokenizer-golden/run_golden.py",
+    "tokenizer-qwen35/check.py",
+    "tokenizer-qwen4-s545/check.py",
+    "tools/check_fuzz.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 360089,
+   "content_sha256": "3b30b897b42e10b1a1d5bdb7448d2182bf6b207e4294a202b7ca9ebe1e4fda63",
+   "dir": "tokenizer-fix",
+   "files": 7,
+   "kanban_open_rows": [],
+   "lines": 8816,
+   "mention_count": 5,
+   "mention_examples": [
+    "STATUS.md",
+    "audit-tokenizer-added-s532/README.md",
+    "audit-tokenizer-added-s532/audit.py",
+    "tokenizer-golden-s517/README.md",
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 5 external files",
+    "sys.path wiring in ['audit-tokenizer-added-s532/audit.py']"
+   ],
+   "syspath_files": [
+    "audit-tokenizer-added-s532/audit.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 139223,
+   "content_sha256": "b75f941ba63068bd7024114bfe77fff56987c52e0769c5bb2868ad9c61620f10",
+   "dir": "tokenizer-golden",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 1084,
+   "mention_count": 7,
+   "mention_examples": [
+    "fuzz-tokenizer/golden_prep.py",
+    "tokenizer-fix/README.md",
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/README.md",
+    "tokenizer-golden-s517/run_expand.py"
+   ],
+   "reasons": [
+    "mentioned by 7 external files",
+    "sys.path wiring in ['fuzz-tokenizer/golden_prep.py', 'tokenizer-fix/check.py', 'tokenizer-golden-s517/run_expand.py']"
+   ],
+   "syspath_files": [
+    "fuzz-tokenizer/golden_prep.py",
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/run_expand.py"
+   ],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 241318,
+   "content_sha256": "1c81279d431303660c5e6fc8ac65a6a901cab6dfda1b30ec51395102598112bc",
+   "dir": "tokenizer-golden-s517",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 2333,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 24169,
+   "content_sha256": "0156bc2dfb505b7b1c74baaace102927435c9d58b492a3046366dadcca397e01",
+   "dir": "tokenizer-qwen35",
+   "files": 3,
+   "kanban_open_rows": [],
+   "lines": 465,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 26503,
+   "content_sha256": "a044605b56e8f88fead83b38f730aafa116f0a40707230e83e18e84e748c806c",
+   "dir": "tokenizer-qwen4-s545",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 601,
+   "mention_count": 1,
+   "mention_examples": [
+    "tools-hypotheses-checker-s552/results.json"
+   ],
+   "reasons": [
+    "mentioned by 1 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 154117,
+   "content_sha256": "cbdaded0aea72a4b72ca72c270daa491fee989d193c54e22fe44c62ad05ec520",
+   "dir": "tools",
+   "files": 24,
+   "kanban_open_rows": [
+    "s668"
+   ],
+   "lines": 3703,
+   "mention_count": 166,
+   "mention_examples": [
+    "CLAUDE.md",
+    ".github/workflows/ci.yml",
+    "audit-false-sharing-s491/README.md",
+    "audit-false-sharing-s491/audit.py",
+    "audit-proved-q4k-s507/README.md"
+   ],
+   "reasons": [
+    "CI gates and shared tooling"
+   ],
+   "syspath_files": [
+    "audit-tokenizer-byte-fallback-s533/check.py",
+    "audit-tokenizer-chat-template-s534/check.py",
+    "tokenizer-fix/check.py",
+    "tokenizer-golden-s517/run_expand.py",
+    "tokenizer-golden/run_golden.py",
+    "tokenizer-qwen35/check.py"
+   ],
+   "verdict": "keep"
+  },
+  {
+   "bytes": 28120,
+   "content_sha256": "9309c769a622c47b1171213afc2241a2c5c00f41c931d9ab7f3d0f04ba249475",
+   "dir": "tools-bench-summary-s551",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 621,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 47540,
+   "content_sha256": "ce94f2112e77e1d43379b2362e3b452aa85c12678d27049aaa135cd48b590171",
+   "dir": "tools-board-recount-s549",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 900,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 57342,
+   "content_sha256": "e1a3358612064abdd6718fd28774bb54cafd9a9e9a97cdb9749a90aaf9a7bf49",
+   "dir": "tools-hypotheses-checker-s552",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 2117,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 32550,
+   "content_sha256": "84e61607174c57b5b263ba12d10760dea10a60609c0612d7538ecf2dfc3d886a",
+   "dir": "tools-pr-ci-watcher-s550",
+   "files": 4,
+   "kanban_open_rows": [],
+   "lines": 683,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  },
+  {
+   "bytes": 25270,
+   "content_sha256": "d8b77547044b2dfbbceb1b553d14bf9d6f8b4cc4330f0389d8f7472a8a96160a",
+   "dir": "transformer",
+   "files": 1,
+   "kanban_open_rows": [],
+   "lines": 443,
+   "mention_count": 19,
+   "mention_examples": [
+    "CLAUDE.md",
+    "README.md",
+    "bench-ppl-corpus-s515/corpus2/technical-prose.txt",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md"
+   ],
+   "reasons": [
+    "mentioned by 19 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 17017,
+   "content_sha256": "d126377ba07db7f96a75cc2f1e7c15fe42e58136bf8a0538b62e5f7ca7867f11",
+   "dir": "transformer-s0",
+   "files": 5,
+   "kanban_open_rows": [],
+   "lines": 502,
+   "mention_count": 6,
+   "mention_examples": [
+    "README.md",
+    "docs/INDEX.md",
+    "docs/OVERNIGHT-2026-12-26.md",
+    "tools-hypotheses-checker-s552/results.json",
+    "tools-hypotheses-checker-s552/run.txt"
+   ],
+   "reasons": [
+    "mentioned by 6 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 28102,
+   "content_sha256": "d9a0abc5589506517e7c4f9472a49e463557a778d9533bf76e9882051bd561d8",
+   "dir": "transformer-s1",
+   "files": 6,
+   "kanban_open_rows": [],
+   "lines": 726,
+   "mention_count": 99,
+   "mention_examples": [
+    "README.md",
+    "bench-s463-chunk/engine_chunk256.rt",
+    "bench-s466-swiglu/engine_fact.rt",
+    "bench-s466-swiglu/engine_ftmp.rt",
+    "bench-s496-swiglu-quant/engine_dfact.rt"
+   ],
+   "reasons": [
+    "mentioned by 99 external files"
+   ],
+   "syspath_files": [],
+   "verdict": "blocked"
+  },
+  {
+   "bytes": 30402,
+   "content_sha256": "fac283bf0fdaa581be70e3cdf8d089bc1d44790fbf4b98edf6ef8115fb4a0b97",
+   "dir": "vnni-prefill",
+   "files": 9,
+   "kanban_open_rows": [],
+   "lines": 673,
+   "mention_count": 0,
+   "mention_examples": [],
+   "reasons": [],
+   "syspath_files": [],
+   "verdict": "archive-candidate"
+  }
+ ],
+ "verdict_counts": {
+  "archive-candidate": 37,
+  "blocked": 237,
+  "keep": 32
+ }
+}

@@ -1,0 +1,12 @@
+loadavg_start=(14.4541015625, 9.474609375, 6.234375) [VM t1]
+[pp128gen128 kv=f32] rc=0 wall_s=151.6 gen_sha=6f9867799d6f n=128 banner=v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f32 kv_auto=off kv_bytes_token=229376
+  PASS kv=f32 rc 
+  PASS kv=f32 gen_sha == 6f9867799d6f 6f9867799d6f
+[pp128gen128 kv=f16] rc=0 wall_s=106.9 gen_sha=4a9dee8c4031 n=128 banner=v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=131072 kv=f16 kv_auto=off kv_bytes_token=114688
+  PASS kv=f16 rc 
+  PASS kv=f16 gen_sha == 4a9dee8c4031 4a9dee8c4031
+[paris] rc=0 wall_s=46.0 tail=['text_end', 'checksum 0.0000000000', 'timing prefill_tokens=40 prefill_s=16.279 prefill_tok_s=2.46 decode_steps=9 decode_s=5.614 decode_tok_s=1.60 total_s=22.006', 'quant calls=5498 blocks=38456 total_ms=653.566 ns_per_block=16995.2 ms_per_step=13.3381 share_of_step_pct=2.985', 'rss stage=end rss_kb=468472 hwm_kb=475748', 'done gen=10']
+  PASS paris rc 
+  PASS paris contains Paris 
+loadavg_end=(4.2666015625, 8.181640625, 6.83935546875)
+ALL PASS

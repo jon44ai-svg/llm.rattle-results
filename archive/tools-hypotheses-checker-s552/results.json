@@ -1,0 +1,1443 @@
+{
+  "summary": {
+    "files": 241,
+    "both_sections": 127,
+    "errors": 1,
+    "warnings": 113
+  },
+  "results": [
+    {
+      "file": "../arch-audit/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../arch-qwen38/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-false-sharing-s491/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-i16-s488/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-loader-metadata-s529/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-proved-q4k-s507/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-proved-sampler-topk-s513/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-q6k-ci-s508/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-tokenizer-added-s532/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-tokenizer-byte-fallback-s533/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../audit-tokenizer-chat-template-s534/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-decode2/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-fair/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-fair2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-fair3/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-fair4/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-fair5/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-fair6/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-llama-match/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-loadmode/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-loadmode-quiet/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-logits-diff/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-longctx/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-longgen/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-longgen-drift-s527/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-perplexity/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-pp512/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-ppl-corpus-s515/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-qa/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-quiet/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../bench-quiet8/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s180-phone-pinning/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s420-longctx-kvf16/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s429-ggml-diff/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s446-t124-scaling/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s463-chunk/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s465-gateup/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s466-swiglu/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s470-q4-slice/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s473-kvwrite-f16/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s484-origdrop-load/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s489-t2-decode-confirm/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s492-minbytes/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s493-load-scale/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s495-gateup-decode/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s496-swiglu-quant/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s497-residnorm/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s499-kv-f16tail-hybrid/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s503-kv-longctx/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s504-kv-threshold/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s516-greedy-expand/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s523-decode-ctx2048/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-s531-parload-confirm/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../bench-sampler/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../correctness-arch-synthetic-s519/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../correctness-kl-outliers-s514/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../correctness-qwen38/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../correctness-sampler-s518/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../docs-bench-method-audit-s548/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../engine-prefill/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-real/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-synth/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-threaded2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v10/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v11/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v13/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v14/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v15/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v16/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v17/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-argmax/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-fusedgateup/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-fusedrope/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-fusedswiglu/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-ggufstrict/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-guards/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-i16fix/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-kvf16/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-kvflag/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-parload/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-parload2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-ppl/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-simdquant/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v18-topk/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-combine/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-combine-strict/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-kvflag/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-kvflag-parload2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-kvflag-parload2-strict/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-full-kvflag-score/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-guards/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-kvauto/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../engine-v19-kvauto-decode2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-kvauto-threaded/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../engine-v19-kvf16/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-kvq8perdim/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../engine-v19-optstrict-kvguard/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-parload/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-ppl/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-shapepolicy/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v19-topk/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v4/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v5/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v6/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v7/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../engine-v8/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../fuzz-gguf/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../fuzz-gguf-s528/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../fuzz-tokenizer/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../hybrid-engine-s542/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../hybrid-s436/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../kernel-q4-roofline-s479/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../kernels-moe/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../kernels-q5k/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../kernels-q8/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-mmap-s530/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-qwen35/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-qwen38/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-qwen38-s543/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-qwen4/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../loader-qwen4-s544/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../moe-cache-sim-s538/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../moe-q4-probe-s540/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../moe-q6-probe-s541/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../moe-topk-s539/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../notebooks/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-arena/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-argmax-s471/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-attention/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-attention-next/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-attn-online-s498/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-attn-pair-s474/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-attn-s419/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-attn-slab-s464/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-autotune/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-cacheblock/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-cacheblock-s486/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-copy-acceptance/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-copy-chain/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-decode-lean51/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-decode-next/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-decode-q6/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-decode2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-dispatch/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-dispatch-integrate/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-dispatch-s478/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-embedcache-s477/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-epilogue-s461/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-f16-norm-rope-s451/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-fusedqkv/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-hugepages/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-intdot/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-kchan/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-kvf16-gate/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-kvq8/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-kvq8tail/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-kvread-s506/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-kvslab-qreg-s502/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-kvwrite-f32-s505/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-kvwrite-s423/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-lean52/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-loadtime/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-logits/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-longctx-kvf16/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-madvise/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-neon/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-neon-engine-s448/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-neon-repack/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-next/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-norm-fuse-s476/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefetch/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-prefetch-touch-s485/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefill/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-prefill-rowgroup-s468/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefill-tile-s459/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefill4/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefill5/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-prefix-s501/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q4asm-spike/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-q5-matvec-s481/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q5k-prefill-s439/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q6asm-spike/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-q6logits-slice-s469/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q8_0-matmat/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q8matvec-s482/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-q8quant/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-q8reuse-s467/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-qkrope-kv-v2-s494/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-real-kv/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-regime-dispatch-s417/README.md",
+      "errors": [
+        "missing-checked"
+      ],
+      "warnings": []
+    },
+    {
+      "file": "../perf-repack/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-repack-q6n8/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-repack-s483/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-roofline/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-rope-table-s475/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-session-s424/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-simdquant-s487/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-slimq6/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-speculative/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-thread-overhead/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-threads/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-topk/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-transpose-s462/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-verify/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-verify-curve/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../perf-verify-vnni/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../perf-vnni-decode/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../probe-sampler-topp-s536/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../profile/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../profile2/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proof-f32/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proof-q8quant/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proof-repack/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proof-rmsnorm/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proof-softmax/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../proved-attn-softmax-scope-s510/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../proved-loader-gguf-s512/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../proved-q8k-lemmas-s509/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../proved-tokenizer-bpe-s511/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../q6k-only-s441/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../qa-bench/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../qa-final/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../qa-final-exact/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../qa-qwen35-s108/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../qa-thinkfix/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../quality-kl/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../qwen4-synth-s115/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../runtime-keepalive-s97/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../runtime-stop-s100/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../sampler/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../sampler-repetition-s537/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../sampler-temp-kl-s535/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../tokenizer-fix/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../tokenizer-golden/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../tokenizer-golden-s517/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../tokenizer-qwen35/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../tokenizer-qwen4-s545/README.md",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "../transformer-s0/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    },
+    {
+      "file": "../transformer-s1/README.md",
+      "errors": [],
+      "warnings": [
+        "missing-both"
+      ]
+    }
+  ]
+}

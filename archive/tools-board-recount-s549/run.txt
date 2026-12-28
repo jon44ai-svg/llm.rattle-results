@@ -1,0 +1,58 @@
+2026-12-28T03:34:56+00:00
+ok   clean board: no errors/warnings
+ok   clean counts/refill
+ok   last line wins
+ok   plant: bad JSON
+ok   plant: id/n mismatch
+ok   plant: unknown status
+ok   plant: missing field
+ok   plant: bad updated
+ok   plant: dangling event id
+ok   plant: title change
+ok   plant: future updated
+ok   plant: updated backwards
+ok   plant: done regression
+ok   plant: n gap
+ok   plant: duplicate title
+ok   plant: doing w/o branch
+ok   plant: extra event type
+ok   plant: event/status mismatch
+ok   plant: no event
+ok   plant: row event missing id
+ok   board-level refill event needs no id
+self-test 21/21 passed
+self-test exit=0
+
+todo 17  doing 16  blocked 6  done 520  total 559  max_n 559
+lines: items 1409 events 1086  owners {'quill': 245, 'claude': 22, 'unassigned': 16, 'jewel': 270, 'commandcode': 6}
+event types {'seed': 1, 'claim': 478, 'done': 530, 'blocked': 6, 's1-s30 done: q4k-asm proved build passes, bench asm 11.059 GB/s scalar 9.863 GB/s': 1, 'add': 8, 'refill': 2, 'announce': 1, 'note': 24, 'doing': 4, 'progress': 31} (board-level, no id: 9)
+warning classes {'updated went backwards': 41, 'status regression': 4, 'title changed': 12, 'todo but owned': 1, 'updated in future': 79, 'unrecognised type': 1, 'missing detail': 1, 'event type outside': 7, 'latest-event/status mismatch': 1, 'live rows with no event': 1}
+rule 7: todo 17 > 10 -> no refill
+kanban_status cross-check: AGREES
+warn  s40: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s41: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s42: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s42: status regression done -> blocked
+warn  s43: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s44: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s45: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s46: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s47: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s50: updated went backwards 2026-12-27T01:40:00+02:00 -> 2026-12-26T23:14:00+02:00
+warn  s181: title changed 'GH Actions CI: python + unproved + proved jobs' -> 'i16 reduce_sum wrap bound check q4k_block_sm_simd (s121 finding)'
+warn  s181: status regression done -> doing
+warn  s182: title changed 'Profile: engine-v11 per-phase timers (profile2)' -> 'Integrate threshold-select top-k into engine sampler (s154)'
+warn  s182: status regression done -> doing
+warn  s188: title changed 'Ephemeral per-second bench harness (DigitalOcean CPU-Optimized)' -> 'KV f16 perplexity/QA quality gate (s149 followup)'
+warn  s189: title changed 'Provision DO bench droplet + snapshot, 7-night baseline' -> 'Add topk to combined v19 candidate'
+warn  s190: title changed 'Bench regression alert + summary from bench-results history' -> 'Quiet paired re-bench run v18 candidates'
+warn  s284: title changed '4-accumulator proved maddubs kernel (unroll asm fn, keep proof)' -> 'Adoption quiet complete update'
+warn  s285: title changed 'CI proved-kernel bench: Rattle asm fn vs C intrinsics on 16GB runner' -> 'Findings quiet complete'
+warn  s308: title changed 'Qwen3.5 hybrid layers needed by Qwen4: gated delta-net linear attn, conv+recurrent state cache, partial interleaved M-RoPE, gated full-attn output' -> 'Promotion packet optstrict quiet'
+warn  s320: title changed 'Qwen3.5 hybrid layers needed by Qwen4: gated delta-net linear attn, conv+recurrent state cache, partial interleaved M-RoPE, gated full-attn output' -> 'Quiet kvauto shapepolicy'
+warn  s320: updated went backwards 2026-12-27T21:10:00+02:00 -> 2026-12-27T21:05:33+02:00
+warn  s321: title changed 'Q5_K block dequant + matvec kernel and engine dispatch (for Q5_K_M files)' -> 'Sampler kvauto'
+warn  s321: updated went backwards 2026-12-27T21:10:00+02:00 -> 2026-12-27T21:05:33+02:00
+... (full warnings in results.json)
+validate exit=0
+strict exit=1

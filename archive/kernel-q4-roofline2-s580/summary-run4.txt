@@ -1,0 +1,35 @@
+checksum stable per size/variant, 25 rounds each: PASS
+
+256KiB u-footprint [VM t1] (elem/meas=52428800)
+  full         median    41.74 ms   1.26 Gelem/s   0.71 GB/s orig-equiv paired vs full 1.000x [1.000-1.000]
+  full2        median    40.52 ms   1.29 Gelem/s   0.73 GB/s orig-equiv paired vs full 1.704x [0.019-52.160]
+  load         median     0.31 ms 171.89 Gelem/s  96.69 GB/s orig-equiv paired vs full 127.725x [0.024-314.474]
+  noepi        median    33.81 ms   1.55 Gelem/s   0.87 GB/s orig-equiv paired vs full 1.214x [0.022-78.775]
+  epi-nomin    median    40.08 ms   1.31 Gelem/s   0.74 GB/s orig-equiv paired vs full 1.046x [0.038-34.218]
+  epi-noscale  median    34.25 ms   1.53 Gelem/s   0.86 GB/s orig-equiv paired vs full 1.282x [0.023-62.243]
+  epi-nometa   median    36.58 ms   1.43 Gelem/s   0.81 GB/s orig-equiv paired vs full 1.897x [0.016-56.255]
+  epi-madd     median    36.97 ms   1.42 Gelem/s   0.80 GB/s orig-equiv paired vs full 1.128x [0.023-50.873]
+
+4MiB u-footprint [VM t1] (elem/meas=67108864)
+  full         median    60.56 ms   1.11 Gelem/s   0.62 GB/s orig-equiv paired vs full 1.000x [1.000-1.000]
+  full2        median    68.86 ms   0.97 Gelem/s   0.55 GB/s orig-equiv paired vs full 1.025x [0.024-50.488]
+  load         median     0.51 ms 132.37 Gelem/s  74.46 GB/s orig-equiv paired vs full 82.297x [0.062-264.100]
+  noepi        median    34.57 ms   1.94 Gelem/s   1.09 GB/s orig-equiv paired vs full 1.981x [0.031-46.221]
+  epi-nomin    median    55.16 ms   1.22 Gelem/s   0.68 GB/s orig-equiv paired vs full 0.973x [0.028-43.926]
+  epi-noscale  median    35.90 ms   1.87 Gelem/s   1.05 GB/s orig-equiv paired vs full 1.214x [0.030-45.645]
+  epi-nometa   median    69.21 ms   0.97 Gelem/s   0.55 GB/s orig-equiv paired vs full 1.067x [0.031-46.702]
+  epi-madd     median    50.10 ms   1.34 Gelem/s   0.75 GB/s orig-equiv paired vs full 1.074x [0.028-42.575]
+
+64MiB u-footprint [VM t1] (elem/meas=134217728)
+  full         median   113.65 ms   1.18 Gelem/s   0.66 GB/s orig-equiv paired vs full 1.000x [1.000-1.000]
+  full2        median   117.07 ms   1.15 Gelem/s   0.64 GB/s orig-equiv paired vs full 1.009x [0.558-2.718]
+  load         median    73.53 ms   1.83 Gelem/s   1.03 GB/s orig-equiv paired vs full 1.666x [0.580-4.594]
+  noepi        median    72.51 ms   1.85 Gelem/s   1.04 GB/s orig-equiv paired vs full 2.007x [0.461-3.864]
+  epi-nomin    median   109.86 ms   1.22 Gelem/s   0.69 GB/s orig-equiv paired vs full 1.152x [0.273-2.527]
+  epi-noscale  median   104.74 ms   1.28 Gelem/s   0.72 GB/s orig-equiv paired vs full 1.278x [0.609-3.032]
+  epi-nometa   median    99.62 ms   1.35 Gelem/s   0.76 GB/s orig-equiv paired vs full 1.487x [0.464-2.969]
+  epi-madd     median   123.49 ms   1.09 Gelem/s   0.61 GB/s orig-equiv paired vs full 1.033x [0.547-2.399]
+
+full paired per-round Gelem/s 256KiB/64MiB median 1.123 [0.472-34.742] rounds=[24.24, 0.6, 0.48, 1.24, 2.31, 0.72, 0.51, 0.58, 1.99, 1.12, 0.53, 0.9, 3.34, 0.99, 22.1, 0.47, 0.91, 24.17, 1.16, 0.62, 1.58, 34.74, 1.07, 1.32, 20.35]
+
+full paired per-round Gelem/s 4MiB/64MiB median 1.320 [0.553-26.843] rounds=[0.7, 1.56, 0.61, 24.56, 1.32, 1.62, 1.48, 1.45, 2.37, 0.71, 0.55, 2.52, 1.63, 0.78, 1.43, 22.36, 1.05, 26.48, 26.84, 0.76, 1.09, 1.03, 0.76, 0.76, 1.21]

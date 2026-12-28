@@ -1,0 +1,393 @@
+loadavg=(6.61474609375, 7.49658203125, 8.15625) rounds=7 [VM t1] taskset -c 3
+warmup n4 prefill=11.14 decode=4.93
+warmup n8 prefill=10.2 decode=5.24
+warmup n16 prefill=5.98 decode=4.69
+r1 n8 prefill=9.02 decode=4.23 sha8=e1fb5bee642d wall=29.73 load=6.94
+r1 n16 prefill=5.3 decode=4.63 sha8=e1fb5bee642d wall=40.75 load=6.79
+r1 n4 prefill=9.99 decode=4.64 sha8=e1fb5bee642d wall=25.79 load=6.53
+r2 n16 prefill=5.77 decode=4.77 sha8=e1fb5bee642d wall=36.29 load=6.61
+r2 n4 prefill=10.04 decode=4.72 sha8=e1fb5bee642d wall=26.13 load=5.78
+r2 n8 prefill=9.33 decode=4.41 sha8=e1fb5bee642d wall=26.5 load=6.05
+r3 n4 prefill=9.31 decode=5.11 sha8=e1fb5bee642d wall=27.87 load=5.30
+r3 n8 prefill=8.96 decode=4.99 sha8=e1fb5bee642d wall=27.09 load=5.66
+r3 n16 prefill=6.14 decode=5.21 sha8=e1fb5bee642d wall=33.73 load=6.47
+r4 n8 prefill=10.03 decode=6.07 sha8=e1fb5bee642d wall=29.46 load=6.44
+r4 n16 prefill=7.11 decode=4.94 sha8=e1fb5bee642d wall=29.38 load=6.65
+r4 n4 prefill=10.7 decode=5.13 sha8=e1fb5bee642d wall=27.0 load=6.98
+r5 n16 prefill=6.04 decode=5.21 sha8=e1fb5bee642d wall=33.25 load=6.60
+r5 n4 prefill=11.09 decode=5.3 sha8=e1fb5bee642d wall=25.64 load=6.54
+r5 n8 prefill=11.93 decode=5.99 sha8=e1fb5bee642d wall=25.07 load=6.13
+r6 n4 prefill=12.26 decode=6.2 sha8=e1fb5bee642d wall=20.55 load=5.88
+r6 n8 prefill=9.68 decode=5.12 sha8=e1fb5bee642d wall=33.3 load=5.82
+r6 n16 prefill=5.49 decode=4.56 sha8=e1fb5bee642d wall=36.96 load=6.32
+r7 n8 prefill=8.72 decode=4.42 sha8=e1fb5bee642d wall=31.33 load=6.85
+r7 n16 prefill=6.18 decode=4.0 sha8=e1fb5bee642d wall=39.36 load=7.46
+r7 n4 prefill=9.69 decode=4.41 sha8=e1fb5bee642d wall=29.76 load=7.55
+{
+ "exact": {},
+ "rows": [
+  {
+   "tile": 8,
+   "prefill": 9.02,
+   "decode": 4.23,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 29.73,
+   "round": 1
+  },
+  {
+   "tile": 16,
+   "prefill": 5.3,
+   "decode": 4.63,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 40.75,
+   "round": 1
+  },
+  {
+   "tile": 4,
+   "prefill": 9.99,
+   "decode": 4.64,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 25.79,
+   "round": 1
+  },
+  {
+   "tile": 16,
+   "prefill": 5.77,
+   "decode": 4.77,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 36.29,
+   "round": 2
+  },
+  {
+   "tile": 4,
+   "prefill": 10.04,
+   "decode": 4.72,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 26.13,
+   "round": 2
+  },
+  {
+   "tile": 8,
+   "prefill": 9.33,
+   "decode": 4.41,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 26.5,
+   "round": 2
+  },
+  {
+   "tile": 4,
+   "prefill": 9.31,
+   "decode": 5.11,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 27.87,
+   "round": 3
+  },
+  {
+   "tile": 8,
+   "prefill": 8.96,
+   "decode": 4.99,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 27.09,
+   "round": 3
+  },
+  {
+   "tile": 16,
+   "prefill": 6.14,
+   "decode": 5.21,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 33.73,
+   "round": 3
+  },
+  {
+   "tile": 8,
+   "prefill": 10.03,
+   "decode": 6.07,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 29.46,
+   "round": 4
+  },
+  {
+   "tile": 16,
+   "prefill": 7.11,
+   "decode": 4.94,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 29.38,
+   "round": 4
+  },
+  {
+   "tile": 4,
+   "prefill": 10.7,
+   "decode": 5.13,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 27.0,
+   "round": 4
+  },
+  {
+   "tile": 16,
+   "prefill": 6.04,
+   "decode": 5.21,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 33.25,
+   "round": 5
+  },
+  {
+   "tile": 4,
+   "prefill": 11.09,
+   "decode": 5.3,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 25.64,
+   "round": 5
+  },
+  {
+   "tile": 8,
+   "prefill": 11.93,
+   "decode": 5.99,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 25.07,
+   "round": 5
+  },
+  {
+   "tile": 4,
+   "prefill": 12.26,
+   "decode": 6.2,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 20.55,
+   "round": 6
+  },
+  {
+   "tile": 8,
+   "prefill": 9.68,
+   "decode": 5.12,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 33.3,
+   "round": 6
+  },
+  {
+   "tile": 16,
+   "prefill": 5.49,
+   "decode": 4.56,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 36.96,
+   "round": 6
+  },
+  {
+   "tile": 8,
+   "prefill": 8.72,
+   "decode": 4.42,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 31.33,
+   "round": 7
+  },
+  {
+   "tile": 16,
+   "prefill": 6.18,
+   "decode": 4.0,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 39.36,
+   "round": 7
+  },
+  {
+   "tile": 4,
+   "prefill": 9.69,
+   "decode": 4.41,
+   "sha": "e1fb5bee642d",
+   "n_gen": 8,
+   "wall_s": 29.76,
+   "round": 7
+  }
+ ],
+ "loadavg_end": [
+  7.54736328125,
+  6.833984375,
+  7.3056640625
+ ],
+ "prefill_n4": {
+  "median": 10.04,
+  "min": 9.31,
+  "max": 12.26,
+  "vals": [
+   9.99,
+   10.04,
+   9.31,
+   10.7,
+   11.09,
+   12.26,
+   9.69
+  ]
+ },
+ "prefill_n8": {
+  "median": 9.33,
+  "min": 8.72,
+  "max": 11.93,
+  "vals": [
+   9.02,
+   9.33,
+   8.96,
+   10.03,
+   11.93,
+   9.68,
+   8.72
+  ]
+ },
+ "prefill_n16": {
+  "median": 6.04,
+  "min": 5.3,
+  "max": 7.11,
+  "vals": [
+   5.3,
+   5.77,
+   6.14,
+   7.11,
+   6.04,
+   5.49,
+   6.18
+  ]
+ },
+ "prefill_paired_n8_vs_n4": {
+  "median": 0.9293,
+  "min": 0.7896,
+  "max": 1.0757,
+  "vals": [
+   0.9029,
+   0.9293,
+   0.9624,
+   0.9374,
+   1.0757,
+   0.7896,
+   0.8999
+  ]
+ },
+ "prefill_paired_n16_vs_n4": {
+  "median": 0.5747,
+  "min": 0.4478,
+  "max": 0.6645,
+  "vals": [
+   0.5305,
+   0.5747,
+   0.6595,
+   0.6645,
+   0.5446,
+   0.4478,
+   0.6378
+  ]
+ },
+ "prefill_paired_n16_vs_n8": {
+  "median": 0.6184,
+  "min": 0.5063,
+  "max": 0.7089,
+  "vals": [
+   0.5876,
+   0.6184,
+   0.6853,
+   0.7089,
+   0.5063,
+   0.5671,
+   0.7087
+  ]
+ },
+ "decode_n4": {
+  "median": 5.11,
+  "min": 4.41,
+  "max": 6.2,
+  "vals": [
+   4.64,
+   4.72,
+   5.11,
+   5.13,
+   5.3,
+   6.2,
+   4.41
+  ]
+ },
+ "decode_n8": {
+  "median": 4.99,
+  "min": 4.23,
+  "max": 6.07,
+  "vals": [
+   4.23,
+   4.41,
+   4.99,
+   6.07,
+   5.99,
+   5.12,
+   4.42
+  ]
+ },
+ "decode_n16": {
+  "median": 4.77,
+  "min": 4.0,
+  "max": 5.21,
+  "vals": [
+   4.63,
+   4.77,
+   5.21,
+   4.94,
+   5.21,
+   4.56,
+   4.0
+  ]
+ },
+ "decode_paired_n8_vs_n4": {
+  "median": 0.9765,
+  "min": 0.8258,
+  "max": 1.1832,
+  "vals": [
+   0.9116,
+   0.9343,
+   0.9765,
+   1.1832,
+   1.1302,
+   0.8258,
+   1.0023
+  ]
+ },
+ "decode_paired_n16_vs_n4": {
+  "median": 0.983,
+  "min": 0.7355,
+  "max": 1.0196,
+  "vals": [
+   0.9978,
+   1.0106,
+   1.0196,
+   0.963,
+   0.983,
+   0.7355,
+   0.907
+  ]
+ },
+ "decode_paired_n16_vs_n8": {
+  "median": 0.905,
+  "min": 0.8138,
+  "max": 1.0946,
+  "vals": [
+   1.0946,
+   1.0816,
+   1.0441,
+   0.8138,
+   0.8698,
+   0.8906,
+   0.905
+  ]
+ }
+}
+EXACT_ALL=True

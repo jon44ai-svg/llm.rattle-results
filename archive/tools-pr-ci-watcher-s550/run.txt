@@ -1,0 +1,48 @@
+$ python3 -m unittest test_watch_pr_ci -v
+test_bad_args_exit3_not_pending2 (test_watch_pr_ci.CliContract.test_bad_args_exit3_not_pending2) ... usage: python3 -m unittest [-h] [--repo REPO] [--pr PR] [--ref REF]
+                           [--expect EXPECT] [--interval INTERVAL]
+                           [--timeout TIMEOUT] [--once] [--json]
+                           [--api-base API_BASE]
+python3 -m unittest: error: exactly one of --pr / --ref is required
+usage: python3 -m unittest [-h] [--repo REPO] [--pr PR] [--ref REF]
+                           [--expect EXPECT] [--interval INTERVAL]
+                           [--timeout TIMEOUT] [--once] [--json]
+                           [--api-base API_BASE]
+python3 -m unittest: error: exactly one of --pr / --ref is required
+usage: python3 -m unittest [-h] [--repo REPO] [--pr PR] [--ref REF]
+                           [--expect EXPECT] [--interval INTERVAL]
+                           [--timeout TIMEOUT] [--once] [--json]
+                           [--api-base API_BASE]
+python3 -m unittest: error: --interval must be > 0 and --timeout >= 0
+ok
+test_cancelled_is_not_green (test_watch_pr_ci.VerdictTable.test_cancelled_is_not_green) ... ok
+test_every_fail_conclusion_is_red (test_watch_pr_ci.VerdictTable.test_every_fail_conclusion_is_red) ... ok
+test_green_including_skipped_and_neutral (test_watch_pr_ci.VerdictTable.test_green_including_skipped_and_neutral) ... ok
+test_missing_expected_is_pending_not_green (test_watch_pr_ci.VerdictTable.test_missing_expected_is_pending_not_green) ... ok
+test_no_expect_green_with_any_checks (test_watch_pr_ci.VerdictTable.test_no_expect_green_with_any_checks) ... ok
+test_pending_states (test_watch_pr_ci.VerdictTable.test_pending_states) ... ok
+test_proof_suites_hyphen_matches_display_name (test_watch_pr_ci.VerdictTable.test_proof_suites_hyphen_matches_display_name) ... ok
+test_red_wins_over_pending (test_watch_pr_ci.VerdictTable.test_red_wins_over_pending) ... ok
+test_unknown_conclusion_is_red_not_green (test_watch_pr_ci.VerdictTable.test_unknown_conclusion_is_red_not_green) ... ok
+test_zero_checks_is_pending (test_watch_pr_ci.VerdictTable.test_zero_checks_is_pending) ... ok
+test_429_is_rate_limit (test_watch_pr_ci.WatchLoop.test_429_is_rate_limit) ... ok
+test_bare_ref_skips_pr_lookup (test_watch_pr_ci.WatchLoop.test_bare_ref_skips_pr_lookup) ... ok
+test_head_change_resets_verdict (test_watch_pr_ci.WatchLoop.test_head_change_resets_verdict) ... ok
+test_http_404_is_watcher_error_not_red (test_watch_pr_ci.WatchLoop.test_http_404_is_watcher_error_not_red) ... ok
+test_malformed_payloads_are_watcher_errors (test_watch_pr_ci.WatchLoop.test_malformed_payloads_are_watcher_errors) ... ok
+test_once_green_exit0 (test_watch_pr_ci.WatchLoop.test_once_green_exit0) ... ok
+test_once_pending_exit2 (test_watch_pr_ci.WatchLoop.test_once_pending_exit2) ... ok
+test_pagination_failure_on_page2_is_red (test_watch_pr_ci.WatchLoop.test_pagination_failure_on_page2_is_red) ... ok
+test_rate_limit_hard_stop_no_retry (test_watch_pr_ci.WatchLoop.test_rate_limit_hard_stop_no_retry) ... ok
+test_timeout_pending_exit2 (test_watch_pr_ci.WatchLoop.test_timeout_pending_exit2) ... ok
+test_token_never_in_output_or_errors (test_watch_pr_ci.WatchLoop.test_token_never_in_output_or_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.004s
+
+OK
+EXIT=0
+
+$ python3 watch_pr_ci.py --pr 274 --once --json
+{"ts": "2026-12-28T03:34:52.707745+00:00", "repo": "jon44ai-svg/llm.rattle", "pr": 274, "pr_state": "closed", "head_sha": "4571a68a5f8fcb6dd95f0f6686d9c188dfebbb485d6e08c760154f2e7a339812", "head_changed": false, "checks": [{"name": "proved Bazel builds (dispatch/schedule only)", "status": "completed", "conclusion": "skipped", "url": "https://github.com/jon44ai-svg/llm.rattle/actions/runs/52217035939/job/161473957841"}, {"name": "python tests (no model, no compiler)", "status": "completed", "conclusion": "success", "url": "https://github.com/jon44ai-svg/llm.rattle/actions/runs/52217035939/job/161473956649"}, {"name": "proof suites (tested, not proved)", "status": "completed", "conclusion": "success", "url": "https://github.com/jon44ai-svg/llm.rattle/actions/runs/52217035939/job/161473956584"}, {"name": "unproved Rattle builds + diffs", "status": "completed", "conclusion": "success", "url": "https://github.com/jon44ai-svg/llm.rattle/actions/runs/52217035939/job/161473956218"}], "verdict": "green", "reasons": ["all 4 check(s) ok"]}
+EXIT=0

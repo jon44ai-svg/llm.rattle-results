@@ -1,0 +1,27 @@
+base 544fb7dfb174 8086 lines
+1 /tmp/s460/engine_n1.rt 99927a25490c 8086
+2 /tmp/s460/engine_n2.rt dc92246466fd 8187
+4 /tmp/s460/engine_n4.rt 0a17f9017d47 8213
+8 /tmp/s460/engine_n8.rt 544fb7dfb174 8086
+16 /tmp/s460/engine_n16.rt 56f7e37021fa 8369
+=== build n1 01:30:14 load 2.59 3.26 2.80
+n1 rc=0 simplify: 1
+note: `engine_s460n1::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 853792 Dec 28 01:30 /tmp/s460/engine_n1
+=== build n2 01:30:21 load 2.46 3.22 2.79
+n2 rc=0 simplify: 1
+note: `engine_s460n2::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 866080 Dec 28 01:30 /tmp/s460/engine_n2
+=== build n4 01:30:27 load 2.35 3.18 2.78
+n4 rc=0 simplify: 1
+note: `engine_s460n4::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 870176 Dec 28 01:30 /tmp/s460/engine_n4
+=== build n8 01:30:34 load 1.99 3.08 2.75
+n8 rc=0 simplify: 1
+note: `engine_s460n8::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 870176 Dec 28 01:30 /tmp/s460/engine_n8
+=== build n16 01:30:40 load 1.83 3.02 2.74
+n16 rc=0 simplify: 1
+note: `engine_s460n16::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+-rwxrwx--- 1 root root 890736 Dec 28 01:30 /tmp/s460/engine_n16
+ALL BUILT 01:30:46

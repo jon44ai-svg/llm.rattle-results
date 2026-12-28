@@ -1,0 +1,5 @@
+transform ok sha256=1c7fe143d677b325 lines=8086
+built shipped_s579 870656 B 1 simplify note
+built cand_s579 870416 B 1 simplify note
+start loadavg=(12.2177734375, 8.76123046875, 7.12255859375) pp128 gen64 seed42 [VM t1]
+[shipped greedy r1] wall=137.8s gen=64 pp=2.38 dec=2.12 gen_sha=ce659502ff46 loadavg=(15.44, 11.78, 8.51)

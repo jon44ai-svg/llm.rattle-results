@@ -1,0 +1,22 @@
+PASS S1 x86-64
+PASS S1 aarch64
+PASS S1 junk unknown
+PASS S1 short unknown
+PASS S1 missing unknown
+PASS S1 real pinned rattle is x86-64
+PASS S2 phone+x86 compiler -> READY_NEON_ONLY
+PASS S2 no clang -> BLOCKED
+PASS S2 aarch64 compiler no opt-in -> not READY_ENGINE
+PASS S2 matching compiler + opt-in -> READY_ENGINE_BUILD
+PASS S2 missing model -> MISSING_INPUT + candidates
+PASS S2 LFS-pointer model -> MISSING_INPUT
+PASS S2 memory warning fires low
+PASS S2 memory warning quiet high
+PASS S3 plan rc0 + no outdir created
+PASS S4 summary.json parseable + verdict/host/model keys
+PASS S4 preflight log written
+PASS S4 concurrent run refused rc4 + holder shown
+PASS S5 engine refusal rc3 + blocker reasons, no build
+PASS H3-logic neon resume skips on hash match
+
+ALL PASS
