@@ -1,0 +1,266 @@
+// ---- perf-prefill2 harness: checks + interleaved bench ----
+// Q4 ids: 0 tlane 1 tlane4 2 n4 3 n8 4 n4d(64/pass) 5 n2d 6 n4f
+//         7 n4fo 8 n4l16 9 n8l16 10 n4a16 11 n4touch
+// Q6 ids: 0 tlane 1 tlane4 2 n2 3 n4 4 n1d 5 n2d 6 n1f 7 n2f
+//         8 n1l16 9 n2l16 10 n4l16 11 n2a16
+
+fn q4_name(v: u32) -> &'static str {
+    match v {
+        0 => "tlane", 1 => "tlane4", 2 => "n4", 3 => "n8",
+        4 => "n4d64", 5 => "n2d64", 6 => "n4f32sm", 7 => "n4f32out",
+        8 => "n4l16", 9 => "n8l16", 10 => "n4a16", 11 => "n4touch", _ => "n4d64a16",
+    }
+}
+fn q6_name(v: u32) -> &'static str {
+    match v {
+        0 => "tlane", 1 => "tlane4", 2 => "n2", 3 => "n4",
+        4 => "n1d64", 5 => "n2d64", 6 => "n1f32", 7 => "n2f32",
+        8 => "n1l16", 9 => "n2l16", 10 => "n4l16", 11 => "n2a16", _ => "n2bb",
+    }
+}
+
+fn run_q4(v: u32, data: &[u8], rows: usize, cols: usize, at: &ActsT,
+          at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    match v {
+        0 => matmat_tlane_q4(data, rows, cols, at, t_count, out),
+        1 => matmat_tlane4_q4(data, rows, cols, at, t_count, out),
+        2 => q4_n4(data, rows, cols, at, at16, t_count, out),
+        3 => q4_n8(data, rows, cols, at, at16, t_count, out),
+        4 => q4_n4d(data, rows, cols, at, at16, t_count, out),
+        5 => q4_n2d(data, rows, cols, at, at16, t_count, out),
+        6 => q4_n4f(data, rows, cols, at, at16, t_count, out),
+        7 => q4_n4fo(data, rows, cols, at, at16, t_count, out),
+        8 => q4_n4l16(data, rows, cols, at, at16, t_count, out),
+        9 => q4_n8l16(data, rows, cols, at, at16, t_count, out),
+        10 => q4_n4a16(data, rows, cols, at, at16, t_count, out),
+        11 => q4_n4touch(data, rows, cols, at, at16, t_count, out),
+        _ => q4_n4da16(data, rows, cols, at, at16, t_count, out),
+    }
+}
+fn run_q6(v: u32, data: &[u8], rows: usize, cols: usize, at: &ActsT,
+          at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    match v {
+        0 => matmat_tlane_q6(data, rows, cols, at, t_count, out),
+        1 => matmat_tlane4_q6(data, rows, cols, at, t_count, out),
+        2 => q6_n2(data, rows, cols, at, at16, t_count, out),
+        3 => q6_n4(data, rows, cols, at, at16, t_count, out),
+        4 => q6_n1d(data, rows, cols, at, at16, t_count, out),
+        5 => q6_n2d(data, rows, cols, at, at16, t_count, out),
+        6 => q6_n1f(data, rows, cols, at, at16, t_count, out),
+        7 => q6_n2f(data, rows, cols, at, at16, t_count, out),
+        8 => q6_n1l16(data, rows, cols, at, at16, t_count, out),
+        9 => q6_n2l16(data, rows, cols, at, at16, t_count, out),
+        10 => q6_n4l16(data, rows, cols, at, at16, t_count, out),
+        11 => q6_n2a16(data, rows, cols, at, at16, t_count, out),
+        _ => q6_n2bb(data, rows, cols, at, at16, t_count, out),
+    }
+}
+
+fn check_all(bytes: &[u8], dir: &Directory, name: &str, rows: usize,
+             t_count: usize) {
+    let ten = find_tensor(bytes, dir, name).unwrap();
+    let data = tensor_data(bytes, dir, ten);
+    let cols = ten.dims[0] as usize;
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let at16 = widen_acts(&at);
+    let mut reference = vec![0.0f32; rows * t_count];
+    matmat_rep(data, ten.type_id, rows, cols, &acts, t_count, &mut reference);
+    let mut v = 0;
+    while v < 13 {
+        let mut out = vec![0.0f32; rows * t_count];
+        if ten.type_id == 12 {
+            run_q4(v, data, rows, cols, &at, &at16, t_count, &mut out);
+        } else {
+            run_q6(v, data, rows, cols, &at, &at16, t_count, &mut out);
+        }
+        let mut bad: usize = 0;
+        let mut max_abs: f64 = 0.0;
+        let mut max_rel: f64 = 0.0;
+        let mut i = 0;
+        while i < out.len() {
+            if out[i].to_bits() != reference[i].to_bits() { bad += 1; }
+            let diff = ((out[i] as f64) - (reference[i] as f64)).abs();
+            if diff > max_abs { max_abs = diff; }
+            let rel = diff / ((reference[i] as f64).abs() + 1.0e-6);
+            if rel > max_rel { max_rel = rel; }
+            i += 1;
+        }
+        let vname = if ten.type_id == 12 { q4_name(v) } else { q6_name(v) };
+        println!("check {} variant={} rows={} cols={} t={} bad_bits={}/{} max_abs={:.3e} max_rel={:.3e}",
+                 name, vname, rows, cols, t_count, bad, out.len(), max_abs, max_rel);
+        v += 1;
+    }
+}
+
+fn bench_all(bytes: &[u8], dir: &Directory, name: &str, rows: usize,
+             t_count: usize, rounds: usize) {
+    let ten = find_tensor(bytes, dir, name).unwrap();
+    let data = tensor_data(bytes, dir, ten);
+    let cols = ten.dims[0] as usize;
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let at16 = widen_acts(&at);
+    let mut out = vec![0.0f32; rows * t_count];
+    let mut best_ms = [1.0e18f64; 13];
+    let mut sum_ms = [0.0f64; 13];
+    let mut checksums = [0.0f64; 13];
+    let mut round = 0;
+    while round < rounds + 1 {
+        // Rotate start variant each round to spread order/steal bias.
+        let mut vi = 0;
+        while vi < 13 {
+            let v = ((vi + round) % 13) as u32;
+            let start = Instant::now();
+            if ten.type_id == 12 {
+                run_q4(v, data, rows, cols, &at, &at16, t_count, &mut out);
+            } else {
+                run_q6(v, data, rows, cols, &at, &at16, t_count, &mut out);
+            }
+            let ms = start.elapsed().as_nanos() as f64 / 1.0e6;
+            if round > 0 {
+                if ms < best_ms[v as usize] { best_ms[v as usize] = ms; }
+                sum_ms[v as usize] += ms;
+            }
+            if round == rounds {
+                let mut checksum: f64 = 0.0;
+                let mut i = 0;
+                while i < out.len() { checksum += out[i] as f64; i += 1; }
+                checksums[v as usize] = checksum;
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let mut v = 0;
+    while v < 13 {
+        let elems = (rows * cols * t_count) as f64;
+        let vname = if ten.type_id == 12 { q4_name(v as u32) } else { q6_name(v as u32) };
+        println!("bench {} variant={} type={} rows={} cols={} t={} rounds={} best_ms={:.3} mean_ms={:.3} gelem_s_best={:.3} gelem_s_mean={:.3} checksum={:.9e}",
+                 name, vname, ten.type_id, rows, cols, t_count, rounds,
+                 best_ms[v], sum_ms[v] / rounds as f64,
+                 elems / (best_ms[v] / 1000.0) / 1.0e9,
+                 elems / (sum_ms[v] / rounds as f64 / 1000.0) / 1.0e9,
+                 checksums[v]);
+        v += 1;
+    }
+}
+
+/// Streaming Q4 28xattn_q, subset of variants, round-robin interleaved
+/// (v1 stream was variant-outer; this spreads steal across variants).
+fn bench_stream2(bytes: &[u8], dir: &Directory, t_count: usize,
+                 rounds: usize) {
+    let cols: usize = 1024;
+    let rows: usize = 2048;
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let at16 = widen_acts(&at);
+    let mut datas: Vec<&[u8]> = Vec::new();
+    let mut layer = 0;
+    while layer < 28 {
+        let name = format!("blk.{}.attn_q.weight", layer);
+        let ten = find_tensor(bytes, dir, &name).unwrap();
+        datas.push(tensor_data(bytes, dir, ten));
+        layer += 1;
+    }
+    // positions -> variant ids
+    let ids = [0u32, 1, 2, 3, 4, 6, 8, 10, 11, 12];
+    let nvar: usize = 10;
+    let mut out = vec![0.0f32; rows * t_count];
+    let mut best_ms = [1.0e18f64; 10];
+    let mut layer_best = [[1.0e18f64; 28]; 10];
+    let mut checksums = [0.0f64; 10];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut vi = 0;
+        while vi < nvar {
+            let pos = (vi + round) % nvar;
+            let v = ids[pos];
+            let start = Instant::now();
+            let mut l = 0;
+            while l < 28 {
+                let lstart = Instant::now();
+                run_q4(v, datas[l], rows, cols, &at, &at16, t_count, &mut out);
+                let lms = lstart.elapsed().as_nanos() as f64 / 1.0e6;
+                if round > 0 && lms < layer_best[pos][l] {
+                    layer_best[pos][l] = lms;
+                }
+                l += 1;
+            }
+            let ms = start.elapsed().as_nanos() as f64 / 1.0e6;
+            if round > 0 && ms < best_ms[pos] { best_ms[pos] = ms; }
+            if round == rounds {
+                let mut checksum: f64 = 0.0;
+                let mut i = 0;
+                while i < out.len() { checksum += out[i] as f64; i += 1; }
+                checksums[pos] = checksum;
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let mut pos = 0;
+    while pos < nvar {
+        let mut min_sum_ms: f64 = 0.0;
+        let mut l = 0;
+        while l < 28 { min_sum_ms += layer_best[pos][l]; l += 1; }
+        let elems = (28 * rows * cols * t_count) as f64;
+        println!("bench stream_q4_28xattn_q variant={} t={} rounds={} best_ms={:.3} layer_min_sum_ms={:.3} gelem_s_layer_min_sum={:.3} gelem_s_best={:.3} checksum={:.9e}",
+                 q4_name(ids[pos]), t_count, rounds, best_ms[pos], min_sum_ms,
+                 elems / (min_sum_ms / 1000.0) / 1.0e9,
+                 elems / (best_ms[pos] / 1000.0) / 1.0e9, checksums[pos]);
+        pos += 1;
+    }
+}
+
+fn bench_widen(t_count: usize, cols: usize) {
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let iters: usize = 2000;
+    let mut best_ns: u128 = u128::MAX;
+    let mut round = 0;
+    while round < 6 {
+        let start = Instant::now();
+        let mut i = 0;
+        let mut sink: i64 = 0;
+        while i < iters {
+            let a16 = widen_acts(&at);
+            sink += a16.qs16[0] as i64;
+            i += 1;
+        }
+        let took = start.elapsed().as_nanos();
+        if round > 0 && took < best_ns { best_ns = took; }
+        if sink == 123456789 { println!("unreachable"); }
+        round += 1;
+    }
+    println!("bench widen_acts_i16 t={} cols={} best_us={:.2} per_token_us={:.3}",
+             t_count, cols, best_ns as f64 / iters as f64 / 1000.0,
+             best_ns as f64 / iters as f64 / 1000.0 / t_count as f64);
+}
+
+fn main() {
+    let path = match std::env::args().nth(1) {
+        Some(p) => p,
+        None => {
+            eprintln!("usage: perf_prefill2 <file.gguf>");
+            std::process::exit(2);
+        }
+    };
+    let bytes = std::fs::read(&path).unwrap();
+    let dir = parse_directory(&bytes).unwrap();
+    println!("file len={} data_start={} tensors={}", bytes.len(), dir.data_start, dir.tensors.len());
+
+    check_all(&bytes, &dir, "blk.0.attn_q.weight", 2048, 128);
+    check_all(&bytes, &dir, "blk.0.attn_q.weight", 2048, 64);
+    check_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 128);
+
+    bench_widen(128, 1024);
+    bench_all(&bytes, &dir, "blk.0.attn_q.weight", 2048, 128, 15);
+    bench_all(&bytes, &dir, "blk.0.attn_q.weight", 2048, 64, 25);
+    bench_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 128, 11);
+    bench_stream2(&bytes, &dir, 128, 5);
+}

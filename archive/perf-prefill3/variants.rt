@@ -1,0 +1,866 @@
+// ---- perf-prefill3 generated variants (gen.py) ----
+// n4 Q4 prefill matmat, unpack/wu-domain variants only (see gen.py).
+
+struct Acts16 { qs16: Vec<i16> }
+
+fn widen_acts(at: &ActsT) -> Acts16 {
+    let mut qs16 = vec![0i16; at.qs.len()];
+    let mut i = 0;
+    while i < at.qs.len() { qs16[i] = at.qs[i] as i16; i += 1; }
+    Acts16 { qs16 }
+}
+
+
+fn q4_n4(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0u8; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let mut group = 0;
+                while group < 4 {
+                    let mut lane = 0;
+                    while lane < 32 {
+                        let byte = blk[16 + 32 * group + lane];
+                        wu[i][64 * group + lane] = byte & 0x0f;
+                        wu[i][64 * group + 32 + lane] = byte >> 4;
+                        lane += 1;
+                    }
+                    group += 1;
+                }
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}
+
+fn q4_n4sx16(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0u8; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let mut group = 0;
+                while group < 4 {
+                    let mut lane = 0;
+                    while lane < 32 {
+                        let byte = blk[16 + 32 * group + lane];
+                        let v = byte as i16;
+                        wu[i][64 * group + lane] = (v & 0x0f) as u8;
+                        wu[i][64 * group + 32 + lane] = (v >> 4) as u8;
+                        lane += 1;
+                    }
+                    group += 1;
+                }
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}
+
+fn q4_n4vx16u8(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0u8; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let mut group = 0;
+                while group < 4 {
+                    let v = Simd::<u8, 32>::from_slice(
+                        &blk[16 + 32 * group..16 + 32 * group + 32])
+                        .cast::<i16>();
+                    (v & Simd::splat(0x0f)).cast::<u8>()
+                        .copy_to_slice(&mut wu[i][64 * group..64 * group + 32]);
+                    (v >> Simd::splat(4)).cast::<u8>()
+                        .copy_to_slice(&mut wu[i][64 * group + 32..64 * group + 64]);
+                    group += 1;
+                }
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k] as i16);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k] as i16);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k] as i16);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k] as i16);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}
+
+fn q4_n4si16(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0i16; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let mut group = 0;
+                while group < 4 {
+                    let mut lane = 0;
+                    while lane < 32 {
+                        let byte = blk[16 + 32 * group + lane];
+                        wu[i][64 * group + lane] = (byte & 0x0f) as i16;
+                        wu[i][64 * group + 32 + lane] = (byte >> 4) as i16;
+                        lane += 1;
+                    }
+                    group += 1;
+                }
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}
+
+fn q4_n4vx16i16(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0i16; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let mut group = 0;
+                while group < 4 {
+                    let v = Simd::<u8, 32>::from_slice(
+                        &blk[16 + 32 * group..16 + 32 * group + 32])
+                        .cast::<i16>();
+                    (v & Simd::splat(0x0f))
+                        .copy_to_slice(&mut wu[i][64 * group..64 * group + 32]);
+                    (v >> Simd::splat(4))
+                        .copy_to_slice(&mut wu[i][64 * group + 32..64 * group + 64]);
+                    group += 1;
+                }
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}
+
+fn q4_n4vx16i16g4(data: &[u8], rows: usize, cols: usize, at: &ActsT,
+            at16: &Acts16, t_count: usize, out: &mut [f32]) {
+    let _ = at16;
+    let blocks = cols / 256;
+    let mut i = 0;
+    while i < out.len() { out[i] = 0.0; i += 1; }
+    let mut wu = [[0i16; 256]; 4];
+    let mut r = 0;
+    while r < rows {
+        let mut b = 0;
+        while b < blocks {
+            let mut ds = [0.0f32; 4];
+            let mut dmins = [0.0f32; 4];
+            let mut scales = [[0i32; 8]; 4];
+            let mut mns = [[0i32; 8]; 4];
+            let mut i = 0;
+            while i < 4 {
+                let blk = &data[((r + i) * blocks + b) * 144
+                    ..((r + i) * blocks + b + 1) * 144];
+                ds[i] = f16_to_f32(u16_at(blk, 0));
+                dmins[i] = f16_to_f32(u16_at(blk, 2));
+                let mut j = 0;
+                while j < 8 {
+                    let (sc, mn) = q4k_scale_min(&blk[4..16], j);
+                    scales[i][j] = sc; mns[i][j] = mn; j += 1;
+                }
+                let v0 = Simd::<u8, 32>::from_slice(
+                    &blk[16..48]).cast::<i16>();
+                (v0 & Simd::splat(0x0f))
+                    .copy_to_slice(&mut wu[i][0..32]);
+                (v0 >> Simd::splat(4))
+                    .copy_to_slice(&mut wu[i][32..64]);
+                let v1 = Simd::<u8, 32>::from_slice(
+                    &blk[48..80]).cast::<i16>();
+                (v1 & Simd::splat(0x0f))
+                    .copy_to_slice(&mut wu[i][64..96]);
+                (v1 >> Simd::splat(4))
+                    .copy_to_slice(&mut wu[i][96..128]);
+                let v2 = Simd::<u8, 32>::from_slice(
+                    &blk[80..112]).cast::<i16>();
+                (v2 & Simd::splat(0x0f))
+                    .copy_to_slice(&mut wu[i][128..160]);
+                (v2 >> Simd::splat(4))
+                    .copy_to_slice(&mut wu[i][160..192]);
+                let v3 = Simd::<u8, 32>::from_slice(
+                    &blk[112..144]).cast::<i16>();
+                (v3 & Simd::splat(0x0f))
+                    .copy_to_slice(&mut wu[i][192..224]);
+                (v3 >> Simd::splat(4))
+                    .copy_to_slice(&mut wu[i][224..256]);
+                i += 1;
+            }
+            let mut c = 0;
+            while c < t_count / 32 {
+                let mut s_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_0_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_1_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_2_0 = Simd::<i32, 32>::splat(0);
+                let mut s_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut m_acc_3_0 = Simd::<i32, 32>::splat(0);
+                let mut j = 0;
+                while j < 8 {
+                    let mut acc_a_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_0_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_1_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_2_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_a_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut acc_b_3_0 = Simd::<i16, 32>::splat(0);
+                    let mut k = 0;
+                    while k < 16 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_a_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_a_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_a_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_a_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let mut k = 16;
+                    while k < 32 {
+                        let col = b * 256 + j * 32 + k;
+                        let act_0 = Simd::<i8, 32>::from_slice(
+                            &at.qs[col * t_count + c * 32 + 0..col * t_count + c * 32 + 0 + 32]).cast::<i16>();
+                        acc_b_0_0 += act_0 * Simd::splat(wu[0][j * 32 + k]);
+                        acc_b_1_0 += act_0 * Simd::splat(wu[1][j * 32 + k]);
+                        acc_b_2_0 += act_0 * Simd::splat(wu[2][j * 32 + k]);
+                        acc_b_3_0 += act_0 * Simd::splat(wu[3][j * 32 + k]);
+                        k += 1;
+                    }
+                    let bs0_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 0) * t_count + c * 32 + 0..(b * 16 + 2 * j + 0) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs1_0 = Simd::<i16, 32>::from_slice(
+                        &at.bsums[(b * 16 + 2 * j + 1) * t_count + c * 32 + 0..(b * 16 + 2 * j + 1) * t_count + c * 32 + 0 + 32]).cast::<i32>();
+                    let bs_0 = bs0_0 + bs1_0;
+                    let dvec_0_0 = acc_a_0_0.cast::<i32>() + acc_b_0_0.cast::<i32>();
+                    s_acc_0_0 += dvec_0_0 * Simd::splat(scales[0][j]);
+                    m_acc_0_0 += bs_0 * Simd::splat(mns[0][j]);
+                    let dvec_1_0 = acc_a_1_0.cast::<i32>() + acc_b_1_0.cast::<i32>();
+                    s_acc_1_0 += dvec_1_0 * Simd::splat(scales[1][j]);
+                    m_acc_1_0 += bs_0 * Simd::splat(mns[1][j]);
+                    let dvec_2_0 = acc_a_2_0.cast::<i32>() + acc_b_2_0.cast::<i32>();
+                    s_acc_2_0 += dvec_2_0 * Simd::splat(scales[2][j]);
+                    m_acc_2_0 += bs_0 * Simd::splat(mns[2][j]);
+                    let dvec_3_0 = acc_a_3_0.cast::<i32>() + acc_b_3_0.cast::<i32>();
+                    s_acc_3_0 += dvec_3_0 * Simd::splat(scales[3][j]);
+                    m_acc_3_0 += bs_0 * Simd::splat(mns[3][j]);
+                    j += 1;
+                }
+                let s_lane = s_acc_0_0.to_array();
+                let m_lane = m_acc_0_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 0) * t_count + t] += at.d[b * t_count + t] * (ds[0] * s_lane[lane] as f32 - dmins[0] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_1_0.to_array();
+                let m_lane = m_acc_1_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 1) * t_count + t] += at.d[b * t_count + t] * (ds[1] * s_lane[lane] as f32 - dmins[1] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_2_0.to_array();
+                let m_lane = m_acc_2_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 2) * t_count + t] += at.d[b * t_count + t] * (ds[2] * s_lane[lane] as f32 - dmins[2] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                let s_lane = s_acc_3_0.to_array();
+                let m_lane = m_acc_3_0.to_array();
+                let mut lane = 0;
+                while lane < 32 {
+                    let t = c * 32 + 0 + lane;
+                    out[(r + 3) * t_count + t] += at.d[b * t_count + t] * (ds[3] * s_lane[lane] as f32 - dmins[3] * m_lane[lane] as f32);
+                    lane += 1;
+                }
+                c += 1;
+            }
+            b += 1;
+        }
+        r += 4;
+    }
+}

@@ -1,0 +1,36 @@
+file len=396705472 data_start=5952192 tensors=310
+check blk.0.attn_q.weight variant=n4 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4sx16 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16u8 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4si16 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16i16 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16i16g4 rows=2048 cols=1024 t=128 bad_bits=0/262144 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4sx16 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16u8 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4si16 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16i16 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check blk.0.attn_q.weight variant=n4vx16i16g4 rows=2048 cols=1024 t=64 bad_bits=0/131072 max_abs=0.000e0
+check stream_q4_28xattn_q variant=n4 t=128 bad_bits=0/7340032
+check stream_q4_28xattn_q variant=n4sx16 t=128 bad_bits=0/7340032
+check stream_q4_28xattn_q variant=n4vx16u8 t=128 bad_bits=0/7340032
+check stream_q4_28xattn_q variant=n4si16 t=128 bad_bits=0/7340032
+check stream_q4_28xattn_q variant=n4vx16i16 t=128 bad_bits=0/7340032
+check stream_q4_28xattn_q variant=n4vx16i16g4 t=128 bad_bits=0/7340032
+bench unpack_only mode=scalar_u8 blocks=8192 iters=100 best_us_per_pass=53.25 ns_per_block=6.50 ns_per_qs_byte=0.051 sink=12077900
+bench unpack_only mode=scalar_x16_u8 blocks=8192 iters=100 best_us_per_pass=86.61 ns_per_block=10.57 ns_per_qs_byte=0.083 sink=12077900
+bench unpack_only mode=vec_x16_u8 blocks=8192 iters=100 best_us_per_pass=77.15 ns_per_block=9.42 ns_per_qs_byte=0.074 sink=12077900
+bench unpack_only mode=scalar_u8_i16 blocks=8192 iters=100 best_us_per_pass=84.70 ns_per_block=10.34 ns_per_qs_byte=0.081 sink=12077900
+bench unpack_only mode=vec_x16_i16 blocks=8192 iters=100 best_us_per_pass=53.17 ns_per_block=6.49 ns_per_qs_byte=0.051 sink=12077900
+bench blk.0.attn_q.weight variant=n4 rows=2048 cols=1024 t=128 rounds=21 best_ms=9.180 mean_ms=13.049 gelem_s_best=29.241 gelem_s_mean=20.571 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4sx16 rows=2048 cols=1024 t=128 rounds=21 best_ms=9.370 mean_ms=14.965 gelem_s_best=28.648 gelem_s_mean=17.938 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4vx16u8 rows=2048 cols=1024 t=128 rounds=21 best_ms=9.154 mean_ms=15.164 gelem_s_best=29.324 gelem_s_mean=17.702 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4si16 rows=2048 cols=1024 t=128 rounds=21 best_ms=8.024 mean_ms=11.773 gelem_s_best=33.455 gelem_s_mean=22.801 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4vx16i16 rows=2048 cols=1024 t=128 rounds=21 best_ms=8.040 mean_ms=14.057 gelem_s_best=33.387 gelem_s_mean=19.096 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4vx16i16g4 rows=2048 cols=1024 t=128 rounds=21 best_ms=7.960 mean_ms=12.176 gelem_s_best=33.724 gelem_s_mean=22.047 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=n4 rows=2048 cols=1024 t=64 rounds=31 best_ms=4.497 mean_ms=6.688 gelem_s_best=29.844 gelem_s_mean=20.068 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=n4sx16 rows=2048 cols=1024 t=64 rounds=31 best_ms=4.513 mean_ms=5.889 gelem_s_best=29.738 gelem_s_mean=22.792 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=n4vx16u8 rows=2048 cols=1024 t=64 rounds=31 best_ms=4.501 mean_ms=7.368 gelem_s_best=29.822 gelem_s_mean=18.215 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=n4si16 rows=2048 cols=1024 t=64 rounds=31 best_ms=3.867 mean_ms=5.022 gelem_s_best=34.705 gelem_s_mean=26.728 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=n4vx16i16 rows=2048 cols=1024 t=64 rounds=31 best_ms=3.803 mean_ms=4.961 gelem_s_best=35.295 gelem_s_mean=27.055 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=n4vx16i16g4 rows=2048 cols=1024 t=64 rounds=31 best_ms=3.829 mean_ms=7.021 gelem_s_best=35.055 gelem_s_mean=19.118 checksum=3.639643943e1

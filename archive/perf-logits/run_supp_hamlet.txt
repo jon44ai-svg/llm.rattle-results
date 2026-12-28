@@ -1,0 +1,83 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.291
+prompt source=chatml prompt_len=40 gen_count=24 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,15191,6139,279,1486,9582,1149,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.590 load_s=3.069
+rss stage=after_load rss_kb=455144 hwm_kb=475584
+leval requant mode=qkx2 rows=151936 cols=1024 blocks=607744 q6_orig_bytes=127626240 q4_orig_bytes=87515136 q6_rep_bytes=167737344 q4_rep_bytes=92377088 read_ms=206.6 quant_ms=16120.4 convert_ms=252.2 total_ms=16580.0 ns_per_block=27281 weight_rel_rms=0.07127 weight_max_abs_err=0.014992
+v12 attn=simd debug=false chunk=128 rope_table_bytes=32768
+chunk pos=0 n=40 t=64 phase=prefill ms=1304.5 next=785
+rss stage=after_prefill rss_kb=557456 hwm_kb=560680
+step pos=40 tok=785 phase=decode ms=38.5 next=1486
+step pos=41 tok=1486 phase=decode ms=30.8 next=353
+step pos=42 tok=353 phase=decode ms=32.0 next=39941
+step pos=43 tok=39941 phase=decode ms=32.9 next=1149
+step pos=44 tok=1149 phase=decode ms=36.1 next=9
+step pos=45 tok=9 phase=decode ms=30.9 next=572
+step pos=46 tok=572 phase=decode ms=31.0 next=5326
+step pos=47 tok=5326 phase=decode ms=32.6 next=553
+step pos=48 tok=553 phase=decode ms=34.5 next=3070
+step pos=49 tok=3070 phase=decode ms=31.3 next=44787
+step pos=50 tok=44787 phase=decode ms=31.0 next=41382
+step pos=51 tok=41382 phase=decode ms=31.5 next=334
+step pos=52 tok=334 phase=decode ms=66.6 next=13
+step pos=53 tok=13 phase=decode ms=31.1 next=1084
+step pos=54 tok=1084 phase=decode ms=83.6 next=374
+step pos=55 tok=374 phase=decode ms=32.4 next=825
+step pos=56 tok=825 phase=decode ms=32.7 next=315
+step pos=57 tok=315 phase=decode ms=39.5 next=279
+step pos=58 tok=279 phase=decode ms=39.6 next=1429
+step pos=59 tok=1429 phase=decode ms=32.2 next=11245
+step pos=60 tok=11245 phase=decode ms=33.4 next=11088
+step pos=61 tok=11088 phase=decode ms=31.9 next=304
+step pos=62 tok=304 phase=decode ms=32.3 next=279
+gen 0 785
+gen 1 1486
+gen 2 353
+gen 3 39941
+gen 4 1149
+gen 5 9
+gen 6 572
+gen 7 5326
+gen 8 553
+gen 9 3070
+gen 10 44787
+gen 11 41382
+gen 12 334
+gen 13 13
+gen 14 1084
+gen 15 374
+gen 16 825
+gen 17 315
+gen 18 279
+gen 19 1429
+gen 20 11245
+gen 21 11088
+gen 22 304
+gen 23 279
+text_begin
+The play *Hamlet* was written by **William Shakespeare**. It is one of the most famous plays in the
+text_end
+checksum 0.0000000000
+timing prefill_tokens=40 prefill_s=1.305 prefill_tok_s=30.66 decode_steps=23 decode_s=0.848 decode_tok_s=27.11 total_s=2.155
+quant calls=7080 blocks=49488 total_ms=44.857 ns_per_block=906.4 ms_per_step=0.7120 share_of_step_pct=2.084
+leval caps=24 generated=24 h=1024 vocab=151936
+leval verify_q4rep_rows max_abs_diff=0.000e0
+leval disagree cap=14 pos=53 q6=1084 q4=1260 margin6=0.2076 q4_margin_for_q6=-0.0740 rank_q6_in_q4=2 kl=0.00970 nll_diff=0.1345
+leval disagree cap=21 pos=60 q6=11088 q4=4278 margin6=0.4042 q4_margin_for_q6=-0.1401 rank_q6_in_q4=2 kl=0.03896 nll_diff=0.2972
+leval summary caps=24 argmax_agree=22 argmax_agree_frac=0.9167 arg6_eq_gen=24 top5_overlap_mean=4.708 top1_in_q4top5=24 rank_mean=1.083 rank_max=2 first_disagree=14 margin6_mean=3.9430 logit_rms_diff_mean=0.3015 logit_rms_diff_median=0.3024 max_abs_diff=1.5671 kl_mean=0.006435 kl_median=0.001441 sum_kl=0.154435 nll6_mean=0.19923 nll4_mean=0.22523 nll_diff_mean=0.02600 nll_diff_median=-0.00011 sum_nll6=4.78145 sum_nll4=5.40551 sum_mse=2.182203 sum_overlap=113.0 sum_rank=26.0
+lebench round=0 order=q6q4 q6_ms=10.160 q4_ms=6.850 ratio=1.4831
+lebench round=1 order=q4q6 q6_ms=11.382 q4_ms=6.919 ratio=1.6449
+lebench round=2 order=q6q4 q6_ms=10.764 q4_ms=10.958 ratio=0.9823
+lebench round=3 order=q4q6 q6_ms=9.563 q4_ms=8.300 ratio=1.1521
+lebench round=4 order=q6q4 q6_ms=11.424 q4_ms=8.090 ratio=1.4122
+lebench round=5 order=q4q6 q6_ms=10.323 q4_ms=6.989 ratio=1.4771
+lebench round=6 order=q6q4 q6_ms=11.540 q4_ms=7.213 ratio=1.5999
+lebench round=7 order=q4q6 q6_ms=11.119 q4_ms=10.624 ratio=1.0465
+lebench round=8 order=q6q4 q6_ms=12.229 q4_ms=7.239 ratio=1.6893
+lebench round=9 order=q4q6 q6_ms=14.372 q4_ms=7.506 ratio=1.9147
+lebench round=10 order=q6q4 q6_ms=9.944 q4_ms=6.972 ratio=1.4263
+lebench round=11 order=q4q6 q6_ms=10.575 q4_ms=7.454 ratio=1.4186
+lebench summary bench_n=24 rounds=12 q6_ms_median=10.941 q6_ms_best=9.563 q4_ms_median=7.347 q4_ms_best=6.850 ratio_median=1.4517 ratio_of_medians=1.4893 q6_rep_gbs_median=15.33 q4_rep_gbs_median=12.57 q6_orig_gbs_median=11.66 q4_orig_gbs_median=11.91 sink=-199.654
+rss stage=end rss_kb=561044 hwm_kb=562192
+done gen=24

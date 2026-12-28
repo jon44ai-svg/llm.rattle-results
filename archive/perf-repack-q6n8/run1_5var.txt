@@ -1,0 +1,44 @@
+loadavg_before: 1.16 0.85 1.18 6/448 6160
+taskset -c 1 [VM t1]
+file len=396705472 data_start=5952192 tensors=310
+check blk.0.ffn_down.weight variant=rep_tlane rows=1024 cols=3072 t=64 bad_bits=0/65536 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n4v rows=1024 cols=3072 t=64 bad_bits=0/65536 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8v rows=1024 cols=3072 t=64 bad_bits=0/65536 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8direct rows=1024 cols=3072 t=64 bad_bits=0/65536 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8vc rows=1024 cols=3072 t=64 bad_bits=0/65536 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=rep_tlane rows=1024 cols=3072 t=128 bad_bits=0/131072 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n4v rows=1024 cols=3072 t=128 bad_bits=0/131072 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8v rows=1024 cols=3072 t=128 bad_bits=0/131072 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8direct rows=1024 cols=3072 t=128 bad_bits=0/131072 bad_vs_control=0 max_abs=0.000e0
+check blk.0.ffn_down.weight variant=n8vc rows=1024 cols=3072 t=128 bad_bits=0/131072 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=rep_tlane rows=8192 cols=1024 t=64 bad_bits=0/524288 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n4v rows=8192 cols=1024 t=64 bad_bits=0/524288 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8v rows=8192 cols=1024 t=64 bad_bits=0/524288 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8direct rows=8192 cols=1024 t=64 bad_bits=0/524288 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8vc rows=8192 cols=1024 t=64 bad_bits=0/524288 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=rep_tlane rows=8192 cols=1024 t=128 bad_bits=0/1048576 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n4v rows=8192 cols=1024 t=128 bad_bits=0/1048576 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8v rows=8192 cols=1024 t=128 bad_bits=0/1048576 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8direct rows=8192 cols=1024 t=128 bad_bits=0/1048576 bad_vs_control=0 max_abs=0.000e0
+check token_embd.weight variant=n8vc rows=8192 cols=1024 t=128 bad_bits=0/1048576 bad_vs_control=0 max_abs=0.000e0
+bench blk.0.ffn_down.weight variant=rep_tlane rows=1024 cols=3072 t=64 rounds=21 best_ms=19.094 median_ms=22.719 gelem_s_best=10.544 gelem_s_median=8.862 paired_vs_rep_tlane_median=1.0000 checksum=5.651168551e0
+bench blk.0.ffn_down.weight variant=n4v rows=1024 cols=3072 t=64 rounds=21 best_ms=13.968 median_ms=17.099 gelem_s_best=14.413 gelem_s_median=11.774 paired_vs_rep_tlane_median=1.3015 checksum=5.651168551e0
+bench blk.0.ffn_down.weight variant=n8v rows=1024 cols=3072 t=64 rounds=21 best_ms=10.769 median_ms=12.672 gelem_s_best=18.696 gelem_s_median=15.887 paired_vs_rep_tlane_median=1.7152 checksum=5.651168551e0
+bench blk.0.ffn_down.weight variant=n8direct rows=1024 cols=3072 t=64 rounds=21 best_ms=12.177 median_ms=14.599 gelem_s_best=16.534 gelem_s_median=13.791 paired_vs_rep_tlane_median=1.4954 checksum=5.651168551e0
+bench blk.0.ffn_down.weight variant=n8vc rows=1024 cols=3072 t=64 rounds=21 best_ms=10.680 median_ms=13.819 gelem_s_best=18.851 gelem_s_median=14.569 paired_vs_rep_tlane_median=1.7049 checksum=5.651168551e0
+bench blk.0.ffn_down.weight variant=rep_tlane rows=1024 cols=3072 t=128 rounds=15 best_ms=41.615 median_ms=42.119 gelem_s_best=9.676 gelem_s_median=9.560 paired_vs_rep_tlane_median=1.0000 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=n4v rows=1024 cols=3072 t=128 rounds=15 best_ms=29.446 median_ms=30.382 gelem_s_best=13.674 gelem_s_median=13.253 paired_vs_rep_tlane_median=1.3858 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=n8v rows=1024 cols=3072 t=128 rounds=15 best_ms=21.950 median_ms=23.888 gelem_s_best=18.344 gelem_s_median=16.856 paired_vs_rep_tlane_median=1.7737 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=n8direct rows=1024 cols=3072 t=128 rounds=15 best_ms=26.304 median_ms=29.489 gelem_s_best=15.308 gelem_s_median=13.654 paired_vs_rep_tlane_median=1.4319 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=n8vc rows=1024 cols=3072 t=128 rounds=15 best_ms=24.040 median_ms=24.328 gelem_s_best=16.749 gelem_s_median=16.551 paired_vs_rep_tlane_median=1.7248 checksum=-3.844712488e1
+bench token_embd.weight variant=rep_tlane rows=16384 cols=1024 t=64 rounds=9 best_ms=113.249 median_ms=114.359 gelem_s_best=9.481 gelem_s_median=9.389 paired_vs_rep_tlane_median=1.0000 checksum=-5.175965939e3
+bench token_embd.weight variant=n4v rows=16384 cols=1024 t=64 rounds=9 best_ms=84.996 median_ms=89.326 gelem_s_best=12.633 gelem_s_median=12.020 paired_vs_rep_tlane_median=1.3293 checksum=-5.175965939e3
+bench token_embd.weight variant=n8v rows=16384 cols=1024 t=64 rounds=9 best_ms=69.938 median_ms=72.528 gelem_s_best=15.353 gelem_s_median=14.804 paired_vs_rep_tlane_median=1.5767 checksum=-5.175965939e3
+bench token_embd.weight variant=n8direct rows=16384 cols=1024 t=64 rounds=9 best_ms=74.993 median_ms=78.095 gelem_s_best=14.318 gelem_s_median=13.749 paired_vs_rep_tlane_median=1.4650 checksum=-5.175965939e3
+bench token_embd.weight variant=n8vc rows=16384 cols=1024 t=64 rounds=9 best_ms=70.352 median_ms=72.538 gelem_s_best=15.263 gelem_s_median=14.802 paired_vs_rep_tlane_median=1.6252 checksum=-5.175965939e3
+bench token_embd.weight variant=rep_tlane rows=16384 cols=1024 t=128 rounds=7 best_ms=219.693 median_ms=221.488 gelem_s_best=9.775 gelem_s_median=9.696 paired_vs_rep_tlane_median=1.0000 checksum=2.086315354e4
+bench token_embd.weight variant=n4v rows=16384 cols=1024 t=128 rounds=7 best_ms=90.999 median_ms=162.518 gelem_s_best=23.599 gelem_s_median=13.214 paired_vs_rep_tlane_median=1.3628 checksum=2.086315354e4
+bench token_embd.weight variant=n8v rows=16384 cols=1024 t=128 rounds=7 best_ms=125.712 median_ms=130.166 gelem_s_best=17.083 gelem_s_median=16.498 paired_vs_rep_tlane_median=1.6948 checksum=2.086315354e4
+bench token_embd.weight variant=n8direct rows=16384 cols=1024 t=128 rounds=7 best_ms=131.411 median_ms=156.102 gelem_s_best=16.342 gelem_s_median=13.757 paired_vs_rep_tlane_median=1.4591 checksum=2.086315354e4
+bench token_embd.weight variant=n8vc rows=16384 cols=1024 t=128 rounds=7 best_ms=99.109 median_ms=132.749 gelem_s_best=21.668 gelem_s_median=16.177 paired_vs_rep_tlane_median=1.6827 checksum=2.086315354e4
+loadavg_after: 1.91 1.04 1.24 1/444 6213

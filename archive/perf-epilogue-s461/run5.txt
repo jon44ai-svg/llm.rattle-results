@@ -1,0 +1,17 @@
+exactness realistic trials=100 lanes=25600
+  B_hoist diff=0 (0.00%) maxulp=0 maxabs=0 BIT-EXACT
+  C_fma diff=14338 (56.01%) maxulp=33932 maxabs=7.63e-06 INEXACT
+  D_reassoc diff=13394 (52.32%) maxulp=30720 maxabs=1.14e-05 INEXACT
+  E_regacc diff=0 (0.00%) maxulp=0 maxabs=0 BIT-EXACT
+exactness adversarial trials=100 lanes=25600
+  B_hoist diff=0 (0.00%) maxulp=0 maxabs=0 BIT-EXACT
+  C_fma diff=7579 (29.61%) maxulp=2597 maxabs=1.07e+09 INEXACT
+  D_reassoc diff=9314 (36.38%) maxulp=4096 maxabs=1.07e+09 INEXACT
+  E_regacc diff=0 (0.00%) maxulp=0 maxabs=0 BIT-EXACT
+timing [VM t1] reps=20000 rounds=15 ns per tile(8x32xB12) median [min..max], paired ratio vs A median [min..max]
+  A_base ns=182.4 [180.2..1863.5] paired=1.000 [1.000..1.000]
+  B_hoist ns=181.5 [179.3..187.7] paired=0.998 [0.973..10.232]
+  C_fma ns=178.6 [175.6..1620.8] paired=1.022 [0.112..9.433]
+  D_reassoc ns=185.1 [182.9..2040.4] paired=0.982 [0.092..9.965]
+  E_regacc ns=162.5 [159.7..1857.1] paired=1.125 [0.097..11.355]
+sink=529.061829

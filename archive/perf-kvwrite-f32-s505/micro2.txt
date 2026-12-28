@@ -1,0 +1,20 @@
+exact d=1 all arms memcmp+sentinel OK
+exact d=15 all arms memcmp+sentinel OK
+exact d=16 all arms memcmp+sentinel OK
+exact d=17 all arms memcmp+sentinel OK
+exact d=31 all arms memcmp+sentinel OK
+exact d=32 all arms memcmp+sentinel OK
+exact d=40 all arms memcmp+sentinel OK
+exact d=63 all arms memcmp+sentinel OK
+exact d=64 all arms memcmp+sentinel OK
+exact d=80 all arms memcmp+sentinel OK
+exact d=96 all arms memcmp+sentinel OK
+exact d=127 all arms memcmp+sentinel OK
+exact d=129 all arms memcmp+sentinel OK
+exact d=192 all arms memcmp+sentinel OK
+exact d=256 all arms memcmp+sentinel OK
+d=40 us/token-equiv: scalar=14.59 (1.00x) scalarAA=14.95 (0.99x) simd16=10.08 (1.44x) memcpy=8.56 (1.67x)  memcpy/simd16=1.177
+d=64 us/token-equiv: scalar=28.31 (1.00x) scalarAA=28.92 (0.98x) simd16=10.74 (2.59x) memcpy=12.19 (2.37x)  memcpy/simd16=0.881
+d=96 us/token-equiv: scalar=35.10 (1.00x) scalarAA=36.02 (0.99x) simd16=15.62 (2.24x) memcpy=21.13 (1.67x)  memcpy/simd16=0.739
+d=192 us/token-equiv: scalar=56.33 (1.00x) scalarAA=56.13 (1.01x) simd16=30.77 (1.83x) memcpy=36.95 (1.51x)  memcpy/simd16=0.833
+d=256 us/token-equiv: scalar=77.71 (1.00x) scalarAA=78.18 (1.00x) simd16=41.49 (1.87x) memcpy=50.86 (1.55x)  memcpy/simd16=0.816

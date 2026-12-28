@@ -1,0 +1,9 @@
+leaf7.0 EBX=d19f67eb ECX=0000081c
+  AVX512F(EBX.16)=1 AVX512BW(EBX.30)=1 AVX512VL(EBX.31)=1
+  AVX512_VNNI(ECX.11)=1
+leaf7.1 EAX=00000020 AVX_VNNI(EAX.4)=0
+XCR0=2ff ymm_state=1 opmask=1 zmm_hi256=1 hi16_zmm=1
+builtin avxvnni=0 avx512vnni=4 avx512vl=1048576
+evex_ymm (AVX512-VNNI VL): exit 0 (exact)
+vex_ymm  (AVX-VNNI): signal 4 (SIGILL)
+evex_zmm (AVX512-VNNI): exit 0 (exact)

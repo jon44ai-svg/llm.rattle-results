@@ -1,0 +1,17 @@
+oracle bad=0 (Q4 128x512 + Q6 64x512, 9 tokens, bitwise)
+aggregate elem=595984384 repacked_bytes=457668608 (457.7 MB)
+aggregate gate batched-vs-single bad_tokens=0/9 (bitwise)
+round 0: N1=125.0ms c=1.000 N4=430.6ms c=3.445 N5=556.3ms c=4.450 N8=1090.3ms c=8.724 N9=1061.8ms c=8.495
+round 1: N1=133.4ms c=1.000 N4=437.4ms c=3.278 N5=538.0ms c=4.033 N8=892.6ms c=6.690 N9=1018.7ms c=7.635
+round 2: N1=302.2ms c=1.000 N4=1019.9ms c=3.374 N5=969.8ms c=3.209 N8=1398.9ms c=4.628 N9=1883.1ms c=6.231
+round 3: N1=208.9ms c=1.000 N4=644.2ms c=3.084 N5=710.4ms c=3.400 N8=2076.0ms c=9.937 N9=1812.2ms c=8.674
+round 4: N1=175.6ms c=1.000 N4=592.0ms c=3.371 N5=817.4ms c=4.654 N8=1422.7ms c=8.101 N9=1370.2ms c=7.802
+
+summary [VM t1] paired same-round c=T_N/T_1, median of 5:
+N=1 med=175.6ms c_matvec=1.000 [1.000..1.000] Gelem/s=3.4 GB/s=2.6 c_step_est=1.000
+N=4 med=592.0ms c_matvec=3.371 [3.084..3.445] Gelem/s=4.0 GB/s=0.8 c_step_est=3.461
+N=5 med=710.4ms c_matvec=4.033 [3.209..4.654] Gelem/s=4.2 GB/s=0.6 c_step_est=4.171
+N=8 med=1398.9ms c_matvec=8.101 [4.628..9.937] Gelem/s=3.4 GB/s=0.3 c_step_est=8.087
+N=9 med=1370.2ms c_matvec=7.802 [6.231..8.674] Gelem/s=3.9 GB/s=0.3 c_step_est=7.973
+gate c(k=4)=c_step_est(N=5)=4.171 <=2.2 ? FAIL (c_matvec med=4.033)
+sink=465.174879

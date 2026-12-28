@@ -1,0 +1,19 @@
+s232 vnni verify spike [VM t1] loadavg_start=8.75 5.49 4.76 8/551 115041
+oracle bad=0 (Q4 128x512 + Q6 64x512, 5 tokens, vnni256/vnni512/rowlane bitwise)
+aggregate elem=595984384 rowlane_bytes=457668608 (457.7 MB) vnni_bytes=648509440 (648.5 MB)
+aggregate vnni-vs-5-decode-steps bad=0 (all mats, 5 tokens, bitwise)
+round 0: rowlane1=274.9ms c=1.000 vnni256_N5=1165.9ms c=4.241 vnni512_N5=452.7ms c=1.647 vnni256_N1=230.0ms c=0.837 vnni512_N1=235.4ms c=0.856
+round 1: rowlane1=317.2ms c=1.000 vnni256_N5=1319.0ms c=4.158 vnni512_N5=707.8ms c=2.231 vnni256_N1=308.5ms c=0.973 vnni512_N1=289.4ms c=0.912
+round 2: rowlane1=304.6ms c=1.000 vnni256_N5=1110.8ms c=3.646 vnni512_N5=696.2ms c=2.285 vnni256_N1=204.8ms c=0.672 vnni512_N1=248.5ms c=0.816
+round 3: rowlane1=262.9ms c=1.000 vnni256_N5=836.8ms c=3.183 vnni512_N5=413.5ms c=1.573 vnni256_N1=241.4ms c=0.918 vnni512_N1=134.4ms c=0.511
+round 4: rowlane1=221.4ms c=1.000 vnni256_N5=842.7ms c=3.806 vnni512_N5=431.5ms c=1.949 vnni256_N1=206.2ms c=0.931 vnni512_N1=175.1ms c=0.791
+
+summary [VM t1] paired same-round c=T_var/T_rowlane1, median of 5:
+rowlane1 N=1 med=274.9ms c_matvec=1.000 [1.000..1.000] Gelem/s=2.2 GB/s=1.7 c_step_est=1.000
+vnni256_N5 N=5 med=1110.8ms c_matvec=3.806 [3.183..4.241] Gelem/s=2.7 GB/s=0.6 c_step_est=3.977
+vnni512_N5 N=5 med=452.7ms c_matvec=1.949 [1.573..2.285] Gelem/s=6.6 GB/s=1.4 c_step_est=2.385
+vnni256_N1 N=1 med=230.0ms c_matvec=0.918 [0.672..0.973] Gelem/s=2.6 GB/s=2.8 c_step_est=0.930
+vnni512_N1 N=1 med=235.4ms c_matvec=0.816 [0.511..0.912] Gelem/s=2.5 GB/s=2.8 c_step_est=0.842
+gate c(k=4)=c_step_est(best=vnni512_N5,N=5)=2.385 <=2.2 ? FAIL (c_matvec med=1.949, need c_matvec<=1.733)
+info c vs vnni N1: vnni256 4.829 vnni512 1.924 (matvec only)
+sink=-129.622337 loadavg_end=7.54 5.97 5.00 9/547 116173

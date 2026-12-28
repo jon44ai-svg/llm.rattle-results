@@ -1,0 +1,46 @@
+selector unit tests done
+exactness done fails=0
+regime_run tiny-call best=16.30 ns/call (incl kernel)
+T=1 rows=3072 cols=1024 auto=decode
+  oracle            0.371 ms     8.48 Gelem/s
+  repeat/decode     0.358 ms     8.78 Gelem/s
+  blocked           2.117 ms     1.49 Gelem/s
+  aa_repeat         0.358 ms     8.78 Gelem/s
+  blocked_t         4.403 ms     0.71 Gelem/s
+  ratios: repeat/oracle=1.035 blocked/repeat=0.169 blocked_t/repeat=0.081 aa=1.000 sink=-1342835
+T=1 rows=1024 cols=3072 auto=decode
+  oracle            0.372 ms     8.46 Gelem/s
+  repeat/decode     0.396 ms     7.94 Gelem/s
+  blocked           2.150 ms     1.46 Gelem/s
+  aa_repeat         0.386 ms     8.15 Gelem/s
+  blocked_t         4.902 ms     0.64 Gelem/s
+  ratios: repeat/oracle=0.938 blocked/repeat=0.184 blocked_t/repeat=0.081 aa=1.027 sink=-1714005
+T=4 rows=3072 cols=1024 auto=blocked
+  oracle            1.492 ms     8.43 Gelem/s
+  repeat/decode     1.438 ms     8.75 Gelem/s
+  blocked           7.649 ms     1.64 Gelem/s
+  aa_repeat         1.434 ms     8.77 Gelem/s
+  blocked_t        10.626 ms     1.18 Gelem/s
+  ratios: repeat/oracle=1.038 blocked/repeat=0.188 blocked_t/repeat=0.135 aa=1.003 sink=113870
+T=32 rows=3072 cols=1024 auto=blocked
+  oracle           14.705 ms     6.85 Gelem/s
+  repeat/decode    13.875 ms     7.26 Gelem/s
+  blocked          64.543 ms     1.56 Gelem/s
+  aa_repeat        11.535 ms     8.73 Gelem/s
+  blocked_t        14.930 ms     6.74 Gelem/s
+  ratios: repeat/oracle=1.060 blocked/repeat=0.215 blocked_t/repeat=0.929 aa=1.203 sink=172290
+T=128 rows=3072 cols=1024 auto=blocked
+  oracle           63.780 ms     6.31 Gelem/s
+  repeat/decode    64.587 ms     6.23 Gelem/s
+  blocked         326.471 ms     1.23 Gelem/s
+  aa_repeat        54.516 ms     7.39 Gelem/s
+  blocked_t        49.906 ms     8.07 Gelem/s
+  ratios: repeat/oracle=0.988 blocked/repeat=0.198 blocked_t/repeat=1.294 aa=1.185 sink=-233285
+T=32 rows=1024 cols=3072 auto=blocked
+  oracle           14.457 ms     6.96 Gelem/s
+  repeat/decode    16.810 ms     5.99 Gelem/s
+  blocked          69.711 ms     1.44 Gelem/s
+  aa_repeat        41.243 ms     2.44 Gelem/s
+  blocked_t        14.815 ms     6.79 Gelem/s
+  ratios: repeat/oracle=0.860 blocked/repeat=0.241 blocked_t/repeat=1.135 aa=0.408 sink=631330
+RESULT PASS

@@ -1,0 +1,25 @@
+s232 vnni verify spike [VM t1] loadavg_start=1.61 1.14 0.83 4/463 212337 focus=1
+oracle bad=0 (Q4 128x512 + Q6 64x512, 5 tokens, vnni256/vnni512/vnni512nib/rowlane bitwise)
+aggregate elem=595984384 rowlane_bytes=457668608 (457.7 MB) vnni_bytes=648509440 (648.5 MB)
+aggregate vnni-vs-5-decode-steps bad=0 (all mats, 5 tokens, bitwise)
+aggregate vnni512nib bytes=457668608 (457.7 MB) bad_mats=0 (bitwise vs 5 decode steps)
+round 0: rowlane1=33.3ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=89.9ms c=2.701 vnni512nib_N5=60.6ms c=1.820 vnni256_N1=0.0ms c=0.000 vnni512_N1=20.5ms c=0.616
+round 1: rowlane1=32.9ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=61.9ms c=1.884 vnni512nib_N5=56.1ms c=1.706 vnni256_N1=0.0ms c=0.000 vnni512_N1=19.4ms c=0.591
+round 2: rowlane1=32.5ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=60.7ms c=1.868 vnni512nib_N5=55.3ms c=1.702 vnni256_N1=0.0ms c=0.000 vnni512_N1=19.5ms c=0.601
+round 3: rowlane1=32.4ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=78.6ms c=2.424 vnni512nib_N5=55.1ms c=1.699 vnni256_N1=0.0ms c=0.000 vnni512_N1=19.9ms c=0.614
+round 4: rowlane1=32.1ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=87.9ms c=2.734 vnni512nib_N5=55.2ms c=1.719 vnni256_N1=0.0ms c=0.000 vnni512_N1=20.3ms c=0.631
+round 5: rowlane1=31.9ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=59.8ms c=1.875 vnni512nib_N5=53.9ms c=1.688 vnni256_N1=0.0ms c=0.000 vnni512_N1=19.4ms c=0.609
+round 6: rowlane1=32.2ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=89.0ms c=2.767 vnni512nib_N5=56.1ms c=1.745 vnni256_N1=0.0ms c=0.000 vnni512_N1=20.6ms c=0.641
+round 7: rowlane1=32.9ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=61.1ms c=1.860 vnni512nib_N5=55.5ms c=1.689 vnni256_N1=0.0ms c=0.000 vnni512_N1=20.0ms c=0.608
+round 8: rowlane1=32.2ms c=1.000 vnni256_N5=0.0ms c=0.000 vnni512_N5=61.1ms c=1.901 vnni512nib_N5=55.8ms c=1.735 vnni256_N1=0.0ms c=0.000 vnni512_N1=19.7ms c=0.614
+
+summary [VM t1] paired same-round c=T_var/T_rowlane1, median of 9:
+rowlane1 N=1 med=32.4ms c_matvec=1.000 [1.000..1.000] Gelem/s=18.4 GB/s=14.1 c_step_est=1.000
+vnni256_N5 skipped (focus)
+vnni512_N5 N=5 med=61.9ms c_matvec=1.901 [1.860..2.767] Gelem/s=48.1 GB/s=10.5 c_step_est=2.344
+vnni512nib_N5 N=5 med=55.5ms c_matvec=1.706 [1.688..1.820] Gelem/s=53.7 GB/s=8.2 c_step_est=2.177
+vnni256_N1 skipped (focus)
+vnni512_N1 N=1 med=19.9ms c_matvec=0.614 [0.591..0.641] Gelem/s=30.0 GB/s=32.6 c_step_est=0.669
+gate c(k=4)=c_step_est(best=vnni512nib_N5,N=5)=2.177 <=2.2 ? PASS (c_matvec med=1.706, need c_matvec<=1.733)
+info c vs vnni512 N1: 3.112 (matvec only)
+sink=-129.622337 loadavg_end=1.40 1.12 0.83 1/463 212595

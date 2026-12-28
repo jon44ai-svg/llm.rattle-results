@@ -1,0 +1,53 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.257
+prompt source=chatml prompt_len=40 gen_count=32 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6722,315,9625,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=1.890 load_s=2.202
+rss stage=after_load rss_kb=455140 hwm_kb=475576
+leval requant rows=151936 cols=1024 blocks=607744 q6_orig_bytes=127626240 q4_orig_bytes=87515136 q6_rep_bytes=167737344 q4_rep_bytes=92377088 read_ms=186.8 quant_ms=16308.8 convert_ms=281.8 total_ms=16778.1 ns_per_block=27607 weight_rel_rms=0.07127 weight_max_abs_err=0.014992
+v12 attn=simd debug=false chunk=128 rope_table_bytes=36864
+chunk pos=0 n=40 t=64 phase=prefill ms=1282.3 next=785
+rss stage=after_prefill rss_kb=557380 hwm_kb=560652
+step pos=40 tok=785 phase=decode ms=36.1 next=6722
+step pos=41 tok=6722 phase=decode ms=30.1 next=315
+step pos=42 tok=315 phase=decode ms=30.0 next=9625
+step pos=43 tok=9625 phase=decode ms=29.8 next=374
+step pos=44 tok=374 phase=decode ms=30.5 next=3070
+step pos=45 tok=3070 phase=decode ms=30.6 next=59604
+step pos=46 tok=59604 phase=decode ms=65.1 next=334
+step pos=47 tok=334 phase=decode ms=48.1 next=13
+step pos=48 tok=13 phase=decode ms=42.1 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 9625
+gen 4 374
+gen 5 3070
+gen 6 59604
+gen 7 334
+gen 8 13
+gen 9 151645
+text_begin
+The capital of France is **Paris**.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=40 prefill_s=1.282 prefill_tok_s=31.19 decode_steps=9 decode_s=0.342 decode_tok_s=26.31 total_s=1.627
+quant calls=5498 blocks=38456 total_ms=33.048 ns_per_block=859.4 ms_per_step=0.6744 share_of_step_pct=2.034
+leval caps=10 generated=10 h=1024 vocab=151936
+leval verify_q4rep_rows max_abs_diff=0.000e0
+leval summary caps=10 argmax_agree=10 argmax_agree_frac=1.0000 arg6_eq_gen=10 top5_overlap_mean=4.700 top1_in_q4top5=10 rank_mean=1.000 rank_max=1 first_disagree=-1 margin6_mean=6.7382 logit_rms_diff_mean=0.2908 logit_rms_diff_median=0.2891 max_abs_diff=1.5910 kl_mean=0.001684 kl_median=0.000040 sum_kl=0.016842 nll6_mean=0.02376 nll4_mean=0.03218 nll_diff_mean=0.00842 nll_diff_median=0.00018 sum_nll6=0.23758 sum_nll4=0.32175 sum_mse=0.845482 sum_overlap=47.0 sum_rank=10.0
+lebench round=0 order=q6q4 q6_ms=9.490 q4_ms=6.936 ratio=1.3682
+lebench round=1 order=q4q6 q6_ms=9.672 q4_ms=6.940 ratio=1.3937
+lebench round=2 order=q6q4 q6_ms=7.744 q4_ms=6.894 ratio=1.1233
+lebench round=3 order=q4q6 q6_ms=7.548 q4_ms=6.839 ratio=1.1036
+lebench round=4 order=q6q4 q6_ms=7.545 q4_ms=6.964 ratio=1.0835
+lebench round=5 order=q4q6 q6_ms=7.574 q4_ms=6.740 ratio=1.1236
+lebench round=6 order=q6q4 q6_ms=12.813 q4_ms=10.306 ratio=1.2432
+lebench round=7 order=q4q6 q6_ms=7.646 q4_ms=6.694 ratio=1.1422
+lebench round=8 order=q6q4 q6_ms=7.363 q4_ms=6.892 ratio=1.0684
+lebench round=9 order=q4q6 q6_ms=7.409 q4_ms=6.786 ratio=1.0918
+lebench round=10 order=q6q4 q6_ms=7.570 q4_ms=8.985 ratio=0.8425
+lebench round=11 order=q4q6 q6_ms=9.912 q4_ms=11.754 ratio=0.8433
+lebench summary bench_n=10 rounds=12 q6_ms_median=7.610 q6_ms_best=7.363 q4_ms_median=6.915 q4_ms_best=6.694 ratio_median=1.1135 ratio_of_medians=1.1005 q6_rep_gbs_median=22.04 q4_rep_gbs_median=13.36 q6_orig_gbs_median=16.77 q4_orig_gbs_median=12.66 sink=97.689
+rss stage=end rss_kb=559204 hwm_kb=560652
+done gen=10

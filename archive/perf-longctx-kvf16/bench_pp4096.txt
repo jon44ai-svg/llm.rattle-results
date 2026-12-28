@@ -1,0 +1,20 @@
+loadavg_start=(9.3896484375, 7.216796875, 5.9833984375) cpu=3 pp=4096 gen=32 rounds=2 memavail_kb=1388124 [VM t1]
+memguard wait v17f32 avail_kb=1390188 need_kb=1668256 loadavg=(9.3896484375, 7.216796875, 5.9833984375)
+memguard wait v17f32 avail_kb=557784 need_kb=1668256 loadavg=(7.41015625, 6.94140625, 5.9306640625)
+memguard wait v17f32 avail_kb=991316 need_kb=1668256 loadavg=(5.154296875, 6.4228515625, 5.78857421875)
+memguard wait v17f32 avail_kb=845128 need_kb=1668256 loadavg=(4.68212890625, 6.189453125, 5.73095703125)
+memguard wait v17f32 avail_kb=846168 need_kb=1668256 loadavg=(4.4853515625, 5.9951171875, 5.6806640625)
+memguard wait v17f32 avail_kb=1118740 need_kb=1668256 loadavg=(3.61474609375, 5.642578125, 5.57275390625)
+memguard wait v17f32 avail_kb=864716 need_kb=1668256 loadavg=(2.64892578125, 5.21337890625, 5.43115234375)
+memguard wait v17f32 avail_kb=1019180 need_kb=1668256 loadavg=(2.0419921875, 4.82421875, 5.2939453125)
+memguard wait v17f32 avail_kb=860572 need_kb=1668256 loadavg=(1.7109375, 4.47412109375, 5.16162109375)
+memguard wait v17f32 avail_kb=709900 need_kb=1668256 loadavg=(1.4345703125, 4.140625, 5.02783203125)
+memguard wait v17f32 avail_kb=503988 need_kb=1668256 loadavg=(1.26220703125, 3.8388671875, 4.89794921875)
+memguard wait v17f32 avail_kb=296320 need_kb=1668256 loadavg=(2.4111328125, 3.83154296875, 4.85888671875)
+memguard wait v17f32 avail_kb=572952 need_kb=1668256 loadavg=(4.87548828125, 4.28125, 4.97607421875)
+[pp4096 round1 v17f32] start loadavg=(5.60595703125, 4.548828125, 5.04541015625) memavail_kb=5949412
+[pp4096gen32 round1 v17f32] rc=0 rss_kb=1386904 wall_s=697.8 gen_n=18 gen_sha=d58d6e2e9553 pp=5.97 dec=4.71 pp_s=685.996 dec_s=3.611 loadavg_end=(2.1865234375, 4.31298828125, 4.69287109375)
+[pp4096 round1 kvf16] start loadavg=(2.1865234375, 4.31298828125, 4.69287109375) memavail_kb=3462996
+[pp4096gen32 round1 kvf16] rc=0 rss_kb=928164 wall_s=568.6 gen_n=18 gen_sha=d58d6e2e9553 pp=7.29 dec=5.41 pp_s=561.77 dec_s=3.145 loadavg_end=(0.9833984375, 2.58740234375, 3.623046875)
+[pp4096 round2 kvf16] start loadavg=(0.9833984375, 2.58740234375, 3.623046875) memavail_kb=2114672
+NOTE s231 wrap-up at usage stop: round2 kvf16 killed mid-prefill (pos~3328/4096), no round2 pair; partial run file excluded.

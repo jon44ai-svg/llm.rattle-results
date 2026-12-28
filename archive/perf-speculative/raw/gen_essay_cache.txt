@@ -1,0 +1,340 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.460
+prompt source=chatml prompt_len=57 gen_count=160 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,7985,264,2805,8895,911,3170,6500,68087,12850,369,44378,21106,11,448,458,16800,11,2326,2487,42643,323,264,16688,13,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=4.766 load_s=6.298
+rss stage=after_load rss_kb=455148 hwm_kb=475576
+v17 attn=simd debug=false chunk=128 rope_table_bytes=111104
+chunk pos=0 n=57 t=64 phase=prefill ms=5636.2 next=334
+rss stage=after_prefill rss_kb=471112 hwm_kb=475576
+step pos=57 tok=334 phase=decode ms=168.5 next=10234
+step pos=58 tok=10234 phase=decode ms=168.3 next=19479
+step pos=59 tok=19479 phase=decode ms=178.0 next=13600
+step pos=60 tok=13600 phase=decode ms=168.0 next=2719
+step pos=61 tok=2719 phase=decode ms=167.5 next=57264
+step pos=62 tok=57264 phase=decode ms=168.3 next=369
+step pos=63 tok=369 phase=decode ms=168.8 next=758
+step pos=64 tok=758 phase=decode ms=178.4 next=2202
+step pos=65 tok=2202 phase=decode ms=170.0 next=94318
+step pos=66 tok=94318 phase=decode ms=180.5 next=56177
+step pos=67 tok=56177 phase=decode ms=167.9 next=8233
+step pos=68 tok=8233 phase=decode ms=166.2 next=68087
+step pos=69 tok=68087 phase=decode ms=167.8 next=374
+step pos=70 tok=374 phase=decode ms=168.0 next=264
+step pos=71 tok=264 phase=decode ms=180.8 next=15811
+step pos=72 tok=15811 phase=decode ms=193.0 next=7286
+step pos=73 tok=7286 phase=decode ms=177.7 next=304
+step pos=74 tok=304 phase=decode ms=168.5 next=6481
+step pos=75 tok=6481 phase=decode ms=165.5 next=6366
+step pos=76 tok=6366 phase=decode ms=170.9 next=17646
+step pos=77 tok=17646 phase=decode ms=175.4 next=429
+step pos=78 tok=429 phase=decode ms=167.9 next=11088
+step pos=79 tok=11088 phase=decode ms=167.3 next=264
+step pos=80 tok=264 phase=decode ms=170.6 next=9023
+step pos=81 tok=9023 phase=decode ms=168.3 next=3476
+step pos=82 tok=3476 phase=decode ms=167.8 next=304
+step pos=83 tok=304 phase=decode ms=158.3 next=18392
+step pos=84 tok=18392 phase=decode ms=164.2 next=279
+step pos=85 tok=279 phase=decode ms=167.3 next=5068
+step pos=86 tok=5068 phase=decode ms=167.8 next=315
+step pos=87 tok=315 phase=decode ms=170.8 next=44378
+step pos=88 tok=44378 phase=decode ms=227.6 next=21106
+step pos=89 tok=21106 phase=decode ms=179.1 next=13
+step pos=90 tok=13 phase=decode ms=167.6 next=758
+step pos=91 tok=758 phase=decode ms=180.1 next=2202
+step pos=92 tok=2202 phase=decode ms=179.8 next=21106
+step pos=93 tok=21106 phase=decode ms=157.9 next=11
+step pos=94 tok=11 phase=decode ms=165.4 next=1741
+step pos=95 tok=1741 phase=decode ms=176.1 next=438
+step pos=96 tok=438 phase=decode ms=202.0 next=1846
+step pos=97 tok=1846 phase=decode ms=148.2 next=1483
+step pos=98 tok=1483 phase=decode ms=144.2 next=304
+step pos=99 tok=304 phase=decode ms=127.7 next=5538
+step pos=100 tok=5538 phase=decode ms=133.3 next=6832
+step pos=101 tok=6832 phase=decode ms=126.3 next=4119
+step pos=102 tok=4119 phase=decode ms=133.9 next=11
+step pos=103 tok=11 phase=decode ms=126.5 next=1882
+step pos=104 tok=1882 phase=decode ms=129.3 next=3460
+step pos=105 tok=3460 phase=decode ms=127.7 next=14713
+step pos=106 tok=14713 phase=decode ms=127.4 next=315
+step pos=107 tok=315 phase=decode ms=139.7 next=821
+step pos=108 tok=821 phase=decode ms=135.2 next=304
+step pos=109 tok=304 phase=decode ms=156.4 next=1931
+step pos=110 tok=1931 phase=decode ms=136.5 next=882
+step pos=111 tok=882 phase=decode ms=161.9 next=11
+step pos=112 tok=11 phase=decode ms=134.9 next=3545
+step pos=113 tok=3545 phase=decode ms=136.1 next=22703
+step pos=114 tok=22703 phase=decode ms=132.1 next=11048
+step pos=115 tok=11048 phase=decode ms=144.1 next=2615
+step pos=116 tok=2615 phase=decode ms=141.8 next=311
+step pos=117 tok=311 phase=decode ms=134.2 next=855
+step pos=118 tok=855 phase=decode ms=126.7 next=71011
+step pos=119 tok=71011 phase=decode ms=130.8 next=476
+step pos=120 tok=476 phase=decode ms=134.9 next=23490
+step pos=121 tok=23490 phase=decode ms=133.9 next=9768
+step pos=122 tok=9768 phase=decode ms=135.9 next=821
+step pos=123 tok=821 phase=decode ms=149.0 next=13
+step pos=124 tok=13 phase=decode ms=144.6 next=19479
+step pos=125 tok=19479 phase=decode ms=135.6 next=68087
+step pos=126 tok=68087 phase=decode ms=127.0 next=25351
+step pos=127 tok=25351 phase=decode ms=120.0 next=429
+step pos=128 tok=429 phase=decode ms=125.4 next=13814
+step pos=129 tok=13814 phase=decode ms=126.9 next=1483
+step pos=130 tok=1483 phase=decode ms=116.8 next=821
+step pos=131 tok=821 phase=decode ms=128.1 next=374
+step pos=132 tok=374 phase=decode ms=127.9 next=9768
+step pos=133 tok=9768 phase=decode ms=133.6 next=304
+step pos=134 tok=304 phase=decode ms=126.6 next=279
+step pos=135 tok=279 phase=decode ms=132.4 next=1852
+step pos=136 tok=1852 phase=decode ms=136.4 next=6500
+step pos=137 tok=6500 phase=decode ms=126.1 next=5537
+step pos=138 tok=5537 phase=decode ms=133.1 next=11
+step pos=139 tok=11 phase=decode ms=126.1 next=17719
+step pos=140 tok=17719 phase=decode ms=127.2 next=279
+step pos=141 tok=279 phase=decode ms=126.5 next=1184
+step pos=142 tok=1184 phase=decode ms=126.5 next=369
+step pos=143 tok=369 phase=decode ms=132.8 next=5107
+step pos=144 tok=5107 phase=decode ms=127.3 next=4938
+step pos=145 tok=4938 phase=decode ms=133.7 next=323
+step pos=146 tok=323 phase=decode ms=127.2 next=18392
+step pos=147 tok=18392 phase=decode ms=126.2 next=8084
+step pos=148 tok=8084 phase=decode ms=126.4 next=5068
+step pos=149 tok=5068 phase=decode ms=126.1 next=382
+step pos=150 tok=382 phase=decode ms=133.4 next=3966
+step pos=151 tok=3966 phase=decode ms=126.3 next=315
+step pos=152 tok=315 phase=decode ms=126.7 next=279
+step pos=153 tok=279 phase=decode ms=125.7 next=6028
+step pos=154 tok=6028 phase=decode ms=133.1 next=7966
+step pos=155 tok=7966 phase=decode ms=126.0 next=6500
+step pos=156 tok=6500 phase=decode ms=126.6 next=68087
+step pos=157 tok=68087 phase=decode ms=136.1 next=12850
+step pos=158 tok=12850 phase=decode ms=167.8 next=369
+step pos=159 tok=369 phase=decode ms=160.4 next=44378
+step pos=160 tok=44378 phase=decode ms=134.8 next=21106
+step pos=161 tok=21106 phase=decode ms=134.1 next=374
+step pos=162 tok=374 phase=decode ms=136.1 next=429
+step pos=163 tok=429 phase=decode ms=133.8 next=432
+step pos=164 tok=432 phase=decode ms=128.4 next=21187
+step pos=165 tok=21187 phase=decode ms=133.8 next=4756
+step pos=166 tok=4756 phase=decode ms=134.3 next=279
+step pos=167 tok=279 phase=decode ms=135.3 next=1372
+step pos=168 tok=1372 phase=decode ms=135.7 next=315
+step pos=169 tok=315 phase=decode ms=134.3 next=4938
+step pos=170 tok=4938 phase=decode ms=133.6 next=77648
+step pos=171 tok=77648 phase=decode ms=127.1 next=2567
+step pos=172 tok=2567 phase=decode ms=125.6 next=553
+step pos=173 tok=553 phase=decode ms=132.9 next=279
+step pos=174 tok=279 phase=decode ms=134.4 next=1849
+step pos=175 tok=1849 phase=decode ms=127.7 next=13
+step pos=176 tok=13 phase=decode ms=134.0 next=3197
+step pos=177 tok=3197 phase=decode ms=135.9 next=821
+step pos=178 tok=821 phase=decode ms=141.6 next=374
+step pos=179 tok=374 phase=decode ms=138.5 next=9768
+step pos=180 tok=9768 phase=decode ms=121.7 next=304
+step pos=181 tok=304 phase=decode ms=137.1 next=264
+step pos=182 tok=264 phase=decode ms=131.4 next=6500
+step pos=183 tok=6500 phase=decode ms=193.8 next=11
+step pos=184 tok=11 phase=decode ms=135.4 next=432
+step pos=185 tok=432 phase=decode ms=135.0 next=646
+step pos=186 tok=646 phase=decode ms=133.0 next=387
+step pos=187 tok=387 phase=decode ms=135.0 next=24758
+step pos=188 tok=24758 phase=decode ms=127.8 next=6157
+step pos=189 tok=6157 phase=decode ms=140.1 next=11
+step pos=190 tok=11 phase=decode ms=134.7 next=892
+step pos=191 tok=892 phase=decode ms=137.3 next=11941
+step pos=192 tok=11941 phase=decode ms=134.9 next=25271
+step pos=193 tok=25271 phase=decode ms=140.2 next=279
+step pos=194 tok=279 phase=decode ms=134.0 next=882
+step pos=195 tok=882 phase=decode ms=127.6 next=4429
+step pos=196 tok=4429 phase=decode ms=133.4 next=369
+step pos=197 tok=369 phase=decode ms=133.9 next=82599
+step pos=198 tok=82599 phase=decode ms=126.6 next=13
+step pos=199 tok=13 phase=decode ms=131.3 next=1096
+step pos=200 tok=1096 phase=decode ms=127.1 next=374
+step pos=201 tok=374 phase=decode ms=134.2 next=5310
+step pos=202 tok=5310 phase=decode ms=134.1 next=2989
+step pos=203 tok=2989 phase=decode ms=137.6 next=304
+step pos=204 tok=304 phase=decode ms=128.0 next=4119
+step pos=205 tok=4119 phase=decode ms=135.0 next=429
+step pos=206 tok=429 phase=decode ms=141.6 next=1373
+step pos=207 tok=1373 phase=decode ms=136.0 next=1550
+step pos=208 tok=1550 phase=decode ms=155.5 next=54480
+step pos=209 tok=54480 phase=decode ms=131.2 next=20612
+step pos=210 tok=20612 phase=decode ms=135.4 next=11
+step pos=211 tok=11 phase=decode ms=124.5 next=1741
+step pos=212 tok=1741 phase=decode ms=132.8 next=438
+step pos=213 tok=438 phase=decode ms=127.2 next=1846
+step pos=214 tok=1846 phase=decode ms=133.4 next=1483
+step pos=215 tok=1483 phase=decode ms=132.9 next=304
+gen 0 334
+gen 1 10234
+gen 2 19479
+gen 3 13600
+gen 4 2719
+gen 5 57264
+gen 6 369
+gen 7 758
+gen 8 2202
+gen 9 94318
+gen 10 56177
+gen 11 8233
+gen 12 68087
+gen 13 374
+gen 14 264
+gen 15 15811
+gen 16 7286
+gen 17 304
+gen 18 6481
+gen 19 6366
+gen 20 17646
+gen 21 429
+gen 22 11088
+gen 23 264
+gen 24 9023
+gen 25 3476
+gen 26 304
+gen 27 18392
+gen 28 279
+gen 29 5068
+gen 30 315
+gen 31 44378
+gen 32 21106
+gen 33 13
+gen 34 758
+gen 35 2202
+gen 36 21106
+gen 37 11
+gen 38 1741
+gen 39 438
+gen 40 1846
+gen 41 1483
+gen 42 304
+gen 43 5538
+gen 44 6832
+gen 45 4119
+gen 46 11
+gen 47 1882
+gen 48 3460
+gen 49 14713
+gen 50 315
+gen 51 821
+gen 52 304
+gen 53 1931
+gen 54 882
+gen 55 11
+gen 56 3545
+gen 57 22703
+gen 58 11048
+gen 59 2615
+gen 60 311
+gen 61 855
+gen 62 71011
+gen 63 476
+gen 64 23490
+gen 65 9768
+gen 66 821
+gen 67 13
+gen 68 19479
+gen 69 68087
+gen 70 25351
+gen 71 429
+gen 72 13814
+gen 73 1483
+gen 74 821
+gen 75 374
+gen 76 9768
+gen 77 304
+gen 78 279
+gen 79 1852
+gen 80 6500
+gen 81 5537
+gen 82 11
+gen 83 17719
+gen 84 279
+gen 85 1184
+gen 86 369
+gen 87 5107
+gen 88 4938
+gen 89 323
+gen 90 18392
+gen 91 8084
+gen 92 5068
+gen 93 382
+gen 94 3966
+gen 95 315
+gen 96 279
+gen 97 6028
+gen 98 7966
+gen 99 6500
+gen 100 68087
+gen 101 12850
+gen 102 369
+gen 103 44378
+gen 104 21106
+gen 105 374
+gen 106 429
+gen 107 432
+gen 108 21187
+gen 109 4756
+gen 110 279
+gen 111 1372
+gen 112 315
+gen 113 4938
+gen 114 77648
+gen 115 2567
+gen 116 553
+gen 117 279
+gen 118 1849
+gen 119 13
+gen 120 3197
+gen 121 821
+gen 122 374
+gen 123 9768
+gen 124 304
+gen 125 264
+gen 126 6500
+gen 127 11
+gen 128 432
+gen 129 646
+gen 130 387
+gen 131 24758
+gen 132 6157
+gen 133 11
+gen 134 892
+gen 135 11941
+gen 136 25271
+gen 137 279
+gen 138 882
+gen 139 4429
+gen 140 369
+gen 141 82599
+gen 142 13
+gen 143 1096
+gen 144 374
+gen 145 5310
+gen 146 2989
+gen 147 304
+gen 148 4119
+gen 149 429
+gen 150 1373
+gen 151 1550
+gen 152 54480
+gen 153 20612
+gen 154 11
+gen 155 1741
+gen 156 438
+gen 157 1846
+gen 158 1483
+gen 159 304
+text_begin
+**Why Cache Locality Matters for Inference Engines**
+
+Cache locality is a fundamental concept in modern computer architecture that plays a critical role in improving the performance of inference engines. Inference engines, such as those used in deep learning models, process large amounts of data in real time, often requiring rapid access to precomputed or locally stored data. Cache locality ensures that frequently used data is stored in the same cache region, reducing the need for additional memory and improving overall performance.
+
+One of the primary reasons cache locality matters for inference engines is that it minimizes the number of memory accesses required by the system. When data is stored in a cache, it can be accessed quickly, which significantly reduces the time taken for computations. This is especially important in models that require high computational intensity, such as those used in
+text_end
+checksum 0.0000000000
+timing prefill_tokens=57 prefill_s=5.636 prefill_tok_s=10.11 decode_steps=159 decode_s=22.864 decode_tok_s=6.95 total_s=28.519
+quant calls=24352 blocks=169984 total_ms=479.128 ns_per_block=2818.7 ms_per_step=2.2182 share_of_step_pct=1.681
+rss stage=end rss_kb=505160 hwm_kb=505160
+done gen=160

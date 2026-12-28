@@ -1,0 +1,75 @@
+loadavg before 6.04 5.73 5.57
+
+== gate/up 3072x1024 packed 3.19 MiB gen 0.08s repack 0.43 ms ==
+exact r1     bit-identical (0/3072 differ)
+exact r2     bit-identical (0/3072 differ)
+exact r4     bit-identical (0/3072 differ)
+exact r8     bit-identical (0/3072 differ)
+exact soa_r4 bit-identical (0/3072 differ)
+f64 oracle max rel err 4.34e-05, max-abs-diff/max-abs-ref 1.78e-07; RMS rel vs f32 dequant 0.3829%
+r1     median    3.315 Gelem/s (  3.522 GB/s packed) paired vs r1 1.000x vs r4 0.970x
+r2     median    2.256 Gelem/s (  2.397 GB/s packed) paired vs r1 0.930x vs r4 1.007x
+r4     median    3.328 Gelem/s (  3.536 GB/s packed) paired vs r1 1.031x vs r4 1.000x
+r8     median    3.651 Gelem/s (  3.880 GB/s packed) paired vs r1 1.079x vs r4 1.216x
+soa_r4 median    4.076 Gelem/s (  4.331 GB/s packed) paired vs r1 1.762x vs r4 2.046x
+
+== q 2048x1024 packed 2.12 MiB gen 0.01s repack 0.33 ms ==
+exact r1     bit-identical (0/2048 differ)
+exact r2     bit-identical (0/2048 differ)
+exact r4     bit-identical (0/2048 differ)
+exact r8     bit-identical (0/2048 differ)
+exact soa_r4 bit-identical (0/2048 differ)
+f64 oracle max rel err 8.29e-05, max-abs-diff/max-abs-ref 1.7e-07; RMS rel vs f32 dequant 0.3754%
+r1     median    3.752 Gelem/s (  3.986 GB/s packed) paired vs r1 1.000x vs r4 0.915x
+r2     median    3.856 Gelem/s (  4.097 GB/s packed) paired vs r1 1.053x vs r4 0.960x
+r4     median    4.127 Gelem/s (  4.385 GB/s packed) paired vs r1 1.093x vs r4 1.000x
+r8     median    3.965 Gelem/s (  4.212 GB/s packed) paired vs r1 1.057x vs r4 0.992x
+soa_r4 median    4.730 Gelem/s (  5.026 GB/s packed) paired vs r1 1.158x vs r4 1.051x
+
+== down 1024x3072 packed 3.19 MiB gen 0.01s repack 0.47 ms ==
+exact r1     bit-identical (0/1024 differ)
+exact r2     bit-identical (0/1024 differ)
+exact r4     bit-identical (0/1024 differ)
+exact r8     bit-identical (0/1024 differ)
+exact soa_r4 bit-identical (0/1024 differ)
+f64 oracle max rel err 0.000106, max-abs-diff/max-abs-ref 2.41e-07; RMS rel vs f32 dequant 0.3891%
+r1     median    3.998 Gelem/s (  4.248 GB/s packed) paired vs r1 1.000x vs r4 0.923x
+r2     median    4.199 Gelem/s (  4.461 GB/s packed) paired vs r1 1.080x vs r4 0.987x
+r4     median    4.330 Gelem/s (  4.601 GB/s packed) paired vs r1 1.083x vs r4 1.000x
+r8     median    4.179 Gelem/s (  4.440 GB/s packed) paired vs r1 1.035x vs r4 1.052x
+soa_r4 median    5.109 Gelem/s (  5.428 GB/s packed) paired vs r1 1.357x vs r4 2.291x
+
+== o 1024x2048 packed 2.12 MiB gen 0.01s repack 0.28 ms ==
+exact r1     bit-identical (0/1024 differ)
+exact r2     bit-identical (0/1024 differ)
+exact r4     bit-identical (0/1024 differ)
+exact r8     bit-identical (0/1024 differ)
+exact soa_r4 bit-identical (0/1024 differ)
+f64 oracle max rel err 1.28e-05, max-abs-diff/max-abs-ref 3.56e-07; RMS rel vs f32 dequant 0.3861%
+r1     median    3.780 Gelem/s (  4.017 GB/s packed) paired vs r1 1.000x vs r4 0.924x
+r2     median    4.041 Gelem/s (  4.293 GB/s packed) paired vs r1 1.289x vs r4 0.955x
+r4     median    4.065 Gelem/s (  4.319 GB/s packed) paired vs r1 1.082x vs r4 1.000x
+r8     median    3.898 Gelem/s (  4.142 GB/s packed) paired vs r1 1.046x vs r4 0.875x
+soa_r4 median    4.448 Gelem/s (  4.726 GB/s packed) paired vs r1 1.338x vs r4 1.172x
+
+== stream 65536x1024 packed 68.00 MiB gen 0.50s repack 63.78 ms ==
+exact r1     bit-identical (0/65536 differ)
+exact r2     bit-identical (0/65536 differ)
+exact r4     bit-identical (0/65536 differ)
+exact r8     bit-identical (0/65536 differ)
+exact soa_r4 bit-identical (0/65536 differ)
+f64 oracle max rel err 0.000128, max-abs-diff/max-abs-ref 1.61e-07; RMS rel vs f32 dequant 0.4160%
+r1     median    4.245 Gelem/s (  4.510 GB/s packed) paired vs r1 1.000x vs r4 1.880x
+r2     median    2.168 Gelem/s (  2.304 GB/s packed) paired vs r1 0.510x vs r4 0.709x
+r4     median    3.040 Gelem/s (  3.230 GB/s packed) paired vs r1 0.532x vs r4 1.000x
+r8     median    2.445 Gelem/s (  2.598 GB/s packed) paired vs r1 0.574x vs r4 0.965x
+soa_r4 median    3.496 Gelem/s (  3.714 GB/s packed) paired vs r1 0.825x vs r4 1.179x
+
+== edge 37x256 (qs -128/127/0, zero scales, row tails) ==
+exact r1     bit-identical
+exact r2     bit-identical
+exact r4     bit-identical
+exact r8     bit-identical
+exact soa_r4 bit-identical
+
+loadavg after 6.45 5.84 5.62  sink 48.8515  EXACT PASS

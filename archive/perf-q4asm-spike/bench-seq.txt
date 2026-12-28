@@ -1,0 +1,20 @@
+asm=15360 simd=15360 expect=15360
+check ok
+asm round=1 ns=207703 checksum=-5030454
+asm round=2 ns=207302 checksum=-5030454
+asm round=3 ns=218248 checksum=-5030454
+asm round=4 ns=238017 checksum=-5030454
+asm round=5 ns=413502 checksum=-5030454
+asm round=6 ns=354442 checksum=-5030454
+asm round=7 ns=228783 checksum=-5030454
+asm round=8 ns=211077 checksum=-5030454
+asm round=9 ns=207262 checksum=-5030454
+simd round=1 ns=128664 checksum=-5030454
+simd round=2 ns=117757 checksum=-5030454
+simd round=3 ns=117867 checksum=-5030454
+simd round=4 ns=120260 checksum=-5030454
+simd round=5 ns=117797 checksum=-5030454
+simd round=6 ns=117727 checksum=-5030454
+simd round=7 ns=131557 checksum=-5030454
+simd round=8 ns=117576 checksum=-5030454
+simd round=9 ns=128623 checksum=-5030454

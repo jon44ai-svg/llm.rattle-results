@@ -1,0 +1,142 @@
+== run1 loadavg: 5.80 5.81 5.62 6/464 81289 ==
+q4_stream_57344x1024 bytes=34865152 exact_all=1 oracle_bad=0 chk=-767.098633
+q4_stream_57344x1024 soa median_ms=2.1776 Gelem/s=26.97 GB/s_rep=16.01
+q4_stream_57344x1024 soaAA median_ms=2.1508 Gelem/s=27.30 GB/s_rep=16.21
+q4_stream_57344x1024 int median_ms=4.4077 Gelem/s=13.32 GB/s_rep=7.91
+q4_stream_57344x1024 soa2p median_ms=2.1025 Gelem/s=27.93 GB/s_rep=16.58
+q4_stream_57344x1024 int2p median_ms=4.1115 Gelem/s=14.28 GB/s_rep=8.48
+q4_stream_57344x1024 int2pB median_ms=3.9849 Gelem/s=14.74 GB/s_rep=8.75
+q4_stream_57344x1024 soaAA2p median_ms=2.1310 Gelem/s=27.56 GB/s_rep=16.36
+q4_stream_57344x1024 paired soaAA/soa median=1.0069 min=0.8422 max=2.0394
+q4_stream_57344x1024 paired int/soa median=0.4951 min=0.3314 max=0.9880
+q4_stream_57344x1024 paired soa2p/soa median=1.0303 min=0.6377 max=2.1131
+q4_stream_57344x1024 paired int2p/soa median=0.5328 min=0.4216 max=1.0945
+q4_stream_57344x1024 paired int2pB/soa median=0.5513 min=0.4496 max=1.0140
+q4_stream_57344x1024 paired soaAA2p/soa median=1.0202 min=0.4775 max=2.0401
+q4_stream_57344x1024 paired int2p/soa2p median=0.5147 min=0.4050 max=0.7780
+q4_stream_57344x1024 paired int2pB/soa2p median=0.5306 min=0.4267 max=0.8481
+q4_stream_57344x1024 paired soaAA2p/soa2p median=0.9957 min=0.5942 max=1.1040
+q4_resident_2048x1024 bytes=1245184 exact_all=1 oracle_bad=0 chk=-262.068237
+q4_resident_2048x1024 soa median_ms=0.0753 Gelem/s=27.86 GB/s_rep=16.54
+q4_resident_2048x1024 soaAA median_ms=0.0742 Gelem/s=28.26 GB/s_rep=16.78
+q4_resident_2048x1024 int median_ms=0.0800 Gelem/s=26.22 GB/s_rep=15.57
+q4_resident_2048x1024 soa2p median_ms=0.0726 Gelem/s=28.87 GB/s_rep=17.14
+q4_resident_2048x1024 int2p median_ms=0.0770 Gelem/s=27.22 GB/s_rep=16.16
+q4_resident_2048x1024 int2pB median_ms=0.0785 Gelem/s=26.71 GB/s_rep=15.86
+q4_resident_2048x1024 soaAA2p median_ms=0.0726 Gelem/s=28.88 GB/s_rep=17.15
+q4_resident_2048x1024 paired soaAA/soa median=1.0152 min=0.7294 max=1.1839
+q4_resident_2048x1024 paired int/soa median=0.9471 min=0.7830 max=1.1056
+q4_resident_2048x1024 paired soa2p/soa median=1.0382 min=0.9019 max=1.7798
+q4_resident_2048x1024 paired int2p/soa median=0.9832 min=0.8387 max=1.1499
+q4_resident_2048x1024 paired int2pB/soa median=0.9641 min=0.7224 max=1.0832
+q4_resident_2048x1024 paired soaAA2p/soa median=1.0375 min=0.8993 max=1.1615
+q4_resident_2048x1024 paired int2p/soa2p median=0.9507 min=0.6461 max=1.1279
+q4_resident_2048x1024 paired int2pB/soa2p median=0.9301 min=0.6086 max=1.0925
+q4_resident_2048x1024 paired soaAA2p/soa2p median=0.9974 min=0.6481 max=1.2387
+q6_stream_32768x1024 bytes=36175872 exact_all=1 oracle_bad=0 chk=555.017273
+q6_stream_32768x1024 soa median_ms=1.8085 Gelem/s=18.55 GB/s_rep=20.00
+q6_stream_32768x1024 soaAA median_ms=1.7837 Gelem/s=18.81 GB/s_rep=20.28
+q6_stream_32768x1024 int median_ms=4.2099 Gelem/s=7.97 GB/s_rep=8.59
+q6_stream_32768x1024 soa2p median_ms=1.6363 Gelem/s=20.51 GB/s_rep=22.11
+q6_stream_32768x1024 int2p median_ms=1.6180 Gelem/s=20.74 GB/s_rep=22.36
+q6_stream_32768x1024 int2pB median_ms=1.5881 Gelem/s=21.13 GB/s_rep=22.78
+q6_stream_32768x1024 soaAA2p median_ms=1.6449 Gelem/s=20.40 GB/s_rep=21.99
+q6_stream_32768x1024 paired soaAA/soa median=1.0207 min=0.7783 max=2.9548
+q6_stream_32768x1024 paired int/soa median=0.4328 min=0.3784 max=1.2493
+q6_stream_32768x1024 paired soa2p/soa median=1.1138 min=0.7236 max=3.3440
+q6_stream_32768x1024 paired int2p/soa median=1.1204 min=0.8069 max=3.2157
+q6_stream_32768x1024 paired int2pB/soa median=1.1376 min=0.8096 max=2.9896
+q6_stream_32768x1024 paired soaAA2p/soa median=1.1090 min=0.7861 max=2.4856
+q6_stream_32768x1024 paired int2p/soa2p median=1.0080 min=0.8783 max=1.2197
+q6_stream_32768x1024 paired int2pB/soa2p median=1.0221 min=0.7258 max=1.6003
+q6_stream_32768x1024 paired soaAA2p/soa2p median=1.0048 min=0.7433 max=1.4337
+q6_resident_1024x3072 bytes=3391488 exact_all=1 oracle_bad=0 chk=7603.727539
+q6_resident_1024x3072 soa median_ms=0.1457 Gelem/s=21.59 GB/s_rep=23.28
+q6_resident_1024x3072 soaAA median_ms=0.1451 Gelem/s=21.68 GB/s_rep=23.37
+q6_resident_1024x3072 int median_ms=0.1841 Gelem/s=17.09 GB/s_rep=18.43
+q6_resident_1024x3072 soa2p median_ms=0.1427 Gelem/s=22.04 GB/s_rep=23.76
+q6_resident_1024x3072 int2p median_ms=0.1464 Gelem/s=21.48 GB/s_rep=23.16
+q6_resident_1024x3072 int2pB median_ms=0.1459 Gelem/s=21.56 GB/s_rep=23.24
+q6_resident_1024x3072 soaAA2p median_ms=0.1423 Gelem/s=22.10 GB/s_rep=23.83
+q6_resident_1024x3072 paired soaAA/soa median=1.0047 min=0.9376 max=1.2226
+q6_resident_1024x3072 paired int/soa median=0.7927 min=0.5719 max=1.0886
+q6_resident_1024x3072 paired soa2p/soa median=1.0210 min=0.5422 max=1.6481
+q6_resident_1024x3072 paired int2p/soa median=0.9955 min=0.5725 max=1.5982
+q6_resident_1024x3072 paired int2pB/soa median=1.0016 min=0.6705 max=1.3136
+q6_resident_1024x3072 paired soaAA2p/soa median=1.0224 min=0.7275 max=1.3034
+q6_resident_1024x3072 paired int2p/soa2p median=0.9759 min=0.8509 max=1.0559
+q6_resident_1024x3072 paired int2pB/soa2p median=0.9840 min=0.5139 max=1.8296
+q6_resident_1024x3072 paired soaAA2p/soa2p median=1.0019 min=0.6030 max=1.8709
+TOTAL_BAD=0
+== run1 done loadavg: 5.30 5.69 5.59 6/471 81367 ==
+== run2 loadavg: 5.30 5.69 5.59 6/471 81368 ==
+q4_stream_57344x1024 bytes=34865152 exact_all=1 oracle_bad=0 chk=-767.098633
+q4_stream_57344x1024 soa median_ms=2.4439 Gelem/s=24.03 GB/s_rep=14.27
+q4_stream_57344x1024 soaAA median_ms=2.5933 Gelem/s=22.64 GB/s_rep=13.44
+q4_stream_57344x1024 int median_ms=4.6957 Gelem/s=12.51 GB/s_rep=7.42
+q4_stream_57344x1024 soa2p median_ms=2.1458 Gelem/s=27.37 GB/s_rep=16.25
+q4_stream_57344x1024 int2p median_ms=4.4106 Gelem/s=13.31 GB/s_rep=7.90
+q4_stream_57344x1024 int2pB median_ms=4.0442 Gelem/s=14.52 GB/s_rep=8.62
+q4_stream_57344x1024 soaAA2p median_ms=2.1312 Gelem/s=27.55 GB/s_rep=16.36
+q4_stream_57344x1024 paired soaAA/soa median=0.9447 min=0.7544 max=2.0255
+q4_stream_57344x1024 paired int/soa median=0.5247 min=0.4930 max=1.1424
+q4_stream_57344x1024 paired soa2p/soa median=1.1332 min=0.6987 max=2.4330
+q4_stream_57344x1024 paired int2p/soa median=0.5563 min=0.4129 max=1.2106
+q4_stream_57344x1024 paired int2pB/soa median=0.6028 min=0.5076 max=1.3250
+q4_stream_57344x1024 paired soaAA2p/soa median=1.1335 min=0.6721 max=1.3627
+q4_stream_57344x1024 paired int2p/soa2p median=0.4889 min=0.3779 max=0.7190
+q4_stream_57344x1024 paired int2pB/soa2p median=0.5267 min=0.4479 max=0.8577
+q4_stream_57344x1024 paired soaAA2p/soa2p median=0.9963 min=0.4855 max=1.6261
+q4_resident_2048x1024 bytes=1245184 exact_all=1 oracle_bad=0 chk=-262.068237
+q4_resident_2048x1024 soa median_ms=0.0755 Gelem/s=27.79 GB/s_rep=16.50
+q4_resident_2048x1024 soaAA median_ms=0.0748 Gelem/s=28.05 GB/s_rep=16.65
+q4_resident_2048x1024 int median_ms=0.0791 Gelem/s=26.51 GB/s_rep=15.74
+q4_resident_2048x1024 soa2p median_ms=0.0727 Gelem/s=28.85 GB/s_rep=17.13
+q4_resident_2048x1024 int2p median_ms=0.0765 Gelem/s=27.41 GB/s_rep=16.28
+q4_resident_2048x1024 int2pB median_ms=0.0789 Gelem/s=26.58 GB/s_rep=15.78
+q4_resident_2048x1024 soaAA2p median_ms=0.0731 Gelem/s=28.67 GB/s_rep=17.03
+q4_resident_2048x1024 paired soaAA/soa median=1.0038 min=0.7968 max=1.2999
+q4_resident_2048x1024 paired int/soa median=0.9389 min=0.5338 max=1.2632
+q4_resident_2048x1024 paired soa2p/soa median=1.0230 min=0.6434 max=1.2827
+q4_resident_2048x1024 paired int2p/soa median=0.9739 min=0.6301 max=1.2955
+q4_resident_2048x1024 paired int2pB/soa median=0.9575 min=0.6307 max=1.1310
+q4_resident_2048x1024 paired soaAA2p/soa median=1.0218 min=0.2942 max=1.3383
+q4_resident_2048x1024 paired int2p/soa2p median=0.9492 min=0.6629 max=1.1474
+q4_resident_2048x1024 paired int2pB/soa2p median=0.9417 min=0.7785 max=1.1447
+q4_resident_2048x1024 paired soaAA2p/soa2p median=1.0002 min=0.2863 max=1.6194
+q6_stream_32768x1024 bytes=36175872 exact_all=1 oracle_bad=0 chk=555.017273
+q6_stream_32768x1024 soa median_ms=1.7676 Gelem/s=18.98 GB/s_rep=20.47
+q6_stream_32768x1024 soaAA median_ms=1.9437 Gelem/s=17.26 GB/s_rep=18.61
+q6_stream_32768x1024 int median_ms=4.2956 Gelem/s=7.81 GB/s_rep=8.42
+q6_stream_32768x1024 soa2p median_ms=1.6557 Gelem/s=20.27 GB/s_rep=21.85
+q6_stream_32768x1024 int2p median_ms=1.7500 Gelem/s=19.17 GB/s_rep=20.67
+q6_stream_32768x1024 int2pB median_ms=1.7196 Gelem/s=19.51 GB/s_rep=21.04
+q6_stream_32768x1024 soaAA2p median_ms=1.7647 Gelem/s=19.01 GB/s_rep=20.50
+q6_stream_32768x1024 paired soaAA/soa median=0.9199 min=0.7458 max=1.9880
+q6_stream_32768x1024 paired int/soa median=0.4125 min=0.2565 max=0.9128
+q6_stream_32768x1024 paired soa2p/soa median=1.0756 min=0.6637 max=2.2531
+q6_stream_32768x1024 paired int2p/soa median=1.0142 min=0.8822 max=2.2410
+q6_stream_32768x1024 paired int2pB/soa median=1.0249 min=0.9191 max=2.2278
+q6_stream_32768x1024 paired soaAA2p/soa median=1.0074 min=0.6374 max=2.1680
+q6_stream_32768x1024 paired int2p/soa2p median=0.9339 min=0.8331 max=1.5701
+q6_stream_32768x1024 paired int2pB/soa2p median=0.9529 min=0.8806 max=1.4385
+q6_stream_32768x1024 paired soaAA2p/soa2p median=0.9370 min=0.4438 max=1.4470
+q6_resident_1024x3072 bytes=3391488 exact_all=1 oracle_bad=0 chk=7603.727539
+q6_resident_1024x3072 soa median_ms=0.1498 Gelem/s=20.99 GB/s_rep=22.63
+q6_resident_1024x3072 soaAA median_ms=0.1478 Gelem/s=21.28 GB/s_rep=22.95
+q6_resident_1024x3072 int median_ms=0.1837 Gelem/s=17.12 GB/s_rep=18.46
+q6_resident_1024x3072 soa2p median_ms=0.1454 Gelem/s=21.63 GB/s_rep=23.32
+q6_resident_1024x3072 int2p median_ms=0.1434 Gelem/s=21.93 GB/s_rep=23.64
+q6_resident_1024x3072 int2pB median_ms=0.1430 Gelem/s=21.99 GB/s_rep=23.71
+q6_resident_1024x3072 soaAA2p median_ms=0.1457 Gelem/s=21.59 GB/s_rep=23.28
+q6_resident_1024x3072 paired soaAA/soa median=1.0025 min=0.8153 max=1.3540
+q6_resident_1024x3072 paired int/soa median=0.8164 min=0.5043 max=1.0776
+q6_resident_1024x3072 paired soa2p/soa median=1.0262 min=0.7973 max=1.6021
+q6_resident_1024x3072 paired int2p/soa median=1.0253 min=0.6746 max=1.6141
+q6_resident_1024x3072 paired int2pB/soa median=1.0399 min=0.7986 max=1.5195
+q6_resident_1024x3072 paired soaAA2p/soa median=1.0177 min=0.7490 max=1.5242
+q6_resident_1024x3072 paired int2p/soa2p median=1.0052 min=0.6749 max=1.1244
+q6_resident_1024x3072 paired int2pB/soa2p median=1.0118 min=0.7508 max=1.1346
+q6_resident_1024x3072 paired soaAA2p/soa2p median=0.9911 min=0.7371 max=1.3273
+TOTAL_BAD=0
+== run2 done loadavg: 5.60 5.74 5.61 5/470 81488 ==

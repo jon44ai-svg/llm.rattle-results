@@ -1,0 +1,27 @@
+MADV_COLLAPSE rc=-1
+subset allocs=440 bytes=301987840 arena_len=301989888
+arena-huge AnonHugePages=260096 kB (88.2% of subset)
+arena-nohuge AnonHugePages=0 kB
+p1 round 0 huge/nohuge=1.033
+p1 round 1 huge/nohuge=1.023
+p1 round 2 huge/nohuge=1.051
+p1 round 3 huge/nohuge=1.001
+p1 round 4 huge/nohuge=0.749
+p1 round 5 huge/nohuge=1.100
+p1 round 6 huge/nohuge=0.930
+p1 round 7 huge/nohuge=1.089
+p1 round 8 huge/nohuge=0.928
+arena huge/nohuge paired median=1.023 [VM t1]
+arena-huge AnonHugePages after p1=260096 kB
+frag AnonHugePages~165888 kB (56.3% of subset; per-VMA sum may double-count shared VMAs)
+p2 round 0 arena/frag=1.194
+p2 round 1 arena/frag=1.101
+p2 round 2 arena/frag=1.157
+p2 round 3 arena/frag=1.093
+p2 round 4 arena/frag=0.773
+p2 round 5 arena/frag=0.814
+p2 round 6 arena/frag=1.200
+p2 round 7 arena/frag=0.913
+p2 round 8 arena/frag=0.759
+arena/frag paired median=1.093 [VM t1]
+checksums ok arena=732c59e54ac43400 frag=cc6ba9325a143400

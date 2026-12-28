@@ -1,0 +1,12 @@
+kv=f16 loadavg=(2.44873046875, 2.22998046875, 2.2900390625)
+ round0 base=[6.83, 6.91] cand=[7.07, 7.06] paired_ratio=1.0284 loadavg1=3.94
+ round1 base=[7.16, 9.46] cand=[7.63, 10.02] paired_ratio=1.0620 loadavg1=3.79
+ round2 base=[9.42, 14.87] cand=[14.13, 12.53] paired_ratio=1.0976 loadavg1=3.18
+ round3 base=[14.19, 13.66] cand=[12.81, 20.95] paired_ratio=1.2122 loadavg1=2.96
+ round4 base=[29.59, 29.51] cand=[30.1, 27.62] paired_ratio=0.9766 loadavg1=2.36
+kv=f16 median_paired_ratio=1.0620 ratios=[1.0284, 1.062, 1.0976, 1.2122, 0.9766] gen_shas=['abee7ac0b291']
+kv=f32 loadavg=(2.36279296875, 2.8603515625, 2.60595703125)
+ round0 base=[31.18, 31.58] cand=[32.39, 31.26] paired_ratio=1.0142 loadavg1=1.98
+ round1 base=[31.84, 31.2] cand=[31.19, 32.56] paired_ratio=1.0113 loadavg1=1.94
+ round2 base=[31.04, 30.18] cand=[31.16, 30.79] paired_ratio=1.0119 loadavg1=1.69
+kv=f32 median_paired_ratio=1.0119 ratios=[1.0142, 1.0113, 1.0119] gen_shas=['ce659502ff46']

@@ -1,0 +1,17 @@
+s290 ctx4096 rerun attempt 2026-12-27 [VM t1] memory-blocked, no run
+need_kb=1668256 (bench.py memguard: f32 expected RSS + 250 MB, PP=4096 GEN=32)
+18:14Z MemAvailable ~415 MB (free -m available) loadavg1 1.22
+18:15Z MemAvailable 572508 kB (after optstrict build)
+18:17Z MemAvailable 966480 kB (after QA)
+18:18Z MemAvailable 1116516 kB (after ppl spot)
+18:18:20Z MemAvailable 1143276 kB load=1.30 1.05 0.77
+18:18:50Z MemAvailable 1144472 kB load=0.86 0.96 0.75
+18:19:20Z MemAvailable 1012768 kB load=0.64 0.90 0.73
+18:19:50Z MemAvailable 1000940 kB load=0.45 0.83 0.72
+18:20:20Z MemAvailable 887128 kB load=0.27 0.75 0.69
+18:20:50Z MemAvailable 848660 kB load=0.24 0.69 0.67
+18:21Z MemAvailable 723124 kB loadavg1 0.27
+Peak sampled 1.14 GB < 1.67 GB need and falling; did not start
+ctx4096 (would risk OOMing siblings), no numbers invented.
+Quiet AB/BA ctx4096 still owed when memory frees; s231/s273
+verdict unchanged.

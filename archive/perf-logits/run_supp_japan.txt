@@ -1,0 +1,49 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.282
+prompt source=chatml prompt_len=40 gen_count=24 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6722,315,6323,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.600 load_s=3.056
+rss stage=after_load rss_kb=455144 hwm_kb=475584
+leval requant mode=qkx2 rows=151936 cols=1024 blocks=607744 q6_orig_bytes=127626240 q4_orig_bytes=87515136 q6_rep_bytes=167737344 q4_rep_bytes=92377088 read_ms=145.5 quant_ms=16460.4 convert_ms=237.5 total_ms=16844.3 ns_per_block=27716 weight_rel_rms=0.07127 weight_max_abs_err=0.014992
+v12 attn=simd debug=false chunk=128 rope_table_bytes=32768
+chunk pos=0 n=40 t=64 phase=prefill ms=1503.1 next=785
+rss stage=after_prefill rss_kb=557456 hwm_kb=560680
+step pos=40 tok=785 phase=decode ms=30.7 next=6722
+step pos=41 tok=6722 phase=decode ms=30.6 next=315
+step pos=42 tok=315 phase=decode ms=30.1 next=6323
+step pos=43 tok=6323 phase=decode ms=30.4 next=374
+step pos=44 tok=374 phase=decode ms=32.4 next=26194
+step pos=45 tok=26194 phase=decode ms=33.4 next=13
+step pos=46 tok=13 phase=decode ms=56.4 next=151645
+gen 0 785
+gen 1 6722
+gen 2 315
+gen 3 6323
+gen 4 374
+gen 5 26194
+gen 6 13
+gen 7 151645
+text_begin
+The capital of Japan is Tokyo.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=40 prefill_s=1.503 prefill_tok_s=26.61 decode_steps=7 decode_s=0.244 decode_tok_s=28.67 total_s=1.749
+quant calls=5272 blocks=36880 total_ms=32.643 ns_per_block=885.1 ms_per_step=0.6945 share_of_step_pct=1.868
+leval caps=8 generated=8 h=1024 vocab=151936
+leval verify_q4rep_rows max_abs_diff=0.000e0
+leval summary caps=8 argmax_agree=8 argmax_agree_frac=1.0000 arg6_eq_gen=8 top5_overlap_mean=4.625 top1_in_q4top5=8 rank_mean=1.000 rank_max=1 first_disagree=-1 margin6_mean=6.6542 logit_rms_diff_mean=0.2934 logit_rms_diff_median=0.2979 max_abs_diff=1.6182 kl_mean=0.000451 kl_median=0.000024 sum_kl=0.003605 nll6_mean=0.04117 nll4_mean=0.04259 nll_diff_mean=0.00142 nll_diff_median=0.00003 sum_nll6=0.32935 sum_nll4=0.34071 sum_mse=0.688604 sum_overlap=37.0 sum_rank=8.0
+lebench round=0 order=q6q4 q6_ms=9.196 q4_ms=7.070 ratio=1.3007
+lebench round=1 order=q4q6 q6_ms=9.212 q4_ms=7.851 ratio=1.1735
+lebench round=2 order=q6q4 q6_ms=13.533 q4_ms=7.875 ratio=1.7184
+lebench round=3 order=q4q6 q6_ms=13.752 q4_ms=7.989 ratio=1.7213
+lebench round=4 order=q6q4 q6_ms=9.760 q4_ms=9.476 ratio=1.0300
+lebench round=5 order=q4q6 q6_ms=9.156 q4_ms=6.778 ratio=1.3509
+lebench round=6 order=q6q4 q6_ms=12.961 q4_ms=10.811 ratio=1.1989
+lebench round=7 order=q4q6 q6_ms=9.166 q4_ms=7.103 ratio=1.2903
+lebench round=8 order=q6q4 q6_ms=8.954 q4_ms=6.785 ratio=1.3197
+lebench round=9 order=q4q6 q6_ms=12.906 q4_ms=6.692 ratio=1.9284
+lebench round=10 order=q6q4 q6_ms=14.290 q4_ms=11.251 ratio=1.2701
+lebench round=11 order=q4q6 q6_ms=9.123 q4_ms=6.628 ratio=1.3764
+lebench summary bench_n=8 rounds=12 q6_ms_median=9.486 q6_ms_best=8.954 q4_ms_median=7.477 q4_ms_best=6.628 ratio_median=1.3102 ratio_of_medians=1.2687 q6_rep_gbs_median=17.68 q4_rep_gbs_median=12.35 q6_orig_gbs_median=13.45 q4_orig_gbs_median=11.70 sink=59.183
+rss stage=end rss_kb=557460 hwm_kb=560680
+done gen=8

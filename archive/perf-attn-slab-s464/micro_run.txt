@@ -1,0 +1,12 @@
+check variant=A_ship bad_bits=0/1048576
+check variant=B_kvouter bad_bits=0/1048576
+check variant=C_bq2 bad_bits=0/1048576
+check variant=A2_ctrl bad_bits=0/1048576
+bench variant=A_ship med_ms=21.7492 min_ms=20.5015 paired_speedup_median=1.0000 paired_min=1.0000 paired_max=1.0000 checksum=3.036994423e1
+raw variant=A_ship times_ms=20.9243,21.5335,25.3599,23.8613,20.8922,20.5015,21.7492,22.1066,27.2347,21.5537,24.4548,21.3166,
+bench variant=B_kvouter med_ms=21.3591 min_ms=20.5823 paired_speedup_median=1.0049 paired_min=0.6634 paired_max=1.2321 checksum=3.036994423e1
+raw variant=B_kvouter times_ms=20.9398,20.8533,20.5823,20.8838,26.8670,20.8402,32.7860,25.1507,27.1010,21.3375,21.3591,21.5868,
+bench variant=C_bq2 med_ms=30.4379 min_ms=28.5044 paired_speedup_median=0.7097 paired_min=0.4565 paired_max=0.8579 checksum=3.036994423e1
+raw variant=C_bq2 times_ms=28.5475,30.4379,29.9194,29.0106,30.8699,28.8890,47.6438,29.0635,58.0654,35.8253,28.5044,31.5750,
+bench variant=A2_ctrl med_ms=21.5118 min_ms=20.9074 paired_speedup_median=1.0213 paired_min=0.7762 paired_max=1.1619 checksum=3.036994423e1
+raw variant=A2_ctrl times_ms=21.0340,27.7417,21.8262,21.1535,21.1973,20.9074,21.0074,21.6460,24.7877,21.5118,23.1094,21.3383,

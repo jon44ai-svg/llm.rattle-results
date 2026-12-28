@@ -1,0 +1,23 @@
+check epi8 bitwise_vs_epi1=OK max_abs_diff=0
+check epi16 bitwise_vs_epi1=OK max_abs_diff=0
+check full16 bitwise_vs_epi1=OK max_abs_diff=0
+check lane8 bitwise_vs_epi1=DIFF max_abs_diff=0.000366
+check lane16 bitwise_vs_epi1=DIFF max_abs_diff=0.000366
+check unpack memcmp=OK
+check oracle_f64 max_abs_diff=0.000102
+ALL EXACT
+bench stream variant=epi1 rounds=3 median_ms=2853.831 gelem_s=2.634 paired_vs_epi1=1.000 [1.000..1.000]
+bench stream variant=dot16 rounds=3 median_ms=360.418 gelem_s=20.854 paired_vs_epi1=8.006 [7.242..8.479]
+bench stream variant=epi8 rounds=3 median_ms=2942.399 gelem_s=2.554 paired_vs_epi1=0.944 [0.887..1.029]
+bench stream variant=epi16 rounds=3 median_ms=2721.029 gelem_s=2.762 paired_vs_epi1=1.062 [0.949..1.124]
+bench stream variant=unpack rounds=3 median_ms=17.256 gelem_s=435.569 paired_vs_epi1=151.257 [143.037..173.094]
+bench stream variant=full16 rounds=3 median_ms=2761.504 gelem_s=2.722 paired_vs_epi1=1.029 [0.980..1.033]
+bench stream variant=lane8 rounds=3 median_ms=487.000 gelem_s=15.434 paired_vs_epi1=5.671 [5.507..6.278]
+bench stream variant=lane16 rounds=3 median_ms=470.327 gelem_s=15.981 paired_vs_epi1=5.891 [5.805..6.501]
+derived epi16_time_over_dot16 paired_median=7.546 [7.536..7.635]
+derived unpack_time_over_epi16 paired_median=0.006 [0.006..0.008]
+derived full16_time_over_epi16 paired_median=1.028 [0.968..1.092]
+derived epi8_time_over_epi16 paired_median=1.069 [1.032..1.190]
+derived lane16_time_over_dot16 paired_median=1.304 [1.248..1.359]
+derived lane16_time_over_epi16 paired_median=0.173 [0.163..0.180]
+sink=1332

@@ -1,0 +1,42 @@
+cpu_path avx2
+loadavg before: 0.50 0.79 1.25 4/456 30006
+exact odd 37x512 T=13              tile1  IDENTICAL
+exact odd 37x512 T=13              tile4  IDENTICAL
+exact odd 37x512 T=13              tile8  IDENTICAL
+exact odd 37x512 T=13              tile16 IDENTICAL
+exact main 1024x1024 T=128         tile1  IDENTICAL
+exact main 1024x1024 T=128         tile4  IDENTICAL
+exact main 1024x1024 T=128         tile8  IDENTICAL
+exact main 1024x1024 T=128         tile16 IDENTICAL
+exact wide 3072x1024 T=128         tile1  IDENTICAL
+exact wide 3072x1024 T=128         tile4  IDENTICAL
+exact wide 3072x1024 T=128         tile8  IDENTICAL
+exact wide 3072x1024 T=128         tile16 IDENTICAL
+exact smallT 1024x1024 T=32        tile1  IDENTICAL
+exact smallT 1024x1024 T=32        tile4  IDENTICAL
+exact smallT 1024x1024 T=32        tile8  IDENTICAL
+exact smallT 1024x1024 T=32        tile16 IDENTICAL
+exactness gate: PASS (all tiles, all shapes)
+rms rel err vs f32 matvec (64x1024 T=8 tile8): 0.004263
+bench main rows=1024 cols=1024 T=128 reps=4 rounds=9 [VM t1]
+  base    median   9.976 Gelem/s  paired-vs-base median 1.000 [1.000..1.000]
+  tile1   median   8.769 Gelem/s  paired-vs-base median 1.319 [0.806..3.661]
+  tile4   median  23.377 Gelem/s  paired-vs-base median 2.323 [1.038..5.653]
+  tile8   median  23.963 Gelem/s  paired-vs-base median 2.349 [0.919..5.833]
+  tile16  median  23.320 Gelem/s  paired-vs-base median 2.330 [0.818..5.750]
+  sink -26.179227
+bench wide rows=3072 cols=1024 T=128 reps=2 rounds=9 [VM t1]
+  base    median   9.936 Gelem/s  paired-vs-base median 1.000 [1.000..1.000]
+  tile1   median  14.627 Gelem/s  paired-vs-base median 1.505 [1.135..2.696]
+  tile4   median  22.616 Gelem/s  paired-vs-base median 2.308 [2.193..3.570]
+  tile8   median  23.280 Gelem/s  paired-vs-base median 2.339 [1.440..4.519]
+  tile16  median  23.331 Gelem/s  paired-vs-base median 2.348 [2.289..4.545]
+  sink -65.845401
+bench smallT rows=1024 cols=1024 T=32 reps=8 rounds=9 [VM t1]
+  base    median  10.152 Gelem/s  paired-vs-base median 1.000 [1.000..1.000]
+  tile1   median  15.160 Gelem/s  paired-vs-base median 1.482 [0.960..1.510]
+  tile4   median  23.240 Gelem/s  paired-vs-base median 2.277 [1.218..2.695]
+  tile8   median  23.489 Gelem/s  paired-vs-base median 2.291 [1.628..2.397]
+  tile16  median  23.488 Gelem/s  paired-vs-base median 2.341 [2.166..2.723]
+  sink -236.402139
+loadavg after: 0.57 0.79 1.24 2/465 30109

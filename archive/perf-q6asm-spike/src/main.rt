@@ -1,0 +1,399 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! s122 spike: crates/q6k-block verbatim through block_sm (below),
+///! plus a contract-free engine-shaped caller, a portable-SIMD twin,
+///! and paired benches. Question: does the proved maddubs_dot_u6 asm
+///! body run in an unproved (engine-shaped) build? Build via build.sh
+///! and count vpmaddubsw. Original crate doc follows.
+///!
+///! Stage B llm.rattle kernel: one Q6_K block dot as 16 subblock
+//! calls to the proved Stage A `maddubs_dot_u6`, plus the bsums
+//! centering term.
+//!
+//! `block` is a 210-byte ggml `block_q6_K` (ql 128 bytes, qh 64,
+//! scales 16 signed bytes, d f16), `q`/`bsums` are the Q8_K
+//! activation and its 16-wide sums. The result is the exact integer
+//! pair (S, M) with T = S - 32 * M and
+//! vec_dot = d_q8 * f16(d) * T; the float epilogue is outside the
+//! kernel. A subblock is 16 weights with its own scale, so a single
+//! 32-wide asm dot over two subblocks could not separate their
+//! contributions: each subblock dot is one asm call on zero-padded
+//! length-32 inputs (padded lanes contribute exactly 0). A proved
+//! build runs the asm machine code for each subblock dot; an
+//! unproved build runs the reference body, so timings only mean
+//! anything from a proved build. This reuse shape prices scalar
+//! unpack + 16 asm calls/horizontal sums per block; it is the
+//! correctness stepping stone, not the fused speed path.
+
+#![targets("x86_64-linux")]
+
+use std::simd::prelude::*;
+use std::time::Instant;
+
+/// Exact integer dot `sum u[i] * q[i]` for unpacked 6-bit values
+/// (Stage A, the Q4_K `maddubs_dot` asm body with the bound
+/// widened from 15 to 63).
+///
+/// The bounds are load-bearing: `vpmaddubsw` saturates its i16 pair
+/// sums, and |pair| <= 2 * 63 * 127 = 16002 << 32767 only under
+/// `AllU6`/`AllQ8`. The length bound keeps the exact dot inside
+/// i32: |dot| <= 63 * 127 * 262144 = 2097414144 < 2^31. (The Q4_K
+/// length bound 1048576 would overflow at u <= 63.)
+#[total]
+asm fn maddubs_dot_u6(u: &[u8], q: &[i8]) -> i32
+    requires {
+        (length u.now ≡ length q.now)
+        × (length u.now % 32 ≡ 0)
+        × (length u.now ≤ 262144)
+        × specs.AllU6 u.now
+        × specs.AllQ8 q.now
+    }
+    ensures { result ≡ specs.dot u.now q.now }
+    for "x86-64-v3" { specs.maddubs_body }
+{
+    let mut acc: i32 = 0;
+    let mut i = 0;
+    while i < u.len() {
+        acc += (u[i] as i32) * (q[i] as i32);
+        i += 1;
+    }
+    acc
+}
+
+/// Signed i8 scale of subblock `j`, from byte block[192 + j].
+/// Written branchlessly in arithmetic, mirroring `specs.scale_of`
+/// term for term: c = byte % 256, scale = c % 128 - 128 * (c / 128).
+#[total]
+fn scale_at(block: &[u8], j: usize) -> i32
+    requires {
+        (length block.now ≡ 210)
+        × (j < 16)
+    }
+    ensures {
+        (result ≡ specs.scale_of block.now j)
+        × specs.Within result 128
+    }
+{
+    let c = (block[192 + j] as usize) % 256;
+    (c % 128) as i32 - 128 * ((c / 128) as i32)
+}
+
+/// Unpacked 6-bit value `u[i]` (0..=63), i in 0..256. Half
+/// h = i / 128, lane = i % 32, quadrant = (i % 128) / 32: odd
+/// quadrants read the second ql group of the half, quadrants 2..3
+/// take the high nibble, and the high 2 bits come from qh at bit
+/// offset 2 * quadrant (divisor 4^quadrant written as
+/// (1 + 3 * (quadrant % 2)) * (1 + 15 * (quadrant / 2))). Mirrors
+/// `specs.u6_at` term for term.
+#[total]
+fn u_at(block: &[u8], i: usize) -> u8
+    requires {
+        (length block.now ≡ 210)
+        × (i < 256)
+    }
+    ensures {
+        (result ≡ specs.u6_at block.now i)
+        × (result ≤ 63)
+    }
+{
+    let half = i / 128;
+    let quadrant = (i % 128) / 32;
+    let lane = i % 32;
+    let ql = block[64 * half + 32 * (quadrant % 2) + lane] as usize;
+    let qh = block[128 + 32 * half + lane] as usize;
+    let low = ql / (1 + 15 * (quadrant / 2)) % 16;
+    let high = qh / ((1 + 3 * (quadrant % 2)) * (1 + 15 * (quadrant / 2))) % 4;
+    ((low + 16 * high) % 64) as u8
+}
+
+/// The 16 unpacked values of subblock `j`, zero-padded to the
+/// length 32 `maddubs_dot_u6` requires (`AllU6` by construction:
+/// written lanes are 6-bit, padded lanes are 0).
+#[total]
+fn unpack_subblock(block: &[u8], j: usize) -> Vec<u8>
+    requires {
+        (length block.now ≡ 210)
+        × (j < 16)
+    }
+    ensures {
+        (length result ≡ 32)
+        × specs.AllU6 result
+        × (result ≡ specs.padded_u6s block.now j)
+    }
+{
+    let mut u = vec![0u8; 32];
+    let mut lane = 0;
+    while lane < 16 {
+        u[lane] = u_at(block, 16 * j + lane);
+        lane += 1;
+    }
+    u
+}
+
+/// The 16 activations of subblock `j`, zero-padded to length 32 to
+/// match `unpack_subblock` (`AllQ8` inherited from `q`, padded
+/// lanes are 0).
+#[total]
+fn pad_q(q: &[i8], j: usize) -> Vec<i8>
+    requires {
+        (length q.now ≡ 256)
+        × (j < 16)
+        × specs.AllQ8 q.now
+    }
+    ensures {
+        (length result ≡ 32)
+        × specs.AllQ8 result
+        × (result ≡ specs.padded_qs q.now j)
+    }
+{
+    let mut padded = vec![0i8; 32];
+    let mut lane = 0;
+    while lane < 16 {
+        padded[lane] = q[16 * j + lane];
+        lane += 1;
+    }
+    padded
+}
+
+/// Sum of q[16j..16j+16], one Q8_K bsum (|sum| <= 16 * 127 = 2032).
+#[total]
+fn qsum16(q: &[i8], j: usize) -> i32
+    requires {
+        (length q.now ≡ 256)
+        × (j < 16)
+        × specs.AllQ8 q.now
+    }
+    ensures {
+        (result ≡ specs.qsum_from q.now (16 * j) 16)
+        × specs.Within result 2032
+    }
+{
+    let mut acc: i32 = 0;
+    let mut lane = 0;
+    while lane < 16 {
+        acc += q[16 * j + lane] as i32;
+        lane += 1;
+    }
+    acc
+}
+
+/// Q8_K bsums of `q`, with the `BsumsOf` relation `block_sm`
+/// requires: bsums are not trusted, they are proved sums of `q`.
+#[total]
+fn bsums_of(q: &[i8]) -> Vec<i16>
+    requires {
+        (length q.now ≡ 256)
+        × specs.AllQ8 q.now
+    }
+    ensures {
+        (length result ≡ 16)
+        × specs.BsumsOf q.now result
+    }
+{
+    let mut bsums = vec![0i16; 16];
+    let mut j = 0;
+    while j < 16 {
+        bsums[j] = qsum16(q, j) as i16;
+        j += 1;
+    }
+    bsums
+}
+
+/// Block integer (S, M): S = sum_j scale_j * D_j with D_j one
+/// proved `maddubs_dot_u6` per 16-weight subblock (zero-padded to
+/// 32), M = sum_j scale_j * bsums[j]. The centered block integer
+/// is T = S - 32 * M. Exact in i32: |S| <= 262176768,
+/// |M| <= 4161536 (both attained; see specs). Per-block only: S
+/// must not accumulate in i32 across a row (overflows at 9 blocks);
+/// accumulate T (or the float product) per block, as ggml does.
+#[total]
+fn block_sm(block: &[u8], q: &[i8], bsums: &[i16]) -> (i32, i32)
+    requires {
+        (length block.now ≡ 210)
+        × (length q.now ≡ 256)
+        × (length bsums.now ≡ 16)
+        × specs.AllQ8 q.now
+        × specs.BsumsOf q.now bsums.now
+    }
+    ensures {
+        (result.0 ≡ specs.q6k_S block.now q.now)
+        × (result.1 ≡ specs.q6k_M block.now q.now)
+        × specs.Within result.0 262176768
+        × specs.Within result.1 4161536
+    }
+{
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut j = 0;
+    while j < 16 {
+        let scale = scale_at(block, j);
+        let u = unpack_subblock(block, j);
+        let padded = pad_q(q, j);
+        let d_j = maddubs_dot_u6(&u, &padded);
+        let b_j = bsums[j] as i32;
+        s += scale * d_j;
+        m += scale * b_j;
+        j += 1;
+    }
+    (s, m)
+}
+
+#[unconfined]
+fn next_u64(seed: &mut u64) -> u64 {
+    *seed = seed
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
+    *seed ^ (*seed >> 33)
+}
+
+
+/// Portable-SIMD twin of one 16-weight subblock dot: i16 products
+/// (|u*q| <= 63*127 = 8001) widened to i32 before reduce, so exact
+/// at full Q8 range (no i16 reduce wrap; cf. s121 side finding).
+#[unconfined]
+fn subblock_dot_simd(u: &[u8], q: &[i8]) -> i32 {
+    let uu = Simd::<u8, 16>::from_slice(&u[0..16]).cast::<i16>();
+    let qq = Simd::<i8, 16>::from_slice(&q[0..16]).cast::<i16>();
+    (uu * qq).cast::<i32>().reduce_sum()
+}
+
+/// Engine-shaped caller for the asm path: no contract, pads the
+/// 16-weight subblock to the 32 maddubs_dot_u6 requires (half the
+/// asm lanes are zeros -- the Q6-specific waste vs Q4's full 32).
+#[unconfined]
+fn subblock_dot_asm(u: &[u8], q: &[i8]) -> i32 {
+    let mut pu = [0u8; 32];
+    let mut pq = [0i8; 32];
+    let mut i = 0;
+    while i < 16 {
+        pu[i] = u[i];
+        pq[i] = q[i];
+        i += 1;
+    }
+    maddubs_dot_u6(&pu, &pq)
+}
+
+/// SIMD twin of block_sm's S: same scalar u_at/scale_at unpack,
+/// subblock dots via portable SIMD instead of 16 asm calls.
+#[unconfined]
+fn block_s_simd(block: &[u8], q: &[i8]) -> i32 {
+    let mut s: i32 = 0;
+    let mut j = 0;
+    while j < 16 {
+        let mut u = [0u8; 16];
+        let mut i = 0;
+        while i < 16 {
+            u[i] = u_at(block, 16 * j + i);
+            i += 1;
+        }
+        s += scale_at(block, j) * subblock_dot_simd(&u, &q[16 * j..16 * j + 16]);
+        j += 1;
+    }
+    s
+}
+
+/// Paired bench: variants interleaved round-by-round in one process
+/// (asm, simd, blockasm, blocksimd per round), medians from stdout.
+/// subblock variants: ROWS*BLOCKS*16 dots; block variants:
+/// ROWS*BLOCKS full 210-byte blocks (S only; M/bsums excluded both).
+#[unconfined]
+fn bench(rows: usize, blocks: usize, rounds: usize) {
+    let mut seed = 0x1234_5678_9abc_def0u64;
+    let nblk = rows * blocks;
+    let mut blk = vec![0u8; nblk * 210];
+    let mut i = 0;
+    while i < blk.len() {
+        blk[i] = (next_u64(&mut seed) % 256) as u8;
+        i += 1;
+    }
+    let mut q = vec![0i8; blocks * 256];
+    i = 0;
+    while i < q.len() {
+        q[i] = ((next_u64(&mut seed) % 255) as i32 - 127) as i8;
+        i += 1;
+    }
+    // pre-unpacked subblocks for the dot-level pair
+    let mut u16s = vec![0u8; nblk * 256];
+    i = 0;
+    while i < u16s.len() {
+        u16s[i] = (next_u64(&mut seed) % 64) as u8;
+        i += 1;
+    }
+    let bsums = bsums_of(&q[0..256]);
+    let variants = ["asm", "simd", "blockasm", "blocksimd"];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut v = 0;
+        while v < 4 {
+            let variant = variants[v];
+            let start = Instant::now();
+            let mut acc: i64 = 0;
+            let mut b = 0;
+            while b < nblk {
+                let qq = &q[(b % blocks) * 256..(b % blocks + 1) * 256];
+                if variant == "asm" || variant == "simd" {
+                    let mut j = 0;
+                    while j < 16 {
+                        let u = &u16s[b * 256 + 16 * j..b * 256 + 16 * j + 16];
+                        let qs = &qq[16 * j..16 * j + 16];
+                        acc += if variant == "asm" {
+                            subblock_dot_asm(u, qs) as i64
+                        } else {
+                            subblock_dot_simd(u, qs) as i64
+                        };
+                        j += 1;
+                    }
+                } else if variant == "blockasm" {
+                    acc += block_sm(&blk[b * 210..(b + 1) * 210], qq, &bsums).0 as i64;
+                } else {
+                    acc += block_s_simd(&blk[b * 210..(b + 1) * 210], qq) as i64;
+                }
+                b += 1;
+            }
+            let ns = start.elapsed().as_nanos();
+            if round > 0 {
+                println!("{} round={} ns={} checksum={}", variant, round, ns, acc);
+            }
+            v += 1;
+        }
+        round += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    // Known vectors at full range: u=63, q=127, 16 lanes.
+    let u = [63u8; 16];
+    let q = [127i8; 16];
+    println!("asm={} simd={} expect={}", subblock_dot_asm(&u, &q),
+             subblock_dot_simd(&u, &q), 16 * 63 * 127);
+    assert!(subblock_dot_asm(&u, &q) == 16 * 63 * 127);
+    assert!(subblock_dot_asm(&u, &q) == subblock_dot_simd(&u, &q));
+    // Block-level: asm path S == SIMD twin S on a random block.
+    let mut seed = 0x1234_5678_9abc_def0u64;
+    let mut block = vec![0u8; 210];
+    let mut i = 0;
+    while i < 210 {
+        block[i] = (next_u64(&mut seed) % 256) as u8;
+        i += 1;
+    }
+    let mut qq = vec![0i8; 256];
+    i = 0;
+    while i < 256 {
+        qq[i] = ((next_u64(&mut seed) % 255) as i32 - 127) as i8;
+        i += 1;
+    }
+    let s_asm = block_sm(&block, &qq, &bsums_of(&qq)).0;
+    let s_simd = block_s_simd(&block, &qq);
+    println!("block s_asm={} s_simd={}", s_asm, s_simd);
+    assert!(s_asm == s_simd);
+    println!("check ok");
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 2 && args[1] == "bench" {
+        let rows: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(4096);
+        let blocks: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(4);
+        let rounds: usize = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(9);
+        bench(rows, blocks, rounds);
+    }
+}

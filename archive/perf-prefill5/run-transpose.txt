@@ -1,0 +1,6 @@
+rows=1024 T=128 copy(transpose) exact=YES [VM t1] us/call median: cur_t_outer=189.57 rb32=285.82 rb64=198.45 rb128=187.32 rb256=188.30 r_outer=395.35 | ratio vs cur: rb32=0.663 rb64=0.955 rb128=1.012 rb256=1.007 r_outer=0.479
+rows=1024 T=128 add(resid) exact=YES [VM t1] us/call median: cur_t_outer=193.69 rb32=356.57 rb64=205.28 rb128=186.05 rb256=185.33 r_outer=1161.46 | ratio vs cur: rb32=0.543 rb64=0.944 rb128=1.041 rb256=1.045 r_outer=0.167
+rows=3072 T=128 copy(transpose) exact=YES [VM t1] us/call median: cur_t_outer=754.97 rb32=1204.16 rb64=802.06 rb128=792.09 rb256=626.24 r_outer=1327.91 | ratio vs cur: rb32=0.627 rb64=0.941 rb128=0.953 rb256=1.206 r_outer=0.569
+rows=3072 T=128 add(resid) exact=YES [VM t1] us/call median: cur_t_outer=1055.68 rb32=1847.27 rb64=1074.80 rb128=941.98 rb256=1035.59 r_outer=5042.75 | ratio vs cur: rb32=0.571 rb64=0.982 rb128=1.121 rb256=1.019 r_outer=0.209
+rows=2048 T=128 copy(transpose) exact=YES [VM t1] us/call median: cur_t_outer=359.24 rb32=435.03 rb64=343.46 rb128=340.97 rb256=341.75 r_outer=1080.69 | ratio vs cur: rb32=0.826 rb64=1.046 rb128=1.054 rb256=1.051 r_outer=0.332
+rows=2048 T=128 add(resid) exact=YES [VM t1] us/call median: cur_t_outer=403.11 rb32=743.83 rb64=390.97 rb128=372.10 rb256=372.26 r_outer=2206.52 | ratio vs cur: rb32=0.542 rb64=1.031 rb128=1.083 rb256=1.083 r_outer=0.183

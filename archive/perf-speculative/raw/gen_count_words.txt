@@ -1,0 +1,59 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=1.365
+prompt source=chatml prompt_len=59 gen_count=160 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,2507,504,220,16,311,220,19,15,11,4378,1817,1372,304,6364,4244,8110,553,279,15723,304,73975,11,825,817,1555,13,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=5.195 load_s=6.633
+rss stage=after_load rss_kb=455152 hwm_kb=475576
+v17 attn=simd debug=false chunk=128 rope_table_bytes=112128
+chunk pos=0 n=59 t=64 phase=prefill ms=6041.5 next=16
+rss stage=after_prefill rss_kb=471564 hwm_kb=475824
+step pos=59 tok=16 phase=decode ms=186.7 next=320
+step pos=60 tok=320 phase=decode ms=167.7 next=603
+step pos=61 tok=603 phase=decode ms=167.4 next=8
+step pos=62 tok=8 phase=decode ms=157.5 next=2303
+step pos=63 tok=2303 phase=decode ms=215.8 next=17
+step pos=64 tok=17 phase=decode ms=222.6 next=320
+step pos=65 tok=320 phase=decode ms=167.3 next=19789
+step pos=66 tok=19789 phase=decode ms=166.8 next=8
+step pos=67 tok=8 phase=decode ms=160.6 next=2303
+step pos=68 tok=2303 phase=decode ms=166.8 next=18
+step pos=69 tok=18 phase=decode ms=160.0 next=320
+step pos=70 tok=320 phase=decode ms=167.4 next=27856
+step pos=71 tok=27856 phase=decode ms=168.5 next=8
+step pos=72 tok=8 phase=decode ms=177.6 next=2303
+step pos=73 tok=2303 phase=decode ms=167.6 next=19
+step pos=74 tok=19 phase=decode ms=158.4 next=320
+step pos=75 tok=320 phase=decode ms=177.7 next=34024
+step pos=76 tok=34024 phase=decode ms=158.5 next=8
+step pos=77 tok=8 phase=decode ms=168.0 next=151645
+gen 0 16
+gen 1 320
+gen 2 603
+gen 3 8
+gen 4 2303
+gen 5 17
+gen 6 320
+gen 7 19789
+gen 8 8
+gen 9 2303
+gen 10 18
+gen 11 320
+gen 12 27856
+gen 13 8
+gen 14 2303
+gen 15 19
+gen 16 320
+gen 17 34024
+gen 18 8
+gen 19 151645
+text_begin
+1 (one)  
+2 (two)  
+3 (three)  
+4 (four)
+text_end
+checksum 0.0000000000
+timing prefill_tokens=59 prefill_s=6.042 prefill_tok_s=9.77 decode_steps=19 decode_s=3.283 decode_tok_s=5.79 total_s=9.332
+quant calls=8756 blocks=61232 total_ms=291.811 ns_per_block=4765.7 ms_per_step=3.7412 share_of_step_pct=3.130
+rss stage=end rss_kb=475820 hwm_kb=475824
+done gen=20

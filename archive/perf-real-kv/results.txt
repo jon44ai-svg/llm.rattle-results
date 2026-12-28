@@ -1,0 +1,34 @@
+prose-findings: layers=28 nkv=8 nq=16 d=128 cap=2153 prompt_len=2136 filled=2152 qsteps=16 ctx_at_last_q=2152
+K rows: amax p50=20.043 p99=232.634 max=491.507 | rms p50=2.851 | amax/rms p50=7.20 p99=11.20 max=11.27
+V rows: amax p50=3.659 p99=37.083 max=108.292 | rms p50=0.992 | amax/rms p50=3.31 p99=6.75 max=10.98
+variant             cos_min  cos_mean     relL2  scoreErr    KL_max  gate(cos>=.99,KL<=1e-2)
+f16                 0.99999   1.00000  6.40e-04    0.0099  7.02e-06  PASS worst_cos(step,layer,head)=(7, 16, 10) worst_kl=(15, 1, 15)
+q8f                 0.34229   0.99558  3.27e-02    8.5835  1.23e+00  FAIL worst_cos(step,layer,head)=(13, 0, 4) worst_kl=(13, 0, 4)
+q8i                 0.41005   0.99496  3.93e-02   10.3827  1.20e+00  FAIL worst_cos(step,layer,head)=(13, 0, 4) worst_kl=(12, 0, 13)
+q8m                -0.03645   0.99125  5.55e-02   16.0900  2.37e+00  FAIL worst_cos(step,layer,head)=(14, 0, 5) worst_kl=(11, 0, 13)
+hybrid-kq8i-vf16    0.41000   0.99501  3.87e-02   10.3827  1.20e+00  FAIL worst_cos(step,layer,head)=(13, 0, 4) worst_kl=(12, 0, 13)
+q8g-headscale      -0.21248   0.98273  6.31e-02   12.4201  5.93e+00  FAIL worst_cos(step,layer,head)=(8, 0, 1) worst_kl=(9, 0, 9)
+kchan-vtok          0.99707   0.99989  1.35e-02    0.2329  3.42e-03  PASS worst_cos(step,layer,head)=(3, 5, 14) worst_kl=(8, 16, 14)
+kchan128-vtok       0.99509   0.99992  1.02e-02    0.1751  2.03e-03  PASS worst_cos(step,layer,head)=(7, 5, 14) worst_kl=(5, 5, 14)
+kchan-vf16          0.99738   0.99994  1.19e-02    0.2329  3.42e-03  PASS worst_cos(step,layer,head)=(0, 3, 4) worst_kl=(8, 16, 14)
+q8f per-layer cosmin: 0.342 0.575 0.626 0.839 0.937 0.833 0.959 0.970 0.994 0.988 0.958 0.998 0.993 0.998 0.991 0.990 0.997 0.989 0.998 0.997 0.994 0.997 0.996 0.993 0.995 0.995 0.995 0.985
+q8f per-layer KLmax:  1.226 0.421 0.442 0.143 0.085 0.196 0.055 0.037 0.011 0.033 0.104 0.006 0.022 0.003 0.025 0.032 0.005 0.041 0.003 0.006 0.006 0.008 0.004 0.006 0.003 0.005 0.003 0.029
+kchan-vtok per-layer cosmin: 0.999 0.999 1.000 0.997 0.998 0.997 0.998 0.997 0.998 0.998 0.999 0.999 0.999 0.999 0.999 1.000 0.998 0.999 0.999 0.999 1.000 0.999 0.999 0.999 0.999 0.999 1.000 0.999
+kchan-vtok per-layer KLmax:  0.001 0.001 0.001 0.001 0.001 0.002 0.002 0.002 0.002 0.002 0.001 0.002 0.002 0.002 0.001 0.002 0.003 0.001 0.002 0.001 0.002 0.001 0.000 0.001 0.001 0.001 0.000 0.001
+code-engine-v17: layers=28 nkv=8 nq=16 d=128 cap=2323 prompt_len=2306 filled=2322 qsteps=16 ctx_at_last_q=2322
+K rows: amax p50=20.904 p99=224.964 max=487.716 | rms p50=2.925 | amax/rms p50=7.33 p99=11.20 max=11.27
+V rows: amax p50=3.720 p99=32.910 max=94.245 | rms p50=0.989 | amax/rms p50=3.31 p99=6.77 max=10.97
+variant             cos_min  cos_mean     relL2  scoreErr    KL_max  gate(cos>=.99,KL<=1e-2)
+f16                 0.99999   1.00000  5.15e-04    0.0094  7.54e-06  PASS worst_cos(step,layer,head)=(0, 12, 0) worst_kl=(5, 1, 15)
+q8f                 0.42678   0.99619  2.85e-02    8.3606  1.74e+00  FAIL worst_cos(step,layer,head)=(0, 0, 4) worst_kl=(0, 0, 4)
+q8i                 0.39521   0.99563  3.53e-02    9.0667  2.37e+00  FAIL worst_cos(step,layer,head)=(0, 0, 4) worst_kl=(1, 0, 5)
+q8m                 0.13786   0.99306  4.80e-02   12.3341  3.86e+00  FAIL worst_cos(step,layer,head)=(14, 0, 14) worst_kl=(2, 0, 4)
+hybrid-kq8i-vf16    0.39521   0.99568  3.47e-02    9.0667  2.37e+00  FAIL worst_cos(step,layer,head)=(0, 0, 4) worst_kl=(1, 0, 5)
+q8g-headscale      -0.01780   0.98384  6.12e-02   12.0103  5.67e+00  FAIL worst_cos(step,layer,head)=(0, 0, 9) worst_kl=(9, 0, 12)
+kchan-vtok          0.99722   0.99990  1.12e-02    0.2103  3.77e-03  PASS worst_cos(step,layer,head)=(11, 5, 2) worst_kl=(8, 0, 12)
+kchan128-vtok       0.99778   0.99992  8.62e-03    0.1438  9.77e-04  PASS worst_cos(step,layer,head)=(6, 3, 4) worst_kl=(11, 7, 10)
+kchan-vf16          0.99749   0.99995  9.32e-03    0.2103  3.77e-03  PASS worst_cos(step,layer,head)=(11, 5, 2) worst_kl=(8, 0, 12)
+q8f per-layer cosmin: 0.427 0.783 0.874 0.854 0.893 0.931 0.971 0.981 0.992 0.993 0.983 0.997 0.995 0.999 0.998 0.996 0.997 0.997 0.994 0.996 0.995 0.997 0.997 0.995 0.996 0.994 0.998 0.980
+q8f per-layer KLmax:  1.737 0.391 0.331 0.076 0.072 0.116 0.028 0.042 0.011 0.023 0.055 0.003 0.023 0.002 0.005 0.022 0.003 0.022 0.003 0.004 0.011 0.005 0.003 0.004 0.005 0.003 0.001 0.024
+kchan-vtok per-layer cosmin: 1.000 0.999 1.000 0.998 0.999 0.997 0.999 0.999 0.998 0.999 1.000 0.999 0.999 1.000 1.000 1.000 0.998 1.000 1.000 1.000 1.000 0.999 1.000 0.999 0.999 0.998 0.999 0.999
+kchan-vtok per-layer KLmax:  0.004 0.001 0.001 0.001 0.001 0.002 0.001 0.001 0.001 0.001 0.001 0.001 0.000 0.001 0.001 0.001 0.001 0.000 0.002 0.001 0.001 0.001 0.000 0.001 0.001 0.001 0.000 0.000

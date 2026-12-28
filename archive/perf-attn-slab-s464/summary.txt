@@ -1,0 +1,14 @@
+[VM t1] A pp: vals_by_round=[6.82, 5.16, 8.7, 18.9, 7.42] median=7.42 range=5.16-18.90 spread=185.2%
+[VM t1] A tg: vals_by_round=[3.26, 3.35, 4.01, 8.27, 5.0] median=4.01 range=3.26-8.27 spread=124.9%
+[VM t1] B pp: vals_by_round=[8.31, 7.17, 19.31, 18.58, 7.24] median=8.31 range=7.17-19.31 spread=146.1%
+[VM t1] B tg: vals_by_round=[2.94, 3.48, 8.29, 8.96, 3.75] median=3.75 range=2.94-8.96 spread=160.5%
+[VM t1] C pp: vals_by_round=[7.51, 7.08, 8.77, 18.28, 11.0] median=8.77 range=7.08-18.28 spread=127.7%
+[VM t1] C tg: vals_by_round=[2.4, 2.96, 3.54, 8.08, 8.68] median=3.54 range=2.40-8.68 spread=177.4%
+[VM t1] ratio B/A pp: paired_by_round=[1.2185, 1.3895, 2.2195, 0.9831, 0.9757] paired_median=1.2185 paired_spread=102.1%
+[VM t1] ratio B/A tg: paired_by_round=[0.9018, 1.0388, 2.0673, 1.0834, 0.75] paired_median=1.0388 paired_spread=126.8%
+[VM t1] ratio C/A pp: paired_by_round=[1.1012, 1.3721, 1.008, 0.9672, 1.4825] paired_median=1.1012 paired_spread=46.8%
+[VM t1] ratio C/A tg: paired_by_round=[0.7362, 0.8836, 0.8828, 0.977, 1.736] paired_median=0.8836 paired_spread=113.2%
+[VM t1] steal_cpu3_pct: [1.32, 1.18, 0.99, 1.29, 1.17, 1.36, 1.31, 1.26, 1.49, 1.78, 1.4, 1.95, 1.43, 1.2, 1.34]
+[VM t1] steal_allcpu_pct: [0.83, 0.71, 0.76, 0.98, 0.94, 0.97, 0.9, 0.73, 0.97, 0.66, 0.82, 0.97, 0.94, 0.91, 0.78]
+[VM t1] load_before_1m: ['10.32', '7.56', '7.46', '2.38', '1.96', '7.59', '8.57', '6.22', '5.19', '5.02', '3.94', '3.93', '3.59', '6.22', '6.04']
+[VM t1] gen_sha set: ['d58d6e2e9553'] fallback=[0] prefill_tokens=[512] rc=[0]

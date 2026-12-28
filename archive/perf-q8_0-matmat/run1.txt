@@ -1,0 +1,36 @@
+== edge rows=8 cols=64 T=8 EDGE ==
+exact scalar       mismatches=0/64 BIT-IDENTICAL
+exact maddubs_b1   mismatches=56/64 DIFFERS
+exact maddubs_b4   mismatches=56/64 DIFFERS
+exact maddubs_b8   mismatches=56/64 DIFFERS
+exact widen_b4     mismatches=0/64 BIT-IDENTICAL
+== A attn-q-like rows=2048 cols=1024 T=128 ==
+exact scalar       mismatches=0/262144 BIT-IDENTICAL
+exact maddubs_b1   mismatches=0/262144 BIT-IDENTICAL
+exact maddubs_b4   mismatches=0/262144 BIT-IDENTICAL
+exact maddubs_b8   mismatches=0/262144 BIT-IDENTICAL
+exact widen_b4     mismatches=0/262144 BIT-IDENTICAL
+f64-oracle sampled256 max_abs_diff=0.000148 max_abs_ref=1.97e+03 ratio=7.53e-08
+loadavg before: 0.83 1.35 1.36 3/458 32912
+loadavg after: 0.83 1.35 1.36 2/458 32918
+scalar       Gelem/s median=4.49 [4.31..5.45] paired_vs_scalar=1.000 paired_vs_maddubs_b4=0.321
+maddubs_b1   Gelem/s median=12.95 [12.69..13.25] paired_vs_scalar=2.887 paired_vs_maddubs_b4=0.933
+maddubs_b4   Gelem/s median=13.88 [10.40..14.18] paired_vs_scalar=3.112 paired_vs_maddubs_b4=1.000
+maddubs_b8   Gelem/s median=14.30 [13.67..14.66] paired_vs_scalar=3.253 paired_vs_maddubs_b4=1.034
+widen_b4     Gelem/s median=13.23 [13.17..13.38] paired_vs_scalar=2.946 paired_vs_maddubs_b4=0.955
+== B ffn-down-like rows=1024 cols=3072 T=128 ==
+exact scalar       mismatches=0/131072 BIT-IDENTICAL
+exact maddubs_b1   mismatches=0/131072 BIT-IDENTICAL
+exact maddubs_b4   mismatches=0/131072 BIT-IDENTICAL
+exact maddubs_b8   mismatches=0/131072 BIT-IDENTICAL
+exact widen_b4     mismatches=0/131072 BIT-IDENTICAL
+f64-oracle sampled256 max_abs_diff=0.000376 max_abs_ref=1.5e+03 ratio=2.5e-07
+loadavg before: 0.83 1.35 1.36 1/458 32918
+loadavg after: 0.83 1.35 1.36 1/458 32919
+scalar       Gelem/s median=4.75 [3.65..5.33] paired_vs_scalar=1.000 paired_vs_maddubs_b4=0.368
+maddubs_b1   Gelem/s median=13.12 [9.82..13.30] paired_vs_scalar=2.724 paired_vs_maddubs_b4=0.925
+maddubs_b4   Gelem/s median=14.13 [12.24..14.30] paired_vs_scalar=2.720 paired_vs_maddubs_b4=1.000
+maddubs_b8   Gelem/s median=14.66 [14.55..14.86] paired_vs_scalar=3.099 paired_vs_maddubs_b4=1.042
+widen_b4     Gelem/s median=13.54 [13.23..13.63] paired_vs_scalar=2.855 paired_vs_maddubs_b4=0.960
+sink=28025.417404
+GATE PASS (exactness; speed in README)

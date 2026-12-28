@@ -1,0 +1,96 @@
+== run1 loadavg: 13.49 7.61 5.04 9/489 72933 ==
+exact trial0 cur     want=51073 got=51073 PASS
+exact trial0 split   want=51073 got=51073 PASS
+exact trial0 unfused want=51073 got=51073 PASS
+exact trial1 cur     want=5 got=5 PASS
+exact trial1 split   want=5 got=5 PASS
+exact trial1 unfused want=5 got=5 PASS
+exact trial2 cur     want=12345 got=12345 PASS
+exact trial2 split   want=12345 got=12345 PASS
+exact trial2 unfused want=12345 got=12345 PASS
+exact trial3 cur     want=0 got=0 PASS
+exact trial3 split   want=0 got=0 PASS
+exact trial3 unfused want=0 got=0 PASS
+exact trial4 cur     want=3 got=3 PASS
+exact trial4 split   want=3 got=3 PASS
+exact trial4 unfused want=3 got=3 PASS
+exact trial5 cur     want=151645 got=151645 PASS
+exact trial5 split   want=151645 got=151645 PASS
+exact trial5 unfused want=151645 got=151645 PASS
+exact trial6 cur     want=200 got=200 PASS
+exact trial6 split   want=200 got=200 PASS
+exact trial6 unfused want=200 got=200 PASS
+exact trial7 cur     want=77777 got=77777 PASS
+exact trial7 split   want=77777 got=77777 PASS
+exact trial7 unfused want=77777 got=77777 PASS
+exactness: 24/24 PASS
+round 0 us/step: cur=322.24 curAA=285.78 split=254.99 nobias=159.00 unfused=534.77
+round 1 us/step: cur=259.56 curAA=256.84 split=128.52 nobias=271.65 unfused=615.15
+round 2 us/step: cur=305.54 curAA=305.54 split=139.41 nobias=311.65 unfused=622.91
+round 3 us/step: cur=265.24 curAA=318.62 split=88.34 nobias=158.26 unfused=614.11
+round 4 us/step: cur=330.41 curAA=161.61 split=255.07 nobias=231.55 unfused=593.24
+round 5 us/step: cur=161.90 curAA=258.41 split=261.62 nobias=158.27 unfused=593.31
+round 6 us/step: cur=339.52 curAA=238.88 split=160.21 nobias=258.17 unfused=878.16
+round 7 us/step: cur=305.41 curAA=345.42 split=323.13 nobias=155.03 unfused=922.31
+round 8 us/step: cur=388.51 curAA=352.83 split=323.95 nobias=332.40 unfused=969.15
+round 9 us/step: cur=162.36 curAA=494.65 split=301.61 nobias=332.44 unfused=624.99
+round 10 us/step: cur=179.74 curAA=298.49 split=254.95 nobias=251.81 unfused=491.56
+round 11 us/step: cur=344.28 curAA=256.00 split=151.64 nobias=251.75 unfused=581.98
+round 12 us/step: cur=325.75 curAA=159.58 split=325.28 nobias=317.15 unfused=671.26
+round 13 us/step: cur=359.06 curAA=296.09 split=138.61 nobias=282.42 unfused=718.12
+round 14 us/step: cur=247.54 curAA=200.06 split=238.91 nobias=79.11 unfused=559.80
+summary cur     median_us=305.54 paired_vs_cur_median=1.000 paired_range=[1.000,1.000]
+summary curAA   median_us=285.78 paired_vs_cur_median=1.101 paired_range=[0.328,2.045]
+summary split   median_us=254.95 paired_vs_cur_median=1.264 paired_range=[0.538,3.002]
+summary nobias  median_us=251.81 paired_vs_cur_median=1.271 paired_range=[0.488,3.129]
+summary unfused median_us=615.15 paired_vs_cur_median=0.432 paired_range=[0.260,0.603]
+sink=3413250000
+== run1 done loadavg: 12.96 7.68 5.09 14/485 73098 ==
+== run2 loadavg: 12.96 7.68 5.09 14/485 73099 ==
+exact trial0 cur     want=51073 got=51073 PASS
+exact trial0 split   want=51073 got=51073 PASS
+exact trial0 unfused want=51073 got=51073 PASS
+exact trial1 cur     want=5 got=5 PASS
+exact trial1 split   want=5 got=5 PASS
+exact trial1 unfused want=5 got=5 PASS
+exact trial2 cur     want=12345 got=12345 PASS
+exact trial2 split   want=12345 got=12345 PASS
+exact trial2 unfused want=12345 got=12345 PASS
+exact trial3 cur     want=0 got=0 PASS
+exact trial3 split   want=0 got=0 PASS
+exact trial3 unfused want=0 got=0 PASS
+exact trial4 cur     want=3 got=3 PASS
+exact trial4 split   want=3 got=3 PASS
+exact trial4 unfused want=3 got=3 PASS
+exact trial5 cur     want=151645 got=151645 PASS
+exact trial5 split   want=151645 got=151645 PASS
+exact trial5 unfused want=151645 got=151645 PASS
+exact trial6 cur     want=200 got=200 PASS
+exact trial6 split   want=200 got=200 PASS
+exact trial6 unfused want=200 got=200 PASS
+exact trial7 cur     want=77777 got=77777 PASS
+exact trial7 split   want=77777 got=77777 PASS
+exact trial7 unfused want=77777 got=77777 PASS
+exactness: 24/24 PASS
+round 0 us/step: cur=397.12 curAA=304.39 split=347.82 nobias=278.89 unfused=669.37
+round 1 us/step: cur=245.57 curAA=301.55 split=135.87 nobias=194.93 unfused=507.88
+round 2 us/step: cur=288.07 curAA=193.91 split=229.56 nobias=148.52 unfused=559.53
+round 3 us/step: cur=205.04 curAA=275.72 split=191.84 nobias=241.12 unfused=587.03
+round 4 us/step: cur=309.14 curAA=291.48 split=135.15 nobias=270.16 unfused=750.46
+round 5 us/step: cur=295.92 curAA=326.32 split=138.33 nobias=171.45 unfused=616.04
+round 6 us/step: cur=284.13 curAA=329.91 split=118.36 nobias=275.04 unfused=791.92
+round 7 us/step: cur=331.66 curAA=390.75 split=299.10 nobias=258.52 unfused=1008.32
+round 8 us/step: cur=143.54 curAA=296.78 split=232.77 nobias=318.59 unfused=622.20
+round 9 us/step: cur=251.20 curAA=300.59 split=138.38 nobias=78.12 unfused=752.99
+round 10 us/step: cur=304.29 curAA=267.34 split=223.53 nobias=135.17 unfused=564.14
+round 11 us/step: cur=267.77 curAA=318.51 split=321.09 nobias=298.31 unfused=752.15
+round 12 us/step: cur=317.39 curAA=243.65 split=272.39 nobias=138.43 unfused=660.31
+round 13 us/step: cur=321.00 curAA=248.43 split=128.57 nobias=131.63 unfused=596.69
+round 14 us/step: cur=297.07 curAA=135.19 split=235.06 nobias=138.20 unfused=569.25
+summary cur     median_us=295.92 paired_vs_cur_median=1.000 paired_range=[1.000,1.000]
+summary curAA   median_us=296.78 paired_vs_cur_median=0.907 paired_range=[0.484,2.197]
+summary split   median_us=223.53 paired_vs_cur_median=1.264 paired_range=[0.617,2.497]
+summary nobias  median_us=194.93 paired_vs_cur_median=1.424 paired_range=[0.451,3.215]
+summary unfused median_us=622.20 paired_vs_cur_median=0.480 paired_range=[0.231,0.593]
+sink=3413250000
+== run2 done loadavg: 12.20 7.70 5.12 9/486 73278 ==

@@ -1,0 +1,25 @@
+A gen32 load=9.78 gen=[5267, 151668, 271, 151668, 271, 29475, 323, 87457, 525, 2176, 15473, 15459, 1483, 304, 3482, 4401, 11, 714, 807, 1745, 304, 3807, 1376, 13566, 1447, 14374, 220, 16, 13, 3070, 13806, 3990]
+A timing {'prefill_s': 1.963, 'decode_tok_s': 11.28, 'decode_steps': 31} decode_step_ms=88.7
+B score load=8.96 scored=63 gen_positions=32 top1_miss=0 []
+B timing {'prefill_s': 5.924, 'decode_tok_s': 0.0, 'decode_steps': 0} serial_step_ms=92.6 (prefill_s here = 64 serial score steps)
+C N=2 rep0 load=8.04 prefill_s=1.839 decode_tok_s=10.88 c_engine=20.01
+C N=2 rep1 load=7.56 prefill_s=2.038 decode_tok_s=10.97 c_engine=22.36
+C N=2 c_engine_med=21.18 reps=[20.01, 22.36]
+C N=3 rep0 load=6.94 prefill_s=1.802 decode_tok_s=11.17 c_engine=20.13
+C N=3 rep1 load=6.62 prefill_s=1.208 decode_tok_s=16.63 c_engine=20.09
+C N=3 c_engine_med=20.11 reps=[20.13, 20.09]
+C N=4 rep0 load=6.33 prefill_s=1.229 decode_tok_s=15.77 c_engine=19.38
+C N=4 rep1 load=5.99 prefill_s=1.200 decode_tok_s=16.85 c_engine=20.22
+C N=4 c_engine_med=19.80 reps=[19.38, 20.22]
+C N=5 rep0 load=5.67 prefill_s=1.200 decode_tok_s=16.35 c_engine=19.62
+C N=5 rep1 load=5.37 prefill_s=1.201 decode_tok_s=16.63 c_engine=19.97
+C N=5 c_engine_med=19.80 reps=[19.62, 19.97]
+C N=6 rep0 load=5.10 prefill_s=1.227 decode_tok_s=16.33 c_engine=20.04
+C N=6 rep1 load=4.85 prefill_s=1.199 decode_tok_s=15.44 c_engine=18.51
+C N=6 c_engine_med=19.27 reps=[20.04, 18.51]
+C N=7 rep0 load=5.03 prefill_s=1.615 decode_tok_s=12.30 c_engine=19.86
+C N=7 rep1 load=4.78 prefill_s=1.349 decode_tok_s=10.34 c_engine=13.95
+C N=7 c_engine_med=16.91 reps=[19.86, 13.95]
+C N=8 rep0 load=4.51 prefill_s=1.887 decode_tok_s=10.57 c_engine=19.95
+C N=8 rep1 load=4.39 prefill_s=1.865 decode_tok_s=9.85 c_engine=18.37
+C N=8 c_engine_med=19.16 reps=[19.95, 18.37]

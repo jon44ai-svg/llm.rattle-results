@@ -1,0 +1,11 @@
+arena=457668608 rounds=11 loadavg=8.35 6.79 5.04 7/483 18923
+single-arena AnonHugePages: base(4K)=0 kB huge=446464 kB of 446942 kB
+arena stream                 base_med=0.1096s huge_med=0.0964s paired_huge/base_med=0.869 min=0.650 max=1.205 sum_match=YES
+arena 64KiB-chunk-shuffled   base_med=0.1331s huge_med=0.1038s paired_huge/base_med=0.789 min=0.587 max=1.078 sum_match=YES
+arena 64B/page-shuffled x16  base_med=0.4042s huge_med=0.3356s paired_huge/base_med=0.805 min=0.484 max=0.968 sum_match=YES
+single-arena AnonHugePages after: base=0 kB huge=446464 kB
+fragmented: allocs=927 total=457668608 (expect 457668608) AnonHugePages base=0 kB huge-advised=172032 kB of 446942 kB
+frag stream fwd              base_med=0.1775s huge_med=0.1693s paired_huge/base_med=0.913 min=0.721 max=1.292 sum_match=YES
+frag stream rev              base_med=0.1815s huge_med=0.1643s paired_huge/base_med=0.906 min=0.879 max=1.084 sum_match=YES
+fragmented AnonHugePages after: base=0 kB huge-advised=172032 kB
+ALL CHECKSUMS MATCH

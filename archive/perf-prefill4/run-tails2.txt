@@ -1,0 +1,37 @@
+check dispatch bad=0
+check T=1 bad=0
+check T=2 bad=0
+check T=3 bad=0
+check T=5 bad=0
+check T=7 bad=0
+check T=15 bad=0
+check T=16 bad=0
+check T=17 bad=0
+check T=31 bad=0
+check T=32 bad=0
+check T=33 bad=0
+check T=63 bad=0
+check T=64 bad=0
+check T=65 bad=0
+check T=127 bad=0
+check T=128 bad=0
+check T=129 bad=0
+check T=143 bad=0
+check T=144 bad=0
+ALL EXACT
+bench stream14 T=1 rounds=11 dispatch_median_ms=8.194 ms_per_T=8.1938 gelem_s=3.583 ratio_median=1.023 [0.216..1.657] ratio_best=1.185
+bench stream14 T=2 rounds=11 dispatch_median_ms=10.368 ms_per_T=5.1841 gelem_s=5.664 ratio_median=1.748 [0.364..6.749] ratio_best=1.770
+bench stream14 T=3 rounds=11 dispatch_median_ms=15.967 ms_per_T=5.3223 gelem_s=5.516 ratio_median=1.159 [0.813..4.005] ratio_best=1.103
+bench stream14 T=4 rounds=11 dispatch_median_ms=11.949 ms_per_T=2.9872 gelem_s=9.829 ratio_median=1.882 [1.274..2.994] ratio_best=1.691
+bench stream14 T=6 rounds=11 dispatch_median_ms=18.208 ms_per_T=3.0347 gelem_s=9.675 ratio_median=1.668 [1.429..1.877] ratio_best=1.511
+bench stream14 T=8 rounds=11 dispatch_median_ms=16.343 ms_per_T=2.0429 gelem_s=14.372 ratio_median=2.485 [1.634..3.244] ratio_best=2.645
+bench stream14 T=12 rounds=11 dispatch_median_ms=25.234 ms_per_T=2.1028 gelem_s=13.962 ratio_median=2.267 [1.940..3.323] ratio_best=2.206
+bench stream14 T=16 rounds=11 dispatch_median_ms=24.835 ms_per_T=1.5522 gelem_s=18.915 ratio_median=3.048 [2.708..3.434] ratio_best=3.032
+bench stream14 T=24 rounds=11 dispatch_median_ms=40.110 ms_per_T=1.6713 gelem_s=17.568 ratio_median=2.752 [1.875..3.182] ratio_best=2.923
+bench stream14 T=32 rounds=7 dispatch_median_ms=52.542 ms_per_T=1.6419 gelem_s=17.882 ratio_median=3.063 [1.643..4.425] ratio_best=3.395
+bench stream14 T=64 rounds=7 dispatch_median_ms=101.845 ms_per_T=1.5913 gelem_s=18.450 ratio_median=3.131 [2.224..4.325] ratio_best=3.064
+bench stream14 T=127 rounds=7 dispatch_median_ms=225.313 ms_per_T=1.7741 gelem_s=16.549 ratio_median=3.694 [1.722..4.491] ratio_best=3.694
+bench stream14 T=128 rounds=7 dispatch_median_ms=193.939 ms_per_T=1.5151 gelem_s=19.378 ratio_median=3.082 [2.959..4.195] ratio_best=3.076
+bench stream14 T=129 rounds=7 dispatch_median_ms=126.479 ms_per_T=0.9805 gelem_s=29.945 ratio_median=3.224 [1.615..3.736] ratio_best=3.426
+bench stream14 T=143 rounds=7 dispatch_median_ms=126.361 ms_per_T=0.8836 gelem_s=33.226 ratio_median=3.333 [2.566..4.452] ratio_best=3.183
+bench stream14 T=144 rounds=7 dispatch_median_ms=98.226 ms_per_T=0.6821 gelem_s=43.042 ratio_median=3.303 [3.213..4.456] ratio_best=3.284

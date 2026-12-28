@@ -1,0 +1,224 @@
+== run1 loadavg: 8.13 6.29 4.96 10/492 138079 ==
+EXACT shift_vs_cvt exhaustive finite_inf_mismatch 0 nan_mismatch 1022 nan_total 2046
+CONFIG f32 ctx128 cold layer_KV_bytes 1048576 nbuf 64 iters 64
+EXACT f32 ctx128 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx128 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx128 stream     us_per_layer 48.41 ms_per_token28 1.355 eff_GBps 21.66 t_over_full_med 0.9232 range 0.8855-0.9606
+ARM f32 ctx128 kdot       us_per_layer 23.41 ms_per_token28 0.656 eff_GBps 22.39 t_over_full_med 0.4450 range 0.4183-0.5983
+ARM f32 ctx128 softmax    us_per_layer 10.30 ms_per_token28 0.288 eff_GBps 0.00 t_over_full_med 0.1926 range 0.1834-0.2279
+ARM f32 ctx128 vpair      us_per_layer 22.99 ms_per_token28 0.644 eff_GBps 22.80 t_over_full_med 0.4347 range 0.4224-0.5128
+ARM f32 ctx128 full       us_per_layer 52.71 ms_per_token28 1.476 eff_GBps 19.89 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx128 fullAA     us_per_layer 53.15 ms_per_token28 1.488 eff_GBps 19.73 t_over_full_med 1.0055 range 0.9630-1.1255
+DERIVED f32 ctx128 F_over_stream_GBps 0.9232 additivity_KXV_over_F 1.0776
+PHASE f32 ctx128 kdot share_of_full 0.4450
+PHASE f32 ctx128 softmax share_of_full 0.1926
+PHASE f32 ctx128 vpair share_of_full 0.4347
+CONFIG f32 ctx512 cold layer_KV_bytes 4194304 nbuf 16 iters 16
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx512 stream     us_per_layer 194.58 ms_per_token28 5.448 eff_GBps 21.56 t_over_full_med 0.9495 range 0.8281-1.5218
+ARM f32 ctx512 kdot       us_per_layer 84.11 ms_per_token28 2.355 eff_GBps 24.93 t_over_full_med 0.4199 range 0.3816-0.5116
+ARM f32 ctx512 softmax    us_per_layer 41.53 ms_per_token28 1.163 eff_GBps 0.00 t_over_full_med 0.2094 range 0.1836-0.2174
+ARM f32 ctx512 vpair      us_per_layer 87.03 ms_per_token28 2.437 eff_GBps 24.10 t_over_full_med 0.4373 range 0.3905-0.5153
+ARM f32 ctx512 full       us_per_layer 201.28 ms_per_token28 5.636 eff_GBps 20.84 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx512 fullAA     us_per_layer 199.61 ms_per_token28 5.589 eff_GBps 21.01 t_over_full_med 0.9855 range 0.8125-1.5049
+DERIVED f32 ctx512 F_over_stream_GBps 0.9495 additivity_KXV_over_F 1.0645
+PHASE f32 ctx512 kdot share_of_full 0.4199
+PHASE f32 ctx512 softmax share_of_full 0.2094
+PHASE f32 ctx512 vpair share_of_full 0.4373
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+HOT f32 ctx512 stream     us_per_layer 56.45 ms_per_token28 1.581 eff_GBps 74.31 hot_speedup_vs_cold_med 3.4472
+HOT f32 ctx512 full       us_per_layer 116.12 ms_per_token28 3.251 eff_GBps 36.12 hot_speedup_vs_cold_med 1.7334
+HOT f32 ctx512 fullAA     us_per_layer 116.55 ms_per_token28 3.263 eff_GBps 35.99 hot_speedup_vs_cold_med 1.7127
+CONFIG f32 ctx2048 cold layer_KV_bytes 16777216 nbuf 4 iters 4
+EXACT f32 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx2048 stream     us_per_layer 812.40 ms_per_token28 22.747 eff_GBps 20.65 t_over_full_med 1.0063 range 0.9431-1.0848
+ARM f32 ctx2048 kdot       us_per_layer 336.34 ms_per_token28 9.417 eff_GBps 24.94 t_over_full_med 0.4243 range 0.3647-0.5035
+ARM f32 ctx2048 softmax    us_per_layer 164.96 ms_per_token28 4.619 eff_GBps 0.00 t_over_full_med 0.2117 range 0.1893-0.2251
+ARM f32 ctx2048 vpair      us_per_layer 348.63 ms_per_token28 9.762 eff_GBps 24.06 t_over_full_med 0.4452 range 0.4052-0.5066
+ARM f32 ctx2048 full       us_per_layer 782.67 ms_per_token28 21.915 eff_GBps 21.44 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx2048 fullAA     us_per_layer 795.21 ms_per_token28 22.266 eff_GBps 21.10 t_over_full_med 1.0070 range 0.9556-1.1367
+DERIVED f32 ctx2048 F_over_stream_GBps 1.0063 additivity_KXV_over_F 1.0800
+PHASE f32 ctx2048 kdot share_of_full 0.4243
+PHASE f32 ctx2048 softmax share_of_full 0.2117
+PHASE f32 ctx2048 vpair share_of_full 0.4452
+CONFIG f32 ctx4096 cold layer_KV_bytes 33554432 nbuf 2 iters 2
+EXACT f32 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx4096 stream     us_per_layer 1580.70 ms_per_token28 44.260 eff_GBps 21.23 t_over_full_med 0.9328 range 0.8049-0.9942
+ARM f32 ctx4096 kdot       us_per_layer 656.29 ms_per_token28 18.376 eff_GBps 25.56 t_over_full_med 0.3919 range 0.3347-0.4202
+ARM f32 ctx4096 softmax    us_per_layer 328.63 ms_per_token28 9.202 eff_GBps 0.00 t_over_full_med 0.1928 range 0.1651-0.2464
+ARM f32 ctx4096 vpair      us_per_layer 706.99 ms_per_token28 19.796 eff_GBps 23.73 t_over_full_med 0.4223 range 0.3903-0.4924
+ARM f32 ctx4096 full       us_per_layer 1684.25 ms_per_token28 47.159 eff_GBps 19.92 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx4096 fullAA     us_per_layer 1652.00 ms_per_token28 46.256 eff_GBps 20.31 t_over_full_med 0.9929 range 0.9244-1.6549
+DERIVED f32 ctx4096 F_over_stream_GBps 0.9328 additivity_KXV_over_F 1.0065
+PHASE f32 ctx4096 kdot share_of_full 0.3919
+PHASE f32 ctx4096 softmax share_of_full 0.1928
+PHASE f32 ctx4096 vpair share_of_full 0.4223
+CONFIG f16 ctx2048 cold layer_KV_bytes 8388608 nbuf 8 iters 8
+EXACT f16 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx2048 stream     us_per_layer 729.06 ms_per_token28 20.414 eff_GBps 11.51 t_over_full_med 0.6445 range 0.5655-0.8084
+ARM f16 ctx2048 streamcvt  us_per_layer 351.60 ms_per_token28 9.845 eff_GBps 23.86 t_over_full_med 0.3001 range 0.2492-0.3253
+ARM f16 ctx2048 kdot       us_per_layer 515.55 ms_per_token28 14.435 eff_GBps 8.14 t_over_full_med 0.4647 range 0.3553-0.5372
+ARM f16 ctx2048 softmax    us_per_layer 165.50 ms_per_token28 4.634 eff_GBps 0.00 t_over_full_med 0.1472 range 0.1428-0.1634
+ARM f16 ctx2048 vpair      us_per_layer 456.87 ms_per_token28 12.792 eff_GBps 9.18 t_over_full_med 0.4088 range 0.3943-0.4426
+ARM f16 ctx2048 full       us_per_layer 1131.70 ms_per_token28 31.688 eff_GBps 7.41 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx2048 fullcvt    us_per_layer 590.10 ms_per_token28 16.523 eff_GBps 14.22 t_over_full_med 0.5210 range 0.4969-0.5640
+ARM f16 ctx2048 fullAA     us_per_layer 1125.76 ms_per_token28 31.521 eff_GBps 7.45 t_over_full_med 1.0017 range 0.8902-1.1059
+DERIVED f16 ctx2048 F_over_stream_GBps 0.6445 additivity_KXV_over_F 1.0201 fullcvt_speedup 1.9193 streamcvt_speedup 2.1998
+PHASE f16 ctx2048 kdot share_of_full 0.4647
+PHASE f16 ctx2048 softmax share_of_full 0.1472
+PHASE f16 ctx2048 vpair share_of_full 0.4088
+CONFIG f16 ctx4096 cold layer_KV_bytes 16777216 nbuf 4 iters 4
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx4096 stream     us_per_layer 1470.44 ms_per_token28 41.172 eff_GBps 11.41 t_over_full_med 0.6424 range 0.5309-0.7144
+ARM f16 ctx4096 streamcvt  us_per_layer 642.45 ms_per_token28 17.989 eff_GBps 26.11 t_over_full_med 0.2770 range 0.2556-0.3469
+ARM f16 ctx4096 kdot       us_per_layer 1050.86 ms_per_token28 29.424 eff_GBps 7.98 t_over_full_med 0.4637 range 0.3844-0.5522
+ARM f16 ctx4096 softmax    us_per_layer 333.53 ms_per_token28 9.339 eff_GBps 0.00 t_over_full_med 0.1459 range 0.1221-0.1639
+ARM f16 ctx4096 vpair      us_per_layer 914.99 ms_per_token28 25.620 eff_GBps 9.17 t_over_full_med 0.4079 range 0.3783-0.9497
+ARM f16 ctx4096 full       us_per_layer 2291.43 ms_per_token28 64.160 eff_GBps 7.32 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx4096 fullcvt    us_per_layer 1201.49 ms_per_token28 33.642 eff_GBps 13.96 t_over_full_med 0.5228 range 0.4586-0.5780
+ARM f16 ctx4096 fullAA     us_per_layer 2299.23 ms_per_token28 64.378 eff_GBps 7.30 t_over_full_med 0.9989 range 0.9238-1.0890
+DERIVED f16 ctx4096 F_over_stream_GBps 0.6424 additivity_KXV_over_F 1.0195 fullcvt_speedup 1.9127 streamcvt_speedup 2.2824
+PHASE f16 ctx4096 kdot share_of_full 0.4637
+PHASE f16 ctx4096 softmax share_of_full 0.1459
+PHASE f16 ctx4096 vpair share_of_full 0.4079
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+HOT f16 ctx4096 stream     us_per_layer 1430.37 ms_per_token28 40.050 eff_GBps 11.73 hot_speedup_vs_cold_med 1.0280
+HOT f16 ctx4096 full       us_per_layer 2308.27 ms_per_token28 64.632 eff_GBps 7.27 hot_speedup_vs_cold_med 0.9927
+HOT f16 ctx4096 fullcvt    us_per_layer 1165.68 ms_per_token28 32.639 eff_GBps 14.39 hot_speedup_vs_cold_med 1.0307
+HOT f16 ctx4096 fullAA     us_per_layer 2220.74 ms_per_token28 62.181 eff_GBps 7.55 hot_speedup_vs_cold_med 1.0353
+CONFIG f16 ctx8192 cold layer_KV_bytes 33554432 nbuf 2 iters 2
+EXACT f16 ctx8192 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx8192 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx8192 stream     us_per_layer 2999.32 ms_per_token28 83.981 eff_GBps 11.19 t_over_full_med 0.6397 range 0.4597-0.7332
+ARM f16 ctx8192 streamcvt  us_per_layer 1455.05 ms_per_token28 40.741 eff_GBps 23.06 t_over_full_med 0.3069 range 0.2196-0.3442
+ARM f16 ctx8192 kdot       us_per_layer 2142.69 ms_per_token28 59.995 eff_GBps 7.83 t_over_full_med 0.4632 range 0.4271-0.5051
+ARM f16 ctx8192 softmax    us_per_layer 660.69 ms_per_token28 18.499 eff_GBps 0.00 t_over_full_med 0.1460 range 0.1217-0.2025
+ARM f16 ctx8192 vpair      us_per_layer 1858.26 ms_per_token28 52.031 eff_GBps 9.03 t_over_full_med 0.3957 range 0.3001-0.4619
+ARM f16 ctx8192 full       us_per_layer 4744.25 ms_per_token28 132.839 eff_GBps 7.07 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx8192 fullcvt    us_per_layer 2540.97 ms_per_token28 71.147 eff_GBps 13.21 t_over_full_med 0.5455 range 0.4774-0.5720
+ARM f16 ctx8192 fullAA     us_per_layer 4745.63 ms_per_token28 132.878 eff_GBps 7.07 t_over_full_med 1.0234 range 0.7420-1.3107
+DERIVED f16 ctx8192 F_over_stream_GBps 0.6397 additivity_KXV_over_F 1.0164 fullcvt_speedup 1.8331 streamcvt_speedup 2.0717
+PHASE f16 ctx8192 kdot share_of_full 0.4632
+PHASE f16 ctx8192 softmax share_of_full 0.1460
+PHASE f16 ctx8192 vpair share_of_full 0.3957
+SINK 287395.426978
+== run1 done loadavg: 8.34 6.40 5.01 11/498 138228 ==
+== run2 loadavg: 8.34 6.40 5.01 10/498 138229 ==
+EXACT shift_vs_cvt exhaustive finite_inf_mismatch 0 nan_mismatch 1022 nan_total 2046
+CONFIG f32 ctx128 cold layer_KV_bytes 1048576 nbuf 64 iters 64
+EXACT f32 ctx128 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx128 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx128 stream     us_per_layer 55.22 ms_per_token28 1.546 eff_GBps 18.99 t_over_full_med 0.9322 range 0.7354-1.0114
+ARM f32 ctx128 kdot       us_per_layer 24.63 ms_per_token28 0.690 eff_GBps 21.29 t_over_full_med 0.4268 range 0.3242-0.5192
+ARM f32 ctx128 softmax    us_per_layer 10.35 ms_per_token28 0.290 eff_GBps 0.00 t_over_full_med 0.1817 range 0.1352-0.3151
+ARM f32 ctx128 vpair      us_per_layer 25.46 ms_per_token28 0.713 eff_GBps 20.59 t_over_full_med 0.4336 range 0.3841-0.5179
+ARM f32 ctx128 full       us_per_layer 58.94 ms_per_token28 1.650 eff_GBps 17.79 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx128 fullAA     us_per_layer 58.78 ms_per_token28 1.646 eff_GBps 17.84 t_over_full_med 1.0028 range 0.7996-1.0719
+DERIVED f32 ctx128 F_over_stream_GBps 0.9322 additivity_KXV_over_F 1.0342
+PHASE f32 ctx128 kdot share_of_full 0.4268
+PHASE f32 ctx128 softmax share_of_full 0.1817
+PHASE f32 ctx128 vpair share_of_full 0.4336
+CONFIG f32 ctx512 cold layer_KV_bytes 4194304 nbuf 16 iters 16
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx512 stream     us_per_layer 217.70 ms_per_token28 6.096 eff_GBps 19.27 t_over_full_med 0.9457 range 0.8811-1.0825
+ARM f32 ctx512 kdot       us_per_layer 98.19 ms_per_token28 2.749 eff_GBps 21.36 t_over_full_med 0.4101 range 0.3803-0.5954
+ARM f32 ctx512 softmax    us_per_layer 41.41 ms_per_token28 1.160 eff_GBps 0.00 t_over_full_med 0.1862 range 0.1658-0.5292
+ARM f32 ctx512 vpair      us_per_layer 102.00 ms_per_token28 2.856 eff_GBps 20.56 t_over_full_med 0.4458 range 0.3961-0.5010
+ARM f32 ctx512 full       us_per_layer 226.80 ms_per_token28 6.350 eff_GBps 18.49 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx512 fullAA     us_per_layer 229.33 ms_per_token28 6.421 eff_GBps 18.29 t_over_full_med 0.9968 range 0.9302-1.1758
+DERIVED f32 ctx512 F_over_stream_GBps 0.9457 additivity_KXV_over_F 1.0685
+PHASE f32 ctx512 kdot share_of_full 0.4101
+PHASE f32 ctx512 softmax share_of_full 0.1862
+PHASE f32 ctx512 vpair share_of_full 0.4458
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx512 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+HOT f32 ctx512 stream     us_per_layer 57.64 ms_per_token28 1.614 eff_GBps 72.77 hot_speedup_vs_cold_med 3.7772
+HOT f32 ctx512 full       us_per_layer 115.15 ms_per_token28 3.224 eff_GBps 36.43 hot_speedup_vs_cold_med 1.9696
+HOT f32 ctx512 fullAA     us_per_layer 118.37 ms_per_token28 3.314 eff_GBps 35.43 hot_speedup_vs_cold_med 1.9374
+CONFIG f32 ctx2048 cold layer_KV_bytes 16777216 nbuf 4 iters 4
+EXACT f32 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx2048 stream     us_per_layer 849.55 ms_per_token28 23.788 eff_GBps 19.75 t_over_full_med 0.9849 range 0.8552-1.1141
+ARM f32 ctx2048 kdot       us_per_layer 385.41 ms_per_token28 10.791 eff_GBps 21.77 t_over_full_med 0.4412 range 0.3114-0.6454
+ARM f32 ctx2048 softmax    us_per_layer 172.19 ms_per_token28 4.821 eff_GBps 0.00 t_over_full_med 0.2002 range 0.1333-0.2449
+ARM f32 ctx2048 vpair      us_per_layer 402.87 ms_per_token28 11.280 eff_GBps 20.82 t_over_full_med 0.4686 range 0.3351-0.5114
+ARM f32 ctx2048 full       us_per_layer 875.39 ms_per_token28 24.511 eff_GBps 19.17 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx2048 fullAA     us_per_layer 854.62 ms_per_token28 23.929 eff_GBps 19.63 t_over_full_med 1.0487 range 0.8913-1.4134
+DERIVED f32 ctx2048 F_over_stream_GBps 0.9849 additivity_KXV_over_F 1.1352
+PHASE f32 ctx2048 kdot share_of_full 0.4412
+PHASE f32 ctx2048 softmax share_of_full 0.2002
+PHASE f32 ctx2048 vpair share_of_full 0.4686
+CONFIG f32 ctx4096 cold layer_KV_bytes 33554432 nbuf 2 iters 2
+EXACT f32 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+EXACT f32 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn -1 fullAA_attn 1
+ARM f32 ctx4096 stream     us_per_layer 1669.52 ms_per_token28 46.746 eff_GBps 20.10 t_over_full_med 0.9752 range 0.8711-1.0424
+ARM f32 ctx4096 kdot       us_per_layer 711.71 ms_per_token28 19.928 eff_GBps 23.57 t_over_full_med 0.4056 range 0.3820-0.4687
+ARM f32 ctx4096 softmax    us_per_layer 327.46 ms_per_token28 9.169 eff_GBps 0.00 t_over_full_med 0.1914 range 0.1822-0.2015
+ARM f32 ctx4096 vpair      us_per_layer 750.83 ms_per_token28 21.023 eff_GBps 22.34 t_over_full_med 0.4445 range 0.3922-0.4738
+ARM f32 ctx4096 full       us_per_layer 1710.83 ms_per_token28 47.903 eff_GBps 19.61 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f32 ctx4096 fullAA     us_per_layer 1697.27 ms_per_token28 47.524 eff_GBps 19.77 t_over_full_med 0.9905 range 0.9309-1.0330
+DERIVED f32 ctx4096 F_over_stream_GBps 0.9752 additivity_KXV_over_F 1.0426
+PHASE f32 ctx4096 kdot share_of_full 0.4056
+PHASE f32 ctx4096 softmax share_of_full 0.1914
+PHASE f32 ctx4096 vpair share_of_full 0.4445
+CONFIG f16 ctx2048 cold layer_KV_bytes 8388608 nbuf 8 iters 8
+EXACT f16 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx2048 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx2048 stream     us_per_layer 728.99 ms_per_token28 20.412 eff_GBps 11.51 t_over_full_med 0.6411 range 0.4377-0.6893
+ARM f16 ctx2048 streamcvt  us_per_layer 330.81 ms_per_token28 9.263 eff_GBps 25.36 t_over_full_med 0.2891 range 0.1924-0.5367
+ARM f16 ctx2048 kdot       us_per_layer 518.99 ms_per_token28 14.532 eff_GBps 8.08 t_over_full_med 0.4604 range 0.3033-0.6141
+ARM f16 ctx2048 softmax    us_per_layer 168.07 ms_per_token28 4.706 eff_GBps 0.00 t_over_full_med 0.1440 range 0.1080-0.1736
+ARM f16 ctx2048 vpair      us_per_layer 458.70 ms_per_token28 12.844 eff_GBps 9.14 t_over_full_med 0.4035 range 0.2633-0.4697
+ARM f16 ctx2048 full       us_per_layer 1133.23 ms_per_token28 31.730 eff_GBps 7.40 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx2048 fullcvt    us_per_layer 597.54 ms_per_token28 16.731 eff_GBps 14.04 t_over_full_med 0.5213 range 0.3383-0.5825
+ARM f16 ctx2048 fullAA     us_per_layer 1139.86 ms_per_token28 31.916 eff_GBps 7.36 t_over_full_med 0.9978 range 0.6630-1.0605
+DERIVED f16 ctx2048 F_over_stream_GBps 0.6411 additivity_KXV_over_F 1.0154 fullcvt_speedup 1.9182 streamcvt_speedup 2.1866
+PHASE f16 ctx2048 kdot share_of_full 0.4604
+PHASE f16 ctx2048 softmax share_of_full 0.1440
+PHASE f16 ctx2048 vpair share_of_full 0.4035
+CONFIG f16 ctx4096 cold layer_KV_bytes 16777216 nbuf 4 iters 4
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx4096 stream     us_per_layer 1466.84 ms_per_token28 41.072 eff_GBps 11.44 t_over_full_med 0.6510 range 0.6141-0.6805
+ARM f16 ctx4096 streamcvt  us_per_layer 664.04 ms_per_token28 18.593 eff_GBps 25.27 t_over_full_med 0.2959 range 0.2709-0.3240
+ARM f16 ctx4096 kdot       us_per_layer 1065.33 ms_per_token28 29.829 eff_GBps 7.87 t_over_full_med 0.4729 range 0.4406-0.5014
+ARM f16 ctx4096 softmax    us_per_layer 331.08 ms_per_token28 9.270 eff_GBps 0.00 t_over_full_med 0.1455 range 0.1371-0.1732
+ARM f16 ctx4096 vpair      us_per_layer 945.10 ms_per_token28 26.463 eff_GBps 8.88 t_over_full_med 0.4075 range 0.3955-0.4299
+ARM f16 ctx4096 full       us_per_layer 2266.78 ms_per_token28 63.470 eff_GBps 7.40 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx4096 fullcvt    us_per_layer 1201.57 ms_per_token28 33.644 eff_GBps 13.96 t_over_full_med 0.5278 range 0.4992-0.5659
+ARM f16 ctx4096 fullAA     us_per_layer 2237.16 ms_per_token28 62.640 eff_GBps 7.50 t_over_full_med 0.9873 range 0.9438-1.0382
+DERIVED f16 ctx4096 F_over_stream_GBps 0.6510 additivity_KXV_over_F 1.0382 fullcvt_speedup 1.8947 streamcvt_speedup 2.2072
+PHASE f16 ctx4096 kdot share_of_full 0.4729
+PHASE f16 ctx4096 softmax share_of_full 0.1455
+PHASE f16 ctx4096 vpair share_of_full 0.4075
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx4096 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+HOT f16 ctx4096 stream     us_per_layer 1481.07 ms_per_token28 41.470 eff_GBps 11.33 hot_speedup_vs_cold_med 0.9904
+HOT f16 ctx4096 full       us_per_layer 2249.24 ms_per_token28 62.979 eff_GBps 7.46 hot_speedup_vs_cold_med 1.0078
+HOT f16 ctx4096 fullcvt    us_per_layer 1183.35 ms_per_token28 33.134 eff_GBps 14.18 hot_speedup_vs_cold_med 1.0154
+HOT f16 ctx4096 fullAA     us_per_layer 2279.40 ms_per_token28 63.823 eff_GBps 7.36 hot_speedup_vs_cold_med 0.9815
+CONFIG f16 ctx8192 cold layer_KV_bytes 33554432 nbuf 2 iters 2
+EXACT f16 ctx8192 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+EXACT f16 ctx8192 kdot_scores 1 vpair_attn 1 fullcvt_attn 1 fullAA_attn 1
+ARM f16 ctx8192 stream     us_per_layer 2910.31 ms_per_token28 81.489 eff_GBps 11.53 t_over_full_med 0.6466 range 0.6077-0.6789
+ARM f16 ctx8192 streamcvt  us_per_layer 1218.30 ms_per_token28 34.113 eff_GBps 27.54 t_over_full_med 0.2763 range 0.2041-0.3228
+ARM f16 ctx8192 kdot       us_per_layer 2071.81 ms_per_token28 58.011 eff_GBps 8.10 t_over_full_med 0.4609 range 0.3889-0.4996
+ARM f16 ctx8192 softmax    us_per_layer 673.32 ms_per_token28 18.853 eff_GBps 0.00 t_over_full_med 0.1473 range 0.1224-0.1744
+ARM f16 ctx8192 vpair      us_per_layer 1817.27 ms_per_token28 50.884 eff_GBps 9.23 t_over_full_med 0.4070 range 0.3450-0.4183
+ARM f16 ctx8192 full       us_per_layer 4445.20 ms_per_token28 124.466 eff_GBps 7.55 t_over_full_med 1.0000 range 1.0000-1.0000
+ARM f16 ctx8192 fullcvt    us_per_layer 2318.67 ms_per_token28 64.923 eff_GBps 14.47 t_over_full_med 0.5147 range 0.4600-0.7013
+ARM f16 ctx8192 fullAA     us_per_layer 4478.59 ms_per_token28 125.401 eff_GBps 7.49 t_over_full_med 0.9952 range 0.9150-1.0880
+DERIVED f16 ctx8192 F_over_stream_GBps 0.6466 additivity_KXV_over_F 1.0193 fullcvt_speedup 1.9427 streamcvt_speedup 2.3398
+PHASE f16 ctx8192 kdot share_of_full 0.4609
+PHASE f16 ctx8192 softmax share_of_full 0.1473
+PHASE f16 ctx8192 vpair share_of_full 0.4070
+SINK 287395.426978
+== run2 done loadavg: 8.52 6.50 5.06 8/495 138342 ==

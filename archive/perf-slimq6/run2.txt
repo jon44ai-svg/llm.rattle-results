@@ -1,0 +1,20 @@
+oracle T0=-2133 T15=230
+exact rows bad=0/24576 out0=-102661.507812
+round 0 ms A=29.77 B=56.63 C=30.80
+round 1 ms A=13.29 B=80.04 C=23.29
+round 2 ms A=12.71 B=24.23 C=62.75
+round 3 ms A=13.21 B=67.29 C=13.58
+round 4 ms A=72.47 B=60.88 C=24.86
+round 5 ms A=14.09 B=68.78 C=34.31
+round 6 ms A=12.67 B=26.98 C=64.67
+round 7 ms A=12.69 B=23.96 C=65.78
+round 8 ms A=62.65 B=34.88 C=22.71
+round 9 ms A=75.91 B=25.74 C=74.99
+round 10 ms A=12.69 B=24.55 C=72.12
+round 11 ms A=23.83 B=82.08 C=72.12
+round 12 ms A=23.83 B=79.94 C=33.96
+round 13 ms A=62.38 B=74.38 C=22.77
+round 14 ms A=12.83 B=80.27 C=23.19
+A276 best 12.67 ms 1.99 Gelem/s paired-median vs A 1.000
+B212 best 23.96 ms 1.05 Gelem/s paired-median vs A 0.517
+C244 best 13.58 ms 1.85 Gelem/s paired-median vs A 0.571

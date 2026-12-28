@@ -1,0 +1,158 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+
+pub mod Maddubs
+pub from Maddubs use body as maddubs_body
+
+from Prim.Native.Nat use ℕ, suc, zero, ◌<◌, ◌≤◌, ◌%◌, ◌*◌, ◌+◌, ◌/◌
+from RattleIntegers.Integer use negative, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌≤ℤ◌
+from native.List use get_or, length, replicate
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use ◌≡◌
+
+abbrev pub at_u : List ℕ → (index : ℕ) → ℕ
+at_u all i = get_or all i 0
+
+abbrev pub at_q : List ℤ → (index : ℕ) → ℤ
+at_q all i = get_or all i (pos 0)
+
+-- The exact integer dot. Recursive on both lists so induction proofs
+-- step one element at a time; mismatched tails contribute nothing, and
+-- the contract requires equal lengths anyway.
+abbrev pub dot : List ℕ → List ℤ → ℤ
+dot [] _ = pos 0
+dot (_ ∷ _) [] = pos 0
+dot (x ∷ xs) (y ∷ ys) = pos x *ℤ y +ℤ dot xs ys
+
+-- Every unpacked Q6 value fits 6 bits. Load-bearing for the
+-- `vpmaddubsw` saturation bound: |pair| <= 2 * 63 * 127 = 16002,
+-- still far inside i16 (32767), so the Q4_K asm body is reused
+-- unchanged; only the length bound shrinks (262144, so the exact
+-- dot 63 * 127 * 262144 = 2097414144 stays inside i32).
+abbrev pub AllU6 : List ℕ → Type 0
+AllU6 u = (i : ℕ) → i < length u → at_u u i ≤ 63
+
+-- Every Q8_K activation is in the quantizer's range [-127, 127]
+-- (never -128). Also load-bearing for the saturation bound above.
+abbrev pub AllQ8 : List ℤ → Type 0
+AllQ8 q =
+    (i : ℕ) → i < length q
+    → (negative 127 ≤ℤ at_q q i) × (at_q q i ≤ℤ pos 127)
+
+-- ---- Q6_K block (Stage B) ----
+--
+-- A 210-byte ggml `block_q6_K`: ql [0..128] (low 4 bits of each of
+-- 256 weights), qh [128..192] (high 2 bits, 4 weights per byte),
+-- scales [192..208] (16 signed i8, one per 16-weight subblock),
+-- d f16 [208..210]. The centered weight is u[i] - 32 with u[i] the
+-- unpacked 6-bit value, so with D_j the unsigned dot of subblock
+-- j's 16 values against q and B_j = bsums[j] the 16-wide q sum,
+--   S = sum_j scale_j * D_j,   M = sum_j scale_j * B_j,
+--   T = S - 32 * M = sum_j scale_j * sum_lane (u - 32) * q,
+-- and vec_dot = d_q8 * f16(d) * T is float, outside the kernel
+-- (the S/M split is the Q4_K Stage B shape: centering is folded
+-- into the bsums term, no float and no signed weight bytes in the
+-- proved core). Bounds, all attained or tight per factor:
+-- |D_j| <= 16 * 63 * 127 = 128016, |B_j| <= 2032, |scale_j| <= 128,
+-- so |S| <= 16 * 128 * 128016 = 262176768 and
+-- |M| <= 16 * 128 * 2032 = 4161536, both attained (u = 63,
+-- scale = -128, q = 127). |T| <= 133169152 by the centered form.
+--
+-- A subblock is 16 weights but `maddubs_dot_u6` consumes multiples
+-- of 32, and two adjacent subblocks have different scales, so one
+-- 32-dot cannot separate D_{2k} from D_{2k+1}. Each subblock dot is
+-- therefore one asm call on zero-padded length-32 inputs
+-- (`padded_u6s` / `padded_qs` below; the padded lanes contribute
+-- exactly 0, lemma `dot-padded` in proofs/Lib.antt). That is 16 asm
+-- calls per block: the correctness stepping stone, not the fused
+-- speed path (which would unpack a 32-quadrant and fold the two
+-- scales into the `vpmaddwd` word vector; see DESIGN.md section 3
+-- in llm.rattle/kernels/q6k).
+--
+-- The unpack formulas are written branchlessly in arithmetic
+-- (% and /) rather than ggml's masks/shifts/branches, and the code
+-- mirrors them term for term: for byte inputs and j < 16 / i < 256
+-- they are exactly the ggml ql/qh layout and the i8 scale reading
+-- (checked exhaustively against the Python oracle in oracle.py).
+-- The trailing % 64 / % 256 makes the range facts definitional.
+
+
+-- |x| <= n, for ensures bounds.
+abbrev pub Within : ℤ → ℕ → Type 0
+Within x n = (negative n ≤ℤ x) × (x ≤ℤ pos n)
+
+-- Signed i8 scale of subblock j, from byte block[192 + j]:
+-- c = byte % 256, scale = c % 128 - 128 * (c / 128), i.e. the low
+-- 7 bits minus 128 iff the sign bit is set. Range [-128, 127] for
+-- every input list, by the % 256.
+abbrev pub scale_of : List ℕ → ℕ → ℤ
+scale_of block j =
+    pos ((at_u block (192 + j) % 256) % 128)
+    +ℤ negative (128 * ((at_u block (192 + j) % 256) / 128))
+
+-- Unpacked 6-bit value u[i], i in 0..256. Two halves of 128;
+-- within a half, lane = i % 32, quadrant = (i % 128) / 32 in 0..3.
+-- Odd quadrants read the second ql group of the half
+-- (32 * (quadrant % 2)); quadrants 2..3 take the high nibble
+-- (divisor 1 + 15 * (quadrant / 2)); the high 2 bits sit at bit
+-- offset 2 * quadrant in qh[128 + 32 * half + lane], extracted by
+-- dividing by 4^quadrant = (1 + 3 * (quadrant % 2))
+-- * (1 + 15 * (quadrant / 2)) and taking % 4.
+abbrev pub u6_at : List ℕ → ℕ → ℕ
+u6_at block i =
+    (at_u block (64 * (i / 128) + 32 * (((i % 128) / 32) % 2) + i % 32)
+       / (1 + 15 * (((i % 128) / 32) / 2)) % 16
+     + 16 * (at_u block (128 + 32 * (i / 128) + i % 32)
+       / ((1 + 3 * (((i % 128) / 32) % 2))
+          * (1 + 15 * (((i % 128) / 32) / 2))) % 4)) % 64
+
+-- The n unpacked values starting at position i (n = 16, i = 16*j
+-- for one subblock), and the n activations starting at position i.
+abbrev pub u6s_from : List ℕ → ℕ → ℕ → List ℕ
+u6s_from _ _ zero = []
+u6s_from block i (suc n) = u6_at block i ∷ u6s_from block (i + 1) n
+
+abbrev pub qs_from : List ℤ → ℕ → ℕ → List ℤ
+qs_from _ _ zero = []
+qs_from q i (suc n) = at_q q i ∷ qs_from q (i + 1) n
+
+-- Subblock j's inputs zero-padded to the length 32 the asm dot
+-- consumes. The padded lanes are exactly 0 on both sides.
+abbrev pub padded_u6s : List ℕ → ℕ → List ℕ
+padded_u6s block j = u6s_from block (16 * j) 16 ++ replicate 16 0
+
+abbrev pub padded_qs : List ℤ → ℕ → List ℤ
+padded_qs q j = qs_from q (16 * j) 16 ++ replicate 16 (pos 0)
+
+-- Sum of the n activations starting at position i.
+abbrev pub qsum_from : List ℤ → ℕ → ℕ → ℤ
+qsum_from _ _ zero = pos 0
+qsum_from q i (suc n) = at_q q i +ℤ qsum_from q (i + 1) n
+
+-- Q8_K bsums really are the 16-wide activation sums. Load-bearing:
+-- without it, exactness of M from bsums is unprovable.
+abbrev pub BsumsOf : List ℤ → List ℤ → Type 0
+BsumsOf q bsums =
+    (length bsums ≡ 16)
+    × ((j : ℕ) → j < 16 → at_q bsums j ≡ qsum_from q (16 * j) 16)
+
+-- S and M summed over the first n subblocks (n = 16 for a block);
+-- recursion on n so loop invariants step one subblock at a time.
+abbrev pub s_sum : List ℕ → List ℤ → ℕ → ℤ
+s_sum _ _ zero = pos 0
+s_sum block q (suc n) =
+    s_sum block q n
+    +ℤ scale_of block n
+       *ℤ dot (u6s_from block (16 * n) 16) (qs_from q (16 * n) 16)
+
+abbrev pub m_sum : List ℕ → List ℤ → ℕ → ℤ
+m_sum _ _ zero = pos 0
+m_sum block q (suc n) =
+    m_sum block q n
+    +ℤ scale_of block n *ℤ qsum_from q (16 * n) 16
+
+abbrev pub q6k_S : List ℕ → List ℤ → ℤ
+q6k_S block q = s_sum block q 16
+
+abbrev pub q6k_M : List ℕ → List ℤ → ℤ
+q6k_M block q = m_sum block q 16

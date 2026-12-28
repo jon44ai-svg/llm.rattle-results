@@ -1,0 +1,6 @@
+19:33:49Z MemAvailable 0.27 GiB 1.21, 0.81, 0.85
+19:33:59Z MemAvailable 0.36 GiB 1.03, 0.78, 0.84
+19:34:09Z MemAvailable 0.35 GiB 1.18, 0.82, 0.85
+19:34:19Z MemAvailable 0.29 GiB 1.07, 0.81, 0.85
+19:34:29Z MemAvailable 0.47 GiB 0.98, 0.80, 0.84
+19:34:39Z MemAvailable 0.48 GiB 0.83, 0.78, 0.83

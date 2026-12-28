@@ -1,0 +1,227 @@
+#![dialect(Rust)]
+
+// Threading probe: row-partitioned parallel matvec, synthetic packed-nibble
+// weights (Q4-like: 0.5 B/elem, unpack+dequant-ish scalar dot vs f32 x).
+// Shapes are real Qwen3-0.6B: blk.0.attn_q 2048x1024, token_embd 151936x1024.
+// Modes: (a) spawn-per-matvec via std::thread::scope (main takes partition 0,
+// spawns n-1), (b) persistent workers + std Barrier (2 waits/matvec),
+// (c) empty-work overhead for both. Unproved build.
+
+use std::sync::Barrier;
+use std::thread;
+use std::time::Instant;
+
+const COLS: usize = 1024;
+const ROW_BYTES: usize = COLS / 2;
+
+fn compute_rows(w: &[u8], x: &[f32], row0: usize, out: &mut [f32]) {
+    let mut r = 0;
+    while r < out.len() {
+        let base = (row0 + r) * ROW_BYTES;
+        let mut acc = 0.0f32;
+        let mut j = 0;
+        while j < ROW_BYTES {
+            let b = w[base + j];
+            acc += ((b & 15) as f32 - 7.5) * x[2 * j];
+            acc += ((b >> 4) as f32 - 7.5) * x[2 * j + 1];
+            j += 1;
+        }
+        out[r] = acc;
+        r += 1;
+    }
+}
+
+fn checksum(out: &[f32]) -> f32 {
+    let mut s = 0.0f32;
+    let mut i = 0;
+    while i < out.len() {
+        s += out[i];
+        i += 997;
+    }
+    s
+}
+
+fn bench_spawn(w: &[u8], x: &[f32], out: &mut [f32], n: usize, reps: usize) -> f64 {
+    let rows = out.len();
+    let per = (rows + n - 1) / n;
+    let mut rep = 0;
+    // warmup
+    while rep < 2 {
+        thread::scope(|scope| {
+            let mut first: Option<&mut [f32]> = None;
+            for (i, chunk) in out.chunks_mut(per).enumerate() {
+                if i == 0 {
+                    first = Some(chunk);
+                } else {
+                    scope.spawn(move || compute_rows(w, x, i * per, chunk));
+                }
+            }
+            if let Some(c) = first {
+                compute_rows(w, x, 0, c);
+            }
+        });
+        rep += 1;
+    }
+    let t = Instant::now();
+    rep = 0;
+    while rep < reps {
+        thread::scope(|scope| {
+            let mut first: Option<&mut [f32]> = None;
+            for (i, chunk) in out.chunks_mut(per).enumerate() {
+                if i == 0 {
+                    first = Some(chunk);
+                } else {
+                    scope.spawn(move || compute_rows(w, x, i * per, chunk));
+                }
+            }
+            if let Some(c) = first {
+                compute_rows(w, x, 0, c);
+            }
+        });
+        rep += 1;
+    }
+    t.elapsed().as_nanos() as f64 / reps as f64 / 1000.0 // us/matvec
+}
+
+fn bench_pool(w: &[u8], x: &[f32], out: &mut [f32], n: usize, reps: usize) -> f64 {
+    let rows = out.len();
+    let per = (rows + n - 1) / n;
+    let barrier = Barrier::new(n);
+    let barrier_ref = &barrier;
+    let total_reps = reps + 2; // 2 warmup reps, then main stamps t0 before releasing start barrier
+    let mut elapsed_ns: u128 = 0;
+    thread::scope(|scope| {
+        let mut first: Option<&mut [f32]> = None;
+        for (i, chunk) in out.chunks_mut(per).enumerate() {
+            if i == 0 {
+                first = Some(chunk);
+            } else {
+                scope.spawn(move || {
+                    let mut rep = 0;
+                    while rep < total_reps {
+                        barrier_ref.wait();
+                        compute_rows(w, x, i * per, chunk);
+                        barrier_ref.wait();
+                        rep += 1;
+                    }
+                });
+            }
+        }
+        if let Some(c) = first {
+            let mut rep = 0;
+            let mut t0 = Instant::now();
+            while rep < total_reps {
+                if rep == 2 {
+                    t0 = Instant::now();
+                }
+                barrier_ref.wait();
+                compute_rows(w, x, 0, c);
+                barrier_ref.wait();
+                rep += 1;
+            }
+            elapsed_ns = t0.elapsed().as_nanos();
+        }
+    });
+    elapsed_ns as f64 / reps as f64 / 1000.0
+}
+
+fn bench_empty_spawn(n: usize, reps: usize) -> f64 {
+    let t = Instant::now();
+    let mut rep = 0;
+    while rep < reps {
+        thread::scope(|scope| {
+            let mut i = 1;
+            while i < n {
+                scope.spawn(|| {});
+                i += 1;
+            }
+        });
+        rep += 1;
+    }
+    t.elapsed().as_nanos() as f64 / reps as f64 / 1000.0
+}
+
+fn bench_empty_barrier(n: usize, reps: usize) -> f64 {
+    if n == 1 {
+        return 0.0;
+    }
+    let barrier = Barrier::new(n);
+    let barrier_ref = &barrier;
+    let t = Instant::now();
+    thread::scope(|scope| {
+        let mut i = 1;
+        while i < n {
+            scope.spawn(move || {
+                let mut rep = 0;
+                while rep < reps {
+                    barrier_ref.wait();
+                    barrier_ref.wait();
+                    rep += 1;
+                }
+            });
+            i += 1;
+        }
+        let mut rep = 0;
+        while rep < reps {
+            barrier_ref.wait();
+            barrier_ref.wait();
+            rep += 1;
+        }
+    });
+    t.elapsed().as_nanos() as f64 / reps as f64 / 1000.0
+}
+
+fn bench_shape(name: &str, rows: usize, reps: usize) {
+    let mut w: Vec<u8> = Vec::with_capacity(rows * ROW_BYTES);
+    let mut seed: u64 = 0x9e3779b97f4a7c15;
+    let mut i = 0;
+    while i < rows * ROW_BYTES {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        w.push((seed >> 33) as u8);
+        i += 1;
+    }
+    let mut x: Vec<f32> = Vec::with_capacity(COLS);
+    i = 0;
+    while i < COLS {
+        x.push(((i % 17) as f32 - 8.0) * 0.01);
+        i += 1;
+    }
+    let mut out: Vec<f32> = Vec::with_capacity(rows);
+    i = 0;
+    while i < rows {
+        out.push(0.0);
+        i += 1;
+    }
+    println!("shape {} rows={} cols={} weight_MB={:.2} reps={}", name, rows, COLS, (rows * ROW_BYTES) as f64 / 1.0e6, reps);
+    let mut base_spawn = 0.0f64;
+    let mut base_pool = 0.0f64;
+    for n in [1usize, 2, 4, 8] {
+        let us_spawn = bench_spawn(&w, &x, &mut out, n, reps);
+        let c1 = checksum(&out);
+        let us_pool = bench_pool(&w, &x, &mut out, n, reps);
+        let c2 = checksum(&out);
+        if n == 1 {
+            base_spawn = us_spawn;
+            base_pool = us_pool;
+        }
+        println!(
+            "  threads={} spawn_us={:.1} spawn_speedup={:.2} pool_us={:.1} pool_speedup={:.2} checksum={:.3}/{:.3}",
+            n, us_spawn, base_spawn / us_spawn, us_pool, base_pool / us_pool, c1, c2
+        );
+    }
+}
+
+fn main() {
+    match thread::available_parallelism() {
+        Ok(v) => println!("available_parallelism={}", v.get()),
+        Err(_) => println!("available_parallelism=err"),
+    }
+    for n in [1usize, 2, 4, 8] {
+        let es = bench_empty_spawn(n, 2000);
+        let eb = bench_empty_barrier(n, 2000);
+        println!("overhead threads={} empty_scope_spawn_us={:.2} empty_barrier_pair_us={:.2}", n, es, eb);
+    }
+    bench_shape("blk.0.attn_q", 2048, 300);
+    bench_shape("token_embd", 151936, 5);
+    println!("done");
+}

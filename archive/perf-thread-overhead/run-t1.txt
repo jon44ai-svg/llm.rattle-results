@@ -1,0 +1,17 @@
+threads=1 loadavg: 4.06 5.27 5.10
+work_target_us=0 iters=0 reps=5000
+  spin-gen  median        11 ns/dispatch  min        11  max        12
+  barrier   median      1762 ns/dispatch  min      1312  max      2821
+  condvar   median        15 ns/dispatch  min        15  max        19
+  spawn     median         2 ns/dispatch  min         2  max         2
+work_target_us=25 iters=10313 reps=2000
+  spin-gen  median     51238 ns/dispatch  min     22611  max     69659
+  barrier   median     52837 ns/dispatch  min     32667  max     89166
+  condvar   median     37146 ns/dispatch  min     23471  max     48131
+  spawn     median     23750 ns/dispatch  min     21789  max    470977
+work_target_us=75 iters=34975 reps=1000
+  spin-gen  median     94225 ns/dispatch  min     87283  max    189525
+  barrier   median    109456 ns/dispatch  min     92803  max    140523
+  condvar   median    105287 ns/dispatch  min     94156  max    173441
+  spawn     median     74431 ns/dispatch  min     73737  max    533862
+sink=4213317585176158826

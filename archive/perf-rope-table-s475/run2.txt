@@ -1,0 +1,11 @@
+loadavg: 8.96 6.41 5.46 12/496 76764
+exact theta=1e+06 cap=4096 freqhoist_memcmp_diff=0 onfly_diff_rows=0/4096 sincos_diff_entries=0/524288 max_ulp=0
+exact theta=10000 cap=4096 freqhoist_memcmp_diff=0 onfly_diff_rows=0/4096 sincos_diff_entries=0/524288 max_ulp=0
+exact apply reload_vs_hoist q_diff=0 k_diff=0 (256 pos)
+build cap=256 table_KiB=128 cur_ms_med=2.783 freqhoist_ms_med=1.057 paired_speedup_med=2.663 chk=9.002847
+build cap=4096 table_KiB=2048 cur_ms_med=62.433 freqhoist_ms_med=25.977 paired_speedup_med=2.544 chk=9.045618
+build cap=40960 table_KiB=20480 cur_ms_med=601.876 freqhoist_ms_med=271.423 paired_speedup_med=2.337 chk=9.445628
+onfly_row_us_med=3.990 sincos_row_us_med=3.686 (64 cos+64 sin / token)
+apply24heads reload_us_med=2.361 hoist_us_med=1.200 aa_us_med=3.332 paired_hoist_speedup_med=1.426 paired_aa_med=0.709 chk=220034.751029
+apply per decode token x28 layers: reload=66.11 us hoist=33.61 us
+loadavg: 9.65 6.96 5.69 10/489 77103

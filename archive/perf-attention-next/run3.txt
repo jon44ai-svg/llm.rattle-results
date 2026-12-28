@@ -1,0 +1,83 @@
+run3 loadavg_before 1.41 1.43 1.34
+check ctx=128 variant=cur bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=128 variant=pair bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=128 variant=pair_fused bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=128 variant=pair_online bad_bits=52156/57344 max_abs=7.451e-8 rel_l2=3.203e-7
+check ctx=128 variant=pair_vexp bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=128 variant=pair_fma bad_bits=49033/57344 max_abs=5.960e-8 rel_l2=2.065e-7
+check ctx=128 variant=pair_fma_vexp bad_bits=49033/57344 max_abs=5.960e-8 rel_l2=2.065e-7
+check ctx=128 variant=pair_polyexp bad_bits=56639/57344 max_abs=3.707e-7 rel_l2=2.365e-6
+check ctx=128 variant=pair_fma_polyexp bad_bits=56647/57344 max_abs=3.688e-7 rel_l2=2.371e-6
+bench ctx=128 variant=cur reps=20 med_ms=3.5229 min_ms=2.1088 paired_vs_cur_median=1.0000 paired_min=1.0000 paired_max=1.0000 kv_mib_shared=28.0 gib_s_at_shared_traffic=7.76 checksum=-1.720337644e-1
+raw ctx=128 variant=cur times_ms=3.6287,3.6434,2.1088,2.1402,3.5229,2.1582,
+bench ctx=128 variant=pair reps=20 med_ms=3.1033 min_ms=1.8248 paired_vs_cur_median=1.0942 paired_min=0.6728 paired_max=1.9966 kv_mib_shared=28.0 gib_s_at_shared_traffic=8.81 checksum=-1.720337644e-1
+raw ctx=128 variant=pair times_ms=3.3163,1.8248,3.1033,3.1812,1.8498,3.0856,
+bench ctx=128 variant=pair_fused reps=20 med_ms=3.1025 min_ms=1.7495 paired_vs_cur_median=1.2336 paired_min=0.5542 paired_max=2.0133 kv_mib_shared=28.0 gib_s_at_shared_traffic=8.81 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_fused times_ms=1.8024,1.8668,3.2736,3.8616,3.1025,1.7495,
+bench ctx=128 variant=pair_online reps=20 med_ms=3.1229 min_ms=1.6831 paired_vs_cur_median=1.1667 paired_min=0.6696 paired_max=2.0006 kv_mib_shared=28.0 gib_s_at_shared_traffic=8.76 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_online times_ms=3.2650,3.1229,3.1491,1.6831,1.7609,3.1135,
+bench ctx=128 variant=pair_vexp reps=20 med_ms=1.8166 min_ms=1.7718 paired_vs_cur_median=1.1880 paired_min=1.0997 paired_max=2.0480 kv_mib_shared=28.0 gib_s_at_shared_traffic=15.05 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_vexp times_ms=1.7718,1.8587,1.8145,1.8021,3.2035,1.8166,
+bench ctx=128 variant=pair_fma reps=20 med_ms=3.0266 min_ms=1.5724 paired_vs_cur_median=1.2007 paired_min=0.6961 paired_max=1.3611 kv_mib_shared=28.0 gib_s_at_shared_traffic=9.03 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_fma times_ms=2.9798,3.0343,2.8325,1.5724,3.0266,3.1002,
+bench ctx=128 variant=pair_fma_vexp reps=20 med_ms=1.6720 min_ms=1.6057 paired_vs_cur_median=2.0789 paired_min=0.7119 paired_max=2.2690 kv_mib_shared=28.0 gib_s_at_shared_traffic=16.35 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_fma_vexp times_ms=1.7455,1.6057,1.6720,3.0064,1.6361,1.6202,
+bench ctx=128 variant=pair_polyexp reps=20 med_ms=1.8251 min_ms=1.7611 paired_vs_cur_median=1.1864 paired_min=1.1342 paired_max=1.9302 kv_mib_shared=28.0 gib_s_at_shared_traffic=14.98 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_polyexp times_ms=3.1150,3.2123,1.7988,1.7611,1.8251,1.8191,
+bench ctx=128 variant=pair_fma_polyexp reps=20 med_ms=3.0113 min_ms=1.6741 paired_vs_cur_median=1.1485 paired_min=0.7003 paired_max=2.1676 kv_mib_shared=28.0 gib_s_at_shared_traffic=9.08 checksum=-1.720337644e-1
+raw ctx=128 variant=pair_fma_polyexp times_ms=1.6741,1.7377,3.0113,3.0364,3.0674,2.9414,
+check ctx=512 variant=cur bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=512 variant=pair bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=512 variant=pair_fused bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=512 variant=pair_online bad_bits=54645/57344 max_abs=8.941e-8 rel_l2=6.251e-7
+check ctx=512 variant=pair_vexp bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=512 variant=pair_fma bad_bits=51373/57344 max_abs=3.725e-8 rel_l2=2.761e-7
+check ctx=512 variant=pair_fma_vexp bad_bits=51373/57344 max_abs=3.725e-8 rel_l2=2.761e-7
+check ctx=512 variant=pair_polyexp bad_bits=56716/57344 max_abs=1.800e-7 rel_l2=2.568e-6
+check ctx=512 variant=pair_fma_polyexp bad_bits=56735/57344 max_abs=1.881e-7 rel_l2=2.570e-6
+bench ctx=512 variant=cur reps=6 med_ms=12.5436 min_ms=7.1423 paired_vs_cur_median=1.0000 paired_min=1.0000 paired_max=1.0000 kv_mib_shared=112.0 gib_s_at_shared_traffic=8.72 checksum=-4.598477977e0
+raw ctx=512 variant=cur times_ms=12.0263,12.5436,12.6844,7.1423,12.1061,13.0435,
+bench ctx=512 variant=pair reps=6 med_ms=10.8528 min_ms=6.3362 paired_vs_cur_median=1.2019 paired_min=0.6769 paired_max=1.9106 kv_mib_shared=112.0 gib_s_at_shared_traffic=10.08 checksum=-4.598477977e0
+raw ctx=512 variant=pair times_ms=11.9652,6.7023,11.1948,10.5514,6.3362,10.8528,
+bench ctx=512 variant=pair_fused reps=6 med_ms=8.0204 min_ms=6.3199 paired_vs_cur_median=1.6263 paired_min=0.8531 paired_max=2.0025 kv_mib_shared=112.0 gib_s_at_shared_traffic=13.64 checksum=-4.598477977e0
+raw ctx=512 variant=pair_fused times_ms=6.7185,14.7040,6.3344,6.3199,10.7647,8.0204,
+bench ctx=512 variant=pair_online reps=6 med_ms=11.3776 min_ms=6.3958 paired_vs_cur_median=1.1149 paired_min=0.6156 paired_max=1.9257 kv_mib_shared=112.0 gib_s_at_shared_traffic=9.61 checksum=-4.598477977e0
+raw ctx=512 variant=pair_online times_ms=11.2509,6.5138,11.3776,11.6019,6.3958,12.4330,
+bench ctx=512 variant=pair_vexp reps=6 med_ms=10.7492 min_ms=6.8050 paired_vs_cur_median=1.7282 paired_min=0.6507 paired_max=1.8640 kv_mib_shared=112.0 gib_s_at_shared_traffic=10.18 checksum=-4.598477977e0
+raw ctx=512 variant=pair_vexp times_ms=6.9588,11.5394,6.8050,10.9767,10.7492,7.4473,
+bench ctx=512 variant=pair_fma reps=6 med_ms=9.3871 min_ms=5.7324 paired_vs_cur_median=1.3895 paired_min=1.1097 paired_max=2.1119 kv_mib_shared=112.0 gib_s_at_shared_traffic=11.65 checksum=-4.598477977e0
+raw ctx=512 variant=pair_fma times_ms=10.8374,5.9524,10.2927,6.0107,5.7324,9.3871,
+bench ctx=512 variant=pair_fma_vexp reps=6 med_ms=10.2648 min_ms=5.9390 paired_vs_cur_median=1.9886 paired_min=0.6610 paired_max=2.1963 kv_mib_shared=112.0 gib_s_at_shared_traffic=10.66 checksum=-4.598477977e0
+raw ctx=512 variant=pair_fma_vexp times_ms=6.0476,11.1072,6.1950,10.8054,10.2648,5.9390,
+bench ctx=512 variant=pair_polyexp reps=6 med_ms=11.2299 min_ms=6.7235 paired_vs_cur_median=1.1615 paired_min=0.8356 paired_max=1.8601 kv_mib_shared=112.0 gib_s_at_shared_traffic=9.74 checksum=-4.598477977e0
+raw ctx=512 variant=pair_polyexp times_ms=11.4319,6.7436,10.8964,6.7235,14.4886,11.2299,
+bench ctx=512 variant=pair_fma_polyexp reps=6 med_ms=6.5103 min_ms=6.0798 paired_vs_cur_median=1.9764 paired_min=0.6815 paired_max=2.0863 kv_mib_shared=112.0 gib_s_at_shared_traffic=16.80 checksum=-4.598477977e0
+raw ctx=512 variant=pair_fma_polyexp times_ms=6.1994,10.5158,6.0798,10.4804,6.1254,6.5103,
+check ctx=2048 variant=cur bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=2048 variant=pair bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=2048 variant=pair_fused bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=2048 variant=pair_online bad_bits=55979/57344 max_abs=9.872e-8 rel_l2=1.253e-6
+check ctx=2048 variant=pair_vexp bad_bits=0/57344 max_abs=0.000e0 rel_l2=0.000e0
+check ctx=2048 variant=pair_fma bad_bits=53050/57344 max_abs=2.328e-8 rel_l2=3.751e-7
+check ctx=2048 variant=pair_fma_vexp bad_bits=53050/57344 max_abs=2.328e-8 rel_l2=3.751e-7
+check ctx=2048 variant=pair_polyexp bad_bits=56809/57344 max_abs=1.099e-7 rel_l2=2.765e-6
+check ctx=2048 variant=pair_fma_polyexp bad_bits=56787/57344 max_abs=1.062e-7 rel_l2=2.764e-6
+bench ctx=2048 variant=cur reps=2 med_ms=44.3837 min_ms=30.6089 paired_vs_cur_median=1.0000 paired_min=1.0000 paired_max=1.0000 kv_mib_shared=448.0 gib_s_at_shared_traffic=9.86 checksum=-1.730346106e0
+raw ctx=2048 variant=cur times_ms=44.0499,44.3837,30.6089,44.6011,32.2696,47.5445,
+bench ctx=2048 variant=pair reps=2 med_ms=38.4974 min_ms=37.8375 paired_vs_cur_median=1.1693 paired_min=0.7780 paired_max=1.2354 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.36 checksum=-1.730346106e0
+raw ctx=2048 variant=pair times_ms=38.4974,37.9583,39.3439,37.8375,39.7346,38.4863,
+bench ctx=2048 variant=pair_fused reps=2 med_ms=38.2847 min_ms=23.8664 paired_vs_cur_median=1.1651 paired_min=0.8322 paired_max=1.8688 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.43 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_fused times_ms=37.8090,38.2847,36.6970,23.8664,38.7778,39.0748,
+bench ctx=2048 variant=pair_online reps=2 med_ms=39.4666 min_ms=25.6060 paired_vs_cur_median=1.1315 paired_min=0.8176 paired_max=1.8568 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.09 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_online times_ms=45.5158,50.4473,25.8324,39.4170,39.4666,25.6060,
+bench ctx=2048 variant=pair_vexp reps=2 med_ms=26.4093 min_ms=25.4608 paired_vs_cur_median=1.6806 paired_min=0.7996 paired_max=1.7062 kv_mib_shared=448.0 gib_s_at_shared_traffic=16.57 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_vexp times_ms=25.9768,26.4093,38.2816,26.1411,25.4608,38.6306,
+bench ctx=2048 variant=pair_fma reps=2 med_ms=36.0620 min_ms=34.9911 paired_vs_cur_median=1.2337 paired_min=0.8491 paired_max=1.2439 kv_mib_shared=448.0 gib_s_at_shared_traffic=12.13 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_fma times_ms=35.4137,38.4369,36.0468,36.0620,34.9911,38.5396,
+bench ctx=2048 variant=pair_fma_vexp reps=2 med_ms=36.5985 min_ms=22.8900 paired_vs_cur_median=1.2851 paired_min=1.0915 paired_max=1.4046 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.95 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_fma_vexp times_ms=36.4622,40.6628,22.8900,36.5985,22.9738,36.9965,
+bench ctx=2048 variant=pair_polyexp reps=2 med_ms=38.8653 min_ms=26.1794 paired_vs_cur_median=1.6733 paired_min=0.7860 paired_max=1.6954 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.26 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_polyexp times_ms=26.3244,26.1794,38.9433,26.4008,38.8653,40.1476,
+bench ctx=2048 variant=pair_fma_polyexp reps=2 med_ms=36.7923 min_ms=26.2715 paired_vs_cur_median=1.2162 paired_min=0.8319 paired_max=1.8097 kv_mib_shared=448.0 gib_s_at_shared_traffic=11.89 checksum=-1.730346106e0
+raw ctx=2048 variant=pair_fma_polyexp times_ms=36.2196,37.0480,36.7923,36.5574,38.0491,26.2715,
+loadavg_after 1.25 1.40 1.33

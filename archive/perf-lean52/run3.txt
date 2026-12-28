@@ -1,0 +1,4 @@
+s415 glance: dense 1.928s glance 2.139s paired_ratio 1.109 [VM t1] survivors 1.0/151936 (0.00%) argmax_ok 32/32
+s418 prefix: copy+hash 0.0727s (1.6 GB/s) memcmp_identical 1 recompute_prefix_modelled 7.952s @pp64.4 tok/s speedup_prefix 109.4x wall_512+32 14.83x [VM t1]
+s421 attn ctx1024: pair_base 1547.80 us/layer fast 1689.05 us/layer paired 0.916x bit_identical 1 [VM t1]
+s421 attn ctx4096: pair_base 6830.49 us/layer fast 6884.84 us/layer paired 0.992x bit_identical 1 [VM t1]

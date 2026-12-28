@@ -1,0 +1,350 @@
+== run1 loadavg: 3.60 3.65 4.02 5/495 130595 ==
+NUM f32 ctx1 mode0         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode0         online       max_abs 5.960e-08 rel_l2 7.170e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         block32      max_abs 5.960e-08 rel_l2 7.036e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         block64      max_abs 5.960e-08 rel_l2 7.036e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode1         online       max_abs 7.629e-06 rel_l2 4.604e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         block32      max_abs 7.629e-06 rel_l2 4.605e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         block64      max_abs 7.629e-06 rel_l2 4.605e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode2         online       max_abs 5.960e-08 rel_l2 6.494e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         block32      max_abs 5.960e-08 rel_l2 6.470e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         block64      max_abs 5.960e-08 rel_l2 6.470e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode0         online       max_abs 5.960e-08 rel_l2 6.588e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         block32      max_abs 5.960e-08 rel_l2 6.505e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         block64      max_abs 5.960e-08 rel_l2 6.505e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode1         online       max_abs 7.629e-06 rel_l2 3.806e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         block32      max_abs 7.629e-06 rel_l2 3.818e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         block64      max_abs 7.629e-06 rel_l2 3.818e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode2         online       max_abs 5.960e-08 rel_l2 6.064e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         block32      max_abs 5.960e-08 rel_l2 6.078e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         block64      max_abs 5.960e-08 rel_l2 6.078e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode0        online       max_abs 1.192e-07 rel_l2 1.953e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        block32      max_abs 5.960e-08 rel_l2 1.695e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        block64      max_abs 7.451e-08 rel_l2 1.699e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode1        online       max_abs 7.629e-06 rel_l2 7.044e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        block32      max_abs 7.629e-06 rel_l2 7.017e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        block64      max_abs 7.629e-06 rel_l2 7.016e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode2        online       max_abs 1.192e-07 rel_l2 1.114e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        block32      max_abs 1.192e-07 rel_l2 1.023e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        block64      max_abs 1.192e-07 rel_l2 9.990e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode0        online       max_abs 8.941e-08 rel_l2 1.864e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        block32      max_abs 7.451e-08 rel_l2 1.765e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        block64      max_abs 7.451e-08 rel_l2 1.746e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode1        online       max_abs 9.537e-06 rel_l2 8.555e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        block32      max_abs 9.537e-06 rel_l2 8.886e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        block64      max_abs 9.537e-06 rel_l2 8.498e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode2        online       max_abs 1.192e-07 rel_l2 8.850e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        block32      max_abs 1.192e-07 rel_l2 8.771e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        block64      max_abs 1.192e-07 rel_l2 8.809e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx512 mode1       online       max_abs 1.907e-05 rel_l2 1.465e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       block32      max_abs 1.907e-05 rel_l2 1.466e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       block64      max_abs 1.907e-05 rel_l2 1.465e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx512 mode2       online       max_abs 2.086e-07 rel_l2 1.995e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       block32      max_abs 2.086e-07 rel_l2 1.951e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       block64      max_abs 2.086e-07 rel_l2 1.934e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx4096 mode1      online       max_abs 1.907e-05 rel_l2 1.692e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      block32      max_abs 1.907e-05 rel_l2 1.693e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      block64      max_abs 1.907e-05 rel_l2 1.694e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx4096 mode2      online       max_abs 5.960e-07 rel_l2 4.970e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      block32      max_abs 5.960e-07 rel_l2 4.966e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      block64      max_abs 5.960e-07 rel_l2 4.863e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx128 norm        online       max_abs 8.941e-08 rel_l2 3.183e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        block32      max_abs 6.706e-08 rel_l2 3.178e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        block64      max_abs 7.451e-08 rel_l2 3.183e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx128 nbuf64 iters256 footprintMiB64
+  pairfused    layer_us median 58.89 [54.31..61.76] ms/token28 1.649
+  online       layer_us median 66.72 [61.42..113.72] ms/token28 1.868
+  block32      layer_us median 67.81 [63.18..94.80] ms/token28 1.899
+  block64      layer_us median 70.91 [65.52..92.76] ms/token28 1.985
+  pairfusedAA  layer_us median 57.94 [53.64..62.09] ms/token28 1.622
+  PAIRED online      /A median 0.8671 [0.5286..0.9060]
+  PAIRED block32     /A median 0.8605 [0.6150..0.9195]
+  PAIRED block64     /A median 0.8274 [0.6481..0.9166]
+  PAIRED pairfusedAA /A median 1.0024 [0.9514..1.1208]
+NUM f32 ctx512 norm        online       max_abs 5.588e-08 rel_l2 6.251e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        block32      max_abs 5.588e-08 rel_l2 6.228e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        block64      max_abs 5.588e-08 rel_l2 6.252e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx512 nbuf16 iters64 footprintMiB64
+  pairfused    layer_us median 231.27 [218.60..286.10] ms/token28 6.476
+  online       layer_us median 293.10 [251.35..405.67] ms/token28 8.207
+  block32      layer_us median 249.23 [222.19..416.25] ms/token28 6.978
+  block64      layer_us median 263.20 [238.36..296.05] ms/token28 7.370
+  pairfusedAA  layer_us median 228.83 [209.06..294.24] ms/token28 6.407
+  PAIRED online      /A median 0.8081 [0.6416..0.8825]
+  PAIRED block32     /A median 0.9243 [0.6253..1.0274]
+  PAIRED block64     /A median 0.8892 [0.8217..1.0460]
+  PAIRED pairfusedAA /A median 1.0166 [0.8846..1.0898]
+NUM f32 ctx2048 norm       online       max_abs 6.333e-08 rel_l2 1.210e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       block32      max_abs 6.333e-08 rel_l2 1.203e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       block64      max_abs 6.519e-08 rel_l2 1.211e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx2048 nbuf4 iters16 footprintMiB64
+  pairfused    layer_us median 903.16 [832.81..1106.15] ms/token28 25.289
+  online       layer_us median 1204.62 [1130.64..1353.98] ms/token28 33.729
+  block32      layer_us median 1000.90 [892.81..1062.45] ms/token28 28.025
+  block64      layer_us median 1067.34 [969.72..1118.87] ms/token28 29.886
+  pairfusedAA  layer_us median 892.47 [837.97..941.64] ms/token28 24.989
+  PAIRED online      /A median 0.7602 [0.6496..0.9112]
+  PAIRED block32     /A median 0.9012 [0.8618..1.0943]
+  PAIRED block64     /A median 0.8394 [0.7803..1.0529]
+  PAIRED pairfusedAA /A median 1.0078 [0.9510..1.1747]
+NUM f32 ctx4096 norm       online       max_abs 5.867e-08 rel_l2 1.725e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       block32      max_abs 5.914e-08 rel_l2 1.731e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       block64      max_abs 5.914e-08 rel_l2 1.716e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx4096 nbuf2 iters8 footprintMiB64
+  pairfused    layer_us median 1807.18 [1680.05..2442.03] ms/token28 50.601
+  online       layer_us median 2125.31 [1959.98..3197.42] ms/token28 59.509
+  block32      layer_us median 2025.68 [1792.60..3366.72] ms/token28 56.719
+  block64      layer_us median 2056.83 [1914.82..2237.62] ms/token28 57.591
+  pairfusedAA  layer_us median 1757.28 [1587.82..1979.78] ms/token28 49.204
+  PAIRED online      /A median 0.8493 [0.6809..0.9297]
+  PAIRED block32     /A median 0.8962 [0.6467..1.1484]
+  PAIRED block64     /A median 0.8646 [0.8184..1.1567]
+  PAIRED pairfusedAA /A median 1.0269 [0.9611..1.3302]
+NUM f16 ctx4096 norm       online       max_abs 7.823e-08 rel_l2 1.969e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       block32      max_abs 7.264e-08 rel_l2 1.975e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       block64      max_abs 7.637e-08 rel_l2 2.007e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f16 ctx4096 nbuf4 iters8 footprintMiB64
+  pairfused    layer_us median 1214.86 [1171.48..1433.11] ms/token28 34.016
+  online       layer_us median 1659.34 [1609.55..1734.91] ms/token28 46.462
+  block32      layer_us median 1319.71 [1237.97..1874.25] ms/token28 36.952
+  block64      layer_us median 1418.29 [1314.57..2309.59] ms/token28 39.712
+  pairfusedAA  layer_us median 1205.87 [1172.18..1483.19] ms/token28 33.764
+  PAIRED online      /A median 0.7342 [0.6900..0.8870]
+  PAIRED block32     /A median 0.9144 [0.6456..1.1094]
+  PAIRED block64     /A median 0.8608 [0.5226..0.9322]
+  PAIRED pairfusedAA /A median 1.0075 [0.8257..1.0950]
+NUM f16 ctx8192 norm       online       max_abs 5.495e-08 rel_l2 2.367e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       block32      max_abs 5.215e-08 rel_l2 2.362e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       block64      max_abs 5.029e-08 rel_l2 2.377e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f16 ctx8192 nbuf2 iters4 footprintMiB64
+  pairfused    layer_us median 2407.69 [2295.45..3074.10] ms/token28 67.415
+  online       layer_us median 3293.26 [3188.38..3999.88] ms/token28 92.211
+  block32      layer_us median 2503.77 [2383.37..4418.57] ms/token28 70.106
+  block64      layer_us median 2641.56 [2525.66..3532.03] ms/token28 73.964
+  pairfusedAA  layer_us median 2351.55 [2331.82..2776.54] ms/token28 65.843
+  PAIRED online      /A median 0.7327 [0.7120..0.9175]
+  PAIRED block32     /A median 0.9631 [0.5402..1.2124]
+  PAIRED block64     /A median 0.9063 [0.7008..1.1756]
+  PAIRED pairfusedAA /A median 1.0091 [0.8806..1.3143]
+DONE sink -0.919187
+== run1 done loadavg: 2.45 3.37 3.92 12/501 130701 ==
+== run2 loadavg: 2.45 3.37 3.92 16/501 130702 ==
+NUM f32 ctx1 mode0         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx1 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         online       max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         block32      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         block64      max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx1 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode0         online       max_abs 5.960e-08 rel_l2 7.170e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         block32      max_abs 5.960e-08 rel_l2 7.036e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         block64      max_abs 5.960e-08 rel_l2 7.036e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode1         online       max_abs 7.629e-06 rel_l2 4.604e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         block32      max_abs 7.629e-06 rel_l2 4.605e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         block64      max_abs 7.629e-06 rel_l2 4.605e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx3 mode2         online       max_abs 5.960e-08 rel_l2 6.494e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         block32      max_abs 5.960e-08 rel_l2 6.470e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         block64      max_abs 5.960e-08 rel_l2 6.470e-08 nonfinite 0 exact 0
+NUM f32 ctx3 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode0         online       max_abs 5.960e-08 rel_l2 6.588e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         block32      max_abs 5.960e-08 rel_l2 6.505e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         block64      max_abs 5.960e-08 rel_l2 6.505e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode0         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode1         online       max_abs 7.629e-06 rel_l2 3.806e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         block32      max_abs 7.629e-06 rel_l2 3.818e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         block64      max_abs 7.629e-06 rel_l2 3.818e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode1         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx3 mode2         online       max_abs 5.960e-08 rel_l2 6.064e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         block32      max_abs 5.960e-08 rel_l2 6.078e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         block64      max_abs 5.960e-08 rel_l2 6.078e-08 nonfinite 0 exact 0
+NUM f16 ctx3 mode2         pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode0        online       max_abs 1.192e-07 rel_l2 1.953e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        block32      max_abs 5.960e-08 rel_l2 1.695e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        block64      max_abs 7.451e-08 rel_l2 1.699e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode0        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode1        online       max_abs 7.629e-06 rel_l2 7.044e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        block32      max_abs 7.629e-06 rel_l2 7.017e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        block64      max_abs 7.629e-06 rel_l2 7.016e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode1        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx37 mode2        online       max_abs 1.192e-07 rel_l2 1.114e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        block32      max_abs 1.192e-07 rel_l2 1.023e-07 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        block64      max_abs 1.192e-07 rel_l2 9.990e-08 nonfinite 0 exact 0
+NUM f32 ctx37 mode2        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode0        online       max_abs 8.941e-08 rel_l2 1.864e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        block32      max_abs 7.451e-08 rel_l2 1.765e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        block64      max_abs 7.451e-08 rel_l2 1.746e-07 nonfinite 0 exact 0
+NUM f16 ctx37 mode0        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode1        online       max_abs 9.537e-06 rel_l2 8.555e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        block32      max_abs 9.537e-06 rel_l2 8.886e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        block64      max_abs 9.537e-06 rel_l2 8.498e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode1        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx37 mode2        online       max_abs 1.192e-07 rel_l2 8.850e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        block32      max_abs 1.192e-07 rel_l2 8.771e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        block64      max_abs 1.192e-07 rel_l2 8.809e-08 nonfinite 0 exact 0
+NUM f16 ctx37 mode2        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx512 mode1       online       max_abs 1.907e-05 rel_l2 1.465e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       block32      max_abs 1.907e-05 rel_l2 1.466e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       block64      max_abs 1.907e-05 rel_l2 1.465e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode1       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx512 mode2       online       max_abs 2.086e-07 rel_l2 1.995e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       block32      max_abs 2.086e-07 rel_l2 1.951e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       block64      max_abs 2.086e-07 rel_l2 1.934e-07 nonfinite 0 exact 0
+NUM f32 ctx512 mode2       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx4096 mode1      online       max_abs 1.907e-05 rel_l2 1.692e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      block32      max_abs 1.907e-05 rel_l2 1.693e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      block64      max_abs 1.907e-05 rel_l2 1.694e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode1      pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f16 ctx4096 mode2      online       max_abs 5.960e-07 rel_l2 4.970e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      block32      max_abs 5.960e-07 rel_l2 4.966e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      block64      max_abs 5.960e-07 rel_l2 4.863e-07 nonfinite 0 exact 0
+NUM f16 ctx4096 mode2      pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+NUM f32 ctx128 norm        online       max_abs 8.941e-08 rel_l2 3.183e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        block32      max_abs 6.706e-08 rel_l2 3.178e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        block64      max_abs 7.451e-08 rel_l2 3.183e-07 nonfinite 0 exact 0
+NUM f32 ctx128 norm        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx128 nbuf64 iters256 footprintMiB64
+  pairfused    layer_us median 51.16 [47.12..64.76] ms/token28 1.433
+  online       layer_us median 72.75 [61.30..99.80] ms/token28 2.037
+  block32      layer_us median 57.11 [51.61..101.52] ms/token28 1.599
+  block64      layer_us median 60.52 [54.87..89.13] ms/token28 1.695
+  pairfusedAA  layer_us median 50.70 [48.14..64.89] ms/token28 1.420
+  PAIRED online      /A median 0.7128 [0.4965..0.8715]
+  PAIRED block32     /A median 0.8866 [0.4717..1.2548]
+  PAIRED block64     /A median 0.8677 [0.5602..1.1802]
+  PAIRED pairfusedAA /A median 1.0074 [0.8598..1.1847]
+NUM f32 ctx512 norm        online       max_abs 5.588e-08 rel_l2 6.251e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        block32      max_abs 5.588e-08 rel_l2 6.228e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        block64      max_abs 5.588e-08 rel_l2 6.252e-07 nonfinite 0 exact 0
+NUM f32 ctx512 norm        pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx512 nbuf16 iters64 footprintMiB64
+  pairfused    layer_us median 204.65 [190.63..239.52] ms/token28 5.730
+  online       layer_us median 264.36 [238.40..391.37] ms/token28 7.402
+  block32      layer_us median 215.70 [192.31..395.36] ms/token28 6.040
+  block64      layer_us median 228.63 [217.02..342.18] ms/token28 6.402
+  pairfusedAA  layer_us median 205.24 [192.00..264.28] ms/token28 5.747
+  PAIRED online      /A median 0.7570 [0.6080..0.8582]
+  PAIRED block32     /A median 0.9373 [0.5778..1.2455]
+  PAIRED block64     /A median 0.8968 [0.6676..1.0333]
+  PAIRED pairfusedAA /A median 0.9933 [0.8450..1.1120]
+NUM f32 ctx2048 norm       online       max_abs 6.333e-08 rel_l2 1.210e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       block32      max_abs 6.333e-08 rel_l2 1.203e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       block64      max_abs 6.519e-08 rel_l2 1.211e-06 nonfinite 0 exact 0
+NUM f32 ctx2048 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx2048 nbuf4 iters16 footprintMiB64
+  pairfused    layer_us median 770.47 [690.86..844.31] ms/token28 21.573
+  online       layer_us median 1027.51 [945.21..1146.62] ms/token28 28.770
+  block32      layer_us median 863.75 [744.65..1008.74] ms/token28 24.185
+  block64      layer_us median 915.74 [821.45..951.56] ms/token28 25.641
+  pairfusedAA  layer_us median 756.79 [668.61..809.09] ms/token28 21.190
+  PAIRED online      /A median 0.7260 [0.6756..0.8353]
+  PAIRED block32     /A median 0.8759 [0.7463..0.9900]
+  PAIRED block64     /A median 0.8554 [0.7428..0.8987]
+  PAIRED pairfusedAA /A median 1.0230 [0.8988..1.1225]
+NUM f32 ctx4096 norm       online       max_abs 5.867e-08 rel_l2 1.725e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       block32      max_abs 5.914e-08 rel_l2 1.731e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       block64      max_abs 5.914e-08 rel_l2 1.716e-06 nonfinite 0 exact 0
+NUM f32 ctx4096 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f32 ctx4096 nbuf2 iters8 footprintMiB64
+  pairfused    layer_us median 1576.70 [1513.48..1858.78] ms/token28 44.148
+  online       layer_us median 1852.29 [1751.91..2061.68] ms/token28 51.864
+  block32      layer_us median 1768.95 [1486.10..3001.72] ms/token28 49.530
+  block64      layer_us median 1841.06 [1700.15..2565.76] ms/token28 51.550
+  pairfusedAA  layer_us median 1558.73 [1478.48..1773.07] ms/token28 43.644
+  PAIRED online      /A median 0.8569 [0.7731..1.0288]
+  PAIRED block32     /A median 0.8912 [0.5229..1.0820]
+  PAIRED block64     /A median 0.8674 [0.6118..1.0096]
+  PAIRED pairfusedAA /A median 1.0099 [0.9056..1.1925]
+NUM f16 ctx4096 norm       online       max_abs 7.823e-08 rel_l2 1.969e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       block32      max_abs 7.264e-08 rel_l2 1.975e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       block64      max_abs 7.637e-08 rel_l2 2.007e-06 nonfinite 0 exact 0
+NUM f16 ctx4096 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f16 ctx4096 nbuf4 iters8 footprintMiB64
+  pairfused    layer_us median 1233.07 [1183.07..1427.23] ms/token28 34.526
+  online       layer_us median 1679.81 [1623.96..1912.01] ms/token28 47.035
+  block32      layer_us median 1318.69 [1260.90..2346.13] ms/token28 36.923
+  block64      layer_us median 1378.43 [1294.08..1780.13] ms/token28 38.596
+  pairfusedAA  layer_us median 1237.90 [1146.64..1492.46] ms/token28 34.661
+  PAIRED online      /A median 0.7381 [0.6449..0.8488]
+  PAIRED block32     /A median 0.9376 [0.5249..1.1124]
+  PAIRED block64     /A median 0.9165 [0.6652..0.9965]
+  PAIRED pairfusedAA /A median 1.0080 [0.8961..1.0925]
+NUM f16 ctx8192 norm       online       max_abs 5.495e-08 rel_l2 2.367e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       block32      max_abs 5.215e-08 rel_l2 2.362e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       block64      max_abs 5.029e-08 rel_l2 2.377e-06 nonfinite 0 exact 0
+NUM f16 ctx8192 norm       pairfusedAA  max_abs 0.000e+00 rel_l2 0.000e+00 nonfinite 0 exact 1
+CONFIG f16 ctx8192 nbuf2 iters4 footprintMiB64
+  pairfused    layer_us median 2379.20 [2291.97..2658.57] ms/token28 66.617
+  online       layer_us median 3249.61 [3169.34..3761.88] ms/token28 90.989
+  block32      layer_us median 2559.06 [2519.94..4563.28] ms/token28 71.654
+  block64      layer_us median 2796.55 [2627.39..4639.13] ms/token28 78.303
+  pairfusedAA  layer_us median 2420.36 [2311.93..2935.50] ms/token28 67.770
+  PAIRED online      /A median 0.7322 [0.6546..0.7682]
+  PAIRED block32     /A median 0.9295 [0.5109..0.9954]
+  PAIRED block64     /A median 0.8498 [0.5731..0.9305]
+  PAIRED pairfusedAA /A median 0.9841 [0.8000..1.1265]
+DONE sink -0.919187
+== run2 done loadavg: 1.47 3.01 3.77 5/485 131125 ==

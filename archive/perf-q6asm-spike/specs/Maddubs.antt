@@ -1,0 +1,60 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+
+-- `maddubs_dot` in AVX2: 32 elements at a time, no scalar tail.
+-- The contract requires the length to be a multiple of 32.
+--
+-- Registers: rdi = u.ptr, rsi = u.len, rdx = q.ptr, rcx = q.len,
+-- rax = byte offset i. ymm0 = i32-lane accumulator, ymm1 = u chunk,
+-- ymm2 = maddubs/maddwd result, ymm3 = 0x0001 words (maddwd ones).
+
+from Prim.Native.Nat use ℕ
+from RattleAssembly.Body use Body
+from RattleAssembly.Notation use
+    Instruction, above_or_equal, add, cmp, imm, indexed, jcc, jmp, label, mov, rax, rcx, rdi,
+    rdx, reg, ret, rsi, size16, size32, size8, vaddress, vextract, vmov, vmovd_out, vpadd,
+    vpcmpeq, vpmaddubsw, vpmaddwd, vpshufd, vpsrl, vreg, vxor, vzeroupper
+from std.List use List, [], ◌∷◌
+
+abbrev pub loop : ℕ
+loop = 0
+
+abbrev pub done : ℕ
+done = 1
+
+abbrev pub code : List Instruction
+code =
+    -- ymm3 = all-ones bytes, then 0xffff >> 15 = 0x0001 per word.
+    vpcmpeq size8 3 3 (vreg 3)
+    ∷ vpsrl size16 3 3 15
+    -- ymm0 = 0 accumulator, rax = 0 offset.
+    ∷ vxor size32 0 0 (vreg 0)
+    ∷ mov rax (imm 0)
+    ∷ label loop
+    ∷ cmp rax (reg rsi)
+    ∷ jcc above_or_equal done
+    -- ymm1 = u[i..i+32]; ymm2 = maddubs(ymm1 unsigned, q[i..i+32] signed).
+    -- Operand order is load-bearing: u is the unsigned first source,
+    -- q the signed second source.
+    ∷ vmov 1 (vaddress (indexed rdi rax size8 0))
+    ∷ vpmaddubsw 2 1 (vaddress (indexed rdx rax size8 0))
+    -- Collapse i16 pairs to i32 lanes, accumulate.
+    ∷ vpmaddwd 2 2 (vreg 3)
+    ∷ vpadd size32 0 0 (vreg 2)
+    ∷ add rax (imm 32)
+    ∷ jmp loop
+    ∷ label done
+    -- Horizontal sum of the 8 i32 lanes into lane 0.
+    ∷ vextract 1 0
+    ∷ vpadd size32 0 0 (vreg 1)
+    ∷ vpshufd 1 0 0x4e
+    ∷ vpadd size32 0 0 (vreg 1)
+    ∷ vpshufd 1 0 0xb1
+    ∷ vpadd size32 0 0 (vreg 1)
+    ∷ vmovd_out rax 0
+    ∷ vzeroupper
+    ∷ ret
+    ∷ []
+
+abbrev pub body : Body
+body = record { code = code; Claims = Unit }

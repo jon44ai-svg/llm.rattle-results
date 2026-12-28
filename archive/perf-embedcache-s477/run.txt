@@ -1,0 +1,43 @@
+loadavg before: 7.66 5.99 5.30 10/491 76472
+decode2_pp128gen128: prompt=128 (unique 32) gen=128 (unique 80) decode_inputs=127
+  consecutive repeats in decode inputs: 0
+  prompt cold (n=128): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.133 DM 0.109 | N=16: LRU 0.250 DM 0.180 | N=64: LRU 0.750 DM 0.406 | N=256: LRU 0.750 DM 0.562 | N=1024: LRU 0.750 DM 0.711
+  decode cold (n=127): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.039 DM 0.047 | N=16: LRU 0.150 DM 0.110 | N=64: LRU 0.362 DM 0.244 | N=256: LRU 0.378 DM 0.276 | N=1024: LRU 0.378 DM 0.315
+  decode warm-from-prompt (n=127): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.047 DM 0.071 | N=16: LRU 0.157 DM 0.150 | N=64: LRU 0.449 DM 0.323 | N=256: LRU 0.465 DM 0.362 | N=1024: LRU 0.465 DM 0.402
+decode2_paris_gen32: prompt=40 (unique 30) gen=10 (unique 10) decode_inputs=9
+  consecutive repeats in decode inputs: 0
+  prompt cold (n=40): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.100 DM 0.125 | N=16: LRU 0.225 DM 0.125 | N=64: LRU 0.250 DM 0.150 | N=256: LRU 0.250 DM 0.150 | N=1024: LRU 0.250 DM 0.225
+  decode cold (n=9): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.000 DM 0.000 | N=16: LRU 0.000 DM 0.000 | N=64: LRU 0.000 DM 0.000 | N=256: LRU 0.000 DM 0.000 | N=1024: LRU 0.000 DM 0.000
+  decode warm-from-prompt (n=9): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.000 DM 0.111 | N=16: LRU 0.444 DM 0.333 | N=64: LRU 0.556 DM 0.556 | N=256: LRU 0.556 DM 0.556 | N=1024: LRU 0.556 DM 0.556
+fair6_pp128gen128: prompt=128 (unique 32) gen=128 (unique 80) decode_inputs=127
+  consecutive repeats in decode inputs: 0
+  prompt cold (n=128): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.133 DM 0.109 | N=16: LRU 0.250 DM 0.180 | N=64: LRU 0.750 DM 0.406 | N=256: LRU 0.750 DM 0.562 | N=1024: LRU 0.750 DM 0.711
+  decode cold (n=127): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.039 DM 0.047 | N=16: LRU 0.150 DM 0.110 | N=64: LRU 0.362 DM 0.244 | N=256: LRU 0.378 DM 0.276 | N=1024: LRU 0.378 DM 0.315
+  decode warm-from-prompt (n=127): N=1: LRU 0.000 DM 0.000 | N=8: LRU 0.047 DM 0.071 | N=16: LRU 0.157 DM 0.150 | N=64: LRU 0.449 DM 0.323 | N=256: LRU 0.465 DM 0.362 | N=1024: LRU 0.465 DM 0.402
+exactness checks=44 fails=0 PASS
+round 1 cur=3.875 curAA=4.055 curhot=1.847 hit=0.056 missfill=3.957 us/op
+round 2 cur=4.217 curAA=3.933 curhot=1.756 hit=0.056 missfill=4.099 us/op
+round 3 cur=4.047 curAA=4.075 curhot=1.868 hit=0.074 missfill=4.211 us/op
+round 4 cur=4.083 curAA=4.679 curhot=1.818 hit=0.056 missfill=4.148 us/op
+round 5 cur=3.826 curAA=4.224 curhot=1.868 hit=0.094 missfill=4.136 us/op
+round 6 cur=3.843 curAA=3.825 curhot=1.785 hit=0.056 missfill=3.905 us/op
+round 7 cur=5.342 curAA=4.078 curhot=2.385 hit=0.056 missfill=4.238 us/op
+round 8 cur=3.771 curAA=3.858 curhot=1.916 hit=0.056 missfill=4.019 us/op
+round 9 cur=3.776 curAA=4.230 curhot=1.811 hit=0.054 missfill=4.089 us/op
+round 10 cur=4.230 curAA=3.946 curhot=1.754 hit=0.056 missfill=4.076 us/op
+round 11 cur=3.848 curAA=4.475 curhot=1.995 hit=0.054 missfill=4.215 us/op
+round 12 cur=4.205 curAA=4.303 curhot=2.275 hit=0.056 missfill=4.865 us/op
+round 13 cur=3.850 curAA=3.792 curhot=1.824 hit=0.058 missfill=5.725 us/op
+round 14 cur=4.245 curAA=4.022 curhot=1.972 hit=0.054 missfill=4.679 us/op
+round 15 cur=4.345 curAA=4.254 curhot=1.755 hit=0.057 missfill=4.289 us/op
+[VM t1] cur median=4.047 us/op range=[3.771,5.342]
+[VM t1] curAA median=4.075 us/op range=[3.792,4.679]
+[VM t1] curhot median=1.847 us/op range=[1.754,2.385]
+[VM t1] hit median=0.056 us/op range=[0.054,0.094]
+[VM t1] missfill median=4.148 us/op range=[3.905,5.725]
+[VM t1] paired curAA/cur median=1.0070 range=[0.7634,1.1629]
+[VM t1] paired curhot/cur median=0.4646 range=[0.4038,0.5412]
+[VM t1] paired hit/cur median=0.0141 range=[0.0106,0.0247]
+[VM t1] paired missfill/cur median=1.0407 range=[0.7933,1.4870]
+sink=-17233.021070
+loadavg after: 8.09 6.17 5.37 11/486 76597

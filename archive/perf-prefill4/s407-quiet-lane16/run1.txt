@@ -1,0 +1,24 @@
+s407 run1 2026-12-27T23:01:21+00:00 taskset -c 3 ROUNDS=5
+loadavg_before: 1.76 1.54 1.11 13/494 11079
+check lane8 bitwise_vs_epi1=DIFF max_abs_diff=0.000366
+check lane16 bitwise_vs_epi1=DIFF max_abs_diff=0.000366
+check lane8 bitwise_vs_pinned=OK max_abs_diff=0
+check lane16 bitwise_vs_pinned=OK max_abs_diff=0
+check lane16_repeat bitwise=OK
+check pinned_vs_epi1 max_abs_diff=0.000366
+check unpack memcmp=OK
+check oracle_f64 max_abs_diff=0.000102
+ALL EXACT
+bench stream variant=epi1 rounds=5 median_ms=4094.915 gelem_s=1.835 paired_vs_epi1=1.000 [1.000..1.000]
+bench stream variant=dot16 rounds=5 median_ms=800.012 gelem_s=9.395 paired_vs_epi1=4.178 [3.312..6.046]
+bench stream variant=unpack rounds=5 median_ms=8.084 gelem_s=929.755 paired_vs_epi1=584.606 [373.251..2857.245]
+bench stream variant=lane8 rounds=5 median_ms=814.422 gelem_s=9.229 paired_vs_epi1=5.266 [2.464..7.690]
+bench stream variant=lane16 rounds=5 median_ms=1166.421 gelem_s=6.444 paired_vs_epi1=4.052 [2.210..4.913]
+derived lane16_time_over_dot16 paired_median=1.222 [0.763..1.760]
+derived lane8_time_over_dot16 paired_median=0.793 [0.690..1.579]
+derived unpack_time_over_lane16 paired_median=0.007 [0.001..0.010]
+derived lane16_time_over_epi1 paired_median=0.247 [0.204..0.452]
+derived lane16_time_over_lane8 paired_median=1.219 [1.107..1.898]
+sink=1104
+rc=0
+loadavg_after: 1.08 1.39 1.08 13/492 11436

@@ -1,0 +1,21 @@
+loadavg_start=(3.58544921875, 4.9130859375, 4.61083984375) cpu=3 pp=2048 gen=32 rounds=3 memavail_kb=794928 [VM t1]
+memguard wait v17f32 avail_kb=794928 need_kb=1209504 loadavg=(3.58544921875, 4.9130859375, 4.61083984375)
+memguard wait v17f32 avail_kb=717540 need_kb=1209504 loadavg=(3.09326171875, 4.6533203125, 4.533203125)
+memguard wait v17f32 avail_kb=353072 need_kb=1209504 loadavg=(3.64013671875, 4.65087890625, 4.53759765625)
+memguard wait v17f32 avail_kb=319760 need_kb=1209504 loadavg=(2.20458984375, 4.205078125, 4.39208984375)
+memguard wait v17f32 avail_kb=326196 need_kb=1209504 loadavg=(2.12109375, 4.01904296875, 4.32470703125)
+memguard wait v17f32 avail_kb=260056 need_kb=1209504 loadavg=(1.3369140625, 3.64892578125, 4.19091796875)
+memguard wait v17f32 avail_kb=213168 need_kb=1209504 loadavg=(1.08251953125, 3.36279296875, 4.0771484375)
+memguard wait v17f32 avail_kb=732752 need_kb=1209504 loadavg=(3.98583984375, 3.76318359375, 4.18212890625)
+memguard wait v17f32 avail_kb=1106196 need_kb=1209504 loadavg=(7.55859375, 4.63525390625, 4.458984375)
+memguard wait v17f32 avail_kb=1041088 need_kb=1209504 loadavg=(8.62255859375, 5.1923828125, 4.65185546875)
+[pp2048 round1 v17f32] start loadavg=(8.60986328125, 5.51171875, 4.77587890625) memavail_kb=1707852
+[pp2048gen32 round1 v17f32] rc=0 rss_kb=927192 wall_s=779.8 gen_n=18 gen_sha=d58d6e2e9553 pp=2.76 dec=0.99 pp_s=741.663 dec_s=17.224 loadavg_end=(1.85693359375, 6.31640625, 5.79736328125)
+[pp2048 round1 kvf16] start loadavg=(1.85693359375, 6.31640625, 5.79736328125) memavail_kb=3664800
+[pp2048gen32 round1 kvf16] rc=0 rss_kb=697696 wall_s=622.3 gen_n=18 gen_sha=d58d6e2e9553 pp=3.4 dec=4.04 pp_s=602.631 dec_s=4.206 loadavg_end=(2.322265625, 4.25439453125, 5.40087890625)
+[pp2048 round2 kvf16] start loadavg=(2.322265625, 4.25439453125, 5.40087890625) memavail_kb=1971272
+[pp2048gen32 round2 kvf16] rc=0 rss_kb=697828 wall_s=338.2 gen_n=18 gen_sha=d58d6e2e9553 pp=6.34 dec=2.65 pp_s=322.802 dec_s=6.419 loadavg_end=(2.306640625, 4.17529296875, 5.1376953125)
+[pp2048 round2 v17f32] start loadavg=(2.306640625, 4.17529296875, 5.1376953125) memavail_kb=2463336
+[pp2048gen32 round2 v17f32] rc=0 rss_kb=927048 wall_s=262.2 gen_n=18 gen_sha=d58d6e2e9553 pp=8.3 dec=2.37 pp_s=246.856 dec_s=7.186 loadavg_end=(12.416015625, 6.38818359375, 5.58642578125)
+[pp2048 round3 v17f32] start loadavg=(12.416015625, 6.38818359375, 5.58642578125) memavail_kb=2309596
+NOTE s231: rounds trimmed 3->2 (AB/BA) under contention; round3 killed at start, partial run file removed from results.

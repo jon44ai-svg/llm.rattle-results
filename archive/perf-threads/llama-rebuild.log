@@ -1,0 +1,25 @@
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  6%] Built target ggml-base
+[ 18%] Built target ggml-cpu
+[ 21%] Built target ggml
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+gmake[3]: *** Deleting file 'src/CMakeFiles/llama.dir/unicode-data.cpp.o'
+gmake[3]: *** [src/CMakeFiles/llama.dir/build.make:706: src/CMakeFiles/llama.dir/unicode-data.cpp.o] Terminated
+gmake[2]: *** [CMakeFiles/Makefile2:2061: src/CMakeFiles/llama.dir/all] Terminated
+gmake[1]: *** [CMakeFiles/Makefile2:5060: tools/llama-bench/CMakeFiles/llama-bench.dir/rule] Terminated
+gmake: *** [Makefile:1869: llama-bench] Terminated

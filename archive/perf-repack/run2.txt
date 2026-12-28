@@ -1,0 +1,63 @@
+file len=396705472 data_start=5952192 tensors=310
+model_totals q4k_bytes=214695936 q4k_blocks=1490944 q6k_bytes=175795200 q6k_blocks=837120
+tensor blk.0.attn_q.weight type=12 dims=1024,2048 bytes=1179648
+convert attn_q variant=r1-u8 orig_bytes=1179648 rep_bytes=2293760 overhead_x=1.9444 reps=20 best_ms=1.930 orig_mb_s=611.2 rep_mb_s=1188.5 ns_per_block=235.6
+convert attn_q variant=r16-u8 orig_bytes=1179648 rep_bytes=2293760 overhead_x=1.9444 reps=20 best_ms=1.924 orig_mb_s=613.3 rep_mb_s=1192.5 ns_per_block=234.8
+convert attn_q variant=r32-u8 orig_bytes=1179648 rep_bytes=2293760 overhead_x=1.9444 reps=20 best_ms=1.970 orig_mb_s=598.7 rep_mb_s=1164.1 ns_per_block=240.5
+convert attn_q variant=r32-nib orig_bytes=1179648 rep_bytes=1245184 overhead_x=1.0556 reps=20 best_ms=1.631 orig_mb_s=723.1 rep_mb_s=763.3 ns_per_block=199.1
+convert attn_q variant=r1-meta orig_bytes=1179648 rep_bytes=1245184 overhead_x=1.0556 reps=20 best_ms=0.176 orig_mb_s=6685.6 rep_mb_s=7057.1 ns_per_block=21.5
+check_q4_sm acts=pattern rows=2048 blocks=4 bad r1-u8=0 r16-u8=0 r32-u8=0 r32-nib=0 r1-meta=0
+check_q4_sm acts=alt rows=2048 blocks=4 bad r1-u8=0 r16-u8=0 r32-u8=0 r32-nib=0 r1-meta=0
+check_q4_sm acts=zero rows=2048 blocks=4 bad r1-u8=0 r16-u8=0 r32-u8=0 r32-nib=0 r1-meta=0
+compare attn_q variant=r1-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=306 argmax_out=306
+compare attn_q variant=r16-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=306 argmax_out=306
+compare attn_q variant=r32-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=306 argmax_out=306
+compare attn_q variant=r32-nib rows=2048 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=306 argmax_out=306
+compare attn_q variant=r1-meta rows=2048 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=306 argmax_out=306
+bench attn_q variant=int-simd elems=2097152 orig_bytes=1179648 rep_bytes=1179648 rounds=100 best_ms=0.223 mean_ms=0.296 gelem_s=9.396 gb_s_orig=5.285 gb_s_rep=5.285 checksum=-1.963128179e1
+bench attn_q variant=r1-u8 elems=2097152 orig_bytes=1179648 rep_bytes=2293760 rounds=100 best_ms=0.203 mean_ms=0.268 gelem_s=10.337 gb_s_orig=5.815 gb_s_rep=11.306 checksum=-1.963128179e1
+bench attn_q variant=r16-u8 elems=2097152 orig_bytes=1179648 rep_bytes=2293760 rounds=100 best_ms=0.139 mean_ms=0.175 gelem_s=15.129 gb_s_orig=8.510 gb_s_rep=16.547 checksum=-1.963128179e1
+bench attn_q variant=r32-u8 elems=2097152 orig_bytes=1179648 rep_bytes=2293760 rounds=100 best_ms=0.094 mean_ms=0.125 gelem_s=22.365 gb_s_orig=12.580 gb_s_rep=24.461 checksum=-1.963128179e1
+bench attn_q variant=r32-nib elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=100 best_ms=0.108 mean_ms=0.136 gelem_s=19.490 gb_s_orig=10.963 gb_s_rep=11.572 checksum=-1.963128179e1
+bench attn_q variant=r1-meta elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=100 best_ms=0.204 mean_ms=0.264 gelem_s=10.261 gb_s_orig=5.772 gb_s_rep=6.093 checksum=-1.963128179e1
+convert stream_q4_28xattn_q variant=r32-u8 orig_bytes=33030144 rep_bytes=64225280 overhead_x=1.9444 reps=1 best_ms=103.622 orig_mb_s=318.8 rep_mb_s=619.8 ns_per_block=451.8
+compare stream_q4_28xattn_q variant=r32-u8 layers=28 max_abs_diff=0.000000000e0 bad_bits=0
+bench stream_q4_28xattn_q variant=int-simd elems=58720256 orig_bytes=33030144 rep_bytes=33030144 rounds=30 best_ms=6.518 mean_ms=6.667 gelem_s=9.009 gb_s_orig=5.068 gb_s_rep=5.068 checksum=1.610984373e1
+bench stream_q4_28xattn_q variant=r32-u8 elems=58720256 orig_bytes=33030144 rep_bytes=64225280 rounds=30 best_ms=2.988 mean_ms=3.133 gelem_s=19.649 gb_s_orig=11.053 gb_s_rep=21.491 checksum=1.610984373e1
+convert stream_q4_28xattn_q variant=r32-nib orig_bytes=33030144 rep_bytes=34865152 overhead_x=1.0556 reps=1 best_ms=63.174 orig_mb_s=522.8 rep_mb_s=551.9 ns_per_block=275.4
+compare stream_q4_28xattn_q variant=r32-nib layers=28 max_abs_diff=0.000000000e0 bad_bits=0
+bench stream_q4_28xattn_q variant=int-simd elems=58720256 orig_bytes=33030144 rep_bytes=33030144 rounds=30 best_ms=6.210 mean_ms=6.349 gelem_s=9.455 gb_s_orig=5.319 gb_s_rep=5.319 checksum=1.610984373e1
+bench stream_q4_28xattn_q variant=r32-nib elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=30 best_ms=3.067 mean_ms=3.463 gelem_s=19.147 gb_s_orig=10.770 gb_s_rep=11.369 checksum=1.610984373e1
+convert stream_q4_28xattn_q variant=r1-u8 orig_bytes=33030144 rep_bytes=64225280 overhead_x=1.9444 reps=1 best_ms=77.583 orig_mb_s=425.7 rep_mb_s=827.8 ns_per_block=338.2
+compare stream_q4_28xattn_q variant=r1-u8 layers=28 max_abs_diff=0.000000000e0 bad_bits=0
+bench stream_q4_28xattn_q variant=int-simd elems=58720256 orig_bytes=33030144 rep_bytes=33030144 rounds=30 best_ms=6.543 mean_ms=7.072 gelem_s=8.974 gb_s_orig=5.048 gb_s_rep=5.048 checksum=1.610984373e1
+bench stream_q4_28xattn_q variant=r1-u8 elems=58720256 orig_bytes=33030144 rep_bytes=64225280 rounds=30 best_ms=6.045 mean_ms=6.347 gelem_s=9.713 gb_s_orig=5.464 gb_s_rep=10.624 checksum=1.610984373e1
+convert stream_q4_28xattn_q variant=r16-u8 orig_bytes=33030144 rep_bytes=64225280 overhead_x=1.9444 reps=1 best_ms=71.813 orig_mb_s=459.9 rep_mb_s=894.3 ns_per_block=313.1
+compare stream_q4_28xattn_q variant=r16-u8 layers=28 max_abs_diff=0.000000000e0 bad_bits=0
+bench stream_q4_28xattn_q variant=int-simd elems=58720256 orig_bytes=33030144 rep_bytes=33030144 rounds=30 best_ms=6.514 mean_ms=6.925 gelem_s=9.014 gb_s_orig=5.071 gb_s_rep=5.071 checksum=1.610984373e1
+bench stream_q4_28xattn_q variant=r16-u8 elems=58720256 orig_bytes=33030144 rep_bytes=64225280 rounds=30 best_ms=3.943 mean_ms=5.026 gelem_s=14.893 gb_s_orig=8.378 gb_s_rep=16.290 checksum=1.610984373e1
+convert stream_q4_28xattn_q variant=r1-meta orig_bytes=33030144 rep_bytes=34865152 overhead_x=1.0556 reps=1 best_ms=13.941 orig_mb_s=2369.3 rep_mb_s=2501.0 ns_per_block=60.8
+bench stream_q4_28xattn_q variant=int-simd elems=58720256 orig_bytes=33030144 rep_bytes=33030144 rounds=30 best_ms=6.480 mean_ms=6.721 gelem_s=9.062 gb_s_orig=5.097 gb_s_rep=5.097 checksum=1.610984373e1
+bench stream_q4_28xattn_q variant=r1-meta elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=30 best_ms=6.863 mean_ms=7.299 gelem_s=8.556 gb_s_orig=4.813 gb_s_rep=5.080 checksum=1.610984373e1
+tensor blk.0.ffn_down.weight type=14 dims=3072,1024 bytes=2580480
+convert ffn_down variant=r1-i8 orig_bytes=2580480 rep_bytes=3391488 overhead_x=1.3143 reps=20 best_ms=4.286 orig_mb_s=602.1 rep_mb_s=791.4 ns_per_block=348.8
+convert ffn_down variant=r32-i8 orig_bytes=2580480 rep_bytes=3391488 overhead_x=1.3143 reps=20 best_ms=4.393 orig_mb_s=587.4 rep_mb_s=772.0 ns_per_block=357.5
+check_q6_t rows=1024 blocks=12 bad r1-i8=0 r32-i8=0
+compare ffn_down variant=r1-i8 rows=1024 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=216 argmax_out=216
+compare ffn_down variant=r32-i8 rows=1024 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=216 argmax_out=216
+bench ffn_down variant=int-simd elems=3145728 orig_bytes=2580480 rep_bytes=2580480 rounds=60 best_ms=0.543 mean_ms=0.562 gelem_s=5.792 gb_s_orig=4.751 gb_s_rep=4.751 checksum=1.785493839e1
+bench ffn_down variant=r32-i8 elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=60 best_ms=0.134 mean_ms=0.139 gelem_s=23.432 gb_s_orig=19.221 gb_s_rep=25.262 checksum=1.785493839e1
+bench ffn_down variant=int-simd elems=3145728 orig_bytes=2580480 rep_bytes=2580480 rounds=60 best_ms=0.543 mean_ms=0.560 gelem_s=5.788 gb_s_orig=4.748 gb_s_rep=4.748 checksum=1.785493839e1
+bench ffn_down variant=r1-i8 elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=60 best_ms=0.448 mean_ms=0.465 gelem_s=7.023 gb_s_orig=5.761 gb_s_rep=7.572 checksum=1.785493839e1
+tensor token_embd.weight type=14 dims=1024,151936 bytes=127626240
+convert token_embd variant=r32-i8 orig_bytes=127626240 rep_bytes=167737344 overhead_x=1.3143 reps=1 best_ms=350.371 orig_mb_s=364.3 rep_mb_s=478.7 ns_per_block=576.5
+check_q6_t_sampled variant=r32-i8 sampled_rows=9 blocks=4 bad=0
+compare token_embd variant=r32-i8 rows=151936 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=88607 argmax_out=88607
+bench token_embd variant=int-simd elems=155582464 orig_bytes=127626240 rep_bytes=127626240 rounds=20 best_ms=27.179 mean_ms=29.783 gelem_s=5.724 gb_s_orig=4.696 gb_s_rep=4.696 checksum=4.099578870e4
+bench token_embd variant=r32-i8 elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=20 best_ms=8.381 mean_ms=8.776 gelem_s=18.565 gb_s_orig=15.229 gb_s_rep=20.015 checksum=4.099578870e4
+convert token_embd variant=r1-i8 orig_bytes=127626240 rep_bytes=167737344 overhead_x=1.3143 reps=1 best_ms=337.513 orig_mb_s=378.1 rep_mb_s=497.0 ns_per_block=555.4
+check_q6_t_sampled variant=r1-i8 sampled_rows=9 blocks=4 bad=0
+compare token_embd variant=r1-i8 rows=151936 max_abs_diff=0.000000000e0 bad_bits=0 argmax_ref=88607 argmax_out=88607
+bench token_embd variant=int-simd elems=155582464 orig_bytes=127626240 rep_bytes=127626240 rounds=20 best_ms=26.962 mean_ms=28.766 gelem_s=5.771 gb_s_orig=4.734 gb_s_rep=4.734 checksum=4.099578870e4
+bench token_embd variant=r1-i8 elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=20 best_ms=22.550 mean_ms=23.131 gelem_s=6.900 gb_s_orig=5.660 gb_s_rep=7.439 checksum=4.099578870e4
+DONE

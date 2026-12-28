@@ -1,0 +1,168 @@
+// ---- perf-next harness: Q6 prefill n-tile checks + paired bench ----
+// ids: 0 tlane(control, engine-v12) 1 n4s 2 n4v 3 n2v 4 n8v 5 n4vi
+
+fn q6_name(v: u32) -> &'static str {
+    match v {
+        0 => "tlane", 1 => "n4s", 2 => "n4v", 3 => "n2v",
+        4 => "n8v", 5 => "n4vi", 6 => "n4v2", 7 => "n4v3",
+        8 => "tlanev", 9 => "n4v4", 10 => "n2v3", 11 => "n8v3",
+        12 => "n4s3", 13 => "tlanev3", 14 => "n4vi3",
+        15 => "n8vi3", 16 => "n8v4", _ => "n16v3",
+    }
+}
+
+fn run_q6(v: u32, data: &[u8], rows: usize, cols: usize, at: &ActsT,
+          t_count: usize, out: &mut [f32]) {
+    match v {
+        0 => matmat_tlane_q6(data, rows, cols, at, t_count, out),
+        1 => q6_n4s(data, rows, cols, at, t_count, out),
+        2 => q6_n4v(data, rows, cols, at, t_count, out),
+        3 => q6_n2v(data, rows, cols, at, t_count, out),
+        4 => q6_n8v(data, rows, cols, at, t_count, out),
+        5 => q6_n4vi(data, rows, cols, at, t_count, out),
+        6 => q6_n4v2(data, rows, cols, at, t_count, out),
+        7 => q6_n4v3(data, rows, cols, at, t_count, out),
+        8 => q6_tlanev(data, rows, cols, at, t_count, out),
+        9 => q6_n4v4(data, rows, cols, at, t_count, out),
+        10 => q6_n2v3(data, rows, cols, at, t_count, out),
+        11 => q6_n8v3(data, rows, cols, at, t_count, out),
+        12 => q6_n4s3(data, rows, cols, at, t_count, out),
+        13 => q6_tlanev3(data, rows, cols, at, t_count, out),
+        14 => q6_n4vi3(data, rows, cols, at, t_count, out),
+        15 => q6_n8vi3(data, rows, cols, at, t_count, out),
+        16 => q6_n8v4(data, rows, cols, at, t_count, out),
+        _ => q6_n16v3(data, rows, cols, at, t_count, out),
+    }
+}
+
+/// Bit-exact vs per-row matmat_rep oracle (q6k_row_int per token).
+fn check_all(bytes: &[u8], dir: &Directory, name: &str, rows: usize,
+             t_count: usize, ids: &[u32]) {
+    let ten = find_tensor(bytes, dir, name).unwrap();
+    assert!(ten.type_id == 14);
+    let data = tensor_data(bytes, dir, ten);
+    let cols = ten.dims[0] as usize;
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let mut reference = vec![0.0f32; rows * t_count];
+    matmat_rep(data, ten.type_id, rows, cols, &acts, t_count, &mut reference);
+    let mut vi = 0;
+    while vi < ids.len() {
+        let v = ids[vi];
+        let mut out = vec![0.0f32; rows * t_count];
+        run_q6(v, data, rows, cols, &at, t_count, &mut out);
+        let mut bad: usize = 0;
+        let mut max_abs: f64 = 0.0;
+        let mut i = 0;
+        while i < out.len() {
+            if out[i].to_bits() != reference[i].to_bits() { bad += 1; }
+            let diff = ((out[i] as f64) - (reference[i] as f64)).abs();
+            if diff > max_abs { max_abs = diff; }
+            i += 1;
+        }
+        println!("check {} variant={} rows={} cols={} t={} bad_bits={}/{} max_abs={:.3e}",
+                 name, q6_name(v), rows, cols, t_count, bad, out.len(), max_abs);
+        vi += 1;
+    }
+}
+
+fn median_of(xs: &[f64]) -> f64 {
+    let mut s: Vec<f64> = Vec::new();
+    let mut i = 0;
+    while i < xs.len() { s.push(xs[i]); i += 1; }
+    s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    s[s.len() / 2]
+}
+
+/// Interleaved round-robin, rotating start; per-round times kept so
+/// paired ratio vs tlane (same round) median is reportable under
+/// sibling contention. Round 0 = warmup, discarded.
+fn bench_all(bytes: &[u8], dir: &Directory, name: &str, rows: usize,
+             t_count: usize, rounds: usize, ids: &[u32]) {
+    let ten = find_tensor(bytes, dir, name).unwrap();
+    assert!(ten.type_id == 14);
+    let data = tensor_data(bytes, dir, ten);
+    let cols = ten.dims[0] as usize;
+    let xs = make_xs(t_count, cols);
+    let acts = quantize_all(&xs, t_count, cols);
+    let at = repack_acts(&acts, t_count, cols);
+    let mut out = vec![0.0f32; rows * t_count];
+    let mut times = [[0.0f64; 64]; 18];
+    assert!(rounds <= 64);
+    let mut checksums = [0.0f64; 18];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut vi = 0;
+        while vi < ids.len() {
+            let v = ids[(vi + round) % ids.len()];
+            let start = Instant::now();
+            run_q6(v, data, rows, cols, &at, t_count, &mut out);
+            let ms = start.elapsed().as_nanos() as f64 / 1.0e6;
+            if round > 0 { times[v as usize][round - 1] = ms; }
+            if round == rounds {
+                let mut checksum: f64 = 0.0;
+                let mut i = 0;
+                while i < out.len() { checksum += out[i] as f64; i += 1; }
+                checksums[v as usize] = checksum;
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let elems = (rows * cols * t_count) as f64;
+    let mut vi2 = 0;
+    while vi2 < ids.len() {
+        let v = ids[vi2] as usize;
+        let mut best_ms = 1.0e18f64;
+        let mut ratios: Vec<f64> = Vec::new();
+        let mut r = 0;
+        while r < rounds {
+            if times[v][r] < best_ms { best_ms = times[v][r]; }
+            ratios.push(times[0][r] / times[v][r]);
+            r += 1;
+        }
+        let med_ms = median_of(&times[v][..rounds]);
+        println!("bench {} variant={} rows={} cols={} t={} rounds={} best_ms={:.3} median_ms={:.3} gelem_s_best={:.3} gelem_s_median={:.3} paired_vs_tlane_median={:.4} checksum={:.9e}",
+                 name, q6_name(v as u32), rows, cols, t_count, rounds,
+                 best_ms, med_ms,
+                 elems / (best_ms / 1000.0) / 1.0e9,
+                 elems / (med_ms / 1000.0) / 1.0e9,
+                 median_of(&ratios), checksums[v]);
+        vi2 += 1;
+    }
+}
+
+fn main() {
+    let path = match std::env::args().nth(1) {
+        Some(p) => p,
+        None => {
+            eprintln!("usage: perf_next <file.gguf>");
+            std::process::exit(2);
+        }
+    };
+    let bytes = std::fs::read(&path).unwrap();
+    let dir = parse_directory(&bytes).unwrap();
+    println!("file len={} data_start={} tensors={}", bytes.len(), dir.data_start, dir.tensors.len());
+
+    // ffn_down Q6 shape (1024x3072, 3/4 of Q6 prefill elems) +
+    // token_embd slice (cols=1024, attn_v Q6 shape).
+    // arg2 "all" = every variant incl. cliffed scalar-epilogue
+    // family (slow); default = control + vecepilogue family.
+    let all = match std::env::args().nth(2) {
+        Some(a) => a == "all",
+        None => false,
+    };
+    let ids_all: [u32; 18] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    let ids_fast: [u32; 11] = [0, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    let ids: &[u32] = if all { &ids_all } else { &ids_fast };
+    println!("mode={} variants={}", if all { "all" } else { "fast" }, ids.len());
+
+    check_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 64, ids);
+    check_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 128, ids);
+    check_all(&bytes, &dir, "token_embd.weight", 8192, 64, ids);
+
+    bench_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 64, 21, ids);
+    bench_all(&bytes, &dir, "blk.0.ffn_down.weight", 1024, 128, 15, ids);
+    bench_all(&bytes, &dir, "token_embd.weight", 16384, 64, 9, ids);
+}

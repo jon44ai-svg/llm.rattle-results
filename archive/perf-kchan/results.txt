@@ -1,0 +1,39 @@
+date 2026-12-27T15:13:10+00:00 host htch-runtime loadavg 1.70 3.22 4.64
+model name	: AMD EPYC 9D25 126-Core Processor
+taskset -c 3 [VM t1]
+bytes/token: f16 114688 | kchan128-vtok 59136 (K8 28672 + Kscale 896 + V8 28672 + Vscale 896) | kchan128-vf16 86912 | f32 229376
+ctx=1024 layers=28 passes=1 rounds=15
+  checksum f16              -22.3239
+  checksum kchan128-f       -15.8574
+  checksum kchan128-i127g4  -24.3064
+  checksum kchan128-i127g8  -23.0443
+  checksum kchan128-i127g16 -23.3189
+  checksum kchan128-m63g8   -22.2771
+  checksum f16K-vq8         -22.5060
+  checksum kchan128-i127g4-vf16 -24.1102
+  f16              paired vs f16 median 1.000 min 1.000 max 1.000 | median 13.39 ms/step-equiv
+  kchan128-f       paired vs f16 median 0.881 min 0.841 max 0.945 | median 15.19 ms/step-equiv
+  kchan128-i127g4  paired vs f16 median 0.872 min 0.821 max 0.946 | median 15.53 ms/step-equiv
+  kchan128-i127g8  paired vs f16 median 0.858 min 0.792 max 0.926 | median 15.68 ms/step-equiv
+  kchan128-i127g16 paired vs f16 median 0.410 min 0.384 max 0.443 | median 32.84 ms/step-equiv
+  kchan128-m63g8   paired vs f16 median 0.666 min 0.586 max 0.725 | median 20.27 ms/step-equiv
+  f16K-vq8         paired vs f16 median 0.935 min 0.830 max 0.988 | median 14.33 ms/step-equiv
+  kchan128-i127g4-vf16 paired vs f16 median 0.939 min 0.727 max 0.987 | median 14.32 ms/step-equiv
+ctx=4096 layers=7 passes=4 rounds=9
+  checksum f16              21.6837
+  checksum kchan128-f       -4.4955
+  checksum kchan128-i127g4  20.9640
+  checksum kchan128-i127g8  21.8093
+  checksum kchan128-i127g16 22.5190
+  checksum kchan128-m63g8   22.3010
+  checksum f16K-vq8         21.7153
+  checksum kchan128-i127g4-vf16 20.9308
+  f16              paired vs f16 median 1.000 min 1.000 max 1.000 | median 56.38 ms/step-equiv
+  kchan128-f       paired vs f16 median 0.933 min 0.917 max 0.957 | median 60.07 ms/step-equiv
+  kchan128-i127g4  paired vs f16 median 0.916 min 0.592 max 0.950 | median 60.91 ms/step-equiv
+  kchan128-i127g8  paired vs f16 median 0.910 min 0.766 max 0.938 | median 61.19 ms/step-equiv
+  kchan128-i127g16 paired vs f16 median 0.424 min 0.369 max 0.438 | median 134.22 ms/step-equiv
+  kchan128-m63g8   paired vs f16 median 0.703 min 0.622 max 0.720 | median 81.05 ms/step-equiv
+  f16K-vq8         paired vs f16 median 0.959 min 0.907 max 0.995 | median 58.64 ms/step-equiv
+  kchan128-i127g4-vf16 paired vs f16 median 0.925 min 0.868 max 0.983 | median 61.09 ms/step-equiv
+loadavg after 2.42 3.29 4.64

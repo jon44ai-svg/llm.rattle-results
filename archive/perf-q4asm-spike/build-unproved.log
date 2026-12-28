@@ -1,0 +1,4 @@
+note: this build checks no proof, so no theorem covers it
+built /tmp/s121/q4asm_spike
+vpmaddubsw count in binary:
+0

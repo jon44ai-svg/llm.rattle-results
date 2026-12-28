@@ -1,0 +1,36 @@
+shape cols=3072 T=128 n=128 exact_BDE_Fqs_d=1
+  A median_ns=728423 min_ns=711229 min_ns_per_block=463.0 min_vs_A=1.0000 paired_vs_A=1.0000 [q1 1.0000 q3 1.0000]
+  B median_ns=341365 min_ns=334571 min_ns_per_block=217.8 min_vs_A=0.4704 paired_vs_A=0.4691 [q1 0.4542 q3 0.4762]
+  C median_ns=420127 min_ns=412450 min_ns_per_block=268.5 min_vs_A=0.5799 paired_vs_A=0.5754 [q1 0.5516 q3 0.6059]
+  D median_ns=533399 min_ns=513875 min_ns_per_block=334.6 min_vs_A=0.7225 paired_vs_A=0.7288 [q1 0.7093 q3 0.7502]
+  E median_ns=1447478 min_ns=1358184 min_ns_per_block=884.2 min_vs_A=1.9096 paired_vs_A=1.9264 [q1 1.8656 q3 2.6616]
+  F median_ns=685967 min_ns=641533 min_ns_per_block=417.7 min_vs_A=0.9020 paired_vs_A=0.9117 [q1 0.8924 q3 0.9796]
+  A2 median_ns=749893 min_ns=711213 min_ns_per_block=463.0 min_vs_A=1.0000 paired_vs_A=1.0188 [q1 0.9984 q3 1.1024]
+  sink=-1167118.725 checksum_qs=-85
+shape cols=1024 T=128 n=128 exact_BDE_Fqs_d=1
+  A median_ns=245442 min_ns=232310 min_ns_per_block=453.7 min_vs_A=1.0000 paired_vs_A=1.0000 [q1 1.0000 q3 1.0000]
+  B median_ns=107741 min_ns=105908 min_ns_per_block=206.9 min_vs_A=0.4559 paired_vs_A=0.4524 [q1 0.4293 q3 0.4606]
+  C median_ns=139351 min_ns=136677 min_ns_per_block=266.9 min_vs_A=0.5883 paired_vs_A=0.5800 [q1 0.5473 q3 0.5987]
+  D median_ns=176292 min_ns=168702 min_ns_per_block=329.5 min_vs_A=0.7262 paired_vs_A=0.7243 [q1 0.6895 q3 0.7563]
+  E median_ns=468203 min_ns=450404 min_ns_per_block=879.7 min_vs_A=1.9388 paired_vs_A=1.9156 [q1 1.8461 q3 1.9726]
+  F median_ns=215248 min_ns=206071 min_ns_per_block=402.5 min_vs_A=0.8871 paired_vs_A=0.8841 [q1 0.8430 q3 0.9151]
+  A2 median_ns=242424 min_ns=229963 min_ns_per_block=449.1 min_vs_A=0.9899 paired_vs_A=0.9807 [q1 0.9362 q3 0.9992]
+  sink=-673162.833 checksum_qs=-13
+shape cols=3072 T=32 n=32 exact_BDE_Fqs_d=1
+  A median_ns=173042 min_ns=165411 min_ns_per_block=430.8 min_vs_A=1.0000 paired_vs_A=1.0000 [q1 1.0000 q3 1.0000]
+  B median_ns=53906 min_ns=50673 min_ns_per_block=132.0 min_vs_A=0.3063 paired_vs_A=0.3045 [q1 0.2873 q3 0.3252]
+  C median_ns=105640 min_ns=102782 min_ns_per_block=267.7 min_vs_A=0.6214 paired_vs_A=0.6157 [q1 0.5661 q3 0.6264]
+  D median_ns=132266 min_ns=125473 min_ns_per_block=326.8 min_vs_A=0.7586 paired_vs_A=0.7521 [q1 0.6875 q3 0.7811]
+  E median_ns=341749 min_ns=313512 min_ns_per_block=816.4 min_vs_A=1.8954 paired_vs_A=1.9676 [q1 1.8440 q3 3.1937]
+  F median_ns=134372 min_ns=128738 min_ns_per_block=335.3 min_vs_A=0.7783 paired_vs_A=0.7795 [q1 0.7493 q3 0.8436]
+  A2 median_ns=173290 min_ns=165364 min_ns_per_block=430.6 min_vs_A=0.9997 paired_vs_A=1.0004 [q1 0.9693 q3 1.0768]
+  sink=-245110.230 checksum_qs=-85
+shape cols=3072 T=128 n=96 exact_BDE_Fqs_d=1
+  A median_ns=622454 min_ns=610204 min_ns_per_block=529.7 min_vs_A=1.0000 paired_vs_A=1.0000 [q1 1.0000 q3 1.0000]
+  B median_ns=338066 min_ns=325978 min_ns_per_block=283.0 min_vs_A=0.5342 paired_vs_A=0.5417 [q1 0.5278 q3 0.5496]
+  C median_ns=314843 min_ns=307042 min_ns_per_block=266.5 min_vs_A=0.5032 paired_vs_A=0.5035 [q1 0.4924 q3 0.5208]
+  D median_ns=425389 min_ns=415941 min_ns_per_block=361.1 min_vs_A=0.6816 paired_vs_A=0.6898 [q1 0.6736 q3 0.7063]
+  E median_ns=1139538 min_ns=1103665 min_ns_per_block=958.0 min_vs_A=1.8087 paired_vs_A=1.8199 [q1 1.7691 q3 1.9141]
+  F median_ns=564828 min_ns=551406 min_ns_per_block=478.7 min_vs_A=0.9036 paired_vs_A=0.9086 [q1 0.8700 q3 0.9278]
+  A2 median_ns=619940 min_ns=613362 min_ns_per_block=532.4 min_vs_A=1.0052 paired_vs_A=1.0025 [q1 0.9791 q3 1.0157]
+  sink=-584729.950 checksum_qs=-85

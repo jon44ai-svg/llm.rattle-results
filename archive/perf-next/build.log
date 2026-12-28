@@ -1,0 +1,8 @@
+variants.rt: 1188 lines
+perf_next.rt: 2651 lines
+note: `perf_next::q6_n2v` is simplified only in part (simplify: the check of SSA form refused a step)
+note: `perf_next::q6_n4s` is simplified only in part (simplify: the check of SSA form refused a step)
+note: `perf_next::q6_n4v` is simplified only in part (simplify: the check of SSA form refused a step)
+note: `perf_next::q6_n4vi` is simplified only in part (simplify: the check of SSA form refused a step)
+note: `perf_next::q6_n8v` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

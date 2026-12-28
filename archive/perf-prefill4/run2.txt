@@ -1,0 +1,19 @@
+check vnni512_1 bad=0
+check vnni256_1 bad=0
+check vnni512_4 bad=0
+check vnni512_8 bad=0
+check vnni256_4 bad=0
+check avx2_4 bad=0
+ALL EXACT
+bench cache variant=vnni512_1 rounds=11 median_ms=72.474 gelem_s=3.704 paired_vs_vnni512_1=1.000 [1.000..1.000]
+bench cache variant=vnni256_1 rounds=11 median_ms=89.640 gelem_s=2.995 paired_vs_vnni512_1=0.773 [0.400..1.400]
+bench cache variant=vnni512_4 rounds=11 median_ms=18.511 gelem_s=14.501 paired_vs_vnni512_1=2.212 [0.619..7.148]
+bench cache variant=vnni512_8 rounds=11 median_ms=18.004 gelem_s=14.910 paired_vs_vnni512_1=2.570 [0.587..7.470]
+bench cache variant=vnni256_4 rounds=11 median_ms=18.187 gelem_s=14.760 paired_vs_vnni512_1=2.334 [0.767..6.037]
+bench cache variant=avx2_4 rounds=11 median_ms=51.136 gelem_s=5.249 paired_vs_vnni512_1=1.540 [0.526..4.135]
+bench stream variant=vnni512_1 rounds=5 median_ms=1360.770 gelem_s=5.523 paired_vs_vnni512_1=1.000 [1.000..1.000]
+bench stream variant=vnni256_1 rounds=5 median_ms=2105.987 gelem_s=3.569 paired_vs_vnni512_1=0.671 [0.481..0.769]
+bench stream variant=vnni512_4 rounds=5 median_ms=676.242 gelem_s=11.115 paired_vs_vnni512_1=2.154 [1.662..2.736]
+bench stream variant=vnni512_8 rounds=5 median_ms=543.061 gelem_s=13.840 paired_vs_vnni512_1=2.506 [2.109..3.045]
+bench stream variant=vnni256_4 rounds=5 median_ms=798.374 gelem_s=9.414 paired_vs_vnni512_1=1.809 [1.237..2.619]
+bench stream variant=avx2_4 rounds=5 median_ms=1075.676 gelem_s=6.987 paired_vs_vnni512_1=1.382 [1.150..1.661]

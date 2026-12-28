@@ -1,0 +1,17 @@
+ladder tests done
+pick tests done
+host avx2=1 avxvnni=1 avx512vnni=1
+exactness avx2             OK
+exactness avx-vnni-256     OK
+exactness avx512-vnni-512  OK
+init static: decode=avx-vnni-256 prefill=avx-vnni-256 wall=0.018 ms cpu=0.014 ms
+override tests done
+init auto 0: decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=468.64 ms checksum=OK rates dec[avx2=26.69 vnni256=29.41 vnni512=16.83] pre[31.42 48.47 69.74] Gelem/s
+init auto 1: decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=309.03 ms checksum=OK rates dec[avx2=0.46 vnni256=35.67 vnni512=17.51] pre[34.79 49.37 59.16] Gelem/s
+init auto 2: decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=419.10 ms checksum=OK rates dec[avx2=29.10 vnni256=34.97 vnni512=15.50] pre[35.38 58.61 66.41] Gelem/s
+init auto 3: decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=303.80 ms checksum=OK rates dec[avx2=27.72 vnni256=34.98 vnni512=17.49] pre[35.92 54.18 73.47] Gelem/s
+init auto 4: decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=290.98 ms checksum=OK rates dec[avx2=27.90 vnni256=34.80 vnni512=0.18] pre[34.94 55.63 67.27] Gelem/s
+init auto best-of-5 wall=290.99 ms cpu=29.30 ms
+per-call rows=0: direct=3.12 ns indirect=3.11 ns overhead=-0.00 ns/call
+per-call rows=8: direct=1233.2 ns indirect=1181.2 ns overhead=-51.9 ns/call (sink=378246000000)
+RESULT PASS

@@ -1,0 +1,15 @@
+s328 memory watch [VM t1] ctx4096 f32 memguard need_kb=1668256 (~1.59 GiB) samples 30s
+2026-12-27T19:11:27Z avail_kb=1464016 avail_gb=1.40 need_kb=1668256 loadavg=(1.78, 1.37, 1.06)
+2026-12-27T19:11:57Z avail_kb=1441544 avail_gb=1.37 need_kb=1668256 loadavg=(1.08, 1.23, 1.03)
+2026-12-27T19:12:27Z avail_kb=1290240 avail_gb=1.23 need_kb=1668256 loadavg=(0.72, 1.13, 1.0)
+2026-12-27T19:12:57Z avail_kb=1260836 avail_gb=1.20 need_kb=1668256 loadavg=(0.44, 1.02, 0.97)
+2026-12-27T19:13:27Z avail_kb=1146152 avail_gb=1.09 need_kb=1668256 loadavg=(0.26, 0.92, 0.94)
+2026-12-27T19:13:57Z avail_kb=646108 avail_gb=0.62 need_kb=1668256 loadavg=(0.44, 0.9, 0.93)
+2026-12-27T19:14:27Z avail_kb=631704 avail_gb=0.60 need_kb=1668256 loadavg=(0.73, 0.93, 0.94)
+2026-12-27T19:14:57Z avail_kb=1017904 avail_gb=0.97 need_kb=1668256 loadavg=(0.63, 0.89, 0.92)
+2026-12-27T19:15:27Z avail_kb=925296 avail_gb=0.88 need_kb=1668256 loadavg=(0.44, 0.82, 0.9)
+2026-12-27T19:15:57Z avail_kb=459756 avail_gb=0.44 need_kb=1668256 loadavg=(0.83, 0.87, 0.91)
+2026-12-27T19:16:27Z avail_kb=964256 avail_gb=0.92 need_kb=1668256 loadavg=(1.02, 0.91, 0.92)
+2026-12-27T19:16:57Z avail_kb=807892 avail_gb=0.77 need_kb=1668256 loadavg=(0.84, 0.87, 0.91)
+2026-12-27T19:17:27Z avail_kb=404556 avail_gb=0.39 need_kb=1668256 loadavg=(0.5, 0.79, 0.88)
+ABORT memguard: peak below need, no run started, no numbers

@@ -1,0 +1,28 @@
+probe.c: In function 'var_cur':
+probe.c:63:38: warning: passing argument 2 to 'restrict'-qualified parameter aliases with argument 1 [-Wrestrict]
+   63 |             apply_chunk(q + j * D, q + j * D, qn, cs, sn, c, inv);
+      |                                      ^
+probe.c: In function 'var_ss':
+probe.c:97:48: warning: passing argument 2 to 'restrict'-qualified parameter aliases with argument 1 [-Wrestrict]
+   97 |                 apply_chunk(q + (j + g) * D, q + (j + g) * D, qn, cs, sn, c,
+      |                                                ^
+probe.c: In function 'var_chunk':
+probe.c:140:42: warning: passing argument 2 to 'restrict'-qualified parameter aliases with argument 1 [-Wrestrict]
+  140 |             apply_chunk_pre(q + j * D, q + j * D, wa, wb, cv, sv, c,
+      |                                          ^
+probe.c: In function 'var_hoist':
+probe.c:178:42: warning: passing argument 2 to 'restrict'-qualified parameter aliases with argument 1 [-Wrestrict]
+  178 |             apply_chunk_pre(q + j * D, q + j * D, wa[c], wb[c], cv[c], sv[c],
+      |                                          ^
+ 02:20:05 up  3:41,  0 user,  load average: 2.41, 3.35, 3.91
+exactness: 84/84 variant-cases bit-identical
+rounds=21 iters=3000 (1 iter = 1 layer) [VM t1 CPU-time]
+cur         median   3.911 us/layer  paired-vs-cur median 1.0000 range [1.0000, 1.0000]
+curAA       median   3.957 us/layer  paired-vs-cur median 1.0021 range [0.9342, 1.1308]
+ss2         median   2.731 us/layer  paired-vs-cur median 1.4347 range [1.2629, 1.5818]
+ss4         median   2.286 us/layer  paired-vs-cur median 1.7214 range [1.5212, 2.1048]
+ss8         median   2.017 us/layer  paired-vs-cur median 1.9352 range [1.3730, 2.3168]
+chunkouter  median   3.681 us/layer  paired-vs-cur median 1.0750 range [0.9217, 1.2493]
+v2          median   2.434 us/layer  paired-vs-cur median 1.6118 range [1.2863, 1.9019]
+hoist       median   3.950 us/layer  paired-vs-cur median 0.9884 range [0.9355, 1.2023]
+sink=-0.777464

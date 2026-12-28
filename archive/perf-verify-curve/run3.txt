@@ -1,0 +1,35 @@
+loadavg_before: 9.56 3.53 1.84 15/490 13012
+oracle bad=0 (Q4 128x512 + Q6 64x512, 9 tokens, bitwise)
+aggregate elem=595984384 repacked_bytes=457668608 (457.7 MB)
+exact gate N=2 batched-vs-serial bad_tokens=0/2 (bitwise)
+exact gate N=3 batched-vs-serial bad_tokens=0/3 (bitwise)
+exact gate N=4 batched-vs-serial bad_tokens=0/4 (bitwise)
+exact gate N=5 batched-vs-serial bad_tokens=0/5 (bitwise)
+exact gate N=6 batched-vs-serial bad_tokens=0/6 (bitwise)
+exact gate N=7 batched-vs-serial bad_tokens=0/7 (bitwise)
+exact gate N=8 batched-vs-serial bad_tokens=0/8 (bitwise)
+exact logits N=2 batched-vs-serial bad_tokens=0/2 (bitwise)
+exact logits N=3 batched-vs-serial bad_tokens=0/3 (bitwise)
+exact logits N=4 batched-vs-serial bad_tokens=0/4 (bitwise)
+exact logits N=5 batched-vs-serial bad_tokens=0/5 (bitwise)
+exact logits N=6 batched-vs-serial bad_tokens=0/6 (bitwise)
+exact logits N=7 batched-vs-serial bad_tokens=0/7 (bitwise)
+exact logits N=8 batched-vs-serial bad_tokens=0/8 (bitwise)
+round 0: N1=213ms c=0.750 N2=409ms c=1.346 N3=896ms c=3.051 N4=995ms c=3.297 N5=1072ms c=4.992 N6=1114ms c=5.537 N7=1584ms c=7.579 N8=1992ms c=6.776
+round 1: N2=494ms c=2.001 N3=498ms c=2.368 N4=971ms c=4.523 N5=1117ms c=3.855 N6=1091ms c=5.392 N7=1227ms c=5.297 N8=1997ms c=9.570 N1=203ms c=1.325
+round 2: N3=414ms c=1.757 N4=774ms c=2.888 N5=1089ms c=4.436 N6=1991ms c=6.507 N7=1906ms c=5.411 N8=1982ms c=6.545 N1=208ms c=1.028 N2=389ms c=1.572
+round 3: N4=969ms c=4.392 N5=1100ms c=4.380 N6=1895ms c=6.053 N7=1975ms c=6.376 N8=2181ms c=7.111 N1=372ms c=1.183 N2=510ms c=1.758 N3=610ms c=2.516
+
+summary [VM t1] adjacent-paired c=T_N/mean(T1a,T1b), median of 4:
+N=1 med=212.6ms c_matvec=1.183 [0.750..1.325] Gelem/s=2.8 c_step_est=1.157
+N=2 med=493.7ms c_matvec=1.758 [1.346..2.001] Gelem/s=2.4 c_step_est=1.792
+N=3 med=609.5ms c_matvec=2.516 [1.757..3.051] Gelem/s=2.9 c_step_est=2.585
+N=4 med=970.7ms c_matvec=4.392 [2.888..4.523] Gelem/s=2.5 c_step_est=4.336
+N=5 med=1099.6ms c_matvec=4.436 [3.855..4.992] Gelem/s=2.7 c_step_est=4.517
+N=6 med=1895.2ms c_matvec=6.053 [5.392..6.507] Gelem/s=1.9 c_step_est=6.046
+N=7 med=1905.8ms c_matvec=6.376 [5.297..7.579] Gelem/s=2.2 c_step_est=6.466
+N=8 med=1996.6ms c_matvec=7.111 [6.545..9.570] Gelem/s=2.4 c_step_est=7.238
+T1 brackets med=251.0ms [153.5..352.2] n=32
+gate c(k=4)=c_step_est(N=5)=4.517 <=2.2 ? FAIL (c_matvec med=4.436)
+sink=465.174879
+loadavg_after: 11.60 5.30 2.56 12/492 13739

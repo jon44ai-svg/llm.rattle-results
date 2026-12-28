@@ -1,0 +1,60 @@
+selector unit tests done
+exactness done fails=0
+regime_run tiny-call best=15.91 ns/call (incl kernel)
+T=1 rows=3072 cols=1024 auto=decode
+  oracle         med    0.372 ms   8.46 Gelem/s | min    0.354 ms   8.89 Gelem/s
+  repeat/decode  med    0.367 ms   8.58 Gelem/s | min    0.347 ms   9.07 Gelem/s
+  blocked        med    2.726 ms   1.15 Gelem/s | min    2.514 ms   1.25 Gelem/s
+  aa_repeat      med    0.358 ms   8.79 Gelem/s | min    0.347 ms   9.08 Gelem/s
+  blocked_t      med    3.942 ms   0.80 Gelem/s | min    3.842 ms   0.82 Gelem/s
+  ratios: repeat/oracle=1.014 blocked/repeat=0.135 blocked_t/repeat=0.093 aa=1.025 sink=-1342835
+  min-ratios: repeat/oracle=1.021 blocked_t/repeat=0.090 aa=1.000
+T=1 rows=1024 cols=3072 auto=decode
+  oracle         med    0.360 ms   8.73 Gelem/s | min    0.351 ms   8.95 Gelem/s
+  repeat/decode  med    0.383 ms   8.22 Gelem/s | min    0.371 ms   8.47 Gelem/s
+  blocked        med    2.724 ms   1.15 Gelem/s | min    2.481 ms   1.27 Gelem/s
+  aa_repeat      med    0.376 ms   8.38 Gelem/s | min    0.360 ms   8.73 Gelem/s
+  blocked_t      med    3.873 ms   0.81 Gelem/s | min    3.822 ms   0.82 Gelem/s
+  ratios: repeat/oracle=0.942 blocked/repeat=0.141 blocked_t/repeat=0.099 aa=1.019 sink=-1714005
+  min-ratios: repeat/oracle=0.946 blocked_t/repeat=0.097 aa=1.031
+T=4 rows=3072 cols=1024 auto=repeat
+  oracle         med    1.467 ms   8.57 Gelem/s | min    1.455 ms   8.65 Gelem/s
+  repeat/decode  med    1.447 ms   8.69 Gelem/s | min    1.412 ms   8.91 Gelem/s
+  blocked        med    7.707 ms   1.63 Gelem/s | min    7.510 ms   1.68 Gelem/s
+  aa_repeat      med    1.457 ms   8.64 Gelem/s | min    1.415 ms   8.89 Gelem/s
+  blocked_t      med   10.493 ms   1.20 Gelem/s | min   10.358 ms   1.21 Gelem/s
+  ratios: repeat/oracle=1.014 blocked/repeat=0.188 blocked_t/repeat=0.138 aa=0.993 sink=113870
+  min-ratios: repeat/oracle=1.030 blocked_t/repeat=0.136 aa=0.998
+T=32 rows=3072 cols=1024 auto=repeat
+  oracle         med   11.978 ms   8.40 Gelem/s | min   11.862 ms   8.49 Gelem/s
+  repeat/decode  med   13.543 ms   7.43 Gelem/s | min   11.342 ms   8.88 Gelem/s
+  blocked        med   64.513 ms   1.56 Gelem/s | min   63.949 ms   1.57 Gelem/s
+  aa_repeat      med   12.111 ms   8.31 Gelem/s | min   11.381 ms   8.85 Gelem/s
+  blocked_t      med   14.766 ms   6.82 Gelem/s | min   14.661 ms   6.87 Gelem/s
+  ratios: repeat/oracle=0.884 blocked/repeat=0.210 blocked_t/repeat=0.917 aa=1.118 sink=172290
+  min-ratios: repeat/oracle=1.046 blocked_t/repeat=0.774 aa=0.997
+T=128 rows=3072 cols=1024 auto=repeat
+  oracle         med   58.689 ms   6.86 Gelem/s | min   51.710 ms   7.79 Gelem/s
+  repeat/decode  med   64.721 ms   6.22 Gelem/s | min   56.537 ms   7.12 Gelem/s
+  blocked        med  254.513 ms   1.58 Gelem/s | min  247.128 ms   1.63 Gelem/s
+  aa_repeat      med   65.223 ms   6.17 Gelem/s | min   47.244 ms   8.52 Gelem/s
+  blocked_t      med   51.033 ms   7.89 Gelem/s | min   48.016 ms   8.39 Gelem/s
+  ratios: repeat/oracle=0.907 blocked/repeat=0.254 blocked_t/repeat=1.268 aa=0.992 sink=-233285
+  min-ratios: repeat/oracle=0.915 blocked_t/repeat=1.177 aa=1.197
+T=32 rows=1024 cols=3072 auto=repeat
+  oracle         med   14.858 ms   6.77 Gelem/s | min   11.546 ms   8.72 Gelem/s
+  repeat/decode  med   15.424 ms   6.53 Gelem/s | min   11.622 ms   8.66 Gelem/s
+  blocked        med   63.836 ms   1.58 Gelem/s | min   63.644 ms   1.58 Gelem/s
+  aa_repeat      med   11.948 ms   8.43 Gelem/s | min   11.739 ms   8.57 Gelem/s
+  blocked_t      med   14.600 ms   6.89 Gelem/s | min   14.396 ms   6.99 Gelem/s
+  ratios: repeat/oracle=0.963 blocked/repeat=0.242 blocked_t/repeat=1.056 aa=1.291 sink=631330
+  min-ratios: repeat/oracle=0.993 blocked_t/repeat=0.807 aa=0.990
+T=32 rows=32768 cols=1024 auto=repeat
+  oracle         med  154.429 ms   6.95 Gelem/s | min  140.065 ms   7.67 Gelem/s
+  repeat/decode  med  174.056 ms   6.17 Gelem/s | min  159.525 ms   6.73 Gelem/s
+  blocked        med  695.437 ms   1.54 Gelem/s | min  686.788 ms   1.56 Gelem/s
+  aa_repeat      med  169.912 ms   6.32 Gelem/s | min  147.985 ms   7.26 Gelem/s
+  blocked_t      med  165.085 ms   6.50 Gelem/s | min  159.142 ms   6.75 Gelem/s
+  ratios: repeat/oracle=0.887 blocked/repeat=0.250 blocked_t/repeat=1.054 aa=1.024 sink=365920
+  min-ratios: repeat/oracle=0.878 blocked_t/repeat=1.002 aa=1.078
+RESULT PASS

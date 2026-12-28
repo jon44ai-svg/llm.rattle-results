@@ -1,0 +1,28 @@
+ 02:27:55 up  3:49,  0 user,  load average: 3.58, 4.29, 4.00
+config ctx480 chunk_start=448 n=64 cap=512 nl=8 rounds=13
+check ctx480 variant=A_ship bad_bits=0/1048576
+check ctx480 variant=B_qreg2_kvouter bad_bits=0/1048576
+check ctx480 variant=C_qreg2_touter bad_bits=0/1048576
+check ctx480 variant=A2_ctrl bad_bits=0/1048576
+bench ctx480 variant=A_ship med_ms=167.0508 min_ms=82.0326 paired_speedup_median=1.0000 paired_min=1.0000 paired_max=1.0000 min_ratio=1.0000 checksum=3.036994423e1
+raw ctx480 variant=A_ship times_ms=82.0326,174.9384,148.1449,146.7232,135.7343,151.9272,147.1609,167.0508,169.6013,409.0142,250.8597,214.0690,
+bench ctx480 variant=B_qreg2_kvouter med_ms=109.9343 min_ms=88.0766 paired_speedup_median=1.4248 paired_min=0.7888 paired_max=2.4607 min_ratio=0.9314 checksum=3.036994423e1
+raw ctx480 variant=B_qreg2_kvouter times_ms=103.9930,105.9482,92.0383,109.9343,95.5803,88.0766,103.2885,121.8841,138.3658,166.2166,147.6967,172.3378,
+bench ctx480 variant=C_qreg2_touter med_ms=176.4927 min_ms=105.0240 paired_speedup_median=0.9955 paired_min=0.7557 paired_max=1.6540 min_ratio=0.7811 checksum=3.036994423e1
+raw ctx480 variant=C_qreg2_touter times_ms=105.0240,196.1822,140.6064,176.4927,139.0961,138.7611,147.8313,221.0496,199.5199,247.2837,164.0804,213.7100,
+bench ctx480 variant=A2_ctrl med_ms=151.8386 min_ms=90.9802 paired_speedup_median=0.9757 paired_min=0.7369 paired_max=1.4548 min_ratio=0.9017 checksum=3.036994423e1
+raw ctx480 variant=A2_ctrl times_ms=90.9802,148.1695,151.8386,151.3001,149.8639,139.4922,149.2596,226.6856,193.4334,281.1562,220.0657,224.5630,
+config ctx1984 chunk_start=1920 n=128 cap=2048 nl=4 rounds=9
+check ctx1984 variant=A_ship bad_bits=0/1048576
+check ctx1984 variant=B_qreg2_kvouter bad_bits=0/1048576
+check ctx1984 variant=C_qreg2_touter bad_bits=0/1048576
+check ctx1984 variant=A2_ctrl bad_bits=0/1048576
+bench ctx1984 variant=A_ship med_ms=1025.1956 min_ms=933.0901 paired_speedup_median=1.0000 paired_min=1.0000 paired_max=1.0000 min_ratio=1.0000 checksum=-2.081105054e1
+raw ctx1984 variant=A_ship times_ms=963.5121,1258.1295,1397.0287,1088.0472,933.0901,1014.8439,937.3172,1025.1956,
+bench ctx1984 variant=B_qreg2_kvouter med_ms=714.4376 min_ms=547.9082 paired_speedup_median=1.5418 paired_min=1.0130 paired_max=1.8711 min_ratio=1.7030 checksum=-2.081105054e1
+raw ctx1984 variant=B_qreg2_kvouter times_ms=951.1810,815.9914,1093.6433,704.5193,652.4736,627.0866,714.4376,547.9082,
+bench ctx1984 variant=C_qreg2_touter med_ms=942.8851 min_ms=820.5826 paired_speedup_median=1.0117 paired_min=0.9298 paired_max=1.2494 min_ratio=1.1371 checksum=-2.081105054e1
+raw ctx1984 variant=C_qreg2_touter times_ms=1036.2290,1322.9844,1425.1173,942.4763,922.3202,902.8250,942.8851,820.5826,
+bench ctx1984 variant=A2_ctrl med_ms=1028.7395 min_ms=805.3771 paired_speedup_median=1.0741 paired_min=0.7861 paired_max=1.1963 min_ratio=1.1586 checksum=-2.081105054e1
+raw ctx1984 variant=A2_ctrl times_ms=805.3771,1600.4502,1182.3469,1028.7395,946.0588,944.7940,1029.6370,881.1763,
+ 02:32:32 up  3:53,  0 user,  load average: 6.60, 4.88, 4.34

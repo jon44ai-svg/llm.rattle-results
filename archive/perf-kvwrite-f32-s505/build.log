@@ -1,0 +1,5 @@
+base kvauto sha256 544fb7dfb174 -> engine.rt 09790913d2e4 8102 lines (+16)
+note: `engine_s505base::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+note: `engine_s505cand::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

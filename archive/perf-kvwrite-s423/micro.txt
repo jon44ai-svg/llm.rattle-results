@@ -1,0 +1,11 @@
+micro exact mismatches=0/57344
+round 0 scalar_ms/token=1.3550 simd_ms/token=0.1417 ratio=9.57
+round 1 scalar_ms/token=1.5223 simd_ms/token=0.3113 ratio=4.89
+round 2 scalar_ms/token=0.9823 simd_ms/token=0.1710 ratio=5.74
+round 3 scalar_ms/token=0.9227 simd_ms/token=0.1416 ratio=6.52
+round 4 scalar_ms/token=0.9780 simd_ms/token=0.4162 ratio=2.35
+round 5 scalar_ms/token=1.6325 simd_ms/token=0.3461 ratio=4.72
+round 6 scalar_ms/token=1.5959 simd_ms/token=0.4190 ratio=3.81
+round 7 scalar_ms/token=1.5498 simd_ms/token=0.4221 ratio=3.67
+round 8 scalar_ms/token=1.9907 simd_ms/token=0.4323 ratio=4.60
+median scalar_ms/token=1.5223 simd_ms/token=0.3461 ratio=4.40 saved_ms/token=1.1762

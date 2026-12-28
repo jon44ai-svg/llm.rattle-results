@@ -1,0 +1,898 @@
+// ---------- perf-logits: token_embd Q6_K -> Q4_K r64-nib requant ----------
+// Inserted verbatim by transform.py into a copy of engine-v12.
+// Requantizer = ggml quantize_row_q4_K_ref (make_qkx2_quants,
+// weights av_x+|x|, rmin=-1, rdelta=0.1, nstep=20, no MAD),
+// transcribed from llama.cpp ggml/src/ggml-quants.c. Source values
+// are the dequantized Q6_K weights (what the tied logits matvec
+// actually multiplies), so this measures Q6->Q4 requant error, not
+// bf16->Q4. Embedding lookup stays Q6 r32-i8: hidden states are
+// the engine's real ones, only the logits matrix changes.
+
+/// IEEE f32 -> f16, round-to-nearest-even (incl. subnormals;
+/// super-block d/dmin here are ~1e-4, near the f16 normal floor).
+fn f32_to_f16(x: f32) -> u16 {
+    let bits = x.to_bits();
+    let sign = ((bits >> 16) & 0x8000) as u16;
+    let exp = ((bits >> 23) & 0xff) as i32;
+    let frac = bits & 0x7f_ffff;
+    if exp == 255 {
+        return sign | 0x7c00 | if frac != 0 { 0x0200 } else { 0 };
+    }
+    let e = exp - 127 + 15;
+    if e >= 31 {
+        return sign | 0x7c00;
+    }
+    if e <= 0 {
+        if e < -10 {
+            return sign;
+        }
+        let m = frac | 0x80_0000;
+        let shift = (14 - e) as u32;
+        let mut half = m >> shift;
+        let rem = m & ((1u32 << shift) - 1);
+        let halfway = 1u32 << (shift - 1);
+        if rem > halfway || (rem == halfway && half & 1 == 1) {
+            half += 1;
+        }
+        return sign | half as u16;
+    }
+    let mut half = ((e as u32) << 10) | (frac >> 13);
+    let rem = frac & 0x1fff;
+    if rem > 0x1000 || (rem == 0x1000 && half & 1 == 1) {
+        half += 1;
+    }
+    sign | half as u16
+}
+
+/// Dequantize one Q6_K block (210 B) to 256 f32, quadrant order
+/// identical to q6k_row_dot.
+fn dequant_q6_block(blk: &[u8], out: &mut [f32]) {
+    let d = f16_to_f32(u16_at(blk, 208));
+    let mut half = 0;
+    while half < 2 {
+        let mut quad = 0;
+        while quad < 4 {
+            let (ql_off, low_shift, qh_shift) = match quad {
+                0 => (64 * half, 0u32, 0u32),
+                1 => (64 * half + 32, 0u32, 2u32),
+                2 => (64 * half, 4u32, 4u32),
+                _ => (64 * half + 32, 4u32, 6u32),
+            };
+            let j_base = 8 * half + 2 * quad;
+            let mut lane = 0;
+            while lane < 32 {
+                let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                let u = (low | (high << 4)) as i32;
+                let ds = d * (blk[192 + j_base + lane / 16] as i8) as f32;
+                out[128 * half + 32 * quad + lane] =
+                    ds * (u - 32) as f32;
+                lane += 1;
+            }
+            quad += 1;
+        }
+        half += 1;
+    }
+}
+
+/// ggml make_qkx2_quants, n=32, nmax=15, rmin=-1, rdelta=0.1,
+/// nstep=20, use_mad=false. Returns (scale, the_min=-min).
+fn make_qkx2_32(xs: &[f32], ws: &[f32], l_out: &mut [u8],
+                laux: &mut [u8]) -> (f32, f32) {
+    let mut x = [0.0f32; 32];
+    let mut weights = [0.0f32; 32];
+    let mut l = [0u8; 32];
+    let mut ci = 0;
+    while ci < 32 { x[ci] = xs[ci]; weights[ci] = ws[ci]; ci += 1; }
+    let nmax: f32 = 15.0;
+    let mut min = x[0];
+    let mut max = x[0];
+    let mut sum_w = weights[0];
+    let mut sum_x = sum_w * x[0];
+    let mut i = 1;
+    while i < 32 {
+        if x[i] < min { min = x[i]; }
+        if x[i] > max { max = x[i]; }
+        sum_w += weights[i];
+        sum_x += weights[i] * x[i];
+        i += 1;
+    }
+    if min > 0.0 { min = 0.0; }
+    if max == min {
+        i = 0;
+        while i < 32 { l_out[i] = 0; i += 1; }
+        return (0.0, -min);
+    }
+    let mut iscale = nmax / (max - min);
+    let mut scale = 1.0 / iscale;
+    let mut best_error: f32 = 0.0;
+    i = 0;
+    while i < 32 {
+        let mut q = nearest_int(iscale * (x[i] - min));
+        if q < 0 { q = 0; }
+        if q > 15 { q = 15; }
+        l[i] = q as u8;
+        let diff = scale * l[i] as f32 + min - x[i];
+        best_error += weights[i] * diff * diff;
+        i += 1;
+    }
+    let mut is = 0;
+    while is <= 20 {
+        iscale = (-1.0 + 0.1 * is as f32 + nmax) / (max - min);
+        let mut sum_l: f32 = 0.0;
+        let mut sum_l2: f32 = 0.0;
+        let mut sum_xl: f32 = 0.0;
+        i = 0;
+        while i < 32 {
+            let mut q = nearest_int(iscale * (x[i] - min));
+            if q < 0 { q = 0; }
+            if q > 15 { q = 15; }
+            laux[i] = q as u8;
+            sum_l += weights[i] * q as f32;
+            sum_l2 += weights[i] * (q * q) as f32;
+            sum_xl += weights[i] * q as f32 * x[i];
+            i += 1;
+        }
+        let dd = sum_w * sum_l2 - sum_l * sum_l;
+        if dd > 0.0 {
+            let mut this_scale = (sum_w * sum_xl - sum_x * sum_l) / dd;
+            let mut this_min = (sum_l2 * sum_x - sum_l * sum_xl) / dd;
+            if this_min > 0.0 {
+                this_min = 0.0;
+                this_scale = sum_xl / sum_l2;
+            }
+            let mut cur_error: f32 = 0.0;
+            i = 0;
+            while i < 32 {
+                let diff = this_scale * laux[i] as f32 + this_min - x[i];
+                cur_error += weights[i] * diff * diff;
+                i += 1;
+            }
+            if cur_error < best_error {
+                i = 0;
+                while i < 32 { l[i] = laux[i]; i += 1; }
+                best_error = cur_error;
+                scale = this_scale;
+                min = this_min;
+            }
+        }
+        is += 1;
+    }
+    i = 0;
+    while i < 32 { l_out[i] = l[i]; i += 1; }
+    (scale, -min)
+}
+
+/// ggml make_qkx1_quants (the commented-out alternative in
+/// quantize_row_q4_K_ref): n=32, nmax=15, ntry=9, alpha=0.5,
+/// unweighted iterative least squares. ~3x fewer inner iterations
+/// than qkx2; quality measured in this eval.
+fn make_qkx1_32(xs: &[f32], l_out: &mut [u8]) -> (f32, f32) {
+    let mut x = [0.0f32; 32];
+    let mut l = [0u8; 32];
+    let mut ci = 0;
+    while ci < 32 { x[ci] = xs[ci]; ci += 1; }
+    let mut min = x[0];
+    let mut max = x[0];
+    let mut i = 1;
+    while i < 32 {
+        if x[i] < min { min = x[i]; }
+        if x[i] > max { max = x[i]; }
+        i += 1;
+    }
+    if max == min {
+        i = 0;
+        while i < 32 { l_out[i] = 0; i += 1; }
+        return (0.0, 0.0);
+    }
+    if min > 0.0 { min = 0.0; }
+    let mut iscale = 15.0 / (max - min);
+    let mut scale = 1.0 / iscale;
+    let mut itry = 0;
+    while itry < 9 {
+        let mut sumlx: f32 = 0.0;
+        let mut suml2: i32 = 0;
+        let mut did_change = false;
+        i = 0;
+        while i < 32 {
+            let mut q = nearest_int(iscale * (x[i] - min));
+            if q < 0 { q = 0; }
+            if q > 15 { q = 15; }
+            if q as u8 != l[i] {
+                l[i] = q as u8;
+                did_change = true;
+            }
+            sumlx += (x[i] - min) * q as f32;
+            suml2 += q * q;
+            i += 1;
+        }
+        scale = sumlx / suml2 as f32;
+        let mut sum: f32 = 0.0;
+        i = 0;
+        while i < 32 {
+            sum += x[i] - scale * l[i] as f32;
+            i += 1;
+        }
+        min = 0.5 * min + 0.5 * sum / 32.0;
+        if min > 0.0 { min = 0.0; }
+        iscale = 1.0 / scale;
+        if !did_change { break; }
+        itry += 1;
+    }
+    i = 0;
+    while i < 32 { l_out[i] = l[i]; i += 1; }
+    (scale, -min)
+}
+
+/// Plain min/max subblock fit (fastest possible requant).
+fn make_minmax_32(xs: &[f32], l_out: &mut [u8]) -> (f32, f32) {
+    let mut min = xs[0];
+    let mut max = xs[0];
+    let mut i = 1;
+    while i < 32 {
+        if xs[i] < min { min = xs[i]; }
+        if xs[i] > max { max = xs[i]; }
+        i += 1;
+    }
+    if min > 0.0 { min = 0.0; }
+    if max == min {
+        i = 0;
+        while i < 32 { l_out[i] = 0; i += 1; }
+        return (0.0, -min);
+    }
+    let scale = (max - min) / 15.0;
+    let iscale = 1.0 / scale;
+    i = 0;
+    while i < 32 {
+        let mut q = nearest_int(iscale * (xs[i] - min));
+        if q < 0 { q = 0; }
+        if q > 15 { q = 15; }
+        l_out[i] = q as u8;
+        i += 1;
+    }
+    (scale, -min)
+}
+
+/// ggml quantize_row_q4_K_ref for one 256-block -> 144 B.
+/// Returns (err_sq, w_sq, max_abs_err) of dequantized Q4 vs x.
+fn quantize_q4k_block(x: &[f32], out: &mut [u8], mode: usize)
+    -> (f64, f64, f32) {
+    let mut l = [0u8; 256];
+    let mut laux = [0u8; 32];
+    let mut weights = [0.0f32; 32];
+    let mut scales = [0.0f32; 8];
+    let mut mins = [0.0f32; 8];
+    let mut max_scale: f32 = 0.0;
+    let mut max_min: f32 = 0.0;
+    let mut j = 0;
+    while j < 8 {
+        let mut sum_x2: f32 = 0.0;
+        let mut i = 0;
+        while i < 32 {
+            sum_x2 += x[32 * j + i] * x[32 * j + i];
+            i += 1;
+        }
+        let av_x = (sum_x2 / 32.0).sqrt();
+        i = 0;
+        while i < 32 {
+            let v = x[32 * j + i];
+            weights[i] = av_x + if v < 0.0 { -v } else { v };
+            i += 1;
+        }
+        let (sc, mn) = if mode == 0 {
+            make_qkx2_32(&x[32 * j..32 * j + 32], &weights,
+                         &mut l[32 * j..32 * j + 32], &mut laux)
+        } else if mode == 1 {
+            make_qkx1_32(&x[32 * j..32 * j + 32],
+                         &mut l[32 * j..32 * j + 32])
+        } else {
+            make_minmax_32(&x[32 * j..32 * j + 32],
+                           &mut l[32 * j..32 * j + 32])
+        };
+        scales[j] = sc;
+        mins[j] = mn;
+        if sc > max_scale { max_scale = sc; }
+        if mn > max_min { max_min = mn; }
+        j += 1;
+    }
+    let inv_scale = if max_scale > 0.0 { 63.0 / max_scale } else { 0.0 };
+    let inv_min = if max_min > 0.0 { 63.0 / max_min } else { 0.0 };
+    let mut i = 0;
+    while i < 16 { out[4 + i] = 0; i += 1; }
+    j = 0;
+    while j < 8 {
+        let mut ls = nearest_int(inv_scale * scales[j]);
+        let mut lm = nearest_int(inv_min * mins[j]);
+        if ls < 0 { ls = 0; }
+        if ls > 63 { ls = 63; }
+        if lm < 0 { lm = 0; }
+        if lm > 63 { lm = 63; }
+        if j < 4 {
+            out[4 + j] = ls as u8;
+            out[4 + j + 4] = lm as u8;
+        } else {
+            out[4 + j + 4] = ((ls & 0x0f) | ((lm & 0x0f) << 4)) as u8;
+            out[4 + j - 4] |= ((ls >> 4) << 6) as u8;
+            out[4 + j] |= ((lm >> 4) << 6) as u8;
+        }
+        j += 1;
+    }
+    let d16 = f32_to_f16(max_scale / 63.0);
+    let dmin16 = f32_to_f16(max_min / 63.0);
+    out[0] = (d16 & 0xff) as u8;
+    out[1] = (d16 >> 8) as u8;
+    out[2] = (dmin16 & 0xff) as u8;
+    out[3] = (dmin16 >> 8) as u8;
+    let d = f16_to_f32(d16);
+    let dmin = f16_to_f32(dmin16);
+    // Re-derive L from the packed (f16-rounded) super-scales, as ggml.
+    j = 0;
+    while j < 8 {
+        let (sc, mn) = scale_min(&out[4..16], j);
+        let dj = d * sc as f32;
+        if dj != 0.0 {
+            let dm = dmin * mn as f32;
+            i = 0;
+            while i < 32 {
+                let mut q = nearest_int((x[32 * j + i] + dm) / dj);
+                if q < 0 { q = 0; }
+                if q > 15 { q = 15; }
+                l[32 * j + i] = q as u8;
+                i += 1;
+            }
+        }
+        j += 1;
+    }
+    let mut g = 0;
+    while g < 4 {
+        i = 0;
+        while i < 32 {
+            out[16 + 32 * g + i] =
+                l[64 * g + i] | (l[64 * g + 32 + i] << 4);
+            i += 1;
+        }
+        g += 1;
+    }
+    let mut err_sq: f64 = 0.0;
+    let mut w_sq: f64 = 0.0;
+    let mut max_err: f32 = 0.0;
+    j = 0;
+    while j < 8 {
+        let (sc, mn) = scale_min(&out[4..16], j);
+        let dj = d * sc as f32;
+        let dm = dmin * mn as f32;
+        i = 0;
+        while i < 32 {
+            let w = x[32 * j + i];
+            let err = dj * l[32 * j + i] as f32 - dm - w;
+            err_sq += (err as f64) * (err as f64);
+            w_sq += (w as f64) * (w as f64);
+            let ae = if err < 0.0 { -err } else { err };
+            if ae > max_err { max_err = ae; }
+            i += 1;
+        }
+        j += 1;
+    }
+    (err_sq, w_sq, max_err)
+}
+
+/// Stream token_embd (Q6_K) from the GGUF, requantize each block
+/// to Q4_K, convert 64-row groups into r64-nib. No whole-tensor
+/// original or Q4 byte copy is ever resident (group buffers only).
+fn requant_wout(file: &File, data_start: usize, wout: Weight,
+                mode: usize)
+    -> RepQ4Nib64 {
+    assert!(wout.type_id == GGML_Q6_K);
+    assert!(wout.rows % 64 == 0 && wout.cols % 256 == 0);
+    let rows = wout.rows;
+    let cols = wout.cols;
+    let blocks = cols / 256;
+    let groups = rows / 64;
+    let mut rep = RepQ4Nib64 {
+        rows,
+        cols,
+        blocks,
+        u: vec![0u8; groups * blocks * 256 * 32],
+        scales: vec![0u8; groups * blocks * 8 * 64],
+        mins: vec![0u8; groups * blocks * 8 * 64],
+        d: vec![0.0f32; groups * blocks * 64],
+        dmin: vec![0.0f32; groups * blocks * 64],
+    };
+    let mut group_q6 = vec![0u8; 64 * blocks * 210];
+    let mut group_q4 = vec![0u8; 64 * blocks * 144];
+    let mut x = [0.0f32; 256];
+    let mut read_ns: u128 = 0;
+    let mut quant_ns: u128 = 0;
+    let mut convert_ns: u128 = 0;
+    let mut err_sq: f64 = 0.0;
+    let mut w_sq: f64 = 0.0;
+    let mut max_err: f32 = 0.0;
+    let t_all = Instant::now();
+    let mut rg = 0;
+    while rg < groups {
+        let t = Instant::now();
+        if let Err(e) = file.read_exact_at(
+            &mut group_q6[..],
+            (data_start + wout.off + rg * 64 * blocks * 210) as u64)
+        {
+            fail(format!("read token_embd group {}: {}", rg, e));
+        }
+        read_ns += t.elapsed().as_nanos();
+        let t = Instant::now();
+        let mut local = 0;
+        while local < 64 {
+            let mut b = 0;
+            while b < blocks {
+                let src = (local * blocks + b) * 210;
+                dequant_q6_block(&group_q6[src..src + 210], &mut x);
+                let dst = (local * blocks + b) * 144;
+                let (es, ws, me) = quantize_q4k_block(
+                    &x, &mut group_q4[dst..dst + 144], mode);
+                err_sq += es;
+                w_sq += ws;
+                if me > max_err { max_err = me; }
+                b += 1;
+            }
+            local += 1;
+        }
+        quant_ns += t.elapsed().as_nanos();
+        // convert_q4_nib64 restricted to this group (mirrors the
+        // engine converter exactly).
+        let t = Instant::now();
+        let mut local2 = 0;
+        while local2 < 64 {
+            let pair = local2 / 2;
+            let parity = local2 % 2;
+            let meta_lane = parity * 32 + pair;
+            let mut b = 0;
+            while b < blocks {
+                let blk = &group_q4[(local2 * blocks + b) * 144
+                    ..(local2 * blocks + b + 1) * 144];
+                rep.d[(rg * blocks + b) * 64 + meta_lane] =
+                    f16_to_f32(u16_at(blk, 0));
+                rep.dmin[(rg * blocks + b) * 64 + meta_lane] =
+                    f16_to_f32(u16_at(blk, 2));
+                let u_base = (rg * blocks + b) * 256 * 32 + pair;
+                let mut j = 0;
+                while j < 8 {
+                    let (scale, mn) = scale_min(&blk[4..16], j);
+                    rep.scales[((rg * blocks + b) * 8 + j) * 64
+                        + meta_lane] = scale as u8;
+                    rep.mins[((rg * blocks + b) * 8 + j) * 64
+                        + meta_lane] = mn as u8;
+                    let qs_base = 16 + 32 * (j / 2);
+                    let high = j % 2 == 1;
+                    let mut k = 0;
+                    while k < 32 {
+                        let byte = blk[qs_base + k];
+                        let u = if high { byte >> 4 } else { byte & 0x0f };
+                        let idx = u_base + (j * 32 + k) * 32;
+                        if parity == 0 {
+                            rep.u[idx] = u;
+                        } else {
+                            rep.u[idx] |= u << 4;
+                        }
+                        k += 1;
+                    }
+                    j += 1;
+                }
+                b += 1;
+            }
+            local2 += 1;
+        }
+        convert_ns += t.elapsed().as_nanos();
+        rg += 1;
+    }
+    let total_ns = t_all.elapsed().as_nanos();
+    let n_blocks = rows * blocks;
+    println!("leval requant mode={} rows={} cols={} blocks={} \
+              q6_orig_bytes={} q4_orig_bytes={} q6_rep_bytes={} \
+              q4_rep_bytes={} read_ms={:.1} quant_ms={:.1} \
+              convert_ms={:.1} total_ms={:.1} ns_per_block={:.0} \
+              weight_rel_rms={:.5} weight_max_abs_err={:.6}",
+             if mode == 0 { "qkx2" }
+             else if mode == 1 { "qkx1" } else { "minmax" },
+             rows, cols, n_blocks,
+             n_blocks * 210, n_blocks * 144, n_blocks * 276,
+             repq4nib64_bytes(&rep),
+             read_ns as f64 / 1.0e6, quant_ns as f64 / 1.0e6,
+             convert_ns as f64 / 1.0e6, total_ns as f64 / 1.0e6,
+             total_ns as f64 / n_blocks as f64,
+             (err_sq / w_sq).sqrt(), max_err);
+    rep
+}
+
+fn top5_masked(logits: &[f32], mask: &[u8],
+               ids: &mut [usize; 5], vals: &mut [f32; 5]) {
+    let mut s = 0;
+    while s < 5 {
+        ids[s] = 0;
+        vals[s] = -1000000.0;
+        s += 1;
+    }
+    let mut i = 0;
+    while i < logits.len() {
+        if mask[i] != 0 && logits[i] > vals[4] {
+            let mut slot = 4;
+            while slot > 0 && logits[i] > vals[slot - 1] {
+                ids[slot] = ids[slot - 1];
+                vals[slot] = vals[slot - 1];
+                slot -= 1;
+            }
+            ids[slot] = i;
+            vals[slot] = logits[i];
+        }
+        i += 1;
+    }
+}
+
+fn median_f64(v: &[f64]) -> f64 {
+    let mut s: Vec<f64> = Vec::new();
+    let mut i = 0;
+    while i < v.len() {
+        s.push(v[i]);
+        i += 1;
+    }
+    i = 1;
+    while i < s.len() {
+        let key = s[i];
+        let mut j = i;
+        while j > 0 && s[j - 1] > key {
+            s[j] = s[j - 1];
+            j -= 1;
+        }
+        s[j] = key;
+        i += 1;
+    }
+    if s.is_empty() {
+        0.0
+    } else if s.len() % 2 == 1 {
+        s[s.len() / 2]
+    } else {
+        0.5 * (s[s.len() / 2 - 1] + s[s.len() / 2])
+    }
+}
+
+/// Agreement + timing of Q4 r64-nib logits vs engine Q6 r32-i8
+/// logits on captured final-norm hidden states (cap_hn, h each).
+/// Both use the same Q8_K acts per state, as decode does.
+fn eval_logits(store: &RepStore, fb: &[Vec<u8>], wout: Weight,
+               q4rep: &RepQ4Nib64, cap_hn: &[f32],
+               cap_pos: &[usize], generated: &[usize],
+               mask: &[u8], mask_bias: &[f32], h: usize,
+               vocab: usize, acts: &mut [Q8K]) {
+    let caps = cap_pos.len();
+    println!("leval caps={} generated={} h={} vocab={}",
+             caps, generated.len(), h, vocab);
+    assert!(caps > 0 && acts.len() >= h / 256);
+    let mut logits6 = vec![0.0f32; vocab];
+    let mut logits4 = vec![0.0f32; vocab];
+    let mut agree: usize = 0;
+    let mut arg6_eq_gen: usize = 0;
+    let mut top1_in_q4top5: usize = 0;
+    let mut sum_overlap: f64 = 0.0;
+    let mut sum_rank: f64 = 0.0;
+    let mut max_rank: usize = 0;
+    let mut sum_kl: f64 = 0.0;
+    let mut sum_nll6: f64 = 0.0;
+    let mut sum_nll4: f64 = 0.0;
+    let mut sum_mse: f64 = 0.0;
+    let mut sum_margin6: f64 = 0.0;
+    let mut max_abs_diff: f64 = 0.0;
+    let mut first_disagree: i64 = -1;
+    let mut kl_list: Vec<f64> = Vec::new();
+    let mut rms_list: Vec<f64> = Vec::new();
+    let mut nll_diff_list: Vec<f64> = Vec::new();
+    let mut cap = 0;
+    while cap < caps {
+        let hn = &cap_hn[cap * h..(cap + 1) * h];
+        quantize_row(hn, &mut acts[..h / 256]);
+        matvec_q_rep(store, fb, wout, hn, acts, &mut logits6);
+        matvec_nib64_q4(q4rep, acts, &mut logits4);
+        if cap == 0 {
+            // Verify r64-nib rows against a scalar S/M recompute
+            // from the repacked layout (same per-block epilogue
+            // order => bit-identical expected).
+            let check_rows = [0usize, 1, 63, 64, 785, 9625,
+                              151645, 151935];
+            let mut max_row_diff: f64 = 0.0;
+            let mut ri = 0;
+            while ri < 8 {
+                let row = check_rows[ri];
+                if row < vocab {
+                    let rg = row / 64;
+                    let meta_lane = q4_meta_lane(row);
+                    let mut acc: f32 = 0.0;
+                    let mut b = 0;
+                    while b < q4rep.blocks {
+                        let mut wu = [0u8; 256];
+                        extract_q4_wu(q4rep, row, b, &mut wu);
+                        let mut s_acc: i32 = 0;
+                        let mut m_acc: i32 = 0;
+                        let mut j = 0;
+                        while j < 8 {
+                            let moff = ((rg * q4rep.blocks + b) * 8 + j)
+                                * 64 + meta_lane;
+                            let mut dot: i32 = 0;
+                            let mut k = 0;
+                            while k < 32 {
+                                dot += wu[j * 32 + k] as i32
+                                    * acts[b].qs[j * 32 + k] as i32;
+                                k += 1;
+                            }
+                            s_acc += q4rep.scales[moff] as i32 * dot;
+                            m_acc += q4rep.mins[moff] as i32
+                                * (acts[b].bsums[2 * j] as i32
+                                   + acts[b].bsums[2 * j + 1] as i32);
+                            j += 1;
+                        }
+                        let doff = (rg * q4rep.blocks + b) * 64
+                            + meta_lane;
+                        acc += acts[b].d
+                            * (q4rep.d[doff] * s_acc as f32
+                               - q4rep.dmin[doff] * m_acc as f32);
+                        b += 1;
+                    }
+                    let diff = ((acc as f64)
+                        - (logits4[row] as f64)).abs();
+                    if diff > max_row_diff { max_row_diff = diff; }
+                }
+                ri += 1;
+            }
+            println!("leval verify_q4rep_rows max_abs_diff={:.3e}",
+                     max_row_diff);
+        }
+        let arg6 = argmax_masked_simd(&logits6, mask_bias, vocab);
+        let arg4 = argmax_masked_simd(&logits4, mask_bias, vocab);
+        if cap < generated.len() && arg6 == generated[cap] {
+            arg6_eq_gen += 1;
+        }
+        let mut ids6 = [0usize; 5];
+        let mut vals6 = [0.0f32; 5];
+        let mut ids4 = [0usize; 5];
+        let mut vals4 = [0.0f32; 5];
+        top5_masked(&logits6, mask, &mut ids6, &mut vals6);
+        top5_masked(&logits4, mask, &mut ids4, &mut vals4);
+        let mut overlap: usize = 0;
+        let mut a = 0;
+        while a < 5 {
+            let mut bb = 0;
+            while bb < 5 {
+                if ids6[a] == ids4[bb] { overlap += 1; }
+                bb += 1;
+            }
+            a += 1;
+        }
+        sum_overlap += overlap as f64;
+        let mut in_top5 = false;
+        a = 0;
+        while a < 5 {
+            if ids4[a] == arg6 { in_top5 = true; }
+            a += 1;
+        }
+        if in_top5 { top1_in_q4top5 += 1; }
+        // Rank of the Q6 argmax under Q4 (masked, 1 = still top).
+        let mut rank: usize = 1;
+        let mut i = 0;
+        while i < vocab {
+            if mask[i] != 0 && logits4[i] > logits4[arg6] {
+                rank += 1;
+            }
+            i += 1;
+        }
+        sum_rank += rank as f64;
+        if rank > max_rank { max_rank = rank; }
+        let margin6 = (vals6[0] - vals6[1]) as f64;
+        sum_margin6 += margin6;
+        // Logit diff + softmax stats over generatable ids.
+        let mut mx6: f64 = -1.0e30;
+        let mut mx4: f64 = -1.0e30;
+        i = 0;
+        while i < vocab {
+            if mask[i] != 0 {
+                if (logits6[i] as f64) > mx6 { mx6 = logits6[i] as f64; }
+                if (logits4[i] as f64) > mx4 { mx4 = logits4[i] as f64; }
+            }
+            i += 1;
+        }
+        let mut sum6: f64 = 0.0;
+        let mut sum4: f64 = 0.0;
+        let mut mse: f64 = 0.0;
+        let mut n_gen: usize = 0;
+        i = 0;
+        while i < vocab {
+            if mask[i] != 0 {
+                sum6 += ((logits6[i] as f64) - mx6).exp();
+                sum4 += ((logits4[i] as f64) - mx4).exp();
+                let diff = (logits4[i] as f64) - (logits6[i] as f64);
+                mse += diff * diff;
+                if diff.abs() > max_abs_diff {
+                    max_abs_diff = diff.abs();
+                }
+                n_gen += 1;
+            }
+            i += 1;
+        }
+        mse /= n_gen as f64;
+        let lse6 = mx6 + sum6.ln();
+        let lse4 = mx4 + sum4.ln();
+        let mut kl: f64 = 0.0;
+        i = 0;
+        while i < vocab {
+            if mask[i] != 0 {
+                let lp6 = (logits6[i] as f64) - lse6;
+                let lp4 = (logits4[i] as f64) - lse4;
+                kl += lp6.exp() * (lp6 - lp4);
+            }
+            i += 1;
+        }
+        let gen_id = if cap < generated.len() {
+            generated[cap]
+        } else {
+            arg6
+        };
+        let nll6 = lse6 - (logits6[gen_id] as f64);
+        let nll4 = lse4 - (logits4[gen_id] as f64);
+        sum_kl += kl;
+        sum_nll6 += nll6;
+        sum_nll4 += nll4;
+        sum_mse += mse;
+        kl_list.push(kl);
+        rms_list.push(mse.sqrt());
+        nll_diff_list.push(nll4 - nll6);
+        if arg6 == arg4 {
+            agree += 1;
+        } else {
+            if first_disagree < 0 {
+                first_disagree = cap as i64;
+            }
+            println!("leval disagree cap={} pos={} q6={} q4={} \
+                      margin6={:.4} q4_margin_for_q6={:.4} \
+                      rank_q6_in_q4={} kl={:.5} nll_diff={:.4}",
+                     cap, cap_pos[cap], arg6, arg4, margin6,
+                     (logits4[arg6] - logits4[arg4]) as f64,
+                     rank, kl, nll4 - nll6);
+        }
+        cap += 1;
+    }
+    let nc = caps as f64;
+    println!("leval summary caps={} argmax_agree={} \
+              argmax_agree_frac={:.4} arg6_eq_gen={} \
+              top5_overlap_mean={:.3} top1_in_q4top5={} \
+              rank_mean={:.3} rank_max={} first_disagree={} \
+              margin6_mean={:.4} logit_rms_diff_mean={:.4} \
+              logit_rms_diff_median={:.4} max_abs_diff={:.4} \
+              kl_mean={:.6} kl_median={:.6} sum_kl={:.6} \
+              nll6_mean={:.5} nll4_mean={:.5} \
+              nll_diff_mean={:.5} nll_diff_median={:.5} \
+              sum_nll6={:.5} sum_nll4={:.5} sum_mse={:.6} \
+              sum_overlap={:.1} sum_rank={:.1}",
+             caps, agree, agree as f64 / nc, arg6_eq_gen,
+             sum_overlap / nc, top1_in_q4top5,
+             sum_rank / nc, max_rank, first_disagree,
+             sum_margin6 / nc,
+             (sum_mse / nc).sqrt(), median_f64(&rms_list),
+             max_abs_diff,
+             sum_kl / nc, median_f64(&kl_list), sum_kl,
+             sum_nll6 / nc, sum_nll4 / nc,
+             (sum_nll4 - sum_nll6) / nc,
+             median_f64(&nll_diff_list),
+             sum_nll6, sum_nll4, sum_mse, sum_overlap, sum_rank);
+
+    // ---- Timing: interleaved paired sweeps over 32 captured
+    // states, order alternates AB/BA per round. Each sweep streams
+    // the full logits matrix per state (92 MB Q4 rep / 168 MB Q6
+    // rep), as decode does once per token.
+    let bench_n: usize = if caps < 32 { caps } else { 32 };
+    let rounds: usize = 12;
+    let mut sink: f64 = 0.0;
+    let mut warm = 0;
+    while warm < 2 {
+        let mut bi = 0;
+        while bi < 4 && bi < bench_n {
+            let c = bi * caps / bench_n;
+            quantize_row(&cap_hn[c * h..(c + 1) * h],
+                         &mut acts[..h / 256]);
+            matvec_q_rep(store, fb, wout,
+                         &cap_hn[c * h..(c + 1) * h], acts,
+                         &mut logits6);
+            matvec_nib64_q4(q4rep, acts, &mut logits4);
+            sink += (logits6[0] + logits4[vocab / 2]) as f64;
+            bi += 1;
+        }
+        warm += 1;
+    }
+    // Pre-quantize bench acts once (quantize is shared/unchanged
+    // in decode; timing is matvec only, like profile2 mv_logits).
+    let mut bench_acts: Vec<Q8K> = Vec::new();
+    let mut bi = 0;
+    while bi < bench_n {
+        let c = bi * caps / bench_n;
+        let mut tmp: Vec<Q8K> = Vec::new();
+        let mut b = 0;
+        while b < h / 256 {
+            tmp.push(q8k_zero());
+            b += 1;
+        }
+        quantize_row(&cap_hn[c * h..(c + 1) * h], &mut tmp);
+        b = 0;
+        while b < h / 256 {
+            bench_acts.push(Q8K {
+                d: tmp[b].d, qs: tmp[b].qs, bsums: tmp[b].bsums,
+            });
+            b += 1;
+        }
+        bi += 1;
+    }
+    let blocks_per_state = h / 256;
+    let mut q6_ms_list: Vec<f64> = Vec::new();
+    let mut q4_ms_list: Vec<f64> = Vec::new();
+    let mut ratio_list: Vec<f64> = Vec::new();
+    let mut round = 0;
+    while round < rounds {
+        let mut q6_ns: u128 = 0;
+        let mut q4_ns: u128 = 0;
+        let mut pass = 0;
+        while pass < 2 {
+            // pass 0/1 order flips with round parity.
+            let do_q6 = (pass == 0) == (round % 2 == 0);
+            let t = Instant::now();
+            let mut bi2 = 0;
+            while bi2 < bench_n {
+                let a = &bench_acts[bi2 * blocks_per_state
+                    ..(bi2 + 1) * blocks_per_state];
+                if do_q6 {
+                    matvec_q_rep(store, fb, wout,
+                                 &cap_hn[..h], a, &mut logits6);
+                } else {
+                    matvec_nib64_q4(q4rep, a, &mut logits4);
+                }
+                bi2 += 1;
+            }
+            let el = t.elapsed().as_nanos();
+            if do_q6 {
+                q6_ns = el;
+                sink += logits6[vocab / 3] as f64;
+            } else {
+                q4_ns = el;
+                sink += logits4[vocab / 3] as f64;
+            }
+            pass += 1;
+        }
+        let q6_ms = q6_ns as f64 / 1.0e6 / bench_n as f64;
+        let q4_ms = q4_ns as f64 / 1.0e6 / bench_n as f64;
+        q6_ms_list.push(q6_ms);
+        q4_ms_list.push(q4_ms);
+        ratio_list.push(q6_ms / q4_ms);
+        println!("lebench round={} order={} q6_ms={:.3} \
+                  q4_ms={:.3} ratio={:.4}",
+                 round, if round % 2 == 0 { "q6q4" } else { "q4q6" },
+                 q6_ms, q4_ms, q6_ms / q4_ms);
+        round += 1;
+    }
+    let q6_med = median_f64(&q6_ms_list);
+    let q4_med = median_f64(&q4_ms_list);
+    let mut q6_best = q6_ms_list[0];
+    let mut q4_best = q4_ms_list[0];
+    let mut i = 0;
+    while i < rounds {
+        if q6_ms_list[i] < q6_best { q6_best = q6_ms_list[i]; }
+        if q4_ms_list[i] < q4_best { q4_best = q4_ms_list[i]; }
+        i += 1;
+    }
+    let n_blocks = (vocab * blocks_per_state) as f64;
+    println!("lebench summary bench_n={} rounds={} \
+              q6_ms_median={:.3} q6_ms_best={:.3} \
+              q4_ms_median={:.3} q4_ms_best={:.3} \
+              ratio_median={:.4} ratio_of_medians={:.4} \
+              q6_rep_gbs_median={:.2} q4_rep_gbs_median={:.2} \
+              q6_orig_gbs_median={:.2} q4_orig_gbs_median={:.2} \
+              sink={:.3}",
+             bench_n, rounds, q6_med, q6_best, q4_med, q4_best,
+             median_f64(&ratio_list), q6_med / q4_med,
+             n_blocks * 276.0 / (q6_med / 1000.0) / 1.0e9,
+             n_blocks * 152.0 / (q4_med / 1000.0) / 1.0e9,
+             n_blocks * 210.0 / (q6_med / 1000.0) / 1.0e9,
+             n_blocks * 144.0 / (q4_med / 1000.0) / 1.0e9,
+             sink);
+}

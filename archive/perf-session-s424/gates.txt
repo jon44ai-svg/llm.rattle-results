@@ -1,0 +1,72 @@
+[guard score+turn2] rc=1 wall_s=0.0 loadavg=2.88/2.21/2.29 -> 2.88
+ error: --turn2-ids with --score unsupported
+
+  PASS H4 score+turn2 rejects 
+[guard turn2-gen 0] rc=1 wall_s=0.0 loadavg=2.88/2.21/2.29 -> 2.88
+ error: bad --turn2-gen "0"
+
+  PASS H4 turn2-gen 0 rejects 
+[guard bad turn2 ids] rc=1 wall_s=0.9 loadavg=2.88/2.21/2.29 -> 2.88
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.830
+ error: bad turn2 token in "97,x"
+
+  PASS H4 bad turn2 ids rejects 
+[probe turn1] rc=0 wall_s=14.9 loadavg=2.88/2.21/2.29 -> 2.99
+    turn 0 reuse=0 suffix=128 prompt_len=128 prefill_ms=6700.4 decode_ms=3274.9 gen_ids=198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1438,419,1495,382,5338,11,358,1184,311,19091,279,6770,11799,13,12914
+    timing prefill_tokens=128 prefill_s=6.700 prefill_tok_s=19.10 decode_steps=31 decode_s=3.275 decode_tok_s=9.47 total_s=9.978
+  PASS probe rc 
+  PASS probe gen32 no early stop n=32
+turn2_len=176 gen1=[198, 32313, 11, 279, 1196, 374, 10161, 911, 279, 6672, 1948, 12914, 323, 87457, 13, 6771, 752, 1438, 419, 1495, 382, 5338, 11, 358, 1184, 311, 19091, 279, 6770, 11799, 13, 12914]
+[r0 session] rc=0 wall_s=18.4 loadavg=2.99/2.26/2.30 -> 2.97
+    turn 0 reuse=0 suffix=128 prompt_len=128 prefill_ms=6558.0 decode_ms=3093.4 gen_ids=198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1438,419,1495,382,5338,11,358,1184,311,19091,279,6770,11799,13,12914
+    session fed=159 lcp=159 reuse_next=159
+    turn 1 reuse=159 suffix=17 prompt_len=176 prefill_ms=1520.5 decode_ms=2291.2 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=17 prefill_s=1.520 prefill_tok_s=11.18 decode_steps=31 decode_s=2.291 decode_tok_s=13.53 total_s=3.815
+[r0 control] rc=0 wall_s=21.9 loadavg=2.97/2.31/2.32 -> 2.57
+    turn 0 reuse=0 suffix=176 prompt_len=176 prefill_ms=13834.2 decode_ms=4383.2 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=176 prefill_s=13.834 prefill_tok_s=12.72 decode_steps=31 decode_s=4.383 decode_tok_s=7.07 total_s=18.220
+  PASS r0 rc 
+  PASS r0 H1 turn1 ids == probe 
+  PASS r0 H1 turn2 ids == control sess=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376 ctrl=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+  PASS r0 H2 fed/lcp/reuse/suffix session={'fed': '159', 'lcp': '159', 'reuse_next': '159'} turn1={'reuse': '159', 'suffix': '17', 'prompt_len': '176', 'prefill_ms': '1520.5', 'decode_ms': '2291.2', 'gen_ids': '151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376'}
+  r0 prefill_ms session_turn2=1520.5 control=13834.2 ratio=9.10
+[r1 control] rc=0 wall_s=24.7 loadavg=2.57/2.26/2.30 -> 3.28
+    turn 0 reuse=0 suffix=176 prompt_len=176 prefill_ms=13167.3 decode_ms=3935.1 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=176 prefill_s=13.167 prefill_tok_s=13.37 decode_steps=31 decode_s=3.935 decode_tok_s=7.88 total_s=17.120
+[r1 session] rc=0 wall_s=29.4 loadavg=3.28/2.45/2.36 -> 3.57
+    turn 0 reuse=0 suffix=128 prompt_len=128 prefill_ms=8948.3 decode_ms=4246.8 gen_ids=198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1438,419,1495,382,5338,11,358,1184,311,19091,279,6770,11799,13,12914
+    session fed=159 lcp=159 reuse_next=159
+    turn 1 reuse=159 suffix=17 prompt_len=176 prefill_ms=2647.3 decode_ms=4091.7 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=17 prefill_s=2.647 prefill_tok_s=6.42 decode_steps=31 decode_s=4.092 decode_tok_s=7.58 total_s=6.741
+  PASS r1 rc 
+  PASS r1 H1 turn1 ids == probe 
+  PASS r1 H1 turn2 ids == control sess=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376 ctrl=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+  PASS r1 H2 fed/lcp/reuse/suffix session={'fed': '159', 'lcp': '159', 'reuse_next': '159'} turn1={'reuse': '159', 'suffix': '17', 'prompt_len': '176', 'prefill_ms': '2647.3', 'decode_ms': '4091.7', 'gen_ids': '151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376'}
+  r1 prefill_ms session_turn2=2647.3 control=13167.3 ratio=4.97
+[r2 session] rc=0 wall_s=25.6 loadavg=3.57/2.60/2.42 -> 3.61
+    turn 0 reuse=0 suffix=128 prompt_len=128 prefill_ms=9047.3 decode_ms=4042.6 gen_ids=198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1438,419,1495,382,5338,11,358,1184,311,19091,279,6770,11799,13,12914
+    session fed=159 lcp=159 reuse_next=159
+    turn 1 reuse=159 suffix=17 prompt_len=176 prefill_ms=2723.8 decode_ms=4136.1 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=17 prefill_s=2.724 prefill_tok_s=6.24 decode_steps=31 decode_s=4.136 decode_tok_s=7.49 total_s=6.868
+[r2 control] rc=0 wall_s=24.0 loadavg=3.61/2.68/2.45 -> 3.95
+    turn 0 reuse=0 suffix=176 prompt_len=176 prefill_ms=13461.4 decode_ms=4227.2 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+    timing prefill_tokens=176 prefill_s=13.461 prefill_tok_s=13.07 decode_steps=31 decode_s=4.227 decode_tok_s=7.33 total_s=17.691
+  PASS r2 rc 
+  PASS r2 H1 turn1 ids == probe 
+  PASS r2 H1 turn2 ids == control sess=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376 ctrl=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376
+  PASS r2 H2 fed/lcp/reuse/suffix session={'fed': '159', 'lcp': '159', 'reuse_next': '159'} turn1={'reuse': '159', 'suffix': '17', 'prompt_len': '176', 'prefill_ms': '2723.8', 'decode_ms': '4136.1', 'gen_ids': '151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1191,553,25021,429,2176,525,15473,15459,11,714,807,614,1045,1376'}
+  r2 prefill_ms session_turn2=2723.8 control=13461.4 ratio=4.94
+H3 paired ratios=['9.10', '4.97', '4.94'] median=4.97 sess_ms=[1520.5, 2647.3, 2723.8] ctrl_ms=[13834.2, 13167.3, 13461.4]
+  PASS H3 median prefill ratio >= 3 (gate >=2) median=4.97
+[diverge session] rc=0 wall_s=27.7 loadavg=3.95/2.84/2.51 -> 3.97
+    turn 0 reuse=0 suffix=128 prompt_len=128 prefill_ms=8630.6 decode_ms=3954.1 gen_ids=198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13,6771,752,1438,419,1495,382,5338,11,358,1184,311,19091,279,6770,11799,13,12914
+    session fed=159 lcp=100 reuse_next=100
+    turn 1 reuse=100 suffix=76 prompt_len=176 prefill_ms=6522.7 decode_ms=1945.4 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13
+    timing prefill_tokens=76 prefill_s=6.523 prefill_tok_s=11.65 decode_steps=15 decode_s=1.945 decode_tok_s=7.71 total_s=8.470
+[diverge control] rc=0 wall_s=22.5 loadavg=3.97/2.95/2.56 -> 3.98
+    turn 0 reuse=0 suffix=176 prompt_len=176 prefill_ms=13634.2 decode_ms=2111.5 gen_ids=151667,198,32313,11,279,1196,374,10161,911,279,6672,1948,12914,323,87457,13
+    timing prefill_tokens=176 prefill_s=13.634 prefill_tok_s=12.91 decode_steps=15 decode_s=2.112 decode_tok_s=7.10 total_s=15.754
+  PASS H2 divergence reuse=100 session={'fed': '159', 'lcp': '100', 'reuse_next': '100'}
+  PASS H1 divergence ids == control 
+FAILS: none

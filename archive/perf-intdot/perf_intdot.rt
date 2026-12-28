@@ -1,0 +1,989 @@
+#![dialect(Rust)]
+
+// llm.rattle PERF slice: integer Q8_K x Q4_K/Q6_K matvec vs scalar
+// dequant (2026-12-26, unproved). North star: faster than ggml.
+//
+// Q8_K activation quantizer is an exact port of ggml
+// quantize_row_q8_K_ref (llama.cpp ggml/src/ggml-quants.c): per
+// 256-block, signed max by amax (first wins ties), iscale=-127/max,
+// qs[j]=min(127, nearest_int(iscale*x[j])) with ggml's magic-number
+// nearest_int, d=1/iscale, bsums[j]=sum of qs[16j..16j+16].
+// One deviation: ggml leaves bsums stale/unwritten on an all-zero
+// block (d=0, qs=0, continue); we zero bsums, the only sane value.
+//
+// Integer block dots (exact integers, float epilogue per block):
+//   Q4_K: S=sum_j scale_j*D_j, D_j=sum_lane u*q (u=nibble)
+//         M=sum_j min_j*(bsums[2j]+bsums[2j+1])
+//         dot += d_q8 * (d*S - dmin*M)
+//   Q6_K: T=sum_j scales[j]*(D_j - 32*bsums[j]), D_j=sum_lane u*q
+//         dot += (d_q8*d) * T
+// Scalar integer first, then portable SIMD (std::simd::prelude, as in
+// Tier-0 spike src/main.rt): Q4 = reduce_sum per 32-subblock + bsums
+// M (spike q4_simd4, best Q4 variant there); Q6 = paired-swizzle i32
+// accumulator with centered u-32 (spike q6_simd3, best Q6 variant;
+// exact same T as the bsums form, asserted over all rows).
+//
+// GGUF directory walk + scalar dequant matvec copied from
+// ../dequant-real/dequant_real.rt (validated bit-exact vs its oracle)
+// so dequant/int-scalar/int-simd bench in one process on real
+// tensors: blk.0.attn_q.weight (Q4_K 2048x1024) and
+// token_embd.weight (Q6_K 151936x1024). Activation quantized ONCE
+// per matvec, outside the timed region (as in ggml vec_dot);
+// quantizer timed separately. x[i]=(((i*37+11)%17)-8)*0.125.
+
+use std::simd::prelude::*;
+use std::time::Instant;
+
+fn u16_at(b: &[u8], at: usize) -> u16 {
+    u16::from_le_bytes([b[at], b[at + 1]])
+}
+fn u32_at(b: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]])
+}
+fn u64_at(b: &[u8], at: usize) -> u64 {
+    let mut raw = [0u8; 8];
+    let mut i = 0;
+    while i < 8 {
+        raw[i] = b[at + i];
+        i += 1;
+    }
+    u64::from_le_bytes(raw)
+}
+
+/// IEEE f16 -> f32, bit-exact (same as dequant-real).
+fn f16_to_f32(h: u16) -> f32 {
+    let sign = ((h as u32) & 0x8000) << 16;
+    let exp = ((h as u32) >> 10) & 0x1f;
+    let frac = (h as u32) & 0x3ff;
+    let bits = if exp == 0 {
+        if frac == 0 {
+            sign
+        } else {
+            let mut e: i32 = -14;
+            let mut f = frac;
+            while f & 0x400 == 0 {
+                f <<= 1;
+                e -= 1;
+            }
+            sign | (((e + 127) as u32) << 23) | ((f & 0x3ff) << 13)
+        }
+    } else if exp == 31 {
+        sign | (0xff << 23) | (frac << 13)
+    } else {
+        sign | ((exp + 112) << 23) | (frac << 13)
+    };
+    f32::from_bits(bits)
+}
+
+// ---- Minimal GGUF directory (copied from dequant-real) ----
+
+struct Tensor {
+    name_start: usize,
+    name_len: usize,
+    dims: [u64; 4],
+    n_dims: usize,
+    type_id: u32,
+    offset: u64,
+    byte_size: u64,
+}
+
+struct Directory {
+    data_start: usize,
+    tensors: Vec<Tensor>,
+}
+
+fn type_block(type_id: u32) -> Option<(u64, u64)> {
+    match type_id {
+        0 => Some((1, 4)),
+        1 => Some((1, 2)),
+        8 => Some((32, 34)),
+        12 => Some((256, 144)),
+        14 => Some((256, 210)),
+        _ => None,
+    }
+}
+
+struct Cur<'a> {
+    buf: &'a [u8],
+    pos: usize,
+}
+
+impl<'a> Cur<'a> {
+    fn take(&mut self, n: usize) -> Option<&'a [u8]> {
+        let end = self.pos.checked_add(n)?;
+        let out = self.buf.get(self.pos..end)?;
+        self.pos = end;
+        Some(out)
+    }
+    fn u32(&mut self) -> Option<u32> {
+        Some(u32_at(self.take(4)?, 0))
+    }
+    fn u64(&mut self) -> Option<u64> {
+        Some(u64_at(self.take(8)?, 0))
+    }
+    fn string_span(&mut self) -> Option<(usize, usize)> {
+        let n = usize::try_from(self.u64()?).ok()?;
+        let start = self.pos;
+        self.take(n)?;
+        Some((start, n))
+    }
+    fn skip_value(&mut self, type_id: u32) -> Option<()> {
+        match type_id {
+            0 | 1 | 7 => {
+                self.take(1)?;
+            }
+            2 | 3 => {
+                self.take(2)?;
+            }
+            4 | 5 | 6 => {
+                self.take(4)?;
+            }
+            8 => {
+                self.string_span()?;
+            }
+            9 => {
+                let elem = self.u32()?;
+                if elem == 9 {
+                    return None;
+                }
+                let count = self.u64()?;
+                let mut i = 0;
+                while i < count {
+                    self.skip_value(elem)?;
+                    i += 1;
+                }
+            }
+            10 | 11 | 12 => {
+                self.take(8)?;
+            }
+            _ => return None,
+        }
+        Some(())
+    }
+}
+
+fn parse_directory(bytes: &[u8]) -> Option<Directory> {
+    let mut cur = Cur { buf: bytes, pos: 0 };
+    if cur.take(4)? != b"GGUF" {
+        return None;
+    }
+    let version = cur.u32()?;
+    if version != 2 && version != 3 {
+        return None;
+    }
+    let tensor_count = cur.u64()?;
+    let kv_count = cur.u64()?;
+    let mut alignment: u64 = 32;
+    let mut i = 0;
+    while i < kv_count {
+        let (ks, kl) = cur.string_span()?;
+        let type_id = cur.u32()?;
+        if &bytes[ks..ks + kl] == b"general.alignment" && type_id == 4 {
+            alignment = cur.u32()? as u64;
+        } else {
+            cur.skip_value(type_id)?;
+        }
+        i += 1;
+    }
+    let mut tensors: Vec<Tensor> = Vec::new();
+    let mut t = 0;
+    while t < tensor_count {
+        let (name_start, name_len) = cur.string_span()?;
+        let n_dims = cur.u32()? as usize;
+        if n_dims > 4 {
+            return None;
+        }
+        let mut dims = [1u64; 4];
+        let mut elems: u64 = 1;
+        let mut d = 0;
+        while d < n_dims {
+            dims[d] = cur.u64()?;
+            elems = elems.checked_mul(dims[d])?;
+            d += 1;
+        }
+        let type_id = cur.u32()?;
+        let offset = cur.u64()?;
+        let (block_elems, block_bytes) = type_block(type_id)?;
+        if elems % block_elems != 0 {
+            return None;
+        }
+        let byte_size = (elems / block_elems).checked_mul(block_bytes)?;
+        tensors.push(Tensor {
+            name_start,
+            name_len,
+            dims,
+            n_dims,
+            type_id,
+            offset,
+            byte_size,
+        });
+        t += 1;
+    }
+    if alignment == 0 || alignment & (alignment - 1) != 0 {
+        return None;
+    }
+    let pos = cur.pos as u64;
+    let data_start = pos.checked_add(alignment - 1)? / alignment * alignment;
+    let mut j = 0;
+    while j < tensors.len() {
+        let end = data_start
+            .checked_add(tensors[j].offset)?
+            .checked_add(tensors[j].byte_size)?;
+        if end > bytes.len() as u64 {
+            return None;
+        }
+        j += 1;
+    }
+    Some(Directory {
+        data_start: usize::try_from(data_start).ok()?,
+        tensors,
+    })
+}
+
+fn find_tensor<'a>(bytes: &[u8], dir: &'a Directory, name: &str) -> Option<&'a Tensor> {
+    let mut i = 0;
+    while i < dir.tensors.len() {
+        let t = &dir.tensors[i];
+        if &bytes[t.name_start..t.name_start + t.name_len] == name.as_bytes() {
+            return Some(t);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn tensor_data<'a>(bytes: &'a [u8], dir: &Directory, t: &Tensor) -> &'a [u8] {
+    let start = dir.data_start + t.offset as usize;
+    &bytes[start..start + t.byte_size as usize]
+}
+
+// ---- Q8_K activation quantizer (exact ggml quantize_row_q8_K_ref) ----
+
+struct Q8K {
+    d: f32,
+    qs: [i8; 256],
+    bsums: [i16; 16],
+}
+
+fn q8k_zero() -> Q8K {
+    Q8K { d: 0.0, qs: [0i8; 256], bsums: [0i16; 16] }
+}
+
+/// ggml nearest_int: magic-number round-to-nearest-even.
+fn nearest_int(fval: f32) -> i32 {
+    let val = fval + 12582912.0f32;
+    ((val.to_bits() & 0x007f_ffff) as i32) - 0x0040_0000
+}
+
+fn quantize_block(x: &[f32], out: &mut Q8K) {
+    // x.len() == 256. Signed max by amax, first wins ties (ggml `>`).
+    let mut max: f32 = 0.0;
+    let mut amax: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let ax = if x[j] < 0.0 { -x[j] } else { x[j] };
+        if ax > amax {
+            amax = ax;
+            max = x[j];
+        }
+        j += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16]; // ggml leaves bsums unwritten here
+        return;
+    }
+    let iscale = -127.0f32 / max;
+    let mut j = 0;
+    while j < 256 {
+        let v = nearest_int(iscale * x[j]);
+        out.qs[j] = if v > 127 { 127 } else { v as i8 };
+        j += 1;
+    }
+    let mut b = 0;
+    while b < 16 {
+        let mut sum: i32 = 0;
+        let mut ii = 0;
+        while ii < 16 {
+            sum += out.qs[b * 16 + ii] as i32;
+            ii += 1;
+        }
+        out.bsums[b] = sum as i16;
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+fn quantize_row(x: &[f32], out: &mut [Q8K]) {
+    let mut b = 0;
+    while b < out.len() {
+        quantize_block(&x[b * 256..(b + 1) * 256], &mut out[b]);
+        b += 1;
+    }
+}
+
+// ---- Integer block dots: scalar ----
+
+fn q4k_scale_min(packed: &[u8], j: usize) -> (i32, i32) {
+    if j < 4 {
+        ((packed[j] & 63) as i32, (packed[j + 4] & 63) as i32)
+    } else {
+        let scale = (packed[j + 4] & 0x0f) as i32 | (((packed[j - 4] >> 6) as i32) << 4);
+        let mn = (packed[j + 4] >> 4) as i32 | (((packed[j] >> 6) as i32) << 4);
+        (scale, mn)
+    }
+}
+
+/// Exact (S, M) for one Q4_K block; M from bsums.
+fn q4k_block_sm_scalar(blk: &[u8], act: &Q8K) -> (i32, i32) {
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut j = 0;
+    while j < 8 {
+        let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+        let qs_base = 16 + 32 * (j / 2);
+        let high = j % 2 == 1;
+        let mut dot: i32 = 0;
+        let mut lane = 0;
+        while lane < 32 {
+            let byte = blk[qs_base + lane];
+            let u = if high { byte >> 4 } else { byte & 0x0f } as i32;
+            dot += u * act.qs[j * 32 + lane] as i32;
+            lane += 1;
+        }
+        s += scale * dot;
+        m += mn * (act.bsums[2 * j] as i32 + act.bsums[2 * j + 1] as i32);
+        j += 1;
+    }
+    (s, m)
+}
+
+/// Exact T for one Q6_K block, bsums form:
+/// T = sum_j scales[j] * (D_j - 32*bsums[j]).
+fn q6k_block_t_scalar(blk: &[u8], act: &Q8K) -> i32 {
+    let mut t: i32 = 0;
+    let mut half = 0;
+    while half < 2 {
+        let mut quad = 0;
+        while quad < 4 {
+            let (ql_off, low_shift, qh_shift) = match quad {
+                0 => (64 * half, 0u32, 0u32),
+                1 => (64 * half + 32, 0u32, 2u32),
+                2 => (64 * half, 4u32, 4u32),
+                _ => (64 * half + 32, 4u32, 6u32),
+            };
+            let base = 128 * half + 32 * quad;
+            let mut d0: i32 = 0;
+            let mut d1: i32 = 0;
+            let mut lane = 0;
+            while lane < 32 {
+                let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                let u = (low | (high << 4)) as i32;
+                if lane < 16 {
+                    d0 += u * act.qs[base + lane] as i32;
+                } else {
+                    d1 += u * act.qs[base + lane] as i32;
+                }
+                lane += 1;
+            }
+            let j = base / 16;
+            t += (blk[192 + j] as i8 as i32) * (d0 - 32 * act.bsums[j] as i32);
+            t += (blk[192 + j + 1] as i8 as i32) * (d1 - 32 * act.bsums[j + 1] as i32);
+            quad += 1;
+        }
+        half += 1;
+    }
+    t
+}
+
+// ---- Integer block dots: portable SIMD (Tier-0 spike best variants) ----
+
+/// Spike q4_simd4: reduce_sum per 32-subblock, M from bsums.
+fn q4k_block_sm_simd(blk: &[u8], act: &Q8K) -> (i32, i32) {
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut group = 0;
+    while group < 4 {
+        let bytes = Simd::<u8, 32>::from_slice(&blk[16 + 32 * group..16 + 32 * group + 32]);
+        let low = (bytes & Simd::splat(0x0f)).cast::<i16>();
+        let high = (bytes >> Simd::splat(4)).cast::<i16>();
+        let mut half = 0;
+        while half < 2 {
+            let j = 2 * group + half;
+            let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+            let q4 = if half == 0 { low } else { high };
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[32 * j..32 * j + 32]).cast::<i16>();
+            s += scale * ((q4 * q8).reduce_sum() as i32);
+            m += mn * (act.bsums[2 * j] as i32 + act.bsums[2 * j + 1] as i32);
+            half += 1;
+        }
+        group += 1;
+    }
+    (s, m)
+}
+
+/// Spike q6_simd3: paired-swizzle i32 accumulator, centered u-32
+/// (exact same T as the bsums form above).
+fn q6k_block_t_simd(blk: &[u8], act: &Q8K) -> i32 {
+    let mut acc = Simd::<i32, 16>::splat(0);
+    let mut half = 0;
+    while half < 2 {
+        let ql0 = Simd::<u8, 32>::from_slice(&blk[64 * half..64 * half + 32]);
+        let ql1 = Simd::<u8, 32>::from_slice(&blk[64 * half + 32..64 * half + 64]);
+        let qh = Simd::<u8, 32>::from_slice(&blk[128 + 32 * half..128 + 32 * half + 32]);
+        let quads = [
+            (ql0 & Simd::splat(0x0f)) | ((qh & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 & Simd::splat(0x0f)) | (((qh >> Simd::splat(2)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql0 >> Simd::splat(4)) | (((qh >> Simd::splat(4)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 >> Simd::splat(4)) | (((qh >> Simd::splat(6)) & Simd::splat(3)) << Simd::splat(4)),
+        ];
+        let mut quad = 0;
+        while quad < 4 {
+            let base = 128 * half + 32 * quad;
+            let q6 = quads[quad].cast::<i16>() - Simd::splat(32i16);
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[base..base + 32]).cast::<i16>();
+            let products = q6 * q8;
+            let paired = simd_swizzle!(products, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30])
+                + simd_swizzle!(products, [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]);
+            let j = base / 16;
+            let mut scales = [0i32; 16];
+            let mut lane = 0;
+            while lane < 8 {
+                scales[lane] = blk[192 + j] as i8 as i32;
+                scales[8 + lane] = blk[192 + j + 1] as i8 as i32;
+                lane += 1;
+            }
+            acc += paired.cast::<i32>() * Simd::from_array(scales);
+            quad += 1;
+        }
+        half += 1;
+    }
+    acc.reduce_sum()
+}
+
+// ---- Row dots: integer (scalar/SIMD) + dequant baseline ----
+
+fn q4k_row_int(data: &[u8], row: usize, cols: usize, acts: &[Q8K], simd: bool) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let (s, m) = if simd {
+            q4k_block_sm_simd(blk, &acts[b])
+        } else {
+            q4k_block_sm_scalar(blk, &acts[b])
+        };
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        acc += acts[b].d * (d * s as f32 - dmin * m as f32);
+        b += 1;
+    }
+    acc
+}
+
+fn q6k_row_int(data: &[u8], row: usize, cols: usize, acts: &[Q8K], simd: bool) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let t = if simd {
+            q6k_block_t_simd(blk, &acts[b])
+        } else {
+            q6k_block_t_scalar(blk, &acts[b])
+        };
+        let d = f16_to_f32(u16_at(blk, 208));
+        acc += acts[b].d * d * t as f32;
+        b += 1;
+    }
+    acc
+}
+
+/// Scalar dequant row dot, copied from dequant-real (baseline).
+fn q4k_row_dequant(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        let mut j = 0;
+        while j < 8 {
+            let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+            let ds = d * scale as f32;
+            let dm = dmin * mn as f32;
+            let qs_base = 16 + 32 * (j / 2);
+            let high = j % 2 == 1;
+            let mut lane = 0;
+            while lane < 32 {
+                let byte = blk[qs_base + lane];
+                let u = if high { byte >> 4 } else { byte & 0x0f };
+                let w = ds * u as f32 - dm;
+                acc += w * x[b * 256 + j * 32 + lane];
+                lane += 1;
+            }
+            j += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+fn q6k_row_dequant(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let d = f16_to_f32(u16_at(blk, 208));
+        let mut ds = [0.0f32; 16];
+        let mut j = 0;
+        while j < 16 {
+            ds[j] = d * (blk[192 + j] as i8) as f32;
+            j += 1;
+        }
+        let mut half = 0;
+        while half < 2 {
+            let mut quad = 0;
+            while quad < 4 {
+                let (ql_off, low_shift, qh_shift) = match quad {
+                    0 => (64 * half, 0u32, 0u32),
+                    1 => (64 * half + 32, 0u32, 2u32),
+                    2 => (64 * half, 4u32, 4u32),
+                    _ => (64 * half + 32, 4u32, 6u32),
+                };
+                let j_base = 8 * half + 2 * quad;
+                let mut lane = 0;
+                while lane < 32 {
+                    let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                    let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                    let u = (low | (high << 4)) as i32;
+                    let w = ds[j_base + lane / 16] * (u - 32) as f32;
+                    acc += w * x[b * 256 + 128 * half + 32 * quad + lane];
+                    lane += 1;
+                }
+                quad += 1;
+            }
+            half += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+/// variant: 0 = dequant f32, 1 = int scalar, 2 = int SIMD.
+fn row_dot(data: &[u8], type_id: u32, variant: u32, row: usize, cols: usize, x: &[f32], acts: &[Q8K]) -> f32 {
+    if type_id == 12 {
+        match variant {
+            0 => q4k_row_dequant(data, row, cols, x),
+            1 => q4k_row_int(data, row, cols, acts, false),
+            _ => q4k_row_int(data, row, cols, acts, true),
+        }
+    } else {
+        match variant {
+            0 => q6k_row_dequant(data, row, cols, x),
+            1 => q6k_row_int(data, row, cols, acts, false),
+            _ => q6k_row_int(data, row, cols, acts, true),
+        }
+    }
+}
+
+fn make_x(cols: usize) -> Vec<f32> {
+    let mut x = vec![0.0f32; cols];
+    let mut i = 0;
+    while i < cols {
+        x[i] = (((i * 37 + 11) % 17) as i32 - 8) as f32 * 0.125;
+        i += 1;
+    }
+    x
+}
+
+fn make_acts(x: &[f32]) -> Vec<Q8K> {
+    let mut acts: Vec<Q8K> = Vec::new();
+    let mut b = 0;
+    while b < x.len() / 256 {
+        acts.push(q8k_zero());
+        b += 1;
+    }
+    quantize_row(x, &mut acts);
+    acts
+}
+
+// ---- Quantizer test vectors (oracle.py regenerates independently) ----
+
+fn next_u64(seed: &mut u64) -> u64 {
+    *seed = seed
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
+    *seed ^ (*seed >> 33)
+}
+
+fn print_qvec(name: &str, x: &[f32]) {
+    let mut out = q8k_zero();
+    quantize_block(x, &mut out);
+    print!("qvec {} d_bits={:08x} qs=", name, out.d.to_bits());
+    let mut i = 0;
+    while i < 256 {
+        if i > 0 {
+            print!(",");
+        }
+        print!("{}", out.qs[i]);
+        i += 1;
+    }
+    print!(" bsums=");
+    let mut j = 0;
+    while j < 16 {
+        if j > 0 {
+            print!(",");
+        }
+        print!("{}", out.bsums[j]);
+        j += 1;
+    }
+    println!();
+}
+
+fn quantizer_vectors() {
+    // main: first 256 of the bench activation.
+    let x = make_x(256);
+    print_qvec("main", &x);
+    // zero: all-zero block (ggml bsums-unwritten case).
+    let x = vec![0.0f32; 256];
+    print_qvec("zero", &x);
+    // tie_pos / tie_neg: amax tie, first occurrence must win.
+    let mut x = vec![0.0f32; 256];
+    let mut i = 0;
+    while i < 256 {
+        x[i] = ((i % 7) as i32 - 3) as f32 * 0.03125;
+        i += 1;
+    }
+    x[10] = 2.0;
+    x[20] = -2.0;
+    print_qvec("tie_pos", &x);
+    x[10] = -2.0;
+    x[20] = 2.0;
+    print_qvec("tie_neg", &x);
+    // spike: single nonzero.
+    let mut x = vec![0.0f32; 256];
+    x[100] = -0.5;
+    print_qvec("spike", &x);
+    // halves: max=127 => iscale=-1 exactly; x=-(k+0.5) hits
+    // nearest_int ties (round-to-even) exactly.
+    let mut x = vec![0.0f32; 256];
+    x[0] = 127.0;
+    let mut i = 1;
+    while i < 256 {
+        if i % 2 == 0 {
+            x[i] = -((i % 9) as f32 + 0.5);
+        } else {
+            x[i] = (i % 5) as f32 + 0.5;
+        }
+        i += 1;
+    }
+    print_qvec("halves", &x);
+    // lcg: pseudo-random exact binary fractions in [-4, 4).
+    let mut seed = 0x1234_5678_9abc_def0u64;
+    let mut x = vec![0.0f32; 256];
+    let mut i = 0;
+    while i < 256 {
+        let v = (next_u64(&mut seed) % 4096) as i32 - 2048;
+        x[i] = v as f32 * 0.001953125;
+        i += 1;
+    }
+    print_qvec("lcg", &x);
+}
+
+// ---- Full-matvec error stats + bench ----
+
+fn stats(bytes: &[u8], dir: &Directory, name: &str) {
+    let t = find_tensor(bytes, dir, name).unwrap();
+    let data = tensor_data(bytes, dir, t);
+    let cols = t.dims[0] as usize;
+    let rows = t.dims[1] as usize;
+    let x = make_x(cols);
+    let acts = make_acts(&x);
+    let mut max_abs: f64 = 0.0;
+    let mut sum_sq_diff: f64 = 0.0;
+    let mut sum_sq_ref: f64 = 0.0;
+    let mut scalar_simd_max: f64 = 0.0;
+    let mut argmax_ref: usize = 0;
+    let mut argmax_int: usize = 0;
+    let mut best_ref: f32 = f32::NEG_INFINITY;
+    let mut best_int: f32 = f32::NEG_INFINITY;
+    let mut r = 0;
+    while r < rows {
+        let deq = row_dot(data, t.type_id, 0, r, cols, &x, &acts);
+        let sca = row_dot(data, t.type_id, 1, r, cols, &x, &acts);
+        let sim = row_dot(data, t.type_id, 2, r, cols, &x, &acts);
+        let diff = (sim as f64) - (deq as f64);
+        if diff.abs() > max_abs {
+            max_abs = diff.abs();
+        }
+        sum_sq_diff += diff * diff;
+        sum_sq_ref += (deq as f64) * (deq as f64);
+        let sd = ((sca as f64) - (sim as f64)).abs();
+        if sd > scalar_simd_max {
+            scalar_simd_max = sd;
+        }
+        if deq > best_ref {
+            best_ref = deq;
+            argmax_ref = r;
+        }
+        if sim > best_int {
+            best_int = sim;
+            argmax_int = r;
+        }
+        r += 1;
+    }
+    let rms_diff = (sum_sq_diff / rows as f64).sqrt();
+    let rms_ref = (sum_sq_ref / rows as f64).sqrt();
+    println!(
+        "stats {} rows={} cols={} max_abs_diff={:.9e} rms_diff={:.9e} rms_ref={:.9e} rel_rms={:.9e} max_abs_over_rms_ref={:.9e} scalar_simd_max_diff={:.9e} argmax_dequant={} argmax_int={}",
+        name, rows, cols, max_abs, rms_diff, rms_ref,
+        rms_diff / rms_ref, max_abs / rms_ref, scalar_simd_max,
+        argmax_ref, argmax_int
+    );
+}
+
+fn bench(bytes: &[u8], dir: &Directory, name: &str, variant: u32, rounds: usize) {
+    let t = find_tensor(bytes, dir, name).unwrap();
+    let data = tensor_data(bytes, dir, t);
+    let cols = t.dims[0] as usize;
+    let rows = t.dims[1] as usize;
+    let x = make_x(cols);
+    let acts = make_acts(&x); // quantized once, outside timing
+    let mut out = vec![0.0f32; rows];
+    let mut best_ns: u128 = u128::MAX;
+    let mut total_ns: u128 = 0;
+    let mut round = 0;
+    while round < rounds + 1 {
+        let start = Instant::now();
+        let mut r = 0;
+        while r < rows {
+            out[r] = row_dot(data, t.type_id, variant, r, cols, &x, &acts);
+            r += 1;
+        }
+        let took = start.elapsed().as_nanos();
+        if round > 0 {
+            if took < best_ns {
+                best_ns = took;
+            }
+            total_ns += took;
+        }
+        round += 1;
+    }
+    let mut checksum: f64 = 0.0;
+    let mut r = 0;
+    while r < rows {
+        checksum += out[r] as f64;
+        r += 1;
+    }
+    let vname = match variant {
+        0 => "dequant",
+        1 => "int-scalar",
+        _ => "int-simd",
+    };
+    let best_s = best_ns as f64 / 1.0e9;
+    let mean_s = (total_ns as f64 / rounds as f64) / 1.0e9;
+    println!(
+        "bench {} variant={} type={} rows={} cols={} bytes={} rounds={} best_ms={:.3} mean_ms={:.3} gb_s_best={:.3} gelem_s_best={:.3} checksum={:.9e}",
+        name, vname, t.type_id, rows, cols, t.byte_size, rounds,
+        best_s * 1000.0, mean_s * 1000.0,
+        t.byte_size as f64 / best_s / 1.0e9,
+        (rows * cols) as f64 / best_s / 1.0e9,
+        checksum
+    );
+}
+
+/// Streaming Q4_K rate: all 28 layers' attn_q (33 MB) per round, so
+/// weights do not stay cache-resident like single-tensor attn_q.
+/// This is the rate that matters for decode tok/s.
+fn bench_stream_q4(bytes: &[u8], dir: &Directory, variant: u32, rounds: usize) {
+    let cols: usize = 1024;
+    let rows: usize = 2048;
+    let x = make_x(cols);
+    let acts = make_acts(&x);
+    let mut datas: Vec<&[u8]> = Vec::new();
+    let mut layer = 0;
+    while layer < 28 {
+        let name = format!("blk.{}.attn_q.weight", layer);
+        let t = find_tensor(bytes, dir, &name).unwrap();
+        datas.push(tensor_data(bytes, dir, t));
+        layer += 1;
+    }
+    let total_bytes = 28 * 1179648usize;
+    let mut out = vec![0.0f32; rows];
+    let mut best_ns: u128 = u128::MAX;
+    let mut total_ns: u128 = 0;
+    let mut round = 0;
+    while round < rounds + 1 {
+        let start = Instant::now();
+        let mut l = 0;
+        while l < 28 {
+            let mut r = 0;
+            while r < rows {
+                out[r] = row_dot(datas[l], 12, variant, r, cols, &x, &acts);
+                r += 1;
+            }
+            l += 1;
+        }
+        let took = start.elapsed().as_nanos();
+        if round > 0 {
+            if took < best_ns {
+                best_ns = took;
+            }
+            total_ns += took;
+        }
+        round += 1;
+    }
+    let mut checksum: f64 = 0.0;
+    let mut r = 0;
+    while r < rows {
+        checksum += out[r] as f64;
+        r += 1;
+    }
+    let vname = match variant {
+        0 => "dequant",
+        1 => "int-scalar",
+        _ => "int-simd",
+    };
+    let best_s = best_ns as f64 / 1.0e9;
+    println!(
+        "bench stream_q4_28xattn_q variant={} bytes={} rounds={} best_ms={:.3} mean_ms={:.3} gb_s_best={:.3} gelem_s_best={:.3} checksum={:.9e}",
+        vname, total_bytes, rounds, best_s * 1000.0,
+        (total_ns as f64 / rounds as f64) / 1.0e6,
+        total_bytes as f64 / best_s / 1.0e9,
+        (28 * rows * cols) as f64 / best_s / 1.0e9,
+        checksum
+    );
+}
+
+fn bench_quantizer() {
+    let x = make_x(1024);
+    let mut acts = make_acts(&x);
+    let iters: usize = 20000;
+    let rounds: usize = 5;
+    let mut best_ns: u128 = u128::MAX;
+    let mut checksum: i64 = 0;
+    let mut round = 0;
+    while round < rounds + 1 {
+        let start = Instant::now();
+        let mut i = 0;
+        while i < iters {
+            quantize_row(&x, &mut acts);
+            checksum += acts[0].qs[i % 256] as i64;
+            i += 1;
+        }
+        let took = start.elapsed().as_nanos();
+        if round > 0 && took < best_ns {
+            best_ns = took;
+        }
+        round += 1;
+    }
+    println!(
+        "bench quantizer cols=1024 iters={} rounds={} best_ns_per_row={:.1} best_ns_per_block={:.1} checksum={}",
+        iters, rounds,
+        best_ns as f64 / iters as f64,
+        best_ns as f64 / iters as f64 / 4.0,
+        checksum
+    );
+}
+
+fn main() {
+    let path = match std::env::args().nth(1) {
+        Some(p) => p,
+        None => {
+            eprintln!("usage: perf_intdot <file.gguf>");
+            std::process::exit(2);
+        }
+    };
+    let bytes = std::fs::read(&path).unwrap();
+    let dir = parse_directory(&bytes).unwrap();
+    println!("file len={} data_start={} tensors={}", bytes.len(), dir.data_start, dir.tensors.len());
+
+    quantizer_vectors();
+
+    // Q8_K of the bench activation (1024 cols = 4 blocks).
+    let x = make_x(1024);
+    let acts = make_acts(&x);
+    let mut b = 0;
+    while b < acts.len() {
+        let mut qs_sum: i64 = 0;
+        let mut qs_sumsq: i64 = 0;
+        let mut i = 0;
+        while i < 256 {
+            qs_sum += acts[b].qs[i] as i64;
+            qs_sumsq += (acts[b].qs[i] as i64) * (acts[b].qs[i] as i64);
+            i += 1;
+        }
+        print!(
+            "q8k_main block={} d_bits={:08x} qs_sum={} qs_sumsq={} bsums=",
+            b, acts[b].d.to_bits(), qs_sum, qs_sumsq
+        );
+        let mut j = 0;
+        while j < 16 {
+            if j > 0 {
+                print!(",");
+            }
+            print!("{}", acts[b].bsums[j]);
+            j += 1;
+        }
+        println!();
+        b += 1;
+    }
+
+    // Correctness rows (same set as dequant-real).
+    let jobs: [(&str, [usize; 4], usize); 3] = [
+        ("blk.0.attn_q.weight", [0, 1, 2, 3], 4),
+        ("blk.0.attn_v.weight", [0, 1, 2, 3], 4),
+        ("token_embd.weight", [151645, 9707, 0, 0], 2),
+    ];
+    let mut ji = 0;
+    while ji < 3 {
+        let (name, rows, n_rows) = jobs[ji];
+        let t = find_tensor(&bytes, &dir, name).unwrap();
+        let data = tensor_data(&bytes, &dir, t);
+        let cols = t.dims[0] as usize;
+        let x = make_x(cols);
+        let acts = make_acts(&x);
+        println!(
+            "tensor {} type={} dims={},{} abs_offset={} bytes={}",
+            name, t.type_id, t.dims[0], t.dims[1],
+            dir.data_start + t.offset as usize, t.byte_size
+        );
+        let mut k = 0;
+        while k < n_rows {
+            let r = rows[k];
+            let deq = row_dot(data, t.type_id, 0, r, cols, &x, &acts);
+            let sca = row_dot(data, t.type_id, 1, r, cols, &x, &acts);
+            let sim = row_dot(data, t.type_id, 2, r, cols, &x, &acts);
+            println!(
+                "row {} {} dequant={:.9e} dequant_bits={:08x} int_scalar={:.9e} int_scalar_bits={:08x} int_simd={:.9e} int_simd_bits={:08x}",
+                name, r, deq as f64, deq.to_bits(),
+                sca as f64, sca.to_bits(), sim as f64, sim.to_bits()
+            );
+            k += 1;
+        }
+        ji += 1;
+    }
+
+    stats(&bytes, &dir, "blk.0.attn_q.weight");
+    stats(&bytes, &dir, "blk.0.attn_v.weight");
+    stats(&bytes, &dir, "token_embd.weight");
+
+    bench_quantizer();
+    bench(&bytes, &dir, "blk.0.attn_q.weight", 0, 30);
+    bench(&bytes, &dir, "blk.0.attn_q.weight", 1, 30);
+    bench(&bytes, &dir, "blk.0.attn_q.weight", 2, 50);
+    // Long streaming rounds almost always catch a CPU-steal burst on
+    // this shared VM (mean >> best); many rounds so best-of can find
+    // a quiet window. Cache-resident attn_q best is stable at 30-50.
+    bench(&bytes, &dir, "token_embd.weight", 0, 10);
+    bench(&bytes, &dir, "token_embd.weight", 1, 10);
+    bench(&bytes, &dir, "token_embd.weight", 2, 30);
+    bench_stream_q4(&bytes, &dir, 1, 10);
+    bench_stream_q4(&bytes, &dir, 2, 20);
+}

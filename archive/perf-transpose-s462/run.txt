@@ -1,0 +1,36 @@
+== run1 loadavg: 1.55 1.37 1.08 5/487 60638 ==
+rows=1024 T=128 copy exact=YES all variants
+rows=1024 copy us/call median: cur=98.12 curAA=100.80 rb64=148.97 rb128=134.07 rb256=103.85 rb512=100.36 tb32=198.31 rb128tb32=190.85
+rows=1024 copy paired ratio vs cur median[range]: curAA=1.010[0.681..1.417] rb64=0.677[0.407..1.000] rb128=0.902[0.538..1.503] rb256=0.973[0.660..2.926] rb512=1.005[0.623..2.087] tb32=0.505[0.352..1.017] rb128tb32=0.595[0.334..1.077]
+rows=2048 T=128 copy exact=YES all variants
+rows=2048 copy us/call median: cur=335.53 curAA=347.38 rb64=472.76 rb128=328.31 rb256=352.53 rb512=340.61 tb32=718.77 rb128tb32=631.81
+rows=2048 copy paired ratio vs cur median[range]: curAA=0.990[0.525..1.233] rb64=0.690[0.303..1.033] rb128=0.985[0.349..2.375] rb256=1.050[0.334..2.107] rb512=1.073[0.395..2.299] tb32=0.562[0.184..0.841] rb128tb32=0.573[0.174..0.709]
+rows=3072 T=128 copy exact=YES all variants
+rows=3072 copy us/call median: cur=539.34 curAA=552.75 rb64=702.95 rb128=515.35 rb256=499.43 rb512=497.27 tb32=903.02 rb128tb32=886.24
+rows=3072 copy paired ratio vs cur median[range]: curAA=0.983[0.850..1.055] rb64=0.758[0.506..0.842] rb128=1.036[0.533..1.184] rb256=1.063[0.525..1.210] rb512=1.061[1.012..1.224] tb32=0.585[0.547..0.649] rb128tb32=0.610[0.579..0.666]
+rows=1024 T=128 add(resid) exact=YES all variants
+rows=1024 add us/call median: cur=153.33 curAA=150.55 rb64=170.54 rb128=151.72 rb256=154.71 rb512=149.35 tb32=784.93 rb128tb32=769.34
+rows=1024 add paired ratio vs cur median[range]: curAA=1.003[0.933..1.101] rb64=0.885[0.675..0.944] rb128=1.004[0.896..1.122] rb256=0.995[0.921..1.071] rb512=1.009[0.917..1.094] tb32=0.194[0.184..0.209] rb128tb32=0.198[0.186..0.211]
+composite_hot us/call median: cur=2153.64 curAA=2154.72 rb64=2552.44 rb128=2249.02 rb256=2102.60 rb512=2042.89 tb32=4861.45 rb128tb32=4788.34
+composite_hot paired ratio vs cur median[range]: curAA=0.991[0.909..1.050] rb64=0.845[0.781..0.879] rb128=0.958[0.897..1.065] rb256=1.029[0.919..1.145] rb512=1.041[0.912..1.199] tb32=0.444[0.408..0.480] rb128tb32=0.450[0.393..0.485]
+composite_rot8 us/call median: cur=2118.44 curAA=2110.54 rb64=2533.70 rb128=2306.39 rb256=2136.34 rb512=2014.96 tb32=4104.59 rb128tb32=3966.63
+composite_rot8 paired ratio vs cur median[range]: curAA=1.011[0.753..1.209] rb64=0.831[0.649..1.043] rb128=0.930[0.780..1.111] rb256=1.020[0.758..1.093] rb512=1.066[0.777..1.234] tb32=0.520[0.388..0.623] rb128tb32=0.540[0.405..0.620]
+== run1 done loadavg: 3.22 3.84 2.86 2/455 63340 ==
+== run2 loadavg: 3.22 3.84 2.86 2/455 63341 ==
+rows=1024 T=128 copy exact=YES all variants
+rows=1024 copy us/call median: cur=74.85 curAA=77.11 rb64=114.33 rb128=77.38 rb256=75.26 rb512=74.85 tb32=147.27 rb128tb32=142.91
+rows=1024 copy paired ratio vs cur median[range]: curAA=0.952[0.828..1.202] rb64=0.656[0.599..0.847] rb128=0.960[0.866..1.242] rb256=0.980[0.850..1.288] rb512=1.000[0.781..1.283] tb32=0.507[0.441..0.613] rb128tb32=0.527[0.454..0.625]
+rows=2048 T=128 copy exact=YES all variants
+rows=2048 copy us/call median: cur=165.66 curAA=167.66 rb64=229.64 rb128=159.71 rb256=158.80 rb512=161.34 tb32=291.08 rb128tb32=284.97
+rows=2048 copy paired ratio vs cur median[range]: curAA=0.990[0.938..1.043] rb64=0.718[0.567..0.769] rb128=1.055[0.871..1.103] rb256=1.061[0.937..1.110] rb512=1.031[0.988..1.133] tb32=0.565[0.510..0.611] rb128tb32=0.581[0.468..0.624]
+rows=3072 T=128 copy exact=YES all variants
+rows=3072 copy us/call median: cur=268.67 curAA=264.51 rb64=344.46 rb128=254.55 rb256=244.53 rb512=250.00 tb32=452.58 rb128tb32=445.48
+rows=3072 copy paired ratio vs cur median[range]: curAA=1.013[0.886..1.305] rb64=0.772[0.725..0.971] rb128=1.061[0.809..1.373] rb256=1.113[1.034..1.399] rb512=1.082[0.969..1.285] tb32=0.593[0.548..0.649] rb128tb32=0.610[0.562..0.718]
+rows=1024 T=128 add(resid) exact=YES all variants
+rows=1024 add us/call median: cur=38.11 curAA=38.55 rb64=42.41 rb128=37.87 rb256=37.09 rb512=36.99 tb32=193.15 rb128tb32=194.82
+rows=1024 add paired ratio vs cur median[range]: curAA=1.000[0.554..1.355] rb64=0.895[0.593..1.212] rb128=1.000[0.765..1.149] rb256=1.010[0.809..1.429] rb512=1.017[0.735..1.438] tb32=0.195[0.177..0.267] rb128tb32=0.197[0.171..0.268]
+composite_hot us/call median: cur=964.74 curAA=982.33 rb64=1073.85 rb128=981.24 rb256=955.46 rb512=897.28 tb32=2317.69 rb128tb32=2216.80
+composite_hot paired ratio vs cur median[range]: curAA=0.952[0.676..1.652] rb64=0.882[0.374..1.445] rb128=0.994[0.656..1.428] rb256=0.986[0.718..1.567] rb512=1.094[0.631..1.643] tb32=0.437[0.274..0.856] rb128tb32=0.417[0.336..0.698]
+composite_rot8 us/call median: cur=2247.68 curAA=2415.29 rb64=2726.29 rb128=2462.51 rb256=2519.66 rb512=2901.24 tb32=4679.20 rb128tb32=4279.29
+composite_rot8 paired ratio vs cur median[range]: curAA=0.896[0.657..1.853] rb64=0.827[0.473..1.413] rb128=0.890[0.392..2.170] rb256=0.997[0.369..1.201] rb512=1.022[0.300..1.395] tb32=0.531[0.307..1.140] rb128tb32=0.543[0.450..1.033]
+== run2 done loadavg: 8.04 3.69 2.94 13/510 66050 ==

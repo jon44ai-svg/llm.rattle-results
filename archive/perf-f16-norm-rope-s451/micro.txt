@@ -1,0 +1,21 @@
+load_before 1.21 1.21 1.59 3/465 26734
+check f32 sum=16376.3691
+check f16c sum=16376.4492
+check f16shift sum=16376.4492
+check bf16 sum=16376.2607
+norm65k n=65536 reps=2000 sink=1454896128.000
+  f32        0.0895 ns/elem   11.17 Gelem/s  paired_vs_f32=1.000x
+  f16c       0.0898 ns/elem   11.13 Gelem/s  paired_vs_f32=0.996x
+  f16shift   0.2117 ns/elem    4.72 Gelem/s  paired_vs_f32=0.422x
+  bf16       0.0895 ns/elem   11.18 Gelem/s  paired_vs_f32=1.002x
+rope128 n=128 reps=1000000 sink=1351022208.000
+  f32        0.0910 ns/elem   10.98 Gelem/s  paired_vs_f32=1.000x
+  f16c       0.0915 ns/elem   10.93 Gelem/s  paired_vs_f32=1.003x
+  f16shift   0.2206 ns/elem    4.53 Gelem/s  paired_vs_f32=0.418x
+  bf16       0.0915 ns/elem   10.92 Gelem/s  paired_vs_f32=0.995x
+stream16M n=16777216 reps=10 sink=1879759616.000
+  f32        0.3222 ns/elem    3.10 Gelem/s  paired_vs_f32=1.000x
+  f16c       0.1425 ns/elem    7.02 Gelem/s  paired_vs_f32=2.261x
+  f16shift   0.2130 ns/elem    4.69 Gelem/s  paired_vs_f32=1.511x
+  bf16       0.1412 ns/elem    7.08 Gelem/s  paired_vs_f32=2.279x
+load_after 1.35 1.24 1.60 2/466 26782

@@ -1,0 +1,48 @@
+bit-identical asserted: pair, pair_fused, pair_vexp (all ctx, 57344 outs)
+  ctx variant            paired_med paired_p25 min_ratio   best_ms   max_abs    rel_l2
+  128 cur                     1.000      1.000     1.000     1.849  0.00e+00  0.00e+00
+  128 pair                    1.448      0.666     1.170     1.581  0.00e+00  0.00e+00
+  128 pair_fused              1.193      1.124     1.187     1.558  0.00e+00  0.00e+00
+  128 pair_online             1.231      1.106     1.158     1.597  7.45e-08  3.20e-07
+  128 pair_vexp               1.148      1.070     1.163     1.590  0.00e+00  0.00e+00
+  128 pair_fma                1.236      1.139     1.295     1.428  5.96e-08  2.07e-07
+  128 pair_fma_vexp           1.340      0.738     1.229     1.504  5.96e-08  2.07e-07
+  128 pair_polyexp            1.131      1.072     1.118     1.653  3.71e-07  2.36e-06
+  128 pair_fma_polyexp        1.186      0.695     1.217     1.519  3.69e-07  2.37e-06
+  512 cur                     1.000      1.000     1.000     7.142  0.00e+00  0.00e+00
+  512 pair                    1.503      1.005     1.171     6.098  0.00e+00  0.00e+00
+  512 pair_fused              1.204      1.125     1.283     5.569  0.00e+00  0.00e+00
+  512 pair_online             1.140      0.932     1.139     6.273  8.94e-08  6.25e-07
+  512 pair_vexp               1.161      1.065     1.160     6.157  0.00e+00  0.00e+00
+  512 pair_fma                1.231      1.138     1.329     5.376  3.72e-08  2.76e-07
+  512 pair_fma_vexp           1.616      0.983     1.249     5.718  3.72e-08  2.76e-07
+  512 pair_polyexp            1.127      1.062     1.111     6.427  1.80e-07  2.57e-06
+  512 pair_fma_polyexp        1.337      0.821     1.220     5.852  1.88e-07  2.57e-06
+ 2048 cur                     1.000      1.000     1.000    29.448  0.00e+00  0.00e+00
+ 2048 pair                    1.220      1.141     1.280    23.009  0.00e+00  0.00e+00
+ 2048 pair_fused              1.169      1.060     1.286    22.898  0.00e+00  0.00e+00
+ 2048 pair_online             1.113      0.968     1.157    25.442  9.87e-08  1.25e-06
+ 2048 pair_vexp               1.223      1.087     1.170    25.165  0.00e+00  0.00e+00
+ 2048 pair_fma                1.237      1.185     1.362    21.628  2.33e-08  3.75e-07
+ 2048 pair_fma_vexp           1.266      1.188     1.286    22.890  2.33e-08  3.75e-07
+ 2048 pair_polyexp            1.161      1.095     1.176    25.038  1.10e-07  2.77e-06
+ 2048 pair_fma_polyexp        1.176      1.031     1.252    23.514  1.06e-07  2.76e-06
+
+decode-step projection at profile2 share 10.39% (ctx~191; use ctx128 ratio, conservative):
+  pair               attn x1.448 -> decode +3.32%  (min-ratio based x1.170 -> +1.53%)
+  pair_fused         attn x1.193 -> decode +1.71%  (min-ratio based x1.187 -> +1.66%)
+  pair_online        attn x1.231 -> decode +1.99%  (min-ratio based x1.158 -> +1.44%)
+  pair_vexp          attn x1.148 -> decode +1.35%  (min-ratio based x1.163 -> +1.48%)
+  pair_fma           attn x1.236 -> decode +2.02%  (min-ratio based x1.295 -> +2.42%)
+  pair_fma_vexp      attn x1.340 -> decode +2.71%  (min-ratio based x1.229 -> +1.98%)
+  pair_polyexp       attn x1.131 -> decode +1.22%  (min-ratio based x1.118 -> +1.11%)
+  pair_fma_polyexp   attn x1.186 -> decode +1.66%  (min-ratio based x1.217 -> +1.89%)
+at ctx512/2048 attention share grows ~linearly in ctx vs fixed weights;
+  ctx512 modeled share 23.7% pair_fused x1.204 -> decode +4.18%
+  ctx512 modeled share 23.7% pair_fma_polyexp x1.337 -> decode +6.35%
+  ctx2048 modeled share 55.4% pair_fused x1.169 -> decode +8.69%
+  ctx2048 modeled share 55.4% pair_fma_polyexp x1.176 -> decode +9.04%
+f16kv ctx=128 max_abs=3.283e-05 rel_l2=2.570e-04 KL(p||p_f16) mean=1.388e-08 max=1.766e-08
+f16kv ctx=512 max_abs=1.404e-05 rel_l2=2.399e-04 KL(p||p_f16) mean=1.308e-08 max=1.528e-08
+f16kv ctx=2048 max_abs=7.548e-06 rel_l2=2.406e-04 KL(p||p_f16) mean=1.288e-08 max=1.490e-08
+CHECK PASS

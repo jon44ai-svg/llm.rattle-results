@@ -1,0 +1,55 @@
+# s199 autotune runs [VM t1] taskset -c 3
+ 14:36:53 up  1:18,  0 user,  load average: 4.01, 3.82, 4.18
+decode/stream: spread 31.0x implausible (contamination), static pick avx-vnni-256
+decode/stream   avx2 0.89 Gelem/s  avx-vnni-256 27.72 Gelem/s  avx512-vnni-512 16.48 Gelem/s
+prefill/cache   avx2 30.81 Gelem/s  avx-vnni-256 46.61 Gelem/s  avx512-vnni-512 58.75 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=302.51 ms checksum=OK
+
+decode/stream   avx2 27.31 Gelem/s  avx-vnni-256 33.02 Gelem/s  avx512-vnni-512 15.45 Gelem/s
+prefill/cache   avx2 28.75 Gelem/s  avx-vnni-256 44.33 Gelem/s  avx512-vnni-512 60.02 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=327.19 ms checksum=OK
+
+decode/stream: spread 53.5x implausible (contamination), static pick avx-vnni-256
+decode/stream   avx2 27.11 Gelem/s  avx-vnni-256 35.90 Gelem/s  avx512-vnni-512 0.67 Gelem/s
+prefill/cache   avx2 31.11 Gelem/s  avx-vnni-256 47.75 Gelem/s  avx512-vnni-512 61.00 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=247.32 ms checksum=OK
+
+decode/stream: spread 51.3x implausible (contamination), static pick avx-vnni-256
+decode/stream   avx2 28.55 Gelem/s  avx-vnni-256 33.25 Gelem/s  avx512-vnni-512 0.65 Gelem/s
+prefill/cache   avx2 27.61 Gelem/s  avx-vnni-256 41.57 Gelem/s  avx512-vnni-512 44.66 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=220.85 ms checksum=OK
+
+decode/stream   avx2 25.46 Gelem/s  avx-vnni-256 35.07 Gelem/s  avx512-vnni-512 16.74 Gelem/s
+prefill/cache   avx2 26.94 Gelem/s  avx-vnni-256 45.95 Gelem/s  avx512-vnni-512 58.80 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=264.87 ms checksum=OK
+
+decode/stream   avx2 27.77 Gelem/s  avx-vnni-256 35.55 Gelem/s  avx512-vnni-512 17.51 Gelem/s
+prefill/cache   avx2 31.24 Gelem/s  avx-vnni-256 46.46 Gelem/s  avx512-vnni-512 58.52 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=209.61 ms checksum=OK
+
+decode/stream: spread 53.5x implausible (contamination), static pick avx-vnni-256
+decode/stream   avx2 28.08 Gelem/s  avx-vnni-256 35.86 Gelem/s  avx512-vnni-512 0.67 Gelem/s
+prefill/cache   avx2 30.78 Gelem/s  avx-vnni-256 26.47 Gelem/s  avx512-vnni-512 58.75 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=436.00 ms checksum=OK
+
+decode/stream: spread 47.3x implausible (contamination), static pick avx-vnni-256
+decode/stream   avx2 22.78 Gelem/s  avx-vnni-256 31.64 Gelem/s  avx512-vnni-512 0.67 Gelem/s
+prefill/cache   avx2 26.87 Gelem/s  avx-vnni-256 47.02 Gelem/s  avx512-vnni-512 57.95 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=539.18 ms checksum=OK
+
+decode/stream   avx2 29.01 Gelem/s  avx-vnni-256 31.92 Gelem/s  avx512-vnni-512 16.37 Gelem/s
+prefill/cache   avx2 29.63 Gelem/s  avx-vnni-256 46.85 Gelem/s  avx512-vnni-512 63.42 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=232.16 ms checksum=OK
+
+decode/stream   avx2 27.21 Gelem/s  avx-vnni-256 34.29 Gelem/s  avx512-vnni-512 17.95 Gelem/s
+prefill/cache   avx2 30.27 Gelem/s  avx-vnni-256 45.69 Gelem/s  avx512-vnni-512 58.53 Gelem/s
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=387.37 ms checksum=OK
+
+# override/static
+choice decode=avx2 prefill=avx2 source=override overhead=0.00 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx-vnni-256 source=static overhead=0.00 ms checksum=OK
+# wall vs cpu
+
+real	0m0.288s
+user	0m0.017s
+sys	0m0.018s

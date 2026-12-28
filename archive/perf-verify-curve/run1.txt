@@ -1,0 +1,37 @@
+loadavg_before: 2.05 1.45 1.05 14/514 10362
+oracle bad=0 (Q4 128x512 + Q6 64x512, 9 tokens, bitwise)
+aggregate elem=595984384 repacked_bytes=457668608 (457.7 MB)
+exact gate N=2 batched-vs-serial bad_tokens=0/2 (bitwise)
+exact gate N=3 batched-vs-serial bad_tokens=0/3 (bitwise)
+exact gate N=4 batched-vs-serial bad_tokens=0/4 (bitwise)
+exact gate N=5 batched-vs-serial bad_tokens=0/5 (bitwise)
+exact gate N=6 batched-vs-serial bad_tokens=0/6 (bitwise)
+exact gate N=7 batched-vs-serial bad_tokens=0/7 (bitwise)
+exact gate N=8 batched-vs-serial bad_tokens=0/8 (bitwise)
+exact logits N=2 batched-vs-serial bad_tokens=0/2 (bitwise)
+exact logits N=3 batched-vs-serial bad_tokens=0/3 (bitwise)
+exact logits N=4 batched-vs-serial bad_tokens=0/4 (bitwise)
+exact logits N=5 batched-vs-serial bad_tokens=0/5 (bitwise)
+exact logits N=6 batched-vs-serial bad_tokens=0/6 (bitwise)
+exact logits N=7 batched-vs-serial bad_tokens=0/7 (bitwise)
+exact logits N=8 batched-vs-serial bad_tokens=0/8 (bitwise)
+round 0: N1=214.6ms c=1.000 N2=395.8ms c=1.844 N3=666.8ms c=3.107 N4=436.9ms c=2.036 N5=491.7ms c=2.292 N6=1095.6ms c=5.106 N7=604.6ms c=2.817 N8=1378.0ms c=6.422
+round 1: N1=221.4ms c=1.000 N2=412.7ms c=1.864 N3=504.4ms c=2.279 N4=689.6ms c=3.115 N5=801.8ms c=3.622 N6=1083.1ms c=4.893 N7=1514.8ms c=6.843 N8=1276.0ms c=5.764
+round 2: N1=273.1ms c=1.000 N2=316.7ms c=1.160 N3=593.2ms c=2.172 N4=794.3ms c=2.908 N5=1025.0ms c=3.753 N6=1179.1ms c=4.318 N7=1711.1ms c=6.266 N8=2007.1ms c=7.350
+round 3: N1=313.0ms c=1.000 N2=494.4ms c=1.579 N3=604.0ms c=1.930 N4=792.0ms c=2.530 N5=1093.2ms c=3.492 N6=1396.0ms c=4.460 N7=1217.3ms c=3.889 N8=2681.1ms c=8.565
+round 4: N1=391.4ms c=1.000 N2=426.2ms c=1.089 N3=705.3ms c=1.802 N4=671.9ms c=1.717 N5=887.3ms c=2.267 N6=1309.6ms c=3.346 N7=1598.9ms c=4.086 N8=1604.6ms c=4.100
+
+summary [VM t1] paired same-round c=T_N/T_1, median of 5:
+N=1 med=273.1ms c_matvec=1.000 [1.000..1.000] Gelem/s=2.2 GB/s=1.7 c_step_est=1.000
+N=2 med=412.7ms c_matvec=1.579 [1.089..1.864] Gelem/s=2.9 GB/s=1.1 c_step_est=1.640
+N=3 med=604.0ms c_matvec=2.172 [1.802..3.107] Gelem/s=3.0 GB/s=0.8 c_step_est=2.290
+N=4 med=689.6ms c_matvec=2.530 [1.717..3.115] Gelem/s=3.5 GB/s=0.7 c_step_est=2.740
+N=5 med=887.3ms c_matvec=3.492 [2.267..3.753] Gelem/s=3.4 GB/s=0.5 c_step_est=3.708
+N=6 med=1179.1ms c_matvec=4.460 [3.346..5.106] Gelem/s=3.0 GB/s=0.4 c_step_est=4.680
+N=7 med=1514.8ms c_matvec=4.086 [2.817..6.843] Gelem/s=2.8 GB/s=0.3 c_step_est=4.502
+N=8 med=1604.6ms c_matvec=6.422 [4.100..8.565] Gelem/s=3.0 GB/s=0.3 c_step_est=6.648
+Q4 paired c median: N1=1.000 N2=1.474 N3=2.538 N4=2.784 N5=3.385 N6=4.497 N7=4.946 N8=6.515
+Q6 paired c median: N1=1.000 N2=1.108 N3=1.893 N4=2.031 N5=2.193 N6=4.018 N7=3.985 N8=6.162
+gate c(k=4)=c_step_est(N=5)=3.708 <=2.2 ? FAIL (c_matvec med=3.492)
+sink=465.174879
+loadavg_after: 1.92 1.55 1.11 12/492 10855

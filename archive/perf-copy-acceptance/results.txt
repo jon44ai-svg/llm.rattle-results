@@ -1,0 +1,350 @@
+s426 longest-match copy acceptance vs s425 c(N) [VM offline sim; c VM t1]
+tokenizer validation vs s169 tok_repo_*: {'repo_readme': {'exact': False, 'enc_len': 2193, 'ref_len': 2136}, 'repo_engine_v17_readme': {'exact': True, 'enc_len': 2539, 'ref_len': 2539}, 'repo_claude': {'exact': False, 'enc_len': 861, 'ref_len': 914}}
+stream qa_sky (gen) ctx=49 target=160
+stream code_fib (gen) ctx=54 target=160
+stream list_primes (gen) ctx=52 target=160
+stream copy_para (gen) ctx=109 target=102
+stream json_people (gen) ctx=56 target=160
+stream count_words (gen) ctx=59 target=19
+stream essay_cache (gen) ctx=57 target=160
+stream repo_readme (repo_s169) ctx=64 target=2072
+stream repo_engine_v17_readme (repo_s169) ctx=64 target=2475
+stream repo_claude (repo_s169) ctx=64 target=850
+stream exp_dead_ends (repo_expanded_prose) ctx=64 target=3681
+stream exp_spec_readme (repo_expanded_prose) ctx=64 target=1870
+stream exp_root_readme (repo_expanded_prose) ctx=64 target=2800
+stream exp_code_py (repo_expanded_code) ctx=64 target=1961
+stream exp_code_c (repo_expanded_code) ctx=64 target=5012
+stream exp_json (repo_expanded_json) ctx=64 target=5960
+
+pooled_gen
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.256  0.498    1.126  1.612    0.974   1.49    2.0
+fixed2_k2       0.220  0.413    1.179  2.443    0.895   1.81    2.0
+fixed2_k4       0.205  0.250    1.202  4.221    0.724   1.99    2.0
+fixed2_k7       0.193  0.167    1.220  7.200    0.555   2.14    2.0
+fixed3_k1       0.150  0.523    1.077  1.612    0.987   1.52    3.0
+fixed3_k2       0.133  0.366    1.098  2.443    0.920   1.73    3.0
+fixed3_k4       0.111  0.286    1.126  4.221    0.829   2.13    3.0
+fixed3_k7       0.105  0.185    1.134  7.200    0.688   2.28    3.0
+longest_m2_k1   0.253  0.519    1.130  1.612    0.979   1.51    3.4
+longest_m2_k2   0.220  0.413    1.179  2.443    0.895   1.81    3.0
+longest_m2_k4   0.201  0.263    1.209  4.221    0.734   2.04    2.7
+longest_m2_k7   0.193  0.166    1.220  7.200    0.555   2.14    2.6
+longest_m3_k1   0.150  0.523    1.077  1.612    0.987   1.52    4.4
+longest_m3_k2   0.133  0.366    1.098  2.443    0.920   1.73    4.1
+longest_m3_k4   0.111  0.286    1.126  4.221    0.829   2.13    3.7
+longest_m3_k7   0.105  0.185    1.134  7.200    0.688   2.28    3.4
+longest_m4_k1   0.083  0.616    1.051  1.612    1.000   1.62    5.7
+longest_m4_k2   0.066  0.544    1.071  2.443    0.977   2.07    5.6
+longest_m4_k4   0.051  0.442    1.089  4.221    0.935   2.74    4.9
+longest_m4_k7   0.045  0.305    1.095  7.200    0.855   3.11    4.4
+
+copy_json
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.458  0.663    1.303  1.612    1.018   1.66    2.0
+fixed2_k2       0.359  0.754    1.541  2.443    1.015   2.51    2.0
+fixed2_k4       0.310  0.531    1.658  4.221    0.830   3.12    2.0
+fixed2_k7       0.264  0.418    1.770  7.200    0.672   3.92    2.0
+fixed3_k1       0.330  0.824    1.272  1.612    1.058   1.82    3.0
+fixed3_k2       0.281  0.648    1.365  2.443    0.971   2.30    3.0
+fixed3_k4       0.207  0.611    1.506  4.221    0.904   3.44    3.0
+fixed3_k7       0.179  0.448    1.560  7.200    0.740   4.13    3.0
+longest_m2_k1   0.449  0.719    1.323  1.612    1.038   1.72    4.7
+longest_m2_k2   0.359  0.754    1.541  2.443    1.015   2.51    4.2
+longest_m2_k4   0.292  0.600    1.701  4.221    0.876   3.40    3.8
+longest_m2_k7   0.264  0.418    1.770  7.200    0.672   3.92    3.6
+longest_m3_k1   0.330  0.824    1.272  1.612    1.058   1.82    5.4
+longest_m3_k2   0.281  0.648    1.365  2.443    0.971   2.30    5.1
+longest_m3_k4   0.207  0.611    1.506  4.221    0.904   3.44    4.6
+longest_m3_k7   0.179  0.448    1.560  7.200    0.740   4.13    3.9
+longest_m4_k1   0.266  0.678    1.180  1.612    1.015   1.68    6.0
+longest_m4_k2   0.216  0.600    1.260  2.443    0.960   2.20    6.0
+longest_m4_k4   0.164  0.523    1.344  4.221    0.879   3.09    5.2
+longest_m4_k7   0.142  0.381    1.379  7.200    0.733   3.67    4.6
+
+noncopy_gen
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.190  0.368    1.068  1.612    0.957   1.36    2.0
+fixed2_k2       0.182  0.225    1.079  2.443    0.855   1.43    2.0
+fixed2_k4       0.178  0.123    1.084  4.221    0.689   1.47    2.0
+fixed2_k7       0.176  0.073    1.086  7.200    0.519   1.49    2.0
+fixed3_k1       0.092  0.183    1.015  1.612    0.961   1.17    3.0
+fixed3_k2       0.090  0.103    1.019  2.443    0.902   1.21    3.0
+fixed3_k4       0.085  0.073    1.023  4.221    0.803   1.27    3.0
+fixed3_k7       0.085  0.042    1.023  7.200    0.669   1.27    3.0
+longest_m2_k1   0.190  0.368    1.068  1.612    0.957   1.36    2.4
+longest_m2_k2   0.182  0.225    1.079  2.443    0.855   1.43    2.3
+longest_m2_k4   0.178  0.123    1.084  4.221    0.689   1.47    2.2
+longest_m2_k7   0.176  0.073    1.086  7.200    0.519   1.49    2.2
+longest_m3_k1   0.092  0.183    1.015  1.612    0.961   1.17    3.3
+longest_m3_k2   0.090  0.103    1.019  2.443    0.902   1.21    3.2
+longest_m3_k4   0.085  0.073    1.023  4.221    0.803   1.27    3.1
+longest_m3_k7   0.085  0.042    1.023  7.200    0.669   1.27    3.1
+longest_m4_k1   0.021  0.357    1.008  1.612    0.995   1.36    4.4
+longest_m4_k2   0.018  0.333    1.011  2.443    0.985   1.58    4.2
+longest_m4_k4   0.017  0.205    1.012  4.221    0.960   1.73    4.0
+longest_m4_k7   0.017  0.117    1.012  7.200    0.916   1.73    4.0
+
+pooled_repo_s169
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.291  0.304    1.089  1.612    0.924   1.30    2.0
+fixed2_k2       0.268  0.230    1.123  2.443    0.809   1.46    2.0
+fixed2_k4       0.257  0.138    1.141  4.221    0.624   1.55    2.0
+fixed2_k7       0.251  0.086    1.149  7.200    0.449   1.59    2.0
+fixed3_k1       0.113  0.506    1.057  1.612    0.989   1.51    3.0
+fixed3_k2       0.099  0.380    1.075  2.443    0.941   1.76    3.0
+fixed3_k4       0.091  0.235    1.085  4.221    0.840   1.93    3.0
+fixed3_k7       0.087  0.150    1.089  7.200    0.709   2.03    3.0
+longest_m2_k1   0.288  0.323    1.093  1.612    0.929   1.32    2.8
+longest_m2_k2   0.266  0.239    1.127  2.443    0.814   1.48    2.6
+longest_m2_k4   0.255  0.142    1.144  4.221    0.629   1.57    2.4
+longest_m2_k7   0.250  0.088    1.152  7.200    0.452   1.61    2.3
+longest_m3_k1   0.113  0.514    1.058  1.612    0.990   1.51    4.2
+longest_m3_k2   0.098  0.387    1.076  2.443    0.942   1.77    3.9
+longest_m3_k4   0.090  0.242    1.086  4.221    0.843   1.96    3.6
+longest_m3_k7   0.086  0.152    1.090  7.200    0.711   2.05    3.5
+longest_m4_k1   0.065  0.518    1.034  1.612    0.994   1.52    5.3
+longest_m4_k2   0.056  0.383    1.043  2.443    0.965   1.76    5.1
+longest_m4_k4   0.049  0.258    1.050  4.221    0.906   2.02    4.7
+longest_m4_k7   0.047  0.163    1.053  7.200    0.814   2.12    4.5
+
+pooled_repo_expanded
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.501  0.526    1.263  1.612    0.967   1.53    2.0
+fixed2_k2       0.450  0.439    1.393  2.443    0.845   1.87    2.0
+fixed2_k4       0.405  0.316    1.506  4.221    0.653   2.25    2.0
+fixed2_k7       0.377  0.225    1.579  7.200    0.474   2.54    2.0
+fixed3_k1       0.345  0.657    1.227  1.612    1.013   1.66    3.0
+fixed3_k2       0.289  0.579    1.332  2.443    0.940   2.15    3.0
+fixed3_k4       0.237  0.458    1.428  4.221    0.810   2.81    3.0
+fixed3_k7       0.209  0.337    1.480  7.200    0.644   3.29    3.0
+longest_m2_k1   0.487  0.616    1.300  1.612    1.002   1.62   13.9
+longest_m2_k2   0.433  0.504    1.435  2.443    0.883   2.00   12.0
+longest_m2_k4   0.386  0.363    1.556  4.221    0.694   2.44    9.4
+longest_m2_k7   0.361  0.250    1.619  7.200    0.500   2.72    7.5
+longest_m3_k1   0.334  0.739    1.247  1.612    1.035   1.74   18.7
+longest_m3_k2   0.278  0.637    1.352  2.443    0.966   2.27   16.8
+longest_m3_k4   0.227  0.499    1.447  4.221    0.837   2.97   14.0
+longest_m3_k7   0.200  0.363    1.497  7.200    0.668   3.48   11.5
+longest_m4_k1   0.269  0.787    1.212  1.612    1.040   1.79   22.0
+longest_m4_k2   0.216  0.694    1.299  2.443    0.990   2.38   20.2
+longest_m4_k4   0.168  0.568    1.378  4.221    0.893   3.24   17.3
+longest_m4_k7   0.143  0.430    1.420  7.200    0.753   3.94   14.7
+
+exp_prose
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.304  0.338    1.103  1.612    0.930   1.34    2.0
+fixed2_k2       0.282  0.242    1.137  2.443    0.808   1.48    2.0
+fixed2_k4       0.270  0.145    1.156  4.221    0.618   1.58    2.0
+fixed2_k7       0.266  0.089    1.163  7.200    0.439   1.61    2.0
+fixed3_k1       0.132  0.450    1.060  1.612    0.980   1.45    3.0
+fixed3_k2       0.119  0.319    1.076  2.443    0.918   1.64    3.0
+fixed3_k4       0.110  0.197    1.087  4.221    0.802   1.79    3.0
+fixed3_k7       0.108  0.121    1.090  7.200    0.654   1.83    3.0
+longest_m2_k1   0.302  0.349    1.106  1.612    0.933   1.35    2.8
+longest_m2_k2   0.281  0.247    1.139  2.443    0.810   1.49    2.7
+longest_m2_k4   0.269  0.148    1.159  4.221    0.621   1.59    2.5
+longest_m2_k7   0.265  0.090    1.164  7.200    0.440   1.62    2.4
+longest_m3_k1   0.132  0.448    1.059  1.612    0.980   1.45    4.0
+longest_m3_k2   0.119  0.321    1.076  2.443    0.919   1.64    3.8
+longest_m3_k4   0.109  0.201    1.088  4.221    0.804   1.80    3.5
+longest_m3_k7   0.107  0.121    1.090  7.200    0.655   1.84    3.5
+longest_m4_k1   0.072  0.464    1.033  1.612    0.990   1.46    5.1
+longest_m4_k2   0.063  0.344    1.043  2.443    0.956   1.69    4.9
+longest_m4_k4   0.058  0.213    1.049  4.221    0.885   1.85    4.6
+longest_m4_k7   0.056  0.130    1.051  7.200    0.779   1.90    4.5
+
+exp_code_json
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.662  0.596    1.395  1.612    0.992   1.60    2.0
+fixed2_k2       0.605  0.525    1.630  2.443    0.870   2.04    2.0
+fixed2_k4       0.546  0.407    1.872  4.221    0.678   2.60    2.0
+fixed2_k7       0.502  0.310    2.054  7.200    0.499   3.10    2.0
+fixed3_k1       0.521  0.701    1.366  1.612    1.035   1.70    3.0
+fixed3_k2       0.449  0.644    1.573  2.443    0.955   2.28    3.0
+fixed3_k4       0.372  0.542    1.792  4.221    0.815   3.13    3.0
+fixed3_k7       0.325  0.419    1.925  7.200    0.638   3.84    3.0
+longest_m2_k1   0.645  0.724    1.467  1.612    1.052   1.72   18.3
+longest_m2_k2   0.582  0.626    1.725  2.443    0.938   2.25   16.4
+longest_m2_k4   0.516  0.489    1.997  4.221    0.750   2.93   13.4
+longest_m2_k7   0.475  0.360    2.166  7.200    0.549   3.45   11.0
+longest_m3_k1   0.507  0.805    1.408  1.612    1.075   1.80   22.0
+longest_m3_k2   0.432  0.722    1.621  2.443    0.998   2.44   20.3
+longest_m3_k4   0.355  0.600    1.841  4.221    0.859   3.37   17.5
+longest_m3_k7   0.309  0.462    1.972  7.200    0.677   4.15   14.8
+longest_m4_k1   0.436  0.833    1.363  1.612    1.076   1.83   24.3
+longest_m4_k2   0.362  0.752    1.542  2.443    1.013   2.50   22.7
+longest_m4_k4   0.286  0.645    1.727  4.221    0.899   3.54   20.0
+longest_m4_k7   0.241  0.511    1.837  7.200    0.737   4.48   17.4
+
+qa_sky
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.083  0.308    1.026  1.612    0.976   1.31    2.0
+fixed2_k4       0.083  0.077    1.026  4.221    0.809   1.31    2.0
+longest_m2_k1   0.083  0.308    1.026  1.612    0.976   1.31    2.2
+longest_m2_k4   0.083  0.077    1.026  4.221    0.809   1.31    2.2
+longest_m3_k1   0.037  0.000    1.000  1.612    0.978   1.00    3.2
+longest_m3_k4   0.037  0.000    1.000  4.221    0.892   1.00    3.2
+
+code_fib
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.155  0.522    1.081  1.612    0.987   1.52    2.0
+fixed2_k4       0.132  0.211    1.111  4.221    0.780   1.84    2.0
+longest_m2_k1   0.155  0.522    1.081  1.612    0.987   1.52    2.6
+longest_m2_k4   0.132  0.211    1.111  4.221    0.780   1.84    2.3
+longest_m3_k1   0.077  0.417    1.032  1.612    0.986   1.42    3.7
+longest_m3_k4   0.059  0.222    1.053  4.221    0.884   1.89    3.0
+
+list_primes
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.496  0.319    1.151  1.612    0.883   1.30    2.0
+fixed2_k4       0.493  0.085    1.159  4.221    0.448   1.32    2.0
+longest_m2_k1   0.496  0.319    1.151  1.612    0.883   1.30    2.3
+longest_m2_k4   0.493  0.085    1.159  4.221    0.448   1.32    2.3
+longest_m3_k1   0.233  0.027    1.006  1.612    0.881   1.03    3.1
+longest_m3_k4   0.233  0.007    1.006  4.221    0.575   1.03    3.1
+
+copy_para
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.423  0.727    1.308  1.612    1.039   1.73    2.0
+fixed2_k4       0.274  0.588    1.645  4.221    0.874   3.35    2.0
+longest_m2_k1   0.423  0.727    1.308  1.612    1.039   1.73    4.6
+longest_m2_k4   0.274  0.588    1.645  4.221    0.874   3.35    3.5
+longest_m3_k1   0.305  0.800    1.244  1.612    1.048   1.80    5.6
+longest_m3_k4   0.208  0.500    1.417  4.221    0.848   3.00    4.7
+
+json_people
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.480  0.627    1.301  1.612    1.006   1.63    2.0
+fixed2_k4       0.333  0.500    1.667  4.221    0.804   3.00    2.0
+longest_m2_k1   0.467  0.714    1.333  1.612    1.037   1.71    4.8
+longest_m2_k4   0.304  0.607    1.739  4.221    0.878   3.43    4.0
+longest_m3_k1   0.347  0.837    1.290  1.612    1.064   1.84    5.2
+longest_m3_k4   0.206  0.690    1.569  4.221    0.943   3.76    4.5
+
+count_words
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.105  0.000    1.000  1.612    0.939   1.00    2.0
+fixed2_k4       0.105  0.000    1.000  4.221    0.747   1.00    2.0
+longest_m2_k1   0.105  0.000    1.000  1.612    0.939   1.00    2.0
+longest_m2_k4   0.105  0.000    1.000  4.221    0.747   1.00    2.0
+longest_m3_k1   0.000  0.000    1.000  1.612    1.000      -    0.0
+longest_m3_k4   0.000  0.000    1.000  4.221    1.000      -    0.0
+
+essay_cache
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.065  0.500    1.032  1.612    0.993   1.50    2.0
+fixed2_k4       0.040  0.417    1.060  4.221    0.939   2.50    2.0
+longest_m2_k1   0.065  0.500    1.032  1.612    0.993   1.50    3.0
+longest_m2_k4   0.040  0.417    1.060  4.221    0.939   2.50    2.0
+longest_m3_k1   0.032  1.000    1.026  1.612    1.006   1.80    3.8
+longest_m3_k4   0.019  0.583    1.039  4.221    0.978   3.00    3.0
+
+repo_readme
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.250  0.301    1.075  1.612    0.933   1.30    2.0
+fixed2_k4       0.225  0.123    1.110  4.221    0.644   1.49    2.0
+longest_m2_k1   0.248  0.310    1.077  1.612    0.935   1.31    2.6
+longest_m2_k4   0.225  0.123    1.110  4.221    0.644   1.49    2.3
+longest_m3_k1   0.088  0.463    1.041  1.612    0.988   1.46    3.9
+longest_m3_k4   0.070  0.218    1.061  4.221    0.865   1.87    3.4
+
+repo_engine_v17_readme
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.379  0.298    1.113  1.612    0.903   1.30    2.0
+fixed2_k4       0.337  0.142    1.188  4.221    0.570   1.56    2.0
+longest_m2_k1   0.375  0.323    1.121  1.612    0.912   1.32    2.9
+longest_m2_k4   0.333  0.149    1.196  4.221    0.578   1.59    2.5
+longest_m3_k1   0.154  0.520    1.080  1.612    0.987   1.52    4.2
+longest_m3_k4   0.124  0.239    1.117  4.221    0.798   1.95    3.7
+
+repo_claude
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.146  0.364    1.053  1.612    0.967   1.36    2.0
+fixed2_k4       0.119  0.183    1.087  4.221    0.786   1.73    2.0
+longest_m2_k1   0.145  0.376    1.055  1.612    0.969   1.38    3.3
+longest_m2_k4   0.119  0.183    1.087  4.221    0.786   1.73    2.6
+longest_m3_k1   0.060  0.653    1.039  1.612    1.002   1.65    5.4
+longest_m3_k4   0.041  0.364    1.060  4.221    0.936   2.45    4.4
+
+exp_dead_ends
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.283  0.334    1.095  1.612    0.933   1.33    2.0
+fixed2_k4       0.251  0.143    1.144  4.221    0.632   1.57    2.0
+longest_m2_k1   0.283  0.339    1.096  1.612    0.934   1.34    2.7
+longest_m2_k4   0.251  0.144    1.144  4.221    0.632   1.57    2.4
+longest_m3_k1   0.123  0.417    1.051  1.612    0.978   1.42    3.8
+longest_m3_k4   0.105  0.173    1.072  4.221    0.802   1.69    3.4
+
+exp_spec_readme
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.394  0.374    1.147  1.612    0.924   1.37    2.0
+fixed2_k4       0.350  0.165    1.229  4.221    0.578   1.65    2.0
+longest_m2_k1   0.390  0.396    1.154  1.612    0.932   1.40    3.1
+longest_m2_k4   0.346  0.173    1.238  4.221    0.586   1.69    2.7
+longest_m3_k1   0.200  0.464    1.093  1.612    0.973   1.46    4.3
+longest_m3_k4   0.165  0.216    1.142  4.221    0.746   1.86    3.7
+
+exp_root_readme
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.274  0.311    1.085  1.612    0.929   1.31    2.0
+fixed2_k4       0.246  0.130    1.127  4.221    0.629   1.52    2.0
+longest_m2_k1   0.273  0.321    1.087  1.612    0.932   1.32    2.7
+longest_m2_k4   0.245  0.132    1.129  4.221    0.631   1.53    2.4
+longest_m3_k1   0.102  0.478    1.049  1.612    0.987   1.48    4.2
+longest_m3_k4   0.081  0.229    1.074  4.221    0.853   1.91    3.5
+
+exp_code_py
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.235  0.425    1.100  1.612    0.962   1.42    2.0
+fixed2_k4       0.201  0.186    1.148  4.221    0.696   1.74    2.0
+longest_m2_k1   0.235  0.421    1.099  1.612    0.961   1.42    2.9
+longest_m2_k4   0.201  0.186    1.148  4.221    0.696   1.74    2.4
+longest_m3_k1   0.105  0.515    1.054  1.612    0.990   1.52    4.1
+longest_m3_k4   0.080  0.267    1.085  4.221    0.863   2.06    3.4
+
+exp_code_c
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.566  0.630    1.357  1.612    1.008   1.63    2.0
+fixed2_k4       0.456  0.385    1.700  4.221    0.688   2.53    2.0
+longest_m2_k1   0.556  0.699    1.388  1.612    1.036   1.70    7.0
+longest_m2_k4   0.435  0.442    1.767  4.221    0.736   2.76    5.4
+longest_m3_k1   0.409  0.749    1.306  1.612    1.045   1.75    8.5
+longest_m3_k4   0.281  0.523    1.588  4.221    0.833   3.09    7.0
+
+exp_json
+cfg             cover  alpha  tok/rnd   c(N)  speedup  c_max  match
+fixed2_k1       0.956  0.596    1.570  1.612    0.990   1.60    2.0
+fixed2_k4       0.926  0.458    2.648  4.221    0.665   2.78    2.0
+longest_m2_k1   0.952  0.778    1.741  1.612    1.100   1.78   27.2
+longest_m2_k4   0.914  0.583    3.088  4.221    0.783   3.28   21.2
+longest_m3_k1   0.829  0.855    1.708  1.612    1.133   1.85   30.5
+longest_m3_k4   0.710  0.682    2.893  4.221    0.880   3.67   25.2
+
+best speedup per group (all algos/k):
+pooled_gen               longest_m5_k1  speedup=1.007 tok/rnd=1.041 cover=0.054 alpha=0.771
+copy_json                fixed3_k1      speedup=1.058 tok/rnd=1.272 cover=0.330 alpha=0.824
+noncopy_gen              longest_m5_k1  speedup=1.000 tok/rnd=1.005 cover=0.008 alpha=0.800
+pooled_repo_s169         longest_m5_k1  speedup=0.998 tok/rnd=1.021 cover=0.038 alpha=0.559
+pooled_repo_expanded     longest_m5_k1  speedup=1.041 tok/rnd=1.186 cover=0.227 alpha=0.818
+exp_prose                longest_m5_k1  speedup=0.995 tok/rnd=1.020 cover=0.040 alpha=0.489
+exp_code_json            longest_m4_k1  speedup=1.076 tok/rnd=1.363 cover=0.436 alpha=0.833
+
+best longest-match speedup per stream:
+qa_sky                   longest_m5_k1  speedup=1.000 tok/rnd=1.000 cover=0.000 alpha=0.000
+code_fib                 longest_m5_k1  speedup=1.001 tok/rnd=1.013 cover=0.019 alpha=0.667
+list_primes              longest_m5_k1  speedup=1.000 tok/rnd=1.000 cover=0.000 alpha=0.000
+copy_para                longest_m3_k1  speedup=1.048 tok/rnd=1.244 cover=0.305 alpha=0.800
+json_people              longest_m3_k1  speedup=1.064 tok/rnd=1.290 cover=0.347 alpha=0.837
+count_words              longest_m3_k1  speedup=1.000 tok/rnd=1.000 cover=0.000 alpha=0.000
+essay_cache              longest_m3_k1  speedup=1.006 tok/rnd=1.026 cover=0.032 alpha=1.000
+repo_readme              longest_m5_k1  speedup=0.997 tok/rnd=1.013 cover=0.025 alpha=0.500
+repo_engine_v17_readme   longest_m5_k1  speedup=0.996 tok/rnd=1.028 cover=0.052 alpha=0.540
+repo_claude              longest_m5_k1  speedup=1.005 tok/rnd=1.023 cover=0.029 alpha=0.792
+exp_dead_ends            longest_m5_k1  speedup=0.994 tok/rnd=1.013 cover=0.032 alpha=0.409
+exp_spec_readme          longest_m5_k1  speedup=0.991 tok/rnd=1.033 cover=0.069 alpha=0.480
+exp_root_readme          longest_m5_k1  speedup=1.000 tok/rnd=1.020 cover=0.032 alpha=0.607
+exp_code_py              longest_m5_k1  speedup=1.000 tok/rnd=1.020 cover=0.034 alpha=0.600
+exp_code_c               longest_m4_k1  speedup=1.051 tok/rnd=1.257 cover=0.320 alpha=0.801
+exp_json                 longest_m3_k1  speedup=1.133 tok/rnd=1.708 cover=0.829 alpha=0.855

@@ -1,0 +1,32 @@
+2026-12-27T13:36:08+00:00
+loadavg: 2.93 2.55 1.45
+               total        used        free      shared  buff/cache   available
+Mem:            7997        7179         354          98         825         817
+Swap:           1023         477         546
+model /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf 396705472 B
+anon fill 3502.51 ms
+== A anon warm stream [VM t1] (457668608 B, 15 rounds, paired vs anon NORMAL) ==
+anon NORMAL                  median   116.14 ms    3.94 GB/s  paired x1.000
+anon SEQUENTIAL              median   121.80 ms    3.76 GB/s  paired x1.003
+anon WILLNEED                median   118.12 ms    3.87 GB/s  paired x0.940
+anon RANDOM                  median   131.01 ms    3.49 GB/s  paired x0.922
+== A2 anon hugepage stream [VM t1] (457668608 B, 15 rounds, paired vs anon HUGEPAGE (pre-touch)) ==
+anon HUGEPAGE (pre-touch)    median   203.14 ms    2.25 GB/s  paired x1.000
+hugepage madvise rc=0 fill 6219.71 ms
+smaps_rollup Rss:              448696 kB
+smaps_rollup AnonHugePages:    327680 kB
+== B file-mmap warm stream [VM t1] (396705472 B, 15 rounds, paired vs file-mmap NORMAL) ==
+file-mmap NORMAL             median   108.42 ms    3.66 GB/s  paired x1.000
+file-mmap SEQUENTIAL         median   103.77 ms    3.82 GB/s  paired x1.030
+file-mmap WILLNEED           median   106.77 ms    3.72 GB/s  paired x0.999
+file-mmap RANDOM             median   113.42 ms    3.50 GB/s  paired x0.971
+== C cold load+stream [VM t1] (396705472 B, 5 rounds, paired vs cold pread (engine now)) ==
+cold pread (engine now)      median  7067.53 ms    0.06 GB/s  paired x1.000
+cold pread+fadvise SEQUENTIAL median  7393.99 ms    0.05 GB/s  paired x0.987
+cold pread+fadvise WILLNEED  median  7311.05 ms    0.05 GB/s  paired x0.967
+cold mmap NORMAL+touch       median  7337.72 ms    0.05 GB/s  paired x0.949
+cold mmap SEQUENTIAL+touch   median  7375.35 ms    0.05 GB/s  paired x0.958
+cold mmap WILLNEED+touch     median  7209.02 ms    0.06 GB/s  paired x0.979
+cold mmap POPULATE+touch     median  7301.00 ms    0.05 GB/s  paired x0.966
+ALL CHECKSUMS MATCH file_sum=d314ee788da2a739
+loadavg: 8.61 6.05 3.22

@@ -1,0 +1,61 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.259
+prompt source=chatml prompt_len=43 gen_count=24 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,7772,11580,304,1039,12941,1849,30,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.662 load_s=3.098
+rss stage=after_load rss_kb=455148 hwm_kb=475584
+leval requant mode=qkx2 rows=151936 cols=1024 blocks=607744 q6_orig_bytes=127626240 q4_orig_bytes=87515136 q6_rep_bytes=167737344 q4_rep_bytes=92377088 read_ms=264.3 quant_ms=16374.3 convert_ms=253.0 total_ms=16892.4 ns_per_block=27795 weight_rel_rms=0.07127 weight_max_abs_err=0.014992
+v12 attn=simd debug=false chunk=128 rope_table_bytes=34304
+chunk pos=0 n=43 t=64 phase=prefill ms=1482.1 next=785
+rss stage=after_prefill rss_kb=558096 hwm_kb=561452
+step pos=43 tok=785 phase=decode ms=33.7 next=7772
+step pos=44 tok=7772 phase=decode ms=33.6 next=11580
+step pos=45 tok=11580 phase=decode ms=31.5 next=304
+step pos=46 tok=304 phase=decode ms=32.1 next=1039
+step pos=47 tok=1039 phase=decode ms=31.3 next=12941
+step pos=48 tok=12941 phase=decode ms=31.4 next=1849
+step pos=49 tok=1849 phase=decode ms=31.5 next=374
+step pos=50 tok=374 phase=decode ms=31.4 next=3070
+step pos=51 tok=3070 phase=decode ms=31.6 next=41
+step pos=52 tok=41 phase=decode ms=32.4 next=19519
+step pos=53 tok=19519 phase=decode ms=32.3 next=334
+step pos=54 tok=334 phase=decode ms=32.5 next=13
+step pos=55 tok=13 phase=decode ms=33.0 next=151645
+gen 0 785
+gen 1 7772
+gen 2 11580
+gen 3 304
+gen 4 1039
+gen 5 12941
+gen 6 1849
+gen 7 374
+gen 8 3070
+gen 9 41
+gen 10 19519
+gen 11 334
+gen 12 13
+gen 13 151645
+text_begin
+The largest planet in our solar system is **Jupiter**.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=43 prefill_s=1.482 prefill_tok_s=29.01 decode_steps=13 decode_s=0.418 decode_tok_s=31.08 total_s=1.902
+quant calls=6286 blocks=43960 total_ms=33.999 ns_per_block=773.4 ms_per_step=0.6071 share_of_step_pct=1.789
+leval caps=14 generated=14 h=1024 vocab=151936
+leval verify_q4rep_rows max_abs_diff=0.000e0
+leval summary caps=14 argmax_agree=14 argmax_agree_frac=1.0000 arg6_eq_gen=14 top5_overlap_mean=4.714 top1_in_q4top5=14 rank_mean=1.000 rank_max=1 first_disagree=-1 margin6_mean=6.4622 logit_rms_diff_mean=0.2902 logit_rms_diff_median=0.2911 max_abs_diff=1.5762 kl_mean=0.005553 kl_median=0.000085 sum_kl=0.077743 nll6_mean=0.05490 nll4_mean=0.06768 nll_diff_mean=0.01278 nll_diff_median=0.00015 sum_nll6=0.76862 sum_nll4=0.94755 sum_mse=1.179126 sum_overlap=66.0 sum_rank=14.0
+lebench round=0 order=q6q4 q6_ms=11.490 q4_ms=11.505 ratio=0.9987
+lebench round=1 order=q4q6 q6_ms=12.306 q4_ms=7.157 ratio=1.7195
+lebench round=2 order=q6q4 q6_ms=9.879 q4_ms=8.445 ratio=1.1699
+lebench round=3 order=q4q6 q6_ms=9.429 q4_ms=8.213 ratio=1.1480
+lebench round=4 order=q6q4 q6_ms=9.518 q4_ms=8.466 ratio=1.1243
+lebench round=5 order=q4q6 q6_ms=11.985 q4_ms=8.697 ratio=1.3781
+lebench round=6 order=q6q4 q6_ms=9.268 q4_ms=6.915 ratio=1.3404
+lebench round=7 order=q4q6 q6_ms=9.162 q4_ms=6.939 ratio=1.3204
+lebench round=8 order=q6q4 q6_ms=9.184 q4_ms=6.966 ratio=1.3184
+lebench round=9 order=q4q6 q6_ms=9.548 q4_ms=12.696 ratio=0.7520
+lebench round=10 order=q6q4 q6_ms=9.490 q4_ms=7.108 ratio=1.3351
+lebench round=11 order=q4q6 q6_ms=9.466 q4_ms=7.010 ratio=1.3503
+lebench summary bench_n=14 rounds=12 q6_ms_median=9.504 q6_ms_best=9.162 q4_ms_median=7.685 q4_ms_best=6.915 ratio_median=1.3194 ratio_of_medians=1.2367 q6_rep_gbs_median=17.65 q4_rep_gbs_median=12.02 q6_orig_gbs_median=13.43 q4_orig_gbs_median=11.39 sink=97.616
+rss stage=end rss_kb=561028 hwm_kb=562096
+done gen=14

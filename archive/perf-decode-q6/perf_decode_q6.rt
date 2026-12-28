@@ -1,0 +1,3008 @@
+#![dialect(Rust)]
+
+// llm.rattle PERF slice: integer Q8_K x Q4_K/Q6_K matvec vs scalar
+// dequant (2026-12-26, unproved). North star: faster than ggml.
+//
+// Q8_K activation quantizer is an exact port of ggml
+// quantize_row_q8_K_ref (llama.cpp ggml/src/ggml-quants.c): per
+// 256-block, signed max by amax (first wins ties), iscale=-127/max,
+// qs[j]=min(127, nearest_int(iscale*x[j])) with ggml's magic-number
+// nearest_int, d=1/iscale, bsums[j]=sum of qs[16j..16j+16].
+// One deviation: ggml leaves bsums stale/unwritten on an all-zero
+// block (d=0, qs=0, continue); we zero bsums, the only sane value.
+//
+// Integer block dots (exact integers, float epilogue per block):
+//   Q4_K: S=sum_j scale_j*D_j, D_j=sum_lane u*q (u=nibble)
+//         M=sum_j min_j*(bsums[2j]+bsums[2j+1])
+//         dot += d_q8 * (d*S - dmin*M)
+//   Q6_K: T=sum_j scales[j]*(D_j - 32*bsums[j]), D_j=sum_lane u*q
+//         dot += (d_q8*d) * T
+// Scalar integer first, then portable SIMD (std::simd::prelude, as in
+// Tier-0 spike src/main.rt): Q4 = reduce_sum per 32-subblock + bsums
+// M (spike q4_simd4, best Q4 variant there); Q6 = paired-swizzle i32
+// accumulator with centered u-32 (spike q6_simd3, best Q6 variant;
+// exact same T as the bsums form, asserted over all rows).
+//
+// GGUF directory walk + scalar dequant matvec copied from
+// ../dequant-real/dequant_real.rt (validated bit-exact vs its oracle)
+// so dequant/int-scalar/int-simd bench in one process on real
+// tensors: blk.0.attn_q.weight (Q4_K 2048x1024) and
+// token_embd.weight (Q6_K 151936x1024). Activation quantized ONCE
+// per matvec, outside the timed region (as in ggml vec_dot);
+// quantizer timed separately. x[i]=(((i*37+11)%17)-8)*0.125.
+
+use std::simd::prelude::*;
+use std::time::Instant;
+
+fn u16_at(b: &[u8], at: usize) -> u16 {
+    u16::from_le_bytes([b[at], b[at + 1]])
+}
+fn u32_at(b: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]])
+}
+fn u64_at(b: &[u8], at: usize) -> u64 {
+    let mut raw = [0u8; 8];
+    let mut i = 0;
+    while i < 8 {
+        raw[i] = b[at + i];
+        i += 1;
+    }
+    u64::from_le_bytes(raw)
+}
+
+/// IEEE f16 -> f32, bit-exact (same as dequant-real).
+fn f16_to_f32(h: u16) -> f32 {
+    let sign = ((h as u32) & 0x8000) << 16;
+    let exp = ((h as u32) >> 10) & 0x1f;
+    let frac = (h as u32) & 0x3ff;
+    let bits = if exp == 0 {
+        if frac == 0 {
+            sign
+        } else {
+            let mut e: i32 = -14;
+            let mut f = frac;
+            while f & 0x400 == 0 {
+                f <<= 1;
+                e -= 1;
+            }
+            sign | (((e + 127) as u32) << 23) | ((f & 0x3ff) << 13)
+        }
+    } else if exp == 31 {
+        sign | (0xff << 23) | (frac << 13)
+    } else {
+        sign | ((exp + 112) << 23) | (frac << 13)
+    };
+    f32::from_bits(bits)
+}
+
+// ---- Minimal GGUF directory (copied from dequant-real) ----
+
+struct Tensor {
+    name_start: usize,
+    name_len: usize,
+    dims: [u64; 4],
+    n_dims: usize,
+    type_id: u32,
+    offset: u64,
+    byte_size: u64,
+}
+
+struct Directory {
+    data_start: usize,
+    tensors: Vec<Tensor>,
+}
+
+fn type_block(type_id: u32) -> Option<(u64, u64)> {
+    match type_id {
+        0 => Some((1, 4)),
+        1 => Some((1, 2)),
+        8 => Some((32, 34)),
+        12 => Some((256, 144)),
+        14 => Some((256, 210)),
+        _ => None,
+    }
+}
+
+struct Cur<'a> {
+    buf: &'a [u8],
+    pos: usize,
+}
+
+impl<'a> Cur<'a> {
+    fn take(&mut self, n: usize) -> Option<&'a [u8]> {
+        let end = self.pos.checked_add(n)?;
+        let out = self.buf.get(self.pos..end)?;
+        self.pos = end;
+        Some(out)
+    }
+    fn u32(&mut self) -> Option<u32> {
+        Some(u32_at(self.take(4)?, 0))
+    }
+    fn u64(&mut self) -> Option<u64> {
+        Some(u64_at(self.take(8)?, 0))
+    }
+    fn string_span(&mut self) -> Option<(usize, usize)> {
+        let n = usize::try_from(self.u64()?).ok()?;
+        let start = self.pos;
+        self.take(n)?;
+        Some((start, n))
+    }
+    fn skip_value(&mut self, type_id: u32) -> Option<()> {
+        match type_id {
+            0 | 1 | 7 => {
+                self.take(1)?;
+            }
+            2 | 3 => {
+                self.take(2)?;
+            }
+            4 | 5 | 6 => {
+                self.take(4)?;
+            }
+            8 => {
+                self.string_span()?;
+            }
+            9 => {
+                let elem = self.u32()?;
+                if elem == 9 {
+                    return None;
+                }
+                let count = self.u64()?;
+                let mut i = 0;
+                while i < count {
+                    self.skip_value(elem)?;
+                    i += 1;
+                }
+            }
+            10 | 11 | 12 => {
+                self.take(8)?;
+            }
+            _ => return None,
+        }
+        Some(())
+    }
+}
+
+fn parse_directory(bytes: &[u8]) -> Option<Directory> {
+    let mut cur = Cur { buf: bytes, pos: 0 };
+    if cur.take(4)? != b"GGUF" {
+        return None;
+    }
+    let version = cur.u32()?;
+    if version != 2 && version != 3 {
+        return None;
+    }
+    let tensor_count = cur.u64()?;
+    let kv_count = cur.u64()?;
+    let mut alignment: u64 = 32;
+    let mut i = 0;
+    while i < kv_count {
+        let (ks, kl) = cur.string_span()?;
+        let type_id = cur.u32()?;
+        if &bytes[ks..ks + kl] == b"general.alignment" && type_id == 4 {
+            alignment = cur.u32()? as u64;
+        } else {
+            cur.skip_value(type_id)?;
+        }
+        i += 1;
+    }
+    let mut tensors: Vec<Tensor> = Vec::new();
+    let mut t = 0;
+    while t < tensor_count {
+        let (name_start, name_len) = cur.string_span()?;
+        let n_dims = cur.u32()? as usize;
+        if n_dims > 4 {
+            return None;
+        }
+        let mut dims = [1u64; 4];
+        let mut elems: u64 = 1;
+        let mut d = 0;
+        while d < n_dims {
+            dims[d] = cur.u64()?;
+            elems = elems.checked_mul(dims[d])?;
+            d += 1;
+        }
+        let type_id = cur.u32()?;
+        let offset = cur.u64()?;
+        let (block_elems, block_bytes) = type_block(type_id)?;
+        if elems % block_elems != 0 {
+            return None;
+        }
+        let byte_size = (elems / block_elems).checked_mul(block_bytes)?;
+        tensors.push(Tensor {
+            name_start,
+            name_len,
+            dims,
+            n_dims,
+            type_id,
+            offset,
+            byte_size,
+        });
+        t += 1;
+    }
+    if alignment == 0 || alignment & (alignment - 1) != 0 {
+        return None;
+    }
+    let pos = cur.pos as u64;
+    let data_start = pos.checked_add(alignment - 1)? / alignment * alignment;
+    let mut j = 0;
+    while j < tensors.len() {
+        let end = data_start
+            .checked_add(tensors[j].offset)?
+            .checked_add(tensors[j].byte_size)?;
+        if end > bytes.len() as u64 {
+            return None;
+        }
+        j += 1;
+    }
+    Some(Directory {
+        data_start: usize::try_from(data_start).ok()?,
+        tensors,
+    })
+}
+
+fn find_tensor<'a>(bytes: &[u8], dir: &'a Directory, name: &str) -> Option<&'a Tensor> {
+    let mut i = 0;
+    while i < dir.tensors.len() {
+        let t = &dir.tensors[i];
+        if &bytes[t.name_start..t.name_start + t.name_len] == name.as_bytes() {
+            return Some(t);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn tensor_data<'a>(bytes: &'a [u8], dir: &Directory, t: &Tensor) -> &'a [u8] {
+    let start = dir.data_start + t.offset as usize;
+    &bytes[start..start + t.byte_size as usize]
+}
+
+// ---- Q8_K activation quantizer (exact ggml quantize_row_q8_K_ref) ----
+
+struct Q8K {
+    d: f32,
+    qs: [i8; 256],
+    bsums: [i16; 16],
+}
+
+fn q8k_zero() -> Q8K {
+    Q8K { d: 0.0, qs: [0i8; 256], bsums: [0i16; 16] }
+}
+
+/// ggml nearest_int: magic-number round-to-nearest-even.
+fn nearest_int(fval: f32) -> i32 {
+    let val = fval + 12582912.0f32;
+    ((val.to_bits() & 0x007f_ffff) as i32) - 0x0040_0000
+}
+
+fn quantize_block(x: &[f32], out: &mut Q8K) {
+    // x.len() == 256. Signed max by amax, first wins ties (ggml `>`).
+    let mut max: f32 = 0.0;
+    let mut amax: f32 = 0.0;
+    let mut j = 0;
+    while j < 256 {
+        let ax = if x[j] < 0.0 { -x[j] } else { x[j] };
+        if ax > amax {
+            amax = ax;
+            max = x[j];
+        }
+        j += 1;
+    }
+    if amax == 0.0 {
+        out.d = 0.0;
+        out.qs = [0i8; 256];
+        out.bsums = [0i16; 16]; // ggml leaves bsums unwritten here
+        return;
+    }
+    let iscale = -127.0f32 / max;
+    let mut j = 0;
+    while j < 256 {
+        let v = nearest_int(iscale * x[j]);
+        out.qs[j] = if v > 127 { 127 } else { v as i8 };
+        j += 1;
+    }
+    let mut b = 0;
+    while b < 16 {
+        let mut sum: i32 = 0;
+        let mut ii = 0;
+        while ii < 16 {
+            sum += out.qs[b * 16 + ii] as i32;
+            ii += 1;
+        }
+        out.bsums[b] = sum as i16;
+        b += 1;
+    }
+    out.d = 1.0f32 / iscale;
+}
+
+fn quantize_row(x: &[f32], out: &mut [Q8K]) {
+    let mut b = 0;
+    while b < out.len() {
+        quantize_block(&x[b * 256..(b + 1) * 256], &mut out[b]);
+        b += 1;
+    }
+}
+
+// ---- Integer block dots: scalar ----
+
+fn q4k_scale_min(packed: &[u8], j: usize) -> (i32, i32) {
+    if j < 4 {
+        ((packed[j] & 63) as i32, (packed[j + 4] & 63) as i32)
+    } else {
+        let scale = (packed[j + 4] & 0x0f) as i32 | (((packed[j - 4] >> 6) as i32) << 4);
+        let mn = (packed[j + 4] >> 4) as i32 | (((packed[j] >> 6) as i32) << 4);
+        (scale, mn)
+    }
+}
+
+/// Exact (S, M) for one Q4_K block; M from bsums.
+fn q4k_block_sm_scalar(blk: &[u8], act: &Q8K) -> (i32, i32) {
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut j = 0;
+    while j < 8 {
+        let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+        let qs_base = 16 + 32 * (j / 2);
+        let high = j % 2 == 1;
+        let mut dot: i32 = 0;
+        let mut lane = 0;
+        while lane < 32 {
+            let byte = blk[qs_base + lane];
+            let u = if high { byte >> 4 } else { byte & 0x0f } as i32;
+            dot += u * act.qs[j * 32 + lane] as i32;
+            lane += 1;
+        }
+        s += scale * dot;
+        m += mn * (act.bsums[2 * j] as i32 + act.bsums[2 * j + 1] as i32);
+        j += 1;
+    }
+    (s, m)
+}
+
+/// Exact T for one Q6_K block, bsums form:
+/// T = sum_j scales[j] * (D_j - 32*bsums[j]).
+fn q6k_block_t_scalar(blk: &[u8], act: &Q8K) -> i32 {
+    let mut t: i32 = 0;
+    let mut half = 0;
+    while half < 2 {
+        let mut quad = 0;
+        while quad < 4 {
+            let (ql_off, low_shift, qh_shift) = match quad {
+                0 => (64 * half, 0u32, 0u32),
+                1 => (64 * half + 32, 0u32, 2u32),
+                2 => (64 * half, 4u32, 4u32),
+                _ => (64 * half + 32, 4u32, 6u32),
+            };
+            let base = 128 * half + 32 * quad;
+            let mut d0: i32 = 0;
+            let mut d1: i32 = 0;
+            let mut lane = 0;
+            while lane < 32 {
+                let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                let u = (low | (high << 4)) as i32;
+                if lane < 16 {
+                    d0 += u * act.qs[base + lane] as i32;
+                } else {
+                    d1 += u * act.qs[base + lane] as i32;
+                }
+                lane += 1;
+            }
+            let j = base / 16;
+            t += (blk[192 + j] as i8 as i32) * (d0 - 32 * act.bsums[j] as i32);
+            t += (blk[192 + j + 1] as i8 as i32) * (d1 - 32 * act.bsums[j + 1] as i32);
+            quad += 1;
+        }
+        half += 1;
+    }
+    t
+}
+
+// ---- Integer block dots: portable SIMD (Tier-0 spike best variants) ----
+
+/// Spike q4_simd4: reduce_sum per 32-subblock, M from bsums.
+fn q4k_block_sm_simd(blk: &[u8], act: &Q8K) -> (i32, i32) {
+    let mut s: i32 = 0;
+    let mut m: i32 = 0;
+    let mut group = 0;
+    while group < 4 {
+        let bytes = Simd::<u8, 32>::from_slice(&blk[16 + 32 * group..16 + 32 * group + 32]);
+        let low = (bytes & Simd::splat(0x0f)).cast::<i16>();
+        let high = (bytes >> Simd::splat(4)).cast::<i16>();
+        let mut half = 0;
+        while half < 2 {
+            let j = 2 * group + half;
+            let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+            let q4 = if half == 0 { low } else { high };
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[32 * j..32 * j + 32]).cast::<i16>();
+            s += scale * ((q4 * q8).reduce_sum() as i32);
+            m += mn * (act.bsums[2 * j] as i32 + act.bsums[2 * j + 1] as i32);
+            half += 1;
+        }
+        group += 1;
+    }
+    (s, m)
+}
+
+/// Spike q6_simd3: paired-swizzle i32 accumulator, centered u-32
+/// (exact same T as the bsums form above).
+fn q6k_block_t_simd(blk: &[u8], act: &Q8K) -> i32 {
+    let mut acc = Simd::<i32, 16>::splat(0);
+    let mut half = 0;
+    while half < 2 {
+        let ql0 = Simd::<u8, 32>::from_slice(&blk[64 * half..64 * half + 32]);
+        let ql1 = Simd::<u8, 32>::from_slice(&blk[64 * half + 32..64 * half + 64]);
+        let qh = Simd::<u8, 32>::from_slice(&blk[128 + 32 * half..128 + 32 * half + 32]);
+        let quads = [
+            (ql0 & Simd::splat(0x0f)) | ((qh & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 & Simd::splat(0x0f)) | (((qh >> Simd::splat(2)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql0 >> Simd::splat(4)) | (((qh >> Simd::splat(4)) & Simd::splat(3)) << Simd::splat(4)),
+            (ql1 >> Simd::splat(4)) | (((qh >> Simd::splat(6)) & Simd::splat(3)) << Simd::splat(4)),
+        ];
+        let mut quad = 0;
+        while quad < 4 {
+            let base = 128 * half + 32 * quad;
+            let q6 = quads[quad].cast::<i16>() - Simd::splat(32i16);
+            let q8 = Simd::<i8, 32>::from_slice(&act.qs[base..base + 32]).cast::<i16>();
+            let products = q6 * q8;
+            let paired = simd_swizzle!(products, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30])
+                + simd_swizzle!(products, [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]);
+            let j = base / 16;
+            let mut scales = [0i32; 16];
+            let mut lane = 0;
+            while lane < 8 {
+                scales[lane] = blk[192 + j] as i8 as i32;
+                scales[8 + lane] = blk[192 + j + 1] as i8 as i32;
+                lane += 1;
+            }
+            acc += paired.cast::<i32>() * Simd::from_array(scales);
+            quad += 1;
+        }
+        half += 1;
+    }
+    acc.reduce_sum()
+}
+
+// ---- Row dots: integer (scalar/SIMD) + dequant baseline ----
+
+fn q4k_row_int(data: &[u8], row: usize, cols: usize, acts: &[Q8K], simd: bool) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let (s, m) = if simd {
+            q4k_block_sm_simd(blk, &acts[b])
+        } else {
+            q4k_block_sm_scalar(blk, &acts[b])
+        };
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        acc += acts[b].d * (d * s as f32 - dmin * m as f32);
+        b += 1;
+    }
+    acc
+}
+
+fn q6k_row_int(data: &[u8], row: usize, cols: usize, acts: &[Q8K], simd: bool) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let t = if simd {
+            q6k_block_t_simd(blk, &acts[b])
+        } else {
+            q6k_block_t_scalar(blk, &acts[b])
+        };
+        let d = f16_to_f32(u16_at(blk, 208));
+        acc += acts[b].d * d * t as f32;
+        b += 1;
+    }
+    acc
+}
+
+/// Scalar dequant row dot, copied from dequant-real (baseline).
+fn q4k_row_dequant(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 144..(row * blocks + b + 1) * 144];
+        let d = f16_to_f32(u16_at(blk, 0));
+        let dmin = f16_to_f32(u16_at(blk, 2));
+        let mut j = 0;
+        while j < 8 {
+            let (scale, mn) = q4k_scale_min(&blk[4..16], j);
+            let ds = d * scale as f32;
+            let dm = dmin * mn as f32;
+            let qs_base = 16 + 32 * (j / 2);
+            let high = j % 2 == 1;
+            let mut lane = 0;
+            while lane < 32 {
+                let byte = blk[qs_base + lane];
+                let u = if high { byte >> 4 } else { byte & 0x0f };
+                let w = ds * u as f32 - dm;
+                acc += w * x[b * 256 + j * 32 + lane];
+                lane += 1;
+            }
+            j += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+fn q6k_row_dequant(data: &[u8], row: usize, cols: usize, x: &[f32]) -> f32 {
+    let blocks = cols / 256;
+    let mut acc: f32 = 0.0;
+    let mut b = 0;
+    while b < blocks {
+        let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+        let d = f16_to_f32(u16_at(blk, 208));
+        let mut ds = [0.0f32; 16];
+        let mut j = 0;
+        while j < 16 {
+            ds[j] = d * (blk[192 + j] as i8) as f32;
+            j += 1;
+        }
+        let mut half = 0;
+        while half < 2 {
+            let mut quad = 0;
+            while quad < 4 {
+                let (ql_off, low_shift, qh_shift) = match quad {
+                    0 => (64 * half, 0u32, 0u32),
+                    1 => (64 * half + 32, 0u32, 2u32),
+                    2 => (64 * half, 4u32, 4u32),
+                    _ => (64 * half + 32, 4u32, 6u32),
+                };
+                let j_base = 8 * half + 2 * quad;
+                let mut lane = 0;
+                while lane < 32 {
+                    let low = (blk[ql_off + lane] >> low_shift) & 0x0f;
+                    let high = (blk[128 + 32 * half + lane] >> qh_shift) & 3;
+                    let u = (low | (high << 4)) as i32;
+                    let w = ds[j_base + lane / 16] * (u - 32) as f32;
+                    acc += w * x[b * 256 + 128 * half + 32 * quad + lane];
+                    lane += 1;
+                }
+                quad += 1;
+            }
+            half += 1;
+        }
+        b += 1;
+    }
+    acc
+}
+
+/// variant: 0 = dequant f32, 1 = int scalar, 2 = int SIMD.
+fn row_dot(data: &[u8], type_id: u32, variant: u32, row: usize, cols: usize, x: &[f32], acts: &[Q8K]) -> f32 {
+    if type_id == 12 {
+        match variant {
+            0 => q4k_row_dequant(data, row, cols, x),
+            1 => q4k_row_int(data, row, cols, acts, false),
+            _ => q4k_row_int(data, row, cols, acts, true),
+        }
+    } else {
+        match variant {
+            0 => q6k_row_dequant(data, row, cols, x),
+            1 => q6k_row_int(data, row, cols, acts, false),
+            _ => q6k_row_int(data, row, cols, acts, true),
+        }
+    }
+}
+
+fn make_x(cols: usize) -> Vec<f32> {
+    let mut x = vec![0.0f32; cols];
+    let mut i = 0;
+    while i < cols {
+        x[i] = (((i * 37 + 11) % 17) as i32 - 8) as f32 * 0.125;
+        i += 1;
+    }
+    x
+}
+
+fn make_acts(x: &[f32]) -> Vec<Q8K> {
+    let mut acts: Vec<Q8K> = Vec::new();
+    let mut b = 0;
+    while b < x.len() / 256 {
+        acts.push(q8k_zero());
+        b += 1;
+    }
+    quantize_row(x, &mut acts);
+    acts
+}
+
+
+// ---- perf-decode-q6 body (appended to perf-intdot head by transform.py) ----
+//
+// Q6_K decode kernel v2 vs perf-repack r32-i8 (276 B/block, token_embd
+// stream 14.9-16.3 GB/s orig [VM t1]). Variant families:
+//  unroll/acc-chain: r32-i8-u4, -u8, -4acc, -2acci (interleaved k),
+//    -presplat (activation splats prebuilt once per matvec)
+//  width: r16-i8, r64-i8, r64-i8-u4, r64-i8-4acc
+//  dual group ILP: dual-r32-i8, dual-r16-i8 (2 row groups, interleaved k)
+//  x16 extract (packed lo/hi, decode2 lesson): r64-lohi-x16 / -b8 /
+//    -x16-u2, r32-lohi-x16. Layout 212 B/block: low4 of row pair packed
+//    lo[rg][blk][pos][pair] = lo_even | lo_odd<<4 (128 B), high2 packed
+//    hi[rg][blk][pos/2][pair] = he0|ho0<<2|he1<<4|ho1<<6 (64 B),
+//    scales/d [even|odd] (16+4 B). D_j = sum q*lo + 16*sum q*hi
+//    - 32*bsum_j; lo i16 acc spans full 16-col subblock
+//    (16*15*127=30480), hi acc 16*3*127=6096. x16 = extract in i16
+//    domain (cast then and/shift); b8 = byte-domain extract ablation.
+//  layout ablations: r32-i8-aos (c+scales one stream per rg-blk),
+//    r32-i8-s16 (scales pre-widened i16, 292 B), r32-fold (a=d*scale
+//    f32 per subblock, 320 B; D_j exact + a bit-exact, matvec f32
+//    order differs so not bit-identical).
+// All other variants keep exact integer T and bit-identical matvec
+// vs int-simd baseline. Row-lane layouts need rows % R == 0.
+
+struct RepQ6 {
+    rows: usize,
+    cols: usize,
+    blocks: usize,
+    r: usize,
+    c: Vec<i8>,
+    scales: Vec<i8>,
+    d: Vec<f32>,
+}
+
+fn repq6_bytes(rep: &RepQ6) -> usize {
+    rep.c.len() + rep.scales.len() + rep.d.len() * 4
+}
+
+fn empty_repq6(r: usize) -> RepQ6 {
+    RepQ6 { rows: 0, cols: 0, blocks: 0, r, c: Vec::new(),
+            scales: Vec::new(), d: Vec::new() }
+}
+
+/// Convert one Q6_K tensor to r16/r32/r64-i8 (centered c = u-32).
+/// Verbatim from perf-repack convert_q6.
+fn convert_q6(data: &[u8], rows: usize, cols: usize, r: usize) -> RepQ6 {
+    let blocks = cols / 256;
+    let groups = rows / r;
+    let mut rep = RepQ6 {
+        rows, cols, blocks, r,
+        c: vec![0i8; groups * blocks * 256 * r],
+        scales: vec![0i8; groups * blocks * 16 * r],
+        d: vec![0.0f32; groups * blocks * r],
+    };
+    let mut row = 0;
+    while row < rows {
+        let rg = row / r;
+        let lane = row % r;
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            rep.d[(rg * blocks + b) * r + lane] = f16_to_f32(u16_at(blk, 208));
+            let mut j = 0;
+            while j < 16 {
+                rep.scales[((rg * blocks + b) * 16 + j) * r + lane] = blk[192 + j] as i8;
+                j += 1;
+            }
+            let c_base = (rg * blocks + b) * 256 * r + lane;
+            let mut half = 0;
+            while half < 2 {
+                let mut quad = 0;
+                while quad < 4 {
+                    let (ql_off, low_shift, qh_shift) = match quad {
+                        0 => (64 * half, 0u32, 0u32),
+                        1 => (64 * half + 32, 0u32, 2u32),
+                        2 => (64 * half, 4u32, 4u32),
+                        _ => (64 * half + 32, 4u32, 6u32),
+                    };
+                    let mut k = 0;
+                    while k < 32 {
+                        let low = (blk[ql_off + k] >> low_shift) & 0x0f;
+                        let high = (blk[128 + 32 * half + k] >> qh_shift) & 3;
+                        let pos = 128 * half + 32 * quad + k;
+                        rep.c[c_base + pos * r] =
+                            ((low | (high << 4)) as i32 - 32) as i8;
+                        k += 1;
+                    }
+                    quad += 1;
+                }
+                half += 1;
+            }
+            b += 1;
+        }
+        row += 1;
+    }
+    rep
+}
+
+/// u (0..63) at position pos (0..256) of a Q6_K block.
+fn q6_u_at(blk: &[u8], pos: usize) -> i32 {
+    let half = pos / 128;
+    let quad = (pos % 128) / 32;
+    let k = pos % 32;
+    let (ql_off, low_shift, qh_shift) = match quad {
+        0 => (64 * half, 0u32, 0u32),
+        1 => (64 * half + 32, 0u32, 2u32),
+        2 => (64 * half, 4u32, 4u32),
+        _ => (64 * half + 32, 4u32, 6u32),
+    };
+    let low = (blk[ql_off + k] >> low_shift) & 0x0f;
+    let high = (blk[128 + 32 * half + k] >> qh_shift) & 3;
+    (low | (high << 4)) as i32
+}
+
+/// Scalar D_j = sum_k (u-32)*qs[j*16+k] (fold/lohi exactness oracle).
+fn q6_d_scalar(blk: &[u8], act: &Q8K, j: usize) -> i32 {
+    let mut s: i32 = 0;
+    let mut k = 0;
+    while k < 16 {
+        s += (q6_u_at(blk, j * 16 + k) - 32) * act.qs[j * 16 + k] as i32;
+        k += 1;
+    }
+    s
+}
+
+// ---- Packed lo/hi layout (212 B/block) ----
+
+struct RepQ6LoHi {
+    rows: usize,
+    cols: usize,
+    blocks: usize,
+    r: usize, // 32 or 64 rows per group, r/2 pairs
+    lo: Vec<u8>,
+    hi: Vec<u8>,
+    scales: Vec<i8>, // [rg][blk][j][even|odd]
+    d: Vec<f32>,     // [rg][blk][even|odd]
+}
+
+fn repq6lohi_bytes(rep: &RepQ6LoHi) -> usize {
+    rep.lo.len() + rep.hi.len() + rep.scales.len() + rep.d.len() * 4
+}
+
+fn empty_lohi(r: usize) -> RepQ6LoHi {
+    RepQ6LoHi { rows: 0, cols: 0, blocks: 0, r, lo: Vec::new(),
+                 hi: Vec::new(), scales: Vec::new(), d: Vec::new() }
+}
+
+fn convert_q6_lohi(data: &[u8], rows: usize, cols: usize, r: usize)
+    -> RepQ6LoHi {
+    let blocks = cols / 256;
+    let groups = rows / r;
+    let pairs = r / 2;
+    let mut rep = RepQ6LoHi {
+        rows, cols, blocks, r,
+        lo: vec![0u8; groups * blocks * 256 * pairs],
+        hi: vec![0u8; groups * blocks * 128 * pairs],
+        scales: vec![0i8; groups * blocks * 16 * r],
+        d: vec![0.0f32; groups * blocks * r],
+    };
+    let mut row = 0;
+    while row < rows {
+        let rg = row / r;
+        let pair = (row % r) / 2;
+        let parity = row % 2;
+        let meta_lane = parity * pairs + pair;
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            rep.d[(rg * blocks + b) * r + meta_lane] =
+                f16_to_f32(u16_at(blk, 208));
+            let mut j = 0;
+            while j < 16 {
+                rep.scales[((rg * blocks + b) * 16 + j) * r + meta_lane] =
+                    blk[192 + j] as i8;
+                j += 1;
+            }
+            let lo_base = (rg * blocks + b) * 256 * pairs + pair;
+            let hi_base = (rg * blocks + b) * 128 * pairs + pair;
+            let mut pos = 0;
+            while pos < 256 {
+                let u = q6_u_at(blk, pos) as u8;
+                rep.lo[lo_base + pos * pairs] |= (u & 0x0f) << (4 * parity);
+                rep.hi[hi_base + (pos / 2) * pairs] |=
+                    (u >> 4) << (2 * parity + 4 * (pos % 2));
+                pos += 1;
+            }
+            b += 1;
+        }
+        row += 1;
+    }
+    rep
+}
+
+// ---- AoS / s16 / fold layouts (r32) ----
+
+struct RepQ6AoS {
+    rows: usize, cols: usize, blocks: usize,
+    cs: Vec<i8>, // per rg-blk: c[256*32] then scales[16*32]
+    d: Vec<f32>,
+}
+fn repq6aos_bytes(rep: &RepQ6AoS) -> usize { rep.cs.len() + rep.d.len() * 4 }
+fn empty_aos() -> RepQ6AoS {
+    RepQ6AoS { rows: 0, cols: 0, blocks: 0, cs: Vec::new(), d: Vec::new() }
+}
+fn convert_q6_aos(data: &[u8], rows: usize, cols: usize) -> RepQ6AoS {
+    let blocks = cols / 256;
+    let groups = rows / 32;
+    let mut rep = RepQ6AoS {
+        rows, cols, blocks,
+        cs: vec![0i8; groups * blocks * (256 * 32 + 16 * 32)],
+        d: vec![0.0f32; groups * blocks * 32],
+    };
+    let mut row = 0;
+    while row < rows {
+        let rg = row / 32;
+        let lane = row % 32;
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            rep.d[(rg * blocks + b) * 32 + lane] = f16_to_f32(u16_at(blk, 208));
+            let base = (rg * blocks + b) * (256 * 32 + 16 * 32) + lane;
+            let mut pos = 0;
+            while pos < 256 {
+                rep.cs[base + pos * 32] = (q6_u_at(blk, pos) - 32) as i8;
+                pos += 1;
+            }
+            let mut j = 0;
+            while j < 16 {
+                rep.cs[base + 256 * 32 + j * 32] = blk[192 + j] as i8;
+                j += 1;
+            }
+            b += 1;
+        }
+        row += 1;
+    }
+    rep
+}
+
+struct RepQ6S16 {
+    rows: usize, cols: usize, blocks: usize,
+    c: Vec<i8>, scales: Vec<i16>, d: Vec<f32>,
+}
+fn repq6s16_bytes(rep: &RepQ6S16) -> usize {
+    rep.c.len() + rep.scales.len() * 2 + rep.d.len() * 4
+}
+fn empty_s16() -> RepQ6S16 {
+    RepQ6S16 { rows: 0, cols: 0, blocks: 0, c: Vec::new(),
+                scales: Vec::new(), d: Vec::new() }
+}
+fn convert_q6_s16(data: &[u8], rows: usize, cols: usize) -> RepQ6S16 {
+    let base = convert_q6(data, rows, cols, 32);
+    let mut scales = vec![0i16; base.scales.len()];
+    let mut i = 0;
+    while i < base.scales.len() {
+        scales[i] = base.scales[i] as i16;
+        i += 1;
+    }
+    RepQ6S16 { rows, cols, blocks: base.blocks, c: base.c, scales, d: base.d }
+}
+
+struct RepQ6Fold {
+    rows: usize, cols: usize, blocks: usize,
+    c: Vec<i8>, a: Vec<f32>, // a[rg][blk][j][lane] = d * scale_j
+}
+fn repq6fold_bytes(rep: &RepQ6Fold) -> usize {
+    rep.c.len() + rep.a.len() * 4
+}
+fn empty_fold() -> RepQ6Fold {
+    RepQ6Fold { rows: 0, cols: 0, blocks: 0, c: Vec::new(), a: Vec::new() }
+}
+fn convert_q6_fold(data: &[u8], rows: usize, cols: usize) -> RepQ6Fold {
+    let base = convert_q6(data, rows, cols, 32);
+    let groups = rows / 32;
+    let mut a = vec![0.0f32; groups * base.blocks * 16 * 32];
+    let mut rg = 0;
+    while rg < groups {
+        let mut b = 0;
+        while b < base.blocks {
+            let mut j = 0;
+            while j < 16 {
+                let mut lane = 0;
+                while lane < 32 {
+                    a[((rg * base.blocks + b) * 16 + j) * 32 + lane] =
+                        base.d[(rg * base.blocks + b) * 32 + lane]
+                        * base.scales[((rg * base.blocks + b) * 16 + j) * 32 + lane]
+                            as f32;
+                    lane += 1;
+                }
+                j += 1;
+            }
+            b += 1;
+        }
+        rg += 1;
+    }
+    RepQ6Fold { rows, cols, blocks: base.blocks, c: base.c, a }
+}
+
+fn q6_t_r32(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r32_u4(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 0) * 32..c_base + (j * 16 + k + 0) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 0] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 2) * 32..c_base + (j * 16 + k + 2) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 2] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 3) * 32..c_base + (j * 16 + k + 3) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 3] as i16);
+            k += 4;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 0) * 32..c_base + (j * 16 + k + 0) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 0] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 2) * 32..c_base + (j * 16 + k + 2) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 2] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 3) * 32..c_base + (j * 16 + k + 3) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 3] as i16);
+            k += 4;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_u4_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_u4(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r32_u8(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 0) * 32..c_base + (j * 16 + 0) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 0] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 1) * 32..c_base + (j * 16 + 1) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 1] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 2) * 32..c_base + (j * 16 + 2) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 3) * 32..c_base + (j * 16 + 3) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 3] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 4) * 32..c_base + (j * 16 + 4) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 4] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 5) * 32..c_base + (j * 16 + 5) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 5] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 6) * 32..c_base + (j * 16 + 6) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 6] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 7) * 32..c_base + (j * 16 + 7) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 7] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 8) * 32..c_base + (j * 16 + 8) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 8] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 9) * 32..c_base + (j * 16 + 9) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 9] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 10) * 32..c_base + (j * 16 + 10) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 10] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 11) * 32..c_base + (j * 16 + 11) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 11] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 12) * 32..c_base + (j * 16 + 12) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 12] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 13) * 32..c_base + (j * 16 + 13) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 13] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 14) * 32..c_base + (j * 16 + 14) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 14] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 15) * 32..c_base + (j * 16 + 15) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 15] as i16);
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_u8_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_u8(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r32_4acc(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_0 = Simd::<i16, 32>::splat(0);
+        let mut acc_1 = Simd::<i16, 32>::splat(0);
+        let mut acc_2 = Simd::<i16, 32>::splat(0);
+        let mut acc_3 = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 4 {
+            acc_0 += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 0 + k) * 32..c_base + (j * 16 + 0 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 0 + k] as i16);
+            acc_1 += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 4 + k) * 32..c_base + (j * 16 + 4 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 4 + k] as i16);
+            acc_2 += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 8 + k) * 32..c_base + (j * 16 + 8 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 8 + k] as i16);
+            acc_3 += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + 12 + k) * 32..c_base + (j * 16 + 12 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 12 + k] as i16);
+            k += 1;
+        }
+        let dsum = (acc_0.cast::<i32>() + acc_1.cast::<i32>())
+            + (acc_2.cast::<i32>() + acc_3.cast::<i32>());
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_4acc_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_4acc(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r32_2acci(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 16 {
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            k += 2;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_2acci_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_2acci(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r16(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 16> {
+    let c_base = (rg * rep.blocks + b) * 256 * 16;
+    let meta_base = (rg * rep.blocks + b) * 16 * 16;
+    let mut t_acc = Simd::<i32, 16>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 16>::splat(0);
+        let mut acc_b = Simd::<i16, 16>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a += Simd::<i8, 16>::from_slice(&rep.c[c_base + (j * 16 + k) * 16..c_base + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b += Simd::<i8, 16>::from_slice(&rep.c[c_base + (j * 16 + k) * 16..c_base + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 16;
+        let scale = Simd::<i8, 16>::from_slice(&rep.scales[moff..moff + 16])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r16_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 16;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 16>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r16(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 16;
+            let d_vec = Simd::<f32, 16>::from_slice(&rep.d[doff..doff + 16]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 16 {
+            out[rg * 16 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r64(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 64> {
+    let c_base = (rg * rep.blocks + b) * 256 * 64;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_acc = Simd::<i32, 64>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 64>::splat(0);
+        let mut acc_b = Simd::<i16, 64>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k) * 64..c_base + (j * 16 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k) * 64..c_base + (j * 16 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 64;
+        let scale = Simd::<i8, 64>::from_slice(&rep.scales[moff..moff + 64])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r64_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 64>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r64(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_vec = Simd::<f32, 64>::from_slice(&rep.d[doff..doff + 64]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 64 {
+            out[rg * 64 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r64_u4(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 64> {
+    let c_base = (rg * rep.blocks + b) * 256 * 64;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_acc = Simd::<i32, 64>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 64>::splat(0);
+        let mut acc_b = Simd::<i16, 64>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 0) * 64..c_base + (j * 16 + k + 0) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 0] as i16);
+            acc_a += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 1) * 64..c_base + (j * 16 + k + 1) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_a += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 2) * 64..c_base + (j * 16 + k + 2) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 2] as i16);
+            acc_a += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 3) * 64..c_base + (j * 16 + k + 3) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 3] as i16);
+            k += 4;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 0) * 64..c_base + (j * 16 + k + 0) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 0] as i16);
+            acc_b += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 1) * 64..c_base + (j * 16 + k + 1) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_b += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 2) * 64..c_base + (j * 16 + k + 2) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 2] as i16);
+            acc_b += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + k + 3) * 64..c_base + (j * 16 + k + 3) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 3] as i16);
+            k += 4;
+        }
+        let dsum = acc_a.cast::<i32>() + acc_b.cast::<i32>();
+        let moff = meta_base + j * 64;
+        let scale = Simd::<i8, 64>::from_slice(&rep.scales[moff..moff + 64])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r64_u4_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 64>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r64_u4(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_vec = Simd::<f32, 64>::from_slice(&rep.d[doff..doff + 64]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 64 {
+            out[rg * 64 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r64_4acc(rep: &RepQ6, rg: usize, b: usize, act: &Q8K) -> Simd<i32, 64> {
+    let c_base = (rg * rep.blocks + b) * 256 * 64;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_acc = Simd::<i32, 64>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_0 = Simd::<i16, 64>::splat(0);
+        let mut acc_1 = Simd::<i16, 64>::splat(0);
+        let mut acc_2 = Simd::<i16, 64>::splat(0);
+        let mut acc_3 = Simd::<i16, 64>::splat(0);
+        let mut k = 0;
+        while k < 4 {
+            acc_0 += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + 0 + k) * 64..c_base + (j * 16 + 0 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 0 + k] as i16);
+            acc_1 += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + 4 + k) * 64..c_base + (j * 16 + 4 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 4 + k] as i16);
+            acc_2 += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + 8 + k) * 64..c_base + (j * 16 + 8 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 8 + k] as i16);
+            acc_3 += Simd::<i8, 64>::from_slice(&rep.c[c_base + (j * 16 + 12 + k) * 64..c_base + (j * 16 + 12 + k) * 64 + 64]).cast::<i16>() * Simd::splat(act.qs[j * 16 + 12 + k] as i16);
+            k += 1;
+        }
+        let dsum = (acc_0.cast::<i32>() + acc_1.cast::<i32>())
+            + (acc_2.cast::<i32>() + acc_3.cast::<i32>());
+        let moff = meta_base + j * 64;
+        let scale = Simd::<i8, 64>::from_slice(&rep.scales[moff..moff + 64])
+            .cast::<i16>().cast::<i32>();
+        t_acc += dsum * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r64_4acc_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 64>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r64_4acc(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_vec = Simd::<f32, 64>::from_slice(&rep.d[doff..doff + 64]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 64 {
+            out[rg * 64 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+
+// ---- presplat: activation splats prebuilt once per matvec ----
+
+fn build_splats(acts: &[Q8K]) -> Vec<i16> {
+    let mut splats = vec![0i16; acts.len() * 256 * 32];
+    let mut b = 0;
+    while b < acts.len() {
+        let mut pos = 0;
+        while pos < 256 {
+            let mut lane = 0;
+            while lane < 32 {
+                splats[(b * 256 + pos) * 32 + lane] = acts[b].qs[pos] as i16;
+                lane += 1;
+            }
+            pos += 1;
+        }
+        b += 1;
+    }
+    splats
+}
+
+fn q6_t_r32_presplat(rep: &RepQ6, splats: &[i16], rg: usize, b: usize,
+                     act: &Q8K) -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let s_base = b * 256 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            let off = c_base + (j * 16 + k) * 32;
+            let soff = s_base + (j * 16 + k) * 32;
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+                .cast::<i16>()
+                * Simd::<i16, 32>::from_slice(&splats[soff..soff + 32]);
+            k += 1;
+        }
+        while k < 16 {
+            let off = c_base + (j * 16 + k) * 32;
+            let soff = s_base + (j * 16 + k) * 32;
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+                .cast::<i16>()
+                * Simd::<i16, 32>::from_slice(&splats[soff..soff + 32]);
+            k += 1;
+        }
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += (acc_a.cast::<i32>() + acc_b.cast::<i32>()) * scale;
+        j += 1;
+    }
+    let _ = act;
+    t_acc
+}
+
+fn matvec_r32_presplat_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let splats = build_splats(acts);
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_presplat(rep, &splats, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_dual32(rep: &RepQ6, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 32>, Simd<i32, 32>) {
+    let c0 = (rg * rep.blocks + b) * 256 * 32;
+    let c1 = ((rg + 1) * rep.blocks + b) * 256 * 32;
+    let m0 = (rg * rep.blocks + b) * 16 * 32;
+    let m1 = ((rg + 1) * rep.blocks + b) * 16 * 32;
+    let mut t0 = Simd::<i32, 32>::splat(0);
+    let mut t1 = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a0 = Simd::<i16, 32>::splat(0);
+        let mut acc_b0 = Simd::<i16, 32>::splat(0);
+        let mut acc_a1 = Simd::<i16, 32>::splat(0);
+        let mut acc_b1 = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a0 += Simd::<i8, 32>::from_slice(&rep.c[c0 + (j * 16 + k) * 32..c0 + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_a1 += Simd::<i8, 32>::from_slice(&rep.c[c1 + (j * 16 + k) * 32..c1 + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b0 += Simd::<i8, 32>::from_slice(&rep.c[c0 + (j * 16 + k) * 32..c0 + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b1 += Simd::<i8, 32>::from_slice(&rep.c[c1 + (j * 16 + k) * 32..c1 + (j * 16 + k) * 32 + 32]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let scale0 = Simd::<i8, 32>::from_slice(&rep.scales[m0 + j * 32..m0 + j * 32 + 32]).cast::<i16>().cast::<i32>();
+        t0 += (acc_a0.cast::<i32>() + acc_b0.cast::<i32>()) * scale0;
+        let scale1 = Simd::<i8, 32>::from_slice(&rep.scales[m1 + j * 32..m1 + j * 32 + 32]).cast::<i16>().cast::<i32>();
+        t1 += (acc_a1.cast::<i32>() + acc_b1.cast::<i32>()) * scale1;
+        j += 1;
+    }
+    (t0, t1)
+}
+
+fn matvec_dual32_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out0 = Simd::<f32, 32>::splat(0.0);
+        let mut out1 = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t0, t1) = q6_t_dual32(rep, rg, b, &acts[b]);
+            let doff0 = ((rg + 0) * rep.blocks + b) * 32;
+            let d0 = Simd::<f32, 32>::from_slice(&rep.d[doff0..doff0 + 32]);
+            out0 += Simd::splat(acts[b].d) * d0 * t0.cast::<f32>();
+            let doff1 = ((rg + 1) * rep.blocks + b) * 32;
+            let d1 = Simd::<f32, 32>::from_slice(&rep.d[doff1..doff1 + 32]);
+            out1 += Simd::splat(acts[b].d) * d1 * t1.cast::<f32>();
+            b += 1;
+        }
+        let lanes0 = out0.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[(rg + 0) * 32 + lane] = lanes0[lane];
+            lane += 1;
+        }
+        let lanes1 = out1.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[(rg + 1) * 32 + lane] = lanes1[lane];
+            lane += 1;
+        }
+        rg += 2;
+    }
+}
+
+fn q6_t_dual16(rep: &RepQ6, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 16>, Simd<i32, 16>) {
+    let c0 = (rg * rep.blocks + b) * 256 * 16;
+    let c1 = ((rg + 1) * rep.blocks + b) * 256 * 16;
+    let m0 = (rg * rep.blocks + b) * 16 * 16;
+    let m1 = ((rg + 1) * rep.blocks + b) * 16 * 16;
+    let mut t0 = Simd::<i32, 16>::splat(0);
+    let mut t1 = Simd::<i32, 16>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a0 = Simd::<i16, 16>::splat(0);
+        let mut acc_b0 = Simd::<i16, 16>::splat(0);
+        let mut acc_a1 = Simd::<i16, 16>::splat(0);
+        let mut acc_b1 = Simd::<i16, 16>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            acc_a0 += Simd::<i8, 16>::from_slice(&rep.c[c0 + (j * 16 + k) * 16..c0 + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_a1 += Simd::<i8, 16>::from_slice(&rep.c[c1 + (j * 16 + k) * 16..c1 + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let mut k = 8;
+        while k < 16 {
+            acc_b0 += Simd::<i8, 16>::from_slice(&rep.c[c0 + (j * 16 + k) * 16..c0 + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b1 += Simd::<i8, 16>::from_slice(&rep.c[c1 + (j * 16 + k) * 16..c1 + (j * 16 + k) * 16 + 16]).cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let scale0 = Simd::<i8, 16>::from_slice(&rep.scales[m0 + j * 16..m0 + j * 16 + 16]).cast::<i16>().cast::<i32>();
+        t0 += (acc_a0.cast::<i32>() + acc_b0.cast::<i32>()) * scale0;
+        let scale1 = Simd::<i8, 16>::from_slice(&rep.scales[m1 + j * 16..m1 + j * 16 + 16]).cast::<i16>().cast::<i32>();
+        t1 += (acc_a1.cast::<i32>() + acc_b1.cast::<i32>()) * scale1;
+        j += 1;
+    }
+    (t0, t1)
+}
+
+fn matvec_dual16_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 16;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out0 = Simd::<f32, 16>::splat(0.0);
+        let mut out1 = Simd::<f32, 16>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t0, t1) = q6_t_dual16(rep, rg, b, &acts[b]);
+            let doff0 = ((rg + 0) * rep.blocks + b) * 16;
+            let d0 = Simd::<f32, 16>::from_slice(&rep.d[doff0..doff0 + 16]);
+            out0 += Simd::splat(acts[b].d) * d0 * t0.cast::<f32>();
+            let doff1 = ((rg + 1) * rep.blocks + b) * 16;
+            let d1 = Simd::<f32, 16>::from_slice(&rep.d[doff1..doff1 + 16]);
+            out1 += Simd::splat(acts[b].d) * d1 * t1.cast::<f32>();
+            b += 1;
+        }
+        let lanes0 = out0.to_array();
+        let mut lane = 0;
+        while lane < 16 {
+            out[(rg + 0) * 16 + lane] = lanes0[lane];
+            lane += 1;
+        }
+        let lanes1 = out1.to_array();
+        let mut lane = 0;
+        while lane < 16 {
+            out[(rg + 1) * 16 + lane] = lanes1[lane];
+            lane += 1;
+        }
+        rg += 2;
+    }
+}
+
+
+// ---- AoS / s16 / fold kernels ----
+
+fn q6_t_r32_aos(rep: &RepQ6AoS, rg: usize, b: usize, act: &Q8K)
+    -> Simd<i32, 32> {
+    let base = (rg * rep.blocks + b) * (256 * 32 + 16 * 32);
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            let off = base + (j * 16 + k) * 32;
+            acc_a += Simd::<i8, 32>::from_slice(&rep.cs[off..off + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        while k < 16 {
+            let off = base + (j * 16 + k) * 32;
+            acc_b += Simd::<i8, 32>::from_slice(&rep.cs[off..off + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let moff = base + 256 * 32 + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.cs[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += (acc_a.cast::<i32>() + acc_b.cast::<i32>()) * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_aos_q6(rep: &RepQ6AoS, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_aos(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_r32_s16(rep: &RepQ6S16, rg: usize, b: usize, act: &Q8K)
+    -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 8 {
+            let off = c_base + (j * 16 + k) * 32;
+            acc_a += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        while k < 16 {
+            let off = c_base + (j * 16 + k) * 32;
+            acc_b += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            k += 1;
+        }
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i16, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i32>();
+        t_acc += (acc_a.cast::<i32>() + acc_b.cast::<i32>()) * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_s16_q6(rep: &RepQ6S16, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_s16(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+/// D_j[lane32] for the fold layout (exact integer).
+fn q6_d_fold(rep: &RepQ6Fold, rg: usize, b: usize, act: &Q8K, j: usize)
+    -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let mut acc_a = Simd::<i16, 32>::splat(0);
+    let mut acc_b = Simd::<i16, 32>::splat(0);
+    let mut k = 0;
+    while k < 8 {
+        let off = c_base + (j * 16 + k) * 32;
+        acc_a += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+            .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+        k += 1;
+    }
+    while k < 16 {
+        let off = c_base + (j * 16 + k) * 32;
+        acc_b += Simd::<i8, 32>::from_slice(&rep.c[off..off + 32])
+            .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+        k += 1;
+    }
+    acc_a.cast::<i32>() + acc_b.cast::<i32>()
+}
+
+fn matvec_r32_fold_q6(rep: &RepQ6Fold, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let mut blk_acc = Simd::<f32, 32>::splat(0.0);
+            let mut j = 0;
+            while j < 16 {
+                let d_j = q6_d_fold(rep, rg, b, &acts[b], j);
+                let aoff = ((rg * rep.blocks + b) * 16 + j) * 32;
+                let a_vec = Simd::<f32, 32>::from_slice(&rep.a[aoff..aoff + 32]);
+                blk_acc += a_vec * d_j.cast::<f32>();
+                j += 1;
+            }
+            out_acc += Simd::splat(acts[b].d) * blk_acc;
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_lohi64_x16(rep: &RepQ6LoHi, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 32>, Simd<i32, 32>) {
+    let lo_base = (rg * rep.blocks + b) * 256 * 32;
+    let hi_base = (rg * rep.blocks + b) * 128 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_e = Simd::<i32, 32>::splat(0);
+    let mut t_o = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut lo_e = Simd::<i16, 32>::splat(0);
+        let mut lo_o = Simd::<i16, 32>::splat(0);
+        let mut hi_e = Simd::<i16, 32>::splat(0);
+        let mut hi_o = Simd::<i16, 32>::splat(0);
+        let mut kk = 0;
+        while kk < 8 {
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 0) * 32..lo_base + (j * 16 + 2 * (kk) + 0) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+            }
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 1) * 32..lo_base + (j * 16 + 2 * (kk) + 1) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            {
+                let h = Simd::<u8, 32>::from_slice(&rep.hi[hi_base + (j * 8 + kk) * 32..hi_base + (j * 8 + kk) * 32 + 32]).cast::<i16>();
+                hi_e += (h & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_o += ((h >> Simd::splat(2)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_e += ((h >> Simd::splat(4)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                hi_o += (h >> Simd::splat(6)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            kk += 1;
+        }
+        let bias = Simd::splat(32 * act.bsums[j] as i32);
+        let d_e = lo_e.cast::<i32>() + Simd::splat(16) * hi_e.cast::<i32>() - bias;
+        let d_o = lo_o.cast::<i32>() + Simd::splat(16) * hi_o.cast::<i32>() - bias;
+        let moff = meta_base + j * 64;
+        let scale_e = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32]).cast::<i16>().cast::<i32>();
+        let scale_o = Simd::<i8, 32>::from_slice(&rep.scales[moff + 32..moff + 64]).cast::<i16>().cast::<i32>();
+        t_e += d_e * scale_e;
+        t_o += d_o * scale_o;
+        j += 1;
+    }
+    (t_e, t_o)
+}
+
+fn matvec_lohi64_x16_q6(rep: &RepQ6LoHi, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_e = Simd::<f32, 32>::splat(0.0);
+        let mut out_o = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t_e, t_o) = q6_t_lohi64_x16(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_e = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            let d_o = Simd::<f32, 32>::from_slice(&rep.d[doff + 32..doff + 64]);
+            out_e += Simd::splat(acts[b].d) * d_e * t_e.cast::<f32>();
+            out_o += Simd::splat(acts[b].d) * d_o * t_o.cast::<f32>();
+            b += 1;
+        }
+        let lanes_e = out_e.to_array();
+        let lanes_o = out_o.to_array();
+        let mut p = 0;
+        while p < 32 {
+            out[rg * 64 + 2 * p] = lanes_e[p];
+            out[rg * 64 + 2 * p + 1] = lanes_o[p];
+            p += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_lohi64_b8(rep: &RepQ6LoHi, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 32>, Simd<i32, 32>) {
+    let lo_base = (rg * rep.blocks + b) * 256 * 32;
+    let hi_base = (rg * rep.blocks + b) * 128 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_e = Simd::<i32, 32>::splat(0);
+    let mut t_o = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut lo_e = Simd::<i16, 32>::splat(0);
+        let mut lo_o = Simd::<i16, 32>::splat(0);
+        let mut hi_e = Simd::<i16, 32>::splat(0);
+        let mut hi_o = Simd::<i16, 32>::splat(0);
+        let mut kk = 0;
+        while kk < 8 {
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 0) * 32..lo_base + (j * 16 + 2 * (kk) + 0) * 32 + 32]);
+                lo_e += (v & Simd::splat(15)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+                lo_o += (v >> Simd::splat(4)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+            }
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 1) * 32..lo_base + (j * 16 + 2 * (kk) + 1) * 32 + 32]);
+                lo_e += (v & Simd::splat(15)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                lo_o += (v >> Simd::splat(4)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            {
+                let h = Simd::<u8, 32>::from_slice(&rep.hi[hi_base + (j * 8 + kk) * 32..hi_base + (j * 8 + kk) * 32 + 32]);
+                hi_e += (h & Simd::splat(3)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_o += ((h >> Simd::splat(2)) & Simd::splat(3)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_e += ((h >> Simd::splat(4)) & Simd::splat(3)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                hi_o += (h >> Simd::splat(6)).cast::<i16>() * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            kk += 1;
+        }
+        let bias = Simd::splat(32 * act.bsums[j] as i32);
+        let d_e = lo_e.cast::<i32>() + Simd::splat(16) * hi_e.cast::<i32>() - bias;
+        let d_o = lo_o.cast::<i32>() + Simd::splat(16) * hi_o.cast::<i32>() - bias;
+        let moff = meta_base + j * 64;
+        let scale_e = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32]).cast::<i16>().cast::<i32>();
+        let scale_o = Simd::<i8, 32>::from_slice(&rep.scales[moff + 32..moff + 64]).cast::<i16>().cast::<i32>();
+        t_e += d_e * scale_e;
+        t_o += d_o * scale_o;
+        j += 1;
+    }
+    (t_e, t_o)
+}
+
+fn matvec_lohi64_b8_q6(rep: &RepQ6LoHi, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_e = Simd::<f32, 32>::splat(0.0);
+        let mut out_o = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t_e, t_o) = q6_t_lohi64_b8(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_e = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            let d_o = Simd::<f32, 32>::from_slice(&rep.d[doff + 32..doff + 64]);
+            out_e += Simd::splat(acts[b].d) * d_e * t_e.cast::<f32>();
+            out_o += Simd::splat(acts[b].d) * d_o * t_o.cast::<f32>();
+            b += 1;
+        }
+        let lanes_e = out_e.to_array();
+        let lanes_o = out_o.to_array();
+        let mut p = 0;
+        while p < 32 {
+            out[rg * 64 + 2 * p] = lanes_e[p];
+            out[rg * 64 + 2 * p + 1] = lanes_o[p];
+            p += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_lohi64_x16_u2(rep: &RepQ6LoHi, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 32>, Simd<i32, 32>) {
+    let lo_base = (rg * rep.blocks + b) * 256 * 32;
+    let hi_base = (rg * rep.blocks + b) * 128 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 64;
+    let mut t_e = Simd::<i32, 32>::splat(0);
+    let mut t_o = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut lo_e = Simd::<i16, 32>::splat(0);
+        let mut lo_o = Simd::<i16, 32>::splat(0);
+        let mut hi_e = Simd::<i16, 32>::splat(0);
+        let mut hi_o = Simd::<i16, 32>::splat(0);
+        let mut kk = 0;
+        while kk < 8 {
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 0) * 32..lo_base + (j * 16 + 2 * (kk) + 0) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+            }
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 1) * 32..lo_base + (j * 16 + 2 * (kk) + 1) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            {
+                let h = Simd::<u8, 32>::from_slice(&rep.hi[hi_base + (j * 8 + kk) * 32..hi_base + (j * 8 + kk) * 32 + 32]).cast::<i16>();
+                hi_e += (h & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_o += ((h >> Simd::splat(2)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_e += ((h >> Simd::splat(4)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                hi_o += (h >> Simd::splat(6)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk + 1) + 0) * 32..lo_base + (j * 16 + 2 * (kk + 1) + 0) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 0] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 0] as i16);
+            }
+            {
+                let v = Simd::<u8, 32>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk + 1) + 1) * 32..lo_base + (j * 16 + 2 * (kk + 1) + 1) * 32 + 32]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 1] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 1] as i16);
+            }
+            {
+                let h = Simd::<u8, 32>::from_slice(&rep.hi[hi_base + (j * 8 + kk + 1) * 32..hi_base + (j * 8 + kk + 1) * 32 + 32]).cast::<i16>();
+                hi_e += (h & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1)] as i16);
+                hi_o += ((h >> Simd::splat(2)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1)] as i16);
+                hi_e += ((h >> Simd::splat(4)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 1] as i16);
+                hi_o += (h >> Simd::splat(6)) * Simd::splat(act.qs[j * 16 + 2 * (kk + 1) + 1] as i16);
+            }
+            kk += 2;
+        }
+        let bias = Simd::splat(32 * act.bsums[j] as i32);
+        let d_e = lo_e.cast::<i32>() + Simd::splat(16) * hi_e.cast::<i32>() - bias;
+        let d_o = lo_o.cast::<i32>() + Simd::splat(16) * hi_o.cast::<i32>() - bias;
+        let moff = meta_base + j * 64;
+        let scale_e = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32]).cast::<i16>().cast::<i32>();
+        let scale_o = Simd::<i8, 32>::from_slice(&rep.scales[moff + 32..moff + 64]).cast::<i16>().cast::<i32>();
+        t_e += d_e * scale_e;
+        t_o += d_o * scale_o;
+        j += 1;
+    }
+    (t_e, t_o)
+}
+
+fn matvec_lohi64_x16_u2_q6(rep: &RepQ6LoHi, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 64;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_e = Simd::<f32, 32>::splat(0.0);
+        let mut out_o = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t_e, t_o) = q6_t_lohi64_x16_u2(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 64;
+            let d_e = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            let d_o = Simd::<f32, 32>::from_slice(&rep.d[doff + 32..doff + 64]);
+            out_e += Simd::splat(acts[b].d) * d_e * t_e.cast::<f32>();
+            out_o += Simd::splat(acts[b].d) * d_o * t_o.cast::<f32>();
+            b += 1;
+        }
+        let lanes_e = out_e.to_array();
+        let lanes_o = out_o.to_array();
+        let mut p = 0;
+        while p < 32 {
+            out[rg * 64 + 2 * p] = lanes_e[p];
+            out[rg * 64 + 2 * p + 1] = lanes_o[p];
+            p += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_lohi32_x16(rep: &RepQ6LoHi, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 16>, Simd<i32, 16>) {
+    let lo_base = (rg * rep.blocks + b) * 256 * 16;
+    let hi_base = (rg * rep.blocks + b) * 128 * 16;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_e = Simd::<i32, 16>::splat(0);
+    let mut t_o = Simd::<i32, 16>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut lo_e = Simd::<i16, 16>::splat(0);
+        let mut lo_o = Simd::<i16, 16>::splat(0);
+        let mut hi_e = Simd::<i16, 16>::splat(0);
+        let mut hi_o = Simd::<i16, 16>::splat(0);
+        let mut kk = 0;
+        while kk < 8 {
+            {
+                let v = Simd::<u8, 16>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 0) * 16..lo_base + (j * 16 + 2 * (kk) + 0) * 16 + 16]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 0] as i16);
+            }
+            {
+                let v = Simd::<u8, 16>::from_slice(&rep.lo[lo_base + (j * 16 + 2 * (kk) + 1) * 16..lo_base + (j * 16 + 2 * (kk) + 1) * 16 + 16]).cast::<i16>();
+                lo_e += (v & Simd::splat(15)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                lo_o += (v >> Simd::splat(4)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            {
+                let h = Simd::<u8, 16>::from_slice(&rep.hi[hi_base + (j * 8 + kk) * 16..hi_base + (j * 8 + kk) * 16 + 16]).cast::<i16>();
+                hi_e += (h & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_o += ((h >> Simd::splat(2)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk)] as i16);
+                hi_e += ((h >> Simd::splat(4)) & Simd::splat(3)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+                hi_o += (h >> Simd::splat(6)) * Simd::splat(act.qs[j * 16 + 2 * (kk) + 1] as i16);
+            }
+            kk += 1;
+        }
+        let bias = Simd::splat(32 * act.bsums[j] as i32);
+        let d_e = lo_e.cast::<i32>() + Simd::splat(16) * hi_e.cast::<i32>() - bias;
+        let d_o = lo_o.cast::<i32>() + Simd::splat(16) * hi_o.cast::<i32>() - bias;
+        let moff = meta_base + j * 32;
+        let scale_e = Simd::<i8, 16>::from_slice(&rep.scales[moff..moff + 16]).cast::<i16>().cast::<i32>();
+        let scale_o = Simd::<i8, 16>::from_slice(&rep.scales[moff + 16..moff + 32]).cast::<i16>().cast::<i32>();
+        t_e += d_e * scale_e;
+        t_o += d_o * scale_o;
+        j += 1;
+    }
+    (t_e, t_o)
+}
+
+fn matvec_lohi32_x16_q6(rep: &RepQ6LoHi, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_e = Simd::<f32, 16>::splat(0.0);
+        let mut out_o = Simd::<f32, 16>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t_e, t_o) = q6_t_lohi32_x16(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_e = Simd::<f32, 16>::from_slice(&rep.d[doff..doff + 16]);
+            let d_o = Simd::<f32, 16>::from_slice(&rep.d[doff + 16..doff + 32]);
+            out_e += Simd::splat(acts[b].d) * d_e * t_e.cast::<f32>();
+            out_o += Simd::splat(acts[b].d) * d_o * t_o.cast::<f32>();
+            b += 1;
+        }
+        let lanes_e = out_e.to_array();
+        let lanes_o = out_o.to_array();
+        let mut p = 0;
+        while p < 16 {
+            out[rg * 32 + 2 * p] = lanes_e[p];
+            out[rg * 32 + 2 * p + 1] = lanes_o[p];
+            p += 1;
+        }
+        rg += 1;
+    }
+}
+
+
+
+// ---- iter2 combos: 2acci x unroll, dual-2acci, s16-2acci ----
+
+fn q6_t_r32_2acci_u4(rep: &RepQ6, rg: usize, b: usize, act: &Q8K)
+    -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 16 {
+            acc_a += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_a += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k + 2) * 32..c_base + (j * 16 + k + 2) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 2] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k + 3) * 32..c_base + (j * 16 + k + 3) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 3] as i16);
+            k += 4;
+        }
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        t_acc += (acc_a.cast::<i32>() + acc_b.cast::<i32>()) * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_2acci_u4_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_2acci_u4(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+/// Two subblocks per iteration, 4 acc chains (2acci per subblock).
+fn q6_t_r32_2acci_j2(rep: &RepQ6, rg: usize, b: usize, act: &Q8K)
+    -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a0 = Simd::<i16, 32>::splat(0);
+        let mut acc_b0 = Simd::<i16, 32>::splat(0);
+        let mut acc_a1 = Simd::<i16, 32>::splat(0);
+        let mut acc_b1 = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 16 {
+            acc_a0 += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_a1 += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + ((j + 1) * 16 + k) * 32..c_base + ((j + 1) * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[(j + 1) * 16 + k] as i16);
+            acc_b0 += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_b1 += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + ((j + 1) * 16 + k + 1) * 32..c_base + ((j + 1) * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[(j + 1) * 16 + k + 1] as i16);
+            k += 2;
+        }
+        let moff = meta_base + j * 32;
+        let scale0 = Simd::<i8, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i16>().cast::<i32>();
+        let scale1 = Simd::<i8, 32>::from_slice(
+            &rep.scales[moff + 32..moff + 64]).cast::<i16>().cast::<i32>();
+        t_acc += (acc_a0.cast::<i32>() + acc_b0.cast::<i32>()) * scale0;
+        t_acc += (acc_a1.cast::<i32>() + acc_b1.cast::<i32>()) * scale1;
+        j += 2;
+    }
+    t_acc
+}
+
+fn matvec_r32_2acci_j2_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_2acci_j2(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+fn q6_t_dual32_2acci(rep: &RepQ6, rg: usize, b: usize, act: &Q8K)
+    -> (Simd<i32, 32>, Simd<i32, 32>) {
+    let c0 = (rg * rep.blocks + b) * 256 * 32;
+    let c1 = ((rg + 1) * rep.blocks + b) * 256 * 32;
+    let m0 = (rg * rep.blocks + b) * 16 * 32;
+    let m1 = ((rg + 1) * rep.blocks + b) * 16 * 32;
+    let mut t0 = Simd::<i32, 32>::splat(0);
+    let mut t1 = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a0 = Simd::<i16, 32>::splat(0);
+        let mut acc_b0 = Simd::<i16, 32>::splat(0);
+        let mut acc_a1 = Simd::<i16, 32>::splat(0);
+        let mut acc_b1 = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 16 {
+            acc_a0 += Simd::<i8, 32>::from_slice(
+                &rep.c[c0 + (j * 16 + k) * 32..c0 + (j * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_a1 += Simd::<i8, 32>::from_slice(
+                &rep.c[c1 + (j * 16 + k) * 32..c1 + (j * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b0 += Simd::<i8, 32>::from_slice(
+                &rep.c[c0 + (j * 16 + k + 1) * 32..c0 + (j * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            acc_b1 += Simd::<i8, 32>::from_slice(
+                &rep.c[c1 + (j * 16 + k + 1) * 32..c1 + (j * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            k += 2;
+        }
+        let scale0 = Simd::<i8, 32>::from_slice(
+            &rep.scales[m0 + j * 32..m0 + j * 32 + 32])
+            .cast::<i16>().cast::<i32>();
+        let scale1 = Simd::<i8, 32>::from_slice(
+            &rep.scales[m1 + j * 32..m1 + j * 32 + 32])
+            .cast::<i16>().cast::<i32>();
+        t0 += (acc_a0.cast::<i32>() + acc_b0.cast::<i32>()) * scale0;
+        t1 += (acc_a1.cast::<i32>() + acc_b1.cast::<i32>()) * scale1;
+        j += 1;
+    }
+    (t0, t1)
+}
+
+fn matvec_dual32_2acci_q6(rep: &RepQ6, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out0 = Simd::<f32, 32>::splat(0.0);
+        let mut out1 = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let (t0, t1) = q6_t_dual32_2acci(rep, rg, b, &acts[b]);
+            let doff0 = (rg * rep.blocks + b) * 32;
+            let doff1 = ((rg + 1) * rep.blocks + b) * 32;
+            let d0 = Simd::<f32, 32>::from_slice(&rep.d[doff0..doff0 + 32]);
+            let d1 = Simd::<f32, 32>::from_slice(&rep.d[doff1..doff1 + 32]);
+            out0 += Simd::splat(acts[b].d) * d0 * t0.cast::<f32>();
+            out1 += Simd::splat(acts[b].d) * d1 * t1.cast::<f32>();
+            b += 1;
+        }
+        let lanes0 = out0.to_array();
+        let lanes1 = out1.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes0[lane];
+            out[(rg + 1) * 32 + lane] = lanes1[lane];
+            lane += 1;
+        }
+        rg += 2;
+    }
+}
+
+fn q6_t_r32_s16_2acci(rep: &RepQ6S16, rg: usize, b: usize, act: &Q8K)
+    -> Simd<i32, 32> {
+    let c_base = (rg * rep.blocks + b) * 256 * 32;
+    let meta_base = (rg * rep.blocks + b) * 16 * 32;
+    let mut t_acc = Simd::<i32, 32>::splat(0);
+    let mut j = 0;
+    while j < 16 {
+        let mut acc_a = Simd::<i16, 32>::splat(0);
+        let mut acc_b = Simd::<i16, 32>::splat(0);
+        let mut k = 0;
+        while k < 16 {
+            acc_a += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k) * 32..c_base + (j * 16 + k) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k] as i16);
+            acc_b += Simd::<i8, 32>::from_slice(
+                &rep.c[c_base + (j * 16 + k + 1) * 32..c_base + (j * 16 + k + 1) * 32 + 32])
+                .cast::<i16>() * Simd::splat(act.qs[j * 16 + k + 1] as i16);
+            k += 2;
+        }
+        let moff = meta_base + j * 32;
+        let scale = Simd::<i16, 32>::from_slice(&rep.scales[moff..moff + 32])
+            .cast::<i32>();
+        t_acc += (acc_a.cast::<i32>() + acc_b.cast::<i32>()) * scale;
+        j += 1;
+    }
+    t_acc
+}
+
+fn matvec_r32_s16_2acci_q6(rep: &RepQ6S16, acts: &[Q8K], out: &mut [f32]) {
+    let groups = rep.rows / 32;
+    let mut rg = 0;
+    while rg < groups {
+        let mut out_acc = Simd::<f32, 32>::splat(0.0);
+        let mut b = 0;
+        while b < rep.blocks {
+            let t_acc = q6_t_r32_s16_2acci(rep, rg, b, &acts[b]);
+            let doff = (rg * rep.blocks + b) * 32;
+            let d_vec = Simd::<f32, 32>::from_slice(&rep.d[doff..doff + 32]);
+            out_acc += Simd::splat(acts[b].d) * d_vec * t_acc.cast::<f32>();
+            b += 1;
+        }
+        let lanes = out_acc.to_array();
+        let mut lane = 0;
+        while lane < 32 {
+            out[rg * 32 + lane] = lanes[lane];
+            lane += 1;
+        }
+        rg += 1;
+    }
+}
+
+// ---- Variant dispatch ----
+
+struct Reps {
+    r16: RepQ6,
+    r64: RepQ6,
+    aos: RepQ6AoS,
+    s16: RepQ6S16,
+    fold: RepQ6Fold,
+    lohi64: RepQ6LoHi,
+    lohi32: RepQ6LoHi,
+}
+
+fn empty_reps() -> Reps {
+    Reps { r16: empty_repq6(16), r64: empty_repq6(64), aos: empty_aos(),
+           s16: empty_s16(), fold: empty_fold(), lohi64: empty_lohi(64),
+           lohi32: empty_lohi(32) }
+}
+
+fn variant_label(id: usize) -> &'static str {
+    match id {
+        0 => "r32-i8", 1 => "r32-i8-u4", 2 => "r32-i8-u8",
+        3 => "r32-i8-4acc", 4 => "r32-i8-2acci", 5 => "r32-i8-presplat",
+        6 => "dual-r32-i8", 7 => "r16-i8", 8 => "dual-r16-i8",
+        9 => "r64-i8", 10 => "r64-i8-u4", 11 => "r64-i8-4acc",
+        12 => "r32-i8-aos", 13 => "r32-i8-s16", 14 => "r32-fold",
+        15 => "r64-lohi-x16", 16 => "r64-lohi-b8", 17 => "r32-lohi-x16",
+        18 => "r64-lohi-x16-u2", 19 => "r32-i8-2acci-u4",
+        20 => "r32-i8-2acci-j2", 21 => "dual-r32-i8-2acci",
+        _ => "r32-i8-s16-2acci",
+    }
+}
+
+fn matvec_variant(id: usize, reps: &Reps, anchor: &RepQ6,
+                  acts: &[Q8K], out: &mut [f32]) {
+    match id {
+        0 => matvec_r32_q6(anchor, acts, out),
+        1 => matvec_r32_u4_q6(anchor, acts, out),
+        2 => matvec_r32_u8_q6(anchor, acts, out),
+        3 => matvec_r32_4acc_q6(anchor, acts, out),
+        4 => matvec_r32_2acci_q6(anchor, acts, out),
+        5 => matvec_r32_presplat_q6(anchor, acts, out),
+        6 => matvec_dual32_q6(anchor, acts, out),
+        7 => matvec_r16_q6(&reps.r16, acts, out),
+        8 => matvec_dual16_q6(&reps.r16, acts, out),
+        9 => matvec_r64_q6(&reps.r64, acts, out),
+        10 => matvec_r64_u4_q6(&reps.r64, acts, out),
+        11 => matvec_r64_4acc_q6(&reps.r64, acts, out),
+        12 => matvec_r32_aos_q6(&reps.aos, acts, out),
+        13 => matvec_r32_s16_q6(&reps.s16, acts, out),
+        14 => matvec_r32_fold_q6(&reps.fold, acts, out),
+        15 => matvec_lohi64_x16_q6(&reps.lohi64, acts, out),
+        16 => matvec_lohi64_b8_q6(&reps.lohi64, acts, out),
+        17 => matvec_lohi32_x16_q6(&reps.lohi32, acts, out),
+        18 => matvec_lohi64_x16_u2_q6(&reps.lohi64, acts, out),
+        19 => matvec_r32_2acci_u4_q6(anchor, acts, out),
+        20 => matvec_r32_2acci_j2_q6(anchor, acts, out),
+        21 => matvec_dual32_2acci_q6(anchor, acts, out),
+        _ => matvec_r32_s16_2acci_q6(&reps.s16, acts, out),
+    }
+}
+
+fn rep_bytes_variant(id: usize, reps: &Reps, anchor: &RepQ6) -> usize {
+    match id {
+        7 | 8 => repq6_bytes(&reps.r16),
+        9 | 10 | 11 => repq6_bytes(&reps.r64),
+        12 => repq6aos_bytes(&reps.aos),
+        13 | 22 => repq6s16_bytes(&reps.s16),
+        14 => repq6fold_bytes(&reps.fold),
+        15 | 16 | 18 => repq6lohi_bytes(&reps.lohi64),
+        17 => repq6lohi_bytes(&reps.lohi32),
+        _ => repq6_bytes(anchor),
+    }
+}
+
+/// Exact T for one row/block under variant id (14 fold: sentinel 0,
+/// checked separately via D_j/a).
+fn t_variant(id: usize, reps: &Reps, anchor: &RepQ6, splats: &[i16],
+             row: usize, b: usize, act: &Q8K) -> i32 {
+    match id {
+        0 => q6_t_r32(anchor, row / 32, b, act).to_array()[row % 32],
+        1 => q6_t_r32_u4(anchor, row / 32, b, act).to_array()[row % 32],
+        2 => q6_t_r32_u8(anchor, row / 32, b, act).to_array()[row % 32],
+        3 => q6_t_r32_4acc(anchor, row / 32, b, act).to_array()[row % 32],
+        4 => q6_t_r32_2acci(anchor, row / 32, b, act).to_array()[row % 32],
+        5 => q6_t_r32_presplat(anchor, splats, row / 32, b, act)
+            .to_array()[row % 32],
+        6 => {
+            let (t0, t1) = q6_t_dual32(anchor, (row / 32) & !1usize, b, act);
+            if (row / 32) % 2 == 0 { t0.to_array()[row % 32] }
+            else { t1.to_array()[row % 32] }
+        }
+        7 => q6_t_r16(&reps.r16, row / 16, b, act).to_array()[row % 16],
+        8 => {
+            let (t0, t1) = q6_t_dual16(&reps.r16, (row / 16) & !1usize, b, act);
+            if (row / 16) % 2 == 0 { t0.to_array()[row % 16] }
+            else { t1.to_array()[row % 16] }
+        }
+        9 => q6_t_r64(&reps.r64, row / 64, b, act).to_array()[row % 64],
+        10 => q6_t_r64_u4(&reps.r64, row / 64, b, act).to_array()[row % 64],
+        11 => q6_t_r64_4acc(&reps.r64, row / 64, b, act).to_array()[row % 64],
+        12 => q6_t_r32_aos(&reps.aos, row / 32, b, act).to_array()[row % 32],
+        13 => q6_t_r32_s16(&reps.s16, row / 32, b, act).to_array()[row % 32],
+        15 => {
+            let (te, to) = q6_t_lohi64_x16(&reps.lohi64, row / 64, b, act);
+            if row % 2 == 0 { te.to_array()[(row % 64) / 2] }
+            else { to.to_array()[(row % 64) / 2] }
+        }
+        16 => {
+            let (te, to) = q6_t_lohi64_b8(&reps.lohi64, row / 64, b, act);
+            if row % 2 == 0 { te.to_array()[(row % 64) / 2] }
+            else { to.to_array()[(row % 64) / 2] }
+        }
+        17 => {
+            let (te, to) = q6_t_lohi32_x16(&reps.lohi32, row / 32, b, act);
+            if row % 2 == 0 { te.to_array()[(row % 32) / 2] }
+            else { to.to_array()[(row % 32) / 2] }
+        }
+        18 => {
+            let (te, to) = q6_t_lohi64_x16_u2(&reps.lohi64, row / 64, b, act);
+            if row % 2 == 0 { te.to_array()[(row % 64) / 2] }
+            else { to.to_array()[(row % 64) / 2] }
+        }
+        19 => q6_t_r32_2acci_u4(anchor, row / 32, b, act).to_array()[row % 32],
+        20 => q6_t_r32_2acci_j2(anchor, row / 32, b, act).to_array()[row % 32],
+        21 => {
+            let (t0, t1) = q6_t_dual32_2acci(anchor, (row / 32) & !1usize, b, act);
+            if (row / 32) % 2 == 0 { t0.to_array()[row % 32] }
+            else { t1.to_array()[row % 32] }
+        }
+        22 => q6_t_r32_s16_2acci(&reps.s16, row / 32, b, act)
+            .to_array()[row % 32],
+        _ => 0,
+    }
+}
+
+fn matvec_baseline_q6(data: &[u8], rows: usize, cols: usize,
+                      acts: &[Q8K], out: &mut [f32]) {
+    let mut row = 0;
+    while row < rows {
+        out[row] = q6k_row_int(data, row, cols, acts, true);
+        row += 1;
+    }
+}
+
+// ---- Checks ----
+
+fn compare_out(name: &str, variant: &str, reference: &[f32], out: &[f32]) {
+    let mut max_diff: f64 = 0.0;
+    let mut bad_bits: usize = 0;
+    let mut argmax_ref: usize = 0;
+    let mut argmax_out: usize = 0;
+    let mut i = 0;
+    while i < reference.len() {
+        let diff = ((out[i] as f64) - (reference[i] as f64)).abs();
+        if diff > max_diff { max_diff = diff; }
+        if out[i].to_bits() != reference[i].to_bits() { bad_bits += 1; }
+        if reference[i] > reference[argmax_ref] { argmax_ref = i; }
+        if out[i] > out[argmax_out] { argmax_out = i; }
+        i += 1;
+    }
+    println!(
+        "compare {} variant={} max_abs_diff={:.9e} bad_bits={} argmax_ref={} argmax_out={}",
+        name, variant, max_diff, bad_bits, argmax_ref, argmax_out
+    );
+}
+
+/// Exact T vs unpacked scalar, every row/block, every variant (fold
+/// excluded, see check_fold_rows).
+fn check_all_t(data: &[u8], rows: usize, cols: usize, acts: &[Q8K],
+               label: &str, reps: &Reps, anchor: &RepQ6) {
+    let blocks = cols / 256;
+    let splats = build_splats(acts);
+    let mut bad = [0usize; 23];
+    let mut row = 0;
+    while row < rows {
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            let t_ref = q6k_block_t_scalar(blk, &acts[b]);
+            let mut id = 0;
+            while id < 23 {
+                if id != 14
+                    && t_variant(id, reps, anchor, &splats, row, b, &acts[b])
+                        != t_ref {
+                    bad[id] += 1;
+                }
+                id += 1;
+            }
+            b += 1;
+        }
+        row += 1;
+    }
+    let mut id = 0;
+    while id < 23 {
+        if id != 14 {
+            println!("check_t acts={} variant={} rows={} blocks={} bad={}",
+                     label, variant_label(id), rows, blocks, bad[id]);
+        }
+        id += 1;
+    }
+}
+
+/// Sampled exact T (token_embd), one variant, two activation sets.
+fn check_sampled_t(id: usize, data: &[u8], cols: usize, acts: &[Q8K],
+                   acts_alt: &[Q8K], reps: &Reps, anchor: &RepQ6) {
+    let blocks = cols / 256;
+    let sample: [usize; 9] = [0, 1, 31, 32, 9707, 50000, 100000, 151645, 151935];
+    let splats = build_splats(acts);
+    let splats_alt = build_splats(acts_alt);
+    let mut bad: usize = 0;
+    let mut si = 0;
+    while si < sample.len() {
+        let row = sample[si];
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            if t_variant(id, reps, anchor, &splats, row, b, &acts[b])
+                != q6k_block_t_scalar(blk, &acts[b]) { bad += 1; }
+            if t_variant(id, reps, anchor, &splats_alt, row, b, &acts_alt[b])
+                != q6k_block_t_scalar(blk, &acts_alt[b]) { bad += 1; }
+            b += 1;
+        }
+        si += 1;
+    }
+    println!("check_t_sampled variant={} sampled_rows={} blocks={} act_sets=2 bad={}",
+             variant_label(id), sample.len(), blocks, bad);
+}
+
+/// Fold exactness over the given rows: D_j exact integer and
+/// a bit-exact vs d*scale recomputed from the orig block.
+fn check_fold_rows(data: &[u8], cols: usize, acts: &[Q8K],
+                   fold: &RepQ6Fold, check_rows: &[usize], label: &str) {
+    let blocks = cols / 256;
+    let mut bad_d: usize = 0;
+    let mut bad_a: usize = 0;
+    let mut ri = 0;
+    while ri < check_rows.len() {
+        let row = check_rows[ri];
+        let mut b = 0;
+        while b < blocks {
+            let blk = &data[(row * blocks + b) * 210..(row * blocks + b + 1) * 210];
+            let d = f16_to_f32(u16_at(blk, 208));
+            let mut j = 0;
+            while j < 16 {
+                let d_arr = q6_d_fold(fold, row / 32, b, &acts[b], j).to_array();
+                if d_arr[row % 32] != q6_d_scalar(blk, &acts[b], j) {
+                    bad_d += 1;
+                }
+                let a_ref = d * (blk[192 + j] as i8) as f32;
+                let a_got = fold.a[(((row / 32) * blocks + b) * 16 + j) * 32
+                                   + row % 32];
+                if a_got.to_bits() != a_ref.to_bits() { bad_a += 1; }
+                j += 1;
+            }
+            b += 1;
+        }
+        ri += 1;
+    }
+    println!("check_fold label={} rows={} blocks={} bad_d={} bad_a={}",
+             label, check_rows.len(), blocks, bad_d, bad_a);
+}
+
+// ---- Convert timing / bench harness ----
+
+fn print_convert(label: &str, variant: &str, orig_bytes: usize,
+                 rep_bytes: usize, blocks_total: usize, reps: usize,
+                 best_ns: u128) {
+    let best_s = best_ns as f64 / 1.0e9;
+    println!(
+        "convert {} variant={} orig_bytes={} rep_bytes={} overhead_x={:.4} reps={} best_ms={:.3} ns_per_block={:.1}",
+        label, variant, orig_bytes, rep_bytes,
+        rep_bytes as f64 / orig_bytes as f64, reps, best_s * 1000.0,
+        best_ns as f64 / blocks_total as f64
+    );
+}
+
+fn print_bench(name: &str, variant: &str, elems: usize, orig_bytes: usize,
+               rep_bytes: usize, rounds: usize, best_ns: u128,
+               total_ns: u128, checksum: f64) {
+    let best_s = best_ns as f64 / 1.0e9;
+    println!(
+        "bench {} variant={} elems={} orig_bytes={} rep_bytes={} rounds={} best_ms={:.3} mean_ms={:.3} gelem_s={:.3} gb_s_orig={:.3} gb_s_rep={:.3} checksum={:.9e}",
+        name, variant, elems, orig_bytes, rep_bytes, rounds,
+        best_s * 1000.0, (total_ns as f64 / rounds as f64) / 1.0e6,
+        elems as f64 / best_s / 1.0e9,
+        orig_bytes as f64 / best_s / 1.0e9,
+        rep_bytes as f64 / best_s / 1.0e9,
+        checksum
+    );
+}
+
+fn checksum_out(out: &[f32]) -> f64 {
+    let mut sum: f64 = 0.0;
+    let mut i = 0;
+    while i < out.len() {
+        sum += out[i] as f64;
+        i += 1;
+    }
+    sum
+}
+
+fn time_convert_q6(data: &[u8], rows: usize, cols: usize, r: usize, reps: usize,
+          label: &str, variant: &str) -> RepQ6 {
+    let mut best_ns: u128 = u128::MAX;
+    let mut kept: Option<RepQ6> = None;
+    let mut i = 0;
+    while i < reps {
+        let start = Instant::now();
+        let rep = convert_q6(data, rows, cols, r);
+        let took = start.elapsed().as_nanos();
+        if took < best_ns { best_ns = took; }
+        kept = Some(rep);
+        i += 1;
+    }
+    let rep = kept.unwrap();
+    print_convert(label, variant, rows * (cols / 256) * 210,
+                  repq6_bytes(&rep), rows * (cols / 256), reps, best_ns);
+    rep
+}
+
+fn time_convert_lohi(data: &[u8], rows: usize, cols: usize, r: usize, reps: usize,
+          label: &str, variant: &str) -> RepQ6LoHi {
+    let mut best_ns: u128 = u128::MAX;
+    let mut kept: Option<RepQ6LoHi> = None;
+    let mut i = 0;
+    while i < reps {
+        let start = Instant::now();
+        let rep = convert_q6_lohi(data, rows, cols, r);
+        let took = start.elapsed().as_nanos();
+        if took < best_ns { best_ns = took; }
+        kept = Some(rep);
+        i += 1;
+    }
+    let rep = kept.unwrap();
+    print_convert(label, variant, rows * (cols / 256) * 210,
+                  repq6lohi_bytes(&rep), rows * (cols / 256), reps, best_ns);
+    rep
+}
+
+fn time_convert_aos(data: &[u8], rows: usize, cols: usize, reps: usize,
+          label: &str, variant: &str) -> RepQ6AoS {
+    let mut best_ns: u128 = u128::MAX;
+    let mut kept: Option<RepQ6AoS> = None;
+    let mut i = 0;
+    while i < reps {
+        let start = Instant::now();
+        let rep = convert_q6_aos(data, rows, cols);
+        let took = start.elapsed().as_nanos();
+        if took < best_ns { best_ns = took; }
+        kept = Some(rep);
+        i += 1;
+    }
+    let rep = kept.unwrap();
+    print_convert(label, variant, rows * (cols / 256) * 210,
+                  repq6aos_bytes(&rep), rows * (cols / 256), reps, best_ns);
+    rep
+}
+
+fn time_convert_s16(data: &[u8], rows: usize, cols: usize, reps: usize,
+          label: &str, variant: &str) -> RepQ6S16 {
+    let mut best_ns: u128 = u128::MAX;
+    let mut kept: Option<RepQ6S16> = None;
+    let mut i = 0;
+    while i < reps {
+        let start = Instant::now();
+        let rep = convert_q6_s16(data, rows, cols);
+        let took = start.elapsed().as_nanos();
+        if took < best_ns { best_ns = took; }
+        kept = Some(rep);
+        i += 1;
+    }
+    let rep = kept.unwrap();
+    print_convert(label, variant, rows * (cols / 256) * 210,
+                  repq6s16_bytes(&rep), rows * (cols / 256), reps, best_ns);
+    rep
+}
+
+fn time_convert_fold(data: &[u8], rows: usize, cols: usize, reps: usize,
+          label: &str, variant: &str) -> RepQ6Fold {
+    let mut best_ns: u128 = u128::MAX;
+    let mut kept: Option<RepQ6Fold> = None;
+    let mut i = 0;
+    while i < reps {
+        let start = Instant::now();
+        let rep = convert_q6_fold(data, rows, cols);
+        let took = start.elapsed().as_nanos();
+        if took < best_ns { best_ns = took; }
+        kept = Some(rep);
+        i += 1;
+    }
+    let rep = kept.unwrap();
+    print_convert(label, variant, rows * (cols / 256) * 210,
+                  repq6fold_bytes(&rep), rows * (cols / 256), reps, best_ns);
+    rep
+}
+
+
+/// Build only the layout variant id needs (token phase, one at a time).
+fn build_reps_one(id: usize, data: &[u8], rows: usize, cols: usize,
+                  label: &str) -> Reps {
+    let mut reps = empty_reps();
+    match id {
+        7 | 8 => {
+            reps.r16 = time_convert_q6(data, rows, cols, 16, 1, label, "r16-i8");
+        }
+        9 | 10 | 11 => {
+            reps.r64 = time_convert_q6(data, rows, cols, 64, 1, label, "r64-i8");
+        }
+        12 => { reps.aos = time_convert_aos(data, rows, cols, 1, label, "r32-i8-aos"); }
+        13 | 22 => { reps.s16 = time_convert_s16(data, rows, cols, 1, label, "r32-i8-s16"); }
+        14 => { reps.fold = time_convert_fold(data, rows, cols, 1, label, "r32-fold"); }
+        15 | 16 | 18 => {
+            reps.lohi64 = time_convert_lohi(data, rows, cols, 64, 1, label,
+                                            "r64-lohi");
+        }
+        17 => {
+            reps.lohi32 = time_convert_lohi(data, rows, cols, 32, 1, label,
+                                            "r32-lohi");
+        }
+        _ => {}
+    }
+    reps
+}
+
+/// ffn_down: all 23 variants interleaved round-robin (rotated order).
+fn bench_ffn(reps: &Reps, anchor: &RepQ6, rows: usize, cols: usize,
+             acts: &[Q8K], rounds: usize) {
+    let mut out = vec![0.0f32; rows];
+    let mut best = [u128::MAX; 23];
+    let mut total = [0u128; 23];
+    let mut checks = [0.0f64; 23];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut vi = 0;
+        while vi < 23 {
+            let v = (round + vi) % 23;
+            let start = Instant::now();
+            matvec_variant(v, reps, anchor, acts, &mut out);
+            let took = start.elapsed().as_nanos();
+            if round > 0 {
+                if took < best[v] { best[v] = took; }
+                total[v] += took;
+                checks[v] = checksum_out(&out);
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let orig = rows * (cols / 256) * 210;
+    let mut v = 0;
+    while v < 23 {
+        print_bench("ffn_down", variant_label(v), rows * cols, orig,
+                    rep_bytes_variant(v, reps, anchor), rounds,
+                    best[v], total[v], checks[v]);
+        v += 1;
+    }
+}
+
+/// token_embd: variant interleaved-paired vs r32-i8 anchor.
+fn bench_token_pair(id: usize, reps: &Reps, anchor: &RepQ6,
+                    rows: usize, cols: usize, acts: &[Q8K], rounds: usize) {
+    let mut out = vec![0.0f32; rows];
+    let mut best = [u128::MAX; 2];
+    let mut total = [0u128; 2];
+    let mut checks = [0.0f64; 2];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut vi = 0;
+        while vi < 2 {
+            let v = (round + vi) % 2;
+            let start = Instant::now();
+            if v == 0 {
+                matvec_r32_q6(anchor, acts, &mut out);
+            } else {
+                matvec_variant(id, reps, anchor, acts, &mut out);
+            }
+            let took = start.elapsed().as_nanos();
+            if round > 0 {
+                if took < best[v] { best[v] = took; }
+                total[v] += took;
+                checks[v] = checksum_out(&out);
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let orig = rows * (cols / 256) * 210;
+    print_bench("token_embd", "r32-i8", rows * cols, orig,
+                repq6_bytes(anchor), rounds, best[0], total[0], checks[0]);
+    print_bench("token_embd", variant_label(id), rows * cols, orig,
+                rep_bytes_variant(id, reps, anchor), rounds,
+                best[1], total[1], checks[1]);
+    println!("pair token_embd variant={} anchor_best_ms={:.3} variant_best_ms={:.3} ratio={:.4}",
+             variant_label(id), best[0] as f64 / 1.0e6,
+             best[1] as f64 / 1.0e6, best[0] as f64 / best[1] as f64);
+}
+
+/// token_embd: int-simd baseline paired vs r32-i8 anchor (context).
+fn bench_token_baseline(data: &[u8], anchor: &RepQ6, rows: usize,
+                        cols: usize, acts: &[Q8K], rounds: usize) {
+    let mut out = vec![0.0f32; rows];
+    let mut best = [u128::MAX; 2];
+    let mut total = [0u128; 2];
+    let mut checks = [0.0f64; 2];
+    let mut round = 0;
+    while round < rounds + 1 {
+        let mut vi = 0;
+        while vi < 2 {
+            let v = (round + vi) % 2;
+            let start = Instant::now();
+            if v == 0 {
+                matvec_baseline_q6(data, rows, cols, acts, &mut out);
+            } else {
+                matvec_r32_q6(anchor, acts, &mut out);
+            }
+            let took = start.elapsed().as_nanos();
+            if round > 0 {
+                if took < best[v] { best[v] = took; }
+                total[v] += took;
+                checks[v] = checksum_out(&out);
+            }
+            vi += 1;
+        }
+        round += 1;
+    }
+    let orig = rows * (cols / 256) * 210;
+    print_bench("token_embd", "int-simd", rows * cols, orig, orig, rounds,
+                best[0], total[0], checks[0]);
+    print_bench("token_embd", "r32-i8", rows * cols, orig,
+                repq6_bytes(anchor), rounds, best[1], total[1], checks[1]);
+    println!("pair token_embd variant=int-simd anchor_best_ms={:.3} variant_best_ms={:.3} ratio={:.4}",
+             best[1] as f64 / 1.0e6, best[0] as f64 / 1.0e6,
+             best[1] as f64 / best[0] as f64);
+}
+
+fn make_x_alt(cols: usize) -> Vec<f32> {
+    let mut x = vec![0.0f32; cols];
+    let mut i = 0;
+    while i < cols {
+        x[i] = (((i * 91 + 7) % 255) as i32 - 127) as f32 * 0.01;
+        i += 1;
+    }
+    x
+}
+
+fn main() {
+    let path = match std::env::args().nth(1) {
+        Some(p) => p,
+        None => {
+            eprintln!("usage: perf_decode_q6 <file.gguf>");
+            std::process::exit(2);
+        }
+    };
+    // Token tensor copied out and the whole-file buffer dropped before
+    // the streaming phase (VM RAM is tight; anchor+variant+orig only).
+    let mut token_data: Vec<u8> = Vec::new();
+    let mut token_rows: usize = 0;
+    let mut token_cols: usize = 0;
+    let mut token_reference: Vec<f32> = Vec::new();
+    {
+        let bytes = std::fs::read(&path).unwrap();
+        let dir = parse_directory(&bytes).unwrap();
+        println!("file len={} data_start={} tensors={}",
+                 bytes.len(), dir.data_start, dir.tensors.len());
+        let mut q6_bytes: u64 = 0;
+        let mut ti = 0;
+        while ti < dir.tensors.len() {
+            if dir.tensors[ti].type_id == 14 {
+                q6_bytes += dir.tensors[ti].byte_size;
+            }
+            ti += 1;
+        }
+        println!("model_totals q6k_bytes={} q6k_blocks={}",
+                 q6_bytes, q6_bytes / 210);
+
+        // Phase 1: ffn_down, all variants, exact T everywhere.
+        {
+            let t = find_tensor(&bytes, &dir, "blk.0.ffn_down.weight").unwrap();
+            let data = tensor_data(&bytes, &dir, t);
+            let cols = t.dims[0] as usize;
+            let rows = t.dims[1] as usize;
+            println!("tensor blk.0.ffn_down.weight type={} dims={},{} bytes={}",
+                     t.type_id, t.dims[0], t.dims[1], t.byte_size);
+            let acts = make_acts(&make_x(cols));
+            let acts_alt = make_acts(&make_x_alt(cols));
+            let acts_zero = make_acts(&vec![0.0f32; cols]);
+            let anchor = time_convert_q6(data, rows, cols, 32, 20,
+                                         "ffn_down", "r32-i8");
+            let mut reps = empty_reps();
+            reps.r16 = time_convert_q6(data, rows, cols, 16, 20,
+                                       "ffn_down", "r16-i8");
+            reps.r64 = time_convert_q6(data, rows, cols, 64, 20,
+                                       "ffn_down", "r64-i8");
+            reps.aos = time_convert_aos(data, rows, cols, 20,
+                                        "ffn_down", "r32-i8-aos");
+            reps.s16 = time_convert_s16(data, rows, cols, 20,
+                                        "ffn_down", "r32-i8-s16");
+            reps.fold = time_convert_fold(data, rows, cols, 20,
+                                          "ffn_down", "r32-fold");
+            reps.lohi64 = time_convert_lohi(data, rows, cols, 64, 20,
+                                            "ffn_down", "r64-lohi");
+            reps.lohi32 = time_convert_lohi(data, rows, cols, 32, 20,
+                                            "ffn_down", "r32-lohi");
+            check_all_t(data, rows, cols, &acts, "pattern", &reps, &anchor);
+            check_all_t(data, rows, cols, &acts_alt, "alt", &reps, &anchor);
+            check_all_t(data, rows, cols, &acts_zero, "zero", &reps, &anchor);
+            let mut all_rows: Vec<usize> = Vec::new();
+            let mut r = 0;
+            while r < rows { all_rows.push(r); r += 1; }
+            check_fold_rows(data, cols, &acts, &reps.fold, &all_rows,
+                            "ffn_down-pattern");
+            check_fold_rows(data, cols, &acts_alt, &reps.fold, &all_rows,
+                            "ffn_down-alt");
+            let mut reference = vec![0.0f32; rows];
+            let mut out = vec![0.0f32; rows];
+            matvec_baseline_q6(data, rows, cols, &acts, &mut reference);
+            let mut id = 0;
+            while id < 23 {
+                matvec_variant(id, &reps, &anchor, &acts, &mut out);
+                compare_out("ffn_down", variant_label(id), &reference, &out);
+                id += 1;
+            }
+            bench_ffn(&reps, &anchor, rows, cols, &acts, 120);
+        }
+
+        // Extract token_embd + reference, then drop the file buffer.
+        {
+            let t = find_tensor(&bytes, &dir, "token_embd.weight").unwrap();
+            let data = tensor_data(&bytes, &dir, t);
+            token_cols = t.dims[0] as usize;
+            token_rows = t.dims[1] as usize;
+            println!("tensor token_embd.weight type={} dims={},{} bytes={}",
+                     t.type_id, t.dims[0], t.dims[1], t.byte_size);
+            token_data = data.to_vec();
+            let acts = make_acts(&make_x(token_cols));
+            token_reference = vec![0.0f32; token_rows];
+            matvec_baseline_q6(data, token_rows, token_cols, &acts,
+                               &mut token_reference);
+        }
+    }
+
+    // Phase 2: token_embd stream, each variant paired vs r32-i8 anchor.
+    {
+        let rows = token_rows;
+        let cols = token_cols;
+        let data = &token_data[..];
+        let acts = make_acts(&make_x(cols));
+        let acts_alt = make_acts(&make_x_alt(cols));
+        let anchor = time_convert_q6(data, rows, cols, 32, 1,
+                                     "token_embd", "r32-i8");
+        let empty = empty_reps();
+        check_sampled_t(0, data, cols, &acts, &acts_alt, &empty, &anchor);
+        let mut out = vec![0.0f32; rows];
+        matvec_r32_q6(&anchor, &acts, &mut out);
+        compare_out("token_embd", "r32-i8", &token_reference, &out);
+        bench_token_baseline(data, &anchor, rows, cols, &acts, 10);
+        let sample: [usize; 9] =
+            [0, 1, 31, 32, 9707, 50000, 100000, 151645, 151935];
+        let mut id = 1;
+        while id < 23 {
+            let reps = build_reps_one(id, data, rows, cols, "token_embd");
+            if id == 14 {
+                check_fold_rows(data, cols, &acts, &reps.fold, &sample,
+                                "token_embd-sampled");
+            } else {
+                check_sampled_t(id, data, cols, &acts, &acts_alt,
+                                &reps, &anchor);
+            }
+            matvec_variant(id, &reps, &anchor, &acts, &mut out);
+            compare_out("token_embd", variant_label(id),
+                        &token_reference, &out);
+            bench_token_pair(id, &reps, &anchor, rows, cols, &acts, 20);
+            id += 1;
+        }
+    }
+    println!("DONE");
+}
+

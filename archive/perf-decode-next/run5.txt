@@ -1,0 +1,202 @@
+file len=396705472 data_start=5952192 tensors=310
+build_actvec cols=1024 bytes=65536 best_ns=731 median_ns=741 checksum=-79
+build_actvec cols=3072 bytes=196608 best_ns=2173 median_ns=2204 checksum=-79
+tensor blk.0.attn_q.weight type=12 dims=1024,2048 bytes=1179648
+oracle attn_q variant=base-x16-u4 rows=2048 bad_bits=0
+compare attn_q variant=2acci-u2 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=2acci-u4 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=pb-halves-u4 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=pb-2acci-u2 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=la-u4 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=meta16 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=pb-excl rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=pb-2acci-excl rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=meta16-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=slice-u4 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=q16-u4 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=i32acc rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=slice-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+compare attn_q variant=slice-meta16-u8 rows=2048 max_abs_diff=0.000000000e0 bad_bits=0
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0761 median_ms=0.0784 gelem_s_best=27.549 gb_s_orig_best=15.496 gb_s_rep_best=16.357 checksum=2.714127660e1
+bench attn_q variant=2acci-u2 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0804 median_ms=0.0829 gelem_s_best=26.074 gb_s_orig_best=14.667 gb_s_rep_best=15.482 checksum=2.714127660e1
+paired attn_q variant=2acci-u2 ratio_best_round=1.0119 ratio_median_round=0.9439 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0766 median_ms=0.0787 gelem_s_best=27.362 gb_s_orig_best=15.391 gb_s_rep_best=16.246 checksum=2.714127660e1
+bench attn_q variant=2acci-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0807 median_ms=0.0823 gelem_s_best=25.987 gb_s_orig_best=14.618 gb_s_rep_best=15.430 checksum=2.714127660e1
+paired attn_q variant=2acci-u4 ratio_best_round=647.0812 ratio_median_round=0.9559 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0766 median_ms=0.0775 gelem_s_best=27.362 gb_s_orig_best=15.391 gb_s_rep_best=16.246 checksum=2.714127660e1
+bench attn_q variant=pb-halves-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0864 median_ms=0.0876 gelem_s_best=24.267 gb_s_orig_best=13.650 gb_s_rep_best=14.409 checksum=2.714127660e1
+paired attn_q variant=pb-halves-u4 ratio_best_round=1.4340 ratio_median_round=0.8855 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0782 median_ms=0.0789 gelem_s_best=26.833 gb_s_orig_best=15.093 gb_s_rep_best=15.932 checksum=2.714127660e1
+bench attn_q variant=pb-2acci-u2 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0986 median_ms=0.0992 gelem_s_best=21.268 gb_s_orig_best=11.963 gb_s_rep_best=12.628 checksum=2.714127660e1
+paired attn_q variant=pb-2acci-u2 ratio_best_round=1.1844 ratio_median_round=0.7959 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0782 median_ms=0.0788 gelem_s_best=26.819 gb_s_orig_best=15.086 gb_s_rep_best=15.924 checksum=2.714127660e1
+bench attn_q variant=u8 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0781 median_ms=0.0797 gelem_s_best=26.839 gb_s_orig_best=15.097 gb_s_rep_best=15.936 checksum=2.714127660e1
+paired attn_q variant=u8 ratio_best_round=1.6252 ratio_median_round=0.9917 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0767 median_ms=0.0783 gelem_s_best=27.326 gb_s_orig_best=15.371 gb_s_rep_best=16.225 checksum=2.714127660e1
+bench attn_q variant=la-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0805 median_ms=0.0824 gelem_s_best=26.061 gb_s_orig_best=14.659 gb_s_rep_best=15.474 checksum=2.714127660e1
+paired attn_q variant=la-u4 ratio_best_round=1.4877 ratio_median_round=0.9501 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0767 median_ms=0.0774 gelem_s_best=27.333 gb_s_orig_best=15.375 gb_s_rep_best=16.229 checksum=2.714127660e1
+bench attn_q variant=meta16 elems=2097152 orig_bytes=1179648 rep_bytes=1376256 rounds=120 best_ms=0.0731 median_ms=0.0741 gelem_s_best=28.673 gb_s_orig_best=16.129 gb_s_rep_best=18.817 checksum=2.714127660e1
+paired attn_q variant=meta16 ratio_best_round=1.7825 ratio_median_round=1.0449 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0767 median_ms=0.0785 gelem_s_best=27.355 gb_s_orig_best=15.387 gb_s_rep_best=16.242 checksum=2.714127660e1
+bench attn_q variant=pb-excl elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0862 median_ms=0.0881 gelem_s_best=24.337 gb_s_orig_best=13.690 gb_s_rep_best=14.450 checksum=2.714127660e1
+paired attn_q variant=pb-excl ratio_best_round=1.1637 ratio_median_round=0.8908 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0782 median_ms=0.0789 gelem_s_best=26.809 gb_s_orig_best=15.080 gb_s_rep_best=15.918 checksum=2.714127660e1
+bench attn_q variant=pb-2acci-excl elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0978 median_ms=0.0984 gelem_s_best=21.437 gb_s_orig_best=12.059 gb_s_rep_best=12.728 checksum=2.714127660e1
+paired attn_q variant=pb-2acci-excl ratio_best_round=1.1892 ratio_median_round=0.8018 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0768 median_ms=0.0785 gelem_s_best=27.308 gb_s_orig_best=15.361 gb_s_rep_best=16.214 checksum=2.714127660e1
+bench attn_q variant=meta16-u8 elems=2097152 orig_bytes=1179648 rep_bytes=1376256 rounds=120 best_ms=0.0752 median_ms=0.0773 gelem_s_best=27.872 gb_s_orig_best=15.678 gb_s_rep_best=18.291 checksum=2.714127660e1
+paired attn_q variant=meta16-u8 ratio_best_round=286.2039 ratio_median_round=1.0134 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0781 median_ms=0.0789 gelem_s_best=26.860 gb_s_orig_best=15.109 gb_s_rep_best=15.948 checksum=2.714127660e1
+bench attn_q variant=slice-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0778 median_ms=0.0784 gelem_s_best=26.950 gb_s_orig_best=15.159 gb_s_rep_best=16.001 checksum=2.714127660e1
+paired attn_q variant=slice-u4 ratio_best_round=5.3485 ratio_median_round=1.0065 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0780 median_ms=0.0788 gelem_s_best=26.881 gb_s_orig_best=15.120 gb_s_rep_best=15.960 checksum=2.714127660e1
+bench attn_q variant=q16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0798 median_ms=0.0810 gelem_s_best=26.274 gb_s_orig_best=14.779 gb_s_rep_best=15.600 checksum=2.714127660e1
+paired attn_q variant=q16-u4 ratio_best_round=1.4366 ratio_median_round=0.9726 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0768 median_ms=0.0787 gelem_s_best=27.316 gb_s_orig_best=15.365 gb_s_rep_best=16.219 checksum=2.714127660e1
+bench attn_q variant=i32acc elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.1415 median_ms=0.1449 gelem_s_best=14.819 gb_s_orig_best=8.335 gb_s_rep_best=8.799 checksum=2.714127660e1
+paired attn_q variant=i32acc ratio_best_round=2.6033 ratio_median_round=0.5424 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0768 median_ms=0.0781 gelem_s_best=27.301 gb_s_orig_best=15.357 gb_s_rep_best=16.210 checksum=2.714127660e1
+bench attn_q variant=slice-u8 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0758 median_ms=0.0772 gelem_s_best=27.658 gb_s_orig_best=15.558 gb_s_rep_best=16.422 checksum=2.714127660e1
+paired attn_q variant=slice-u8 ratio_best_round=1.5133 ratio_median_round=1.0122 rounds=120
+bench attn_q variant=base-x16-u4 elems=2097152 orig_bytes=1179648 rep_bytes=1245184 rounds=120 best_ms=0.0780 median_ms=0.0786 gelem_s_best=26.894 gb_s_orig_best=15.128 gb_s_rep_best=15.969 checksum=2.714127660e1
+bench attn_q variant=slice-meta16-u8 elems=2097152 orig_bytes=1179648 rep_bytes=1376256 rounds=120 best_ms=0.0734 median_ms=0.0742 gelem_s_best=28.583 gb_s_orig_best=16.078 gb_s_rep_best=18.758 checksum=2.714127660e1
+paired attn_q variant=slice-meta16-u8 ratio_best_round=1.4250 ratio_median_round=1.0600 rounds=120
+tensor blk.0.ffn_gate.weight type=12 dims=1024,3072 bytes=1769472
+oracle ffn_gate variant=base-x16-u4 rows=3072 bad_bits=0
+compare ffn_gate variant=2acci-u2 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=2acci-u4 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=pb-halves-u4 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=pb-2acci-u2 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=u8 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=la-u4 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=meta16 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=pb-excl rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=pb-2acci-excl rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=meta16-u8 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=slice-u4 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=q16-u4 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=i32acc rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=slice-u8 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_gate variant=slice-meta16-u8 rows=3072 max_abs_diff=0.000000000e0 bad_bits=0
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1137 median_ms=0.1155 gelem_s_best=27.659 gb_s_orig_best=15.558 gb_s_rep_best=16.423 checksum=1.285564423e2
+bench ffn_gate variant=2acci-u2 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1240 median_ms=0.1259 gelem_s_best=25.368 gb_s_orig_best=14.269 gb_s_rep_best=15.062 checksum=1.285564423e2
+paired ffn_gate variant=2acci-u2 ratio_best_round=1.4796 ratio_median_round=0.9170 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1138 median_ms=0.1142 gelem_s_best=27.645 gb_s_orig_best=15.550 gb_s_rep_best=16.414 checksum=1.285564423e2
+bench ffn_gate variant=2acci-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1242 median_ms=0.1252 gelem_s_best=25.319 gb_s_orig_best=14.242 gb_s_rep_best=15.033 checksum=1.285564423e2
+paired ffn_gate variant=2acci-u4 ratio_best_round=1.1747 ratio_median_round=0.9122 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1139 median_ms=0.1160 gelem_s_best=27.618 gb_s_orig_best=15.535 gb_s_rep_best=16.398 checksum=1.285564423e2
+bench ffn_gate variant=pb-halves-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1316 median_ms=0.1343 gelem_s_best=23.899 gb_s_orig_best=13.443 gb_s_rep_best=14.190 checksum=1.285564423e2
+paired ffn_gate variant=pb-halves-u4 ratio_best_round=1.8391 ratio_median_round=0.8635 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1133 median_ms=0.1138 gelem_s_best=27.765 gb_s_orig_best=15.618 gb_s_rep_best=16.485 checksum=1.285564423e2
+bench ffn_gate variant=pb-2acci-u2 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1462 median_ms=0.1474 gelem_s_best=21.509 gb_s_orig_best=12.099 gb_s_rep_best=12.771 checksum=1.285564423e2
+paired ffn_gate variant=pb-2acci-u2 ratio_best_round=1.2933 ratio_median_round=0.7725 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1132 median_ms=0.1137 gelem_s_best=27.784 gb_s_orig_best=15.629 gb_s_rep_best=16.497 checksum=1.285564423e2
+bench ffn_gate variant=u8 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1158 median_ms=0.1172 gelem_s_best=27.176 gb_s_orig_best=15.286 gb_s_rep_best=16.136 checksum=1.285564423e2
+paired ffn_gate variant=u8 ratio_best_round=1.3032 ratio_median_round=0.9726 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1113 median_ms=0.1139 gelem_s_best=28.252 gb_s_orig_best=15.892 gb_s_rep_best=16.774 checksum=1.285564423e2
+bench ffn_gate variant=la-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1194 median_ms=0.1245 gelem_s_best=26.344 gb_s_orig_best=14.819 gb_s_rep_best=15.642 checksum=1.285564423e2
+paired ffn_gate variant=la-u4 ratio_best_round=1.4267 ratio_median_round=0.9188 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1115 median_ms=0.1165 gelem_s_best=28.221 gb_s_orig_best=15.874 gb_s_rep_best=16.756 checksum=1.285564423e2
+bench ffn_gate variant=meta16 elems=3145728 orig_bytes=1769472 rep_bytes=2064384 rounds=100 best_ms=0.1134 median_ms=0.1196 gelem_s_best=27.735 gb_s_orig_best=15.601 gb_s_rep_best=18.201 checksum=1.285564423e2
+paired ffn_gate variant=meta16 ratio_best_round=3.4453 ratio_median_round=0.9735 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1134 median_ms=0.1140 gelem_s_best=27.752 gb_s_orig_best=15.611 gb_s_rep_best=16.478 checksum=1.285564423e2
+bench ffn_gate variant=pb-excl elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1288 median_ms=0.1313 gelem_s_best=24.428 gb_s_orig_best=13.741 gb_s_rep_best=14.504 checksum=1.285564423e2
+paired ffn_gate variant=pb-excl ratio_best_round=1.1872 ratio_median_round=0.8722 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1114 median_ms=0.1173 gelem_s_best=28.247 gb_s_orig_best=15.889 gb_s_rep_best=16.771 checksum=1.285564423e2
+bench ffn_gate variant=pb-2acci-excl elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1436 median_ms=0.1497 gelem_s_best=21.904 gb_s_orig_best=12.321 gb_s_rep_best=13.005 checksum=1.285564423e2
+paired ffn_gate variant=pb-2acci-excl ratio_best_round=1.1895 ratio_median_round=0.7803 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1160 median_ms=0.1176 gelem_s_best=27.117 gb_s_orig_best=15.254 gb_s_rep_best=16.101 checksum=1.285564423e2
+bench ffn_gate variant=meta16-u8 elems=3145728 orig_bytes=1769472 rep_bytes=2064384 rounds=100 best_ms=0.1173 median_ms=0.1196 gelem_s_best=26.824 gb_s_orig_best=15.088 gb_s_rep_best=17.603 checksum=1.285564423e2
+paired ffn_gate variant=meta16-u8 ratio_best_round=1.2744 ratio_median_round=0.9832 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1159 median_ms=0.1174 gelem_s_best=27.143 gb_s_orig_best=15.268 gb_s_rep_best=16.116 checksum=1.285564423e2
+bench ffn_gate variant=slice-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1173 median_ms=0.1195 gelem_s_best=26.817 gb_s_orig_best=15.084 gb_s_rep_best=15.922 checksum=1.285564423e2
+paired ffn_gate variant=slice-u4 ratio_best_round=1.4200 ratio_median_round=0.9863 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1115 median_ms=0.1162 gelem_s_best=28.216 gb_s_orig_best=15.872 gb_s_rep_best=16.753 checksum=1.285564423e2
+bench ffn_gate variant=q16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1159 median_ms=0.1218 gelem_s_best=27.136 gb_s_orig_best=15.264 gb_s_rep_best=16.112 checksum=1.285564423e2
+paired ffn_gate variant=q16-u4 ratio_best_round=1.2724 ratio_median_round=0.9539 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1142 median_ms=0.2314 gelem_s_best=27.546 gb_s_orig_best=15.494 gb_s_rep_best=16.355 checksum=1.285564423e2
+bench ffn_gate variant=i32acc elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.2143 median_ms=0.3979 gelem_s_best=14.680 gb_s_orig_best=8.257 gb_s_rep_best=8.716 checksum=1.285564423e2
+paired ffn_gate variant=i32acc ratio_best_round=67.5491 ratio_median_round=0.5645 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.2317 median_ms=0.2438 gelem_s_best=13.579 gb_s_orig_best=7.638 gb_s_rep_best=8.063 checksum=1.285564423e2
+bench ffn_gate variant=slice-u8 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1880 median_ms=0.2291 gelem_s_best=16.730 gb_s_orig_best=9.410 gb_s_rep_best=9.933 checksum=1.285564423e2
+paired ffn_gate variant=slice-u8 ratio_best_round=1.3194 ratio_median_round=1.0591 rounds=100
+bench ffn_gate variant=base-x16-u4 elems=3145728 orig_bytes=1769472 rep_bytes=1867776 rounds=100 best_ms=0.1115 median_ms=0.1172 gelem_s_best=28.203 gb_s_orig_best=15.864 gb_s_rep_best=16.746 checksum=1.285564423e2
+bench ffn_gate variant=slice-meta16-u8 elems=3145728 orig_bytes=1769472 rep_bytes=2064384 rounds=100 best_ms=0.1103 median_ms=0.1315 gelem_s_best=28.521 gb_s_orig_best=16.043 gb_s_rep_best=18.717 checksum=1.285564423e2
+paired ffn_gate variant=slice-meta16-u8 ratio_best_round=1.5606 ratio_median_round=1.0061 rounds=100
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4235 median_ms=2.4698 gelem_s_best=24.229 gb_s_orig_best=13.629 gb_s_rep_best=14.386 checksum=1.916006207e1
+bench stream28_attn_q variant=2acci-u2 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.5206 median_ms=2.5675 gelem_s_best=23.296 gb_s_orig_best=13.104 gb_s_rep_best=13.832 checksum=1.916006207e1
+paired stream28_attn_q variant=2acci-u2 ratio_best_round=1.4501 ratio_median_round=0.9666 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.3988 median_ms=2.4946 gelem_s_best=24.479 gb_s_orig_best=13.770 gb_s_rep_best=14.535 checksum=1.916006207e1
+bench stream28_attn_q variant=2acci-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.5305 median_ms=2.5962 gelem_s_best=23.205 gb_s_orig_best=13.053 gb_s_rep_best=13.778 checksum=1.916006207e1
+paired stream28_attn_q variant=2acci-u4 ratio_best_round=12.3580 ratio_median_round=0.9528 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4271 median_ms=2.5244 gelem_s_best=24.193 gb_s_orig_best=13.609 gb_s_rep_best=14.365 checksum=1.916006207e1
+bench stream28_attn_q variant=pb-halves-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=3.7041 median_ms=3.8217 gelem_s_best=15.853 gb_s_orig_best=8.917 gb_s_rep_best=9.413 checksum=1.916006207e1
+paired stream28_attn_q variant=pb-halves-u4 ratio_best_round=7.5010 ratio_median_round=0.6617 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4405 median_ms=2.5316 gelem_s_best=24.061 gb_s_orig_best=13.534 gb_s_rep_best=14.286 checksum=1.916006207e1
+bench stream28_attn_q variant=pb-2acci-u2 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=3.8715 median_ms=4.0272 gelem_s_best=15.167 gb_s_orig_best=8.532 gb_s_rep_best=9.006 checksum=1.916006207e1
+paired stream28_attn_q variant=pb-2acci-u2 ratio_best_round=0.8962 ratio_median_round=0.6309 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4456 median_ms=2.5673 gelem_s_best=24.010 gb_s_orig_best=13.506 gb_s_rep_best=14.256 checksum=1.916006207e1
+bench stream28_attn_q variant=u8 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4371 median_ms=2.5367 gelem_s_best=24.094 gb_s_orig_best=13.553 gb_s_rep_best=14.306 checksum=1.916006207e1
+paired stream28_attn_q variant=u8 ratio_best_round=12.0870 ratio_median_round=1.0160 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4404 median_ms=2.5117 gelem_s_best=24.062 gb_s_orig_best=13.535 gb_s_rep_best=14.287 checksum=1.916006207e1
+bench stream28_attn_q variant=la-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.6138 median_ms=2.7269 gelem_s_best=22.465 gb_s_orig_best=12.637 gb_s_rep_best=13.339 checksum=1.916006207e1
+paired stream28_attn_q variant=la-u4 ratio_best_round=9.4245 ratio_median_round=0.9209 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4298 median_ms=2.4898 gelem_s_best=24.166 gb_s_orig_best=13.594 gb_s_rep_best=14.349 checksum=1.916006207e1
+bench stream28_attn_q variant=meta16 elems=58720256 orig_bytes=33030144 rep_bytes=38535168 rounds=25 best_ms=2.4365 median_ms=2.4785 gelem_s_best=24.101 gb_s_orig_best=13.557 gb_s_rep_best=15.816 checksum=1.916006207e1
+paired stream28_attn_q variant=meta16 ratio_best_round=11.2431 ratio_median_round=1.0033 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4370 median_ms=2.4957 gelem_s_best=24.096 gb_s_orig_best=13.554 gb_s_rep_best=14.307 checksum=1.916006207e1
+bench stream28_attn_q variant=pb-excl elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=3.6865 median_ms=3.7303 gelem_s_best=15.929 gb_s_orig_best=8.960 gb_s_rep_best=9.458 checksum=1.916006207e1
+paired stream28_attn_q variant=pb-excl ratio_best_round=0.7076 ratio_median_round=0.6650 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4236 median_ms=2.4931 gelem_s_best=24.228 gb_s_orig_best=13.628 gb_s_rep_best=14.385 checksum=1.916006207e1
+bench stream28_attn_q variant=pb-2acci-excl elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=3.8138 median_ms=3.9433 gelem_s_best=15.397 gb_s_orig_best=8.661 gb_s_rep_best=9.142 checksum=1.916006207e1
+paired stream28_attn_q variant=pb-2acci-excl ratio_best_round=0.9617 ratio_median_round=0.6355 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4179 median_ms=2.4949 gelem_s_best=24.286 gb_s_orig_best=13.661 gb_s_rep_best=14.420 checksum=1.916006207e1
+bench stream28_attn_q variant=meta16-u8 elems=58720256 orig_bytes=33030144 rep_bytes=38535168 rounds=25 best_ms=2.4266 median_ms=2.5076 gelem_s_best=24.199 gb_s_orig_best=13.612 gb_s_rep_best=15.880 checksum=1.916006207e1
+paired stream28_attn_q variant=meta16-u8 ratio_best_round=10.9287 ratio_median_round=0.9917 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4037 median_ms=2.4612 gelem_s_best=24.429 gb_s_orig_best=13.741 gb_s_rep_best=14.505 checksum=1.916006207e1
+bench stream28_attn_q variant=slice-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.3613 median_ms=2.4262 gelem_s_best=24.868 gb_s_orig_best=13.988 gb_s_rep_best=14.765 checksum=1.916006207e1
+paired stream28_attn_q variant=slice-u4 ratio_best_round=13.0473 ratio_median_round=1.0248 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4311 median_ms=2.4814 gelem_s_best=24.154 gb_s_orig_best=13.587 gb_s_rep_best=14.341 checksum=1.916006207e1
+bench stream28_attn_q variant=q16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4885 median_ms=2.5354 gelem_s_best=23.597 gb_s_orig_best=13.273 gb_s_rep_best=14.010 checksum=1.916006207e1
+paired stream28_attn_q variant=q16-u4 ratio_best_round=1.0249 ratio_median_round=0.9769 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4185 median_ms=2.4762 gelem_s_best=24.279 gb_s_orig_best=13.657 gb_s_rep_best=14.416 checksum=1.916006207e1
+bench stream28_attn_q variant=i32acc elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=4.1504 median_ms=4.2571 gelem_s_best=14.148 gb_s_orig_best=7.958 gb_s_rep_best=8.400 checksum=1.916006207e1
+paired stream28_attn_q variant=i32acc ratio_best_round=7.3640 ratio_median_round=0.5869 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4185 median_ms=2.4922 gelem_s_best=24.280 gb_s_orig_best=13.657 gb_s_rep_best=14.416 checksum=1.916006207e1
+bench stream28_attn_q variant=slice-u8 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.3849 median_ms=2.4619 gelem_s_best=24.621 gb_s_orig_best=13.850 gb_s_rep_best=14.619 checksum=1.916006207e1
+paired stream28_attn_q variant=slice-u8 ratio_best_round=9.0216 ratio_median_round=1.0063 rounds=25
+bench stream28_attn_q variant=base-x16-u4 elems=58720256 orig_bytes=33030144 rep_bytes=34865152 rounds=25 best_ms=2.4576 median_ms=2.5645 gelem_s_best=23.893 gb_s_orig_best=13.440 gb_s_rep_best=14.187 checksum=1.916006207e1
+bench stream28_attn_q variant=slice-meta16-u8 elems=58720256 orig_bytes=33030144 rep_bytes=38535168 rounds=25 best_ms=2.3767 median_ms=2.4939 gelem_s_best=24.706 gb_s_orig_best=13.897 gb_s_rep_best=16.214 checksum=1.916006207e1
+paired stream28_attn_q variant=slice-meta16-u8 ratio_best_round=14.0805 ratio_median_round=1.0144 rounds=25
+tensor blk.0.ffn_down.weight type=14 dims=3072,1024 bytes=2580480
+oracle ffn_down variant=base-2acci rows=1024 bad_bits=0
+compare ffn_down variant=pb rows=1024 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_down variant=pb-excl rows=1024 max_abs_diff=0.000000000e0 bad_bits=0
+compare ffn_down variant=q16 rows=1024 max_abs_diff=0.000000000e0 bad_bits=0
+bench ffn_down variant=base-2acci elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1234 median_ms=0.1243 gelem_s_best=25.499 gb_s_orig_best=20.917 gb_s_rep_best=27.491 checksum=9.530471563e1
+bench ffn_down variant=pb elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1495 median_ms=0.1510 gelem_s_best=21.038 gb_s_orig_best=17.258 gb_s_rep_best=22.682 checksum=9.530471563e1
+paired ffn_down variant=pb ratio_best_round=2.3386 ratio_median_round=0.8241 rounds=100
+bench ffn_down variant=base-2acci elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1225 median_ms=0.1240 gelem_s_best=25.683 gb_s_orig_best=21.068 gb_s_rep_best=27.689 checksum=9.530471563e1
+bench ffn_down variant=pb-excl elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1450 median_ms=0.1486 gelem_s_best=21.688 gb_s_orig_best=17.791 gb_s_rep_best=23.382 checksum=9.530471563e1
+paired ffn_down variant=pb-excl ratio_best_round=75.5576 ratio_median_round=0.8368 rounds=100
+bench ffn_down variant=base-2acci elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1217 median_ms=0.1236 gelem_s_best=25.856 gb_s_orig_best=21.210 gb_s_rep_best=27.876 checksum=9.530471563e1
+bench ffn_down variant=q16 elems=3145728 orig_bytes=2580480 rep_bytes=3391488 rounds=100 best_ms=0.1247 median_ms=0.1255 gelem_s_best=25.227 gb_s_orig_best=20.694 gb_s_rep_best=27.198 checksum=9.530471563e1
+paired ffn_down variant=q16 ratio_best_round=1.3343 ratio_median_round=0.9773 rounds=100
+tensor token_embd.weight type=14 dims=1024,151936 bytes=127626240
+convert token_embd ms=666.785
+oracle token_embd variant=base-2acci sampled_rows=16 bad_bits=0
+compare token_embd variant=pb rows=151936 max_abs_diff=0.000000000e0 bad_bits=0
+compare token_embd variant=pb-excl rows=151936 max_abs_diff=0.000000000e0 bad_bits=0
+compare token_embd variant=q16 rows=151936 max_abs_diff=0.000000000e0 bad_bits=0
+bench token_embd variant=base-2acci elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=7.8801 median_ms=8.3721 gelem_s_best=19.744 gb_s_orig_best=16.196 gb_s_rep_best=21.286 checksum=-3.208102226e1
+bench token_embd variant=pb elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=15.0183 median_ms=15.3338 gelem_s_best=10.360 gb_s_orig_best=8.498 gb_s_rep_best=11.169 checksum=-3.208102226e1
+paired token_embd variant=pb ratio_best_round=2.2073 ratio_median_round=0.5360 rounds=15
+bench token_embd variant=base-2acci elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=7.8622 median_ms=8.0179 gelem_s_best=19.789 gb_s_orig_best=16.233 gb_s_rep_best=21.335 checksum=-3.208102226e1
+bench token_embd variant=pb-excl elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=14.2417 median_ms=15.0137 gelem_s_best=10.924 gb_s_orig_best=8.961 gb_s_rep_best=11.778 checksum=-3.208102226e1
+paired token_embd variant=pb-excl ratio_best_round=2.2347 ratio_median_round=0.5439 rounds=15
+bench token_embd variant=base-2acci elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=7.6033 median_ms=7.8704 gelem_s_best=20.463 gb_s_orig_best=16.786 gb_s_rep_best=22.061 checksum=-3.208102226e1
+bench token_embd variant=q16 elems=155582464 orig_bytes=127626240 rep_bytes=167737344 rounds=15 best_ms=7.7471 median_ms=7.9946 gelem_s_best=20.083 gb_s_orig_best=16.474 gb_s_rep_best=21.652 checksum=-3.208102226e1
+paired token_embd variant=q16 ratio_best_round=4.2288 ratio_median_round=0.9870 rounds=15
+DONE

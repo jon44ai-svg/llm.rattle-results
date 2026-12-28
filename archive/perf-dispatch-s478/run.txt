@@ -1,0 +1,54 @@
+== run1 loadavg: 8.08 6.20 5.39 9/486 76613 ==
+exact curAA        checksum=c3a1bf198736cc12 MATCH
+exact preresolved  checksum=c3a1bf198736cc12 MATCH
+exact nodispatch   checksum=c3a1bf198736cc12 MATCH
+exact shuffled     checksum=c3a1bf198736cc12 MATCH
+exact misc58 checksum=58 (expect 58)
+sink=14282192700020809087 rounds=31 steps/round=5000 [VM t1 CPU-time]
+cur          median_us_per_step=0.363 min=0.349 max=0.673
+curAA        median_us_per_step=0.357 min=0.348 max=0.632
+preresolved  median_us_per_step=0.614 min=0.591 max=0.774
+nodispatch   median_us_per_step=0.123 min=0.119 max=0.209
+shuffled     median_us_per_step=0.384 min=0.373 max=0.481
+misc58       median_us_per_step=0.104 min=0.101 max=0.122
+clock284     median_us_per_step=17.372 min=16.874 max=18.295
+clock1       median_us_per_step=0.059 min=0.057 max=0.076
+clock0       median_us_per_step=0.000 min=0.000 max=0.001
+paired curAA        ratio_vs_cur_median=0.9980 range=[0.9665,1.3648] cur_minus_variant_us_median=0.001 range=[0.012,-0.127]
+paired preresolved  ratio_vs_cur_median=1.6952 range=[1.6430,1.6952] cur_minus_variant_us_median=-0.247 range=[-0.234,-0.243]
+paired nodispatch   ratio_vs_cur_median=0.3392 range=[0.3410,0.3538] cur_minus_variant_us_median=0.240 range=[0.239,0.225]
+paired shuffled     ratio_vs_cur_median=1.0527 range=[1.0325,1.0692] cur_minus_variant_us_median=-0.019 range=[-0.012,-0.024]
+paired misc58       ratio_vs_cur_median=0.2874 range=[0.2862,0.2978] cur_minus_variant_us_median=0.259 range=[0.259,0.245]
+paired clock284     ratio_vs_cur_median=48.2367 range=[47.5628,48.8613] cur_minus_variant_us_median=-17.021 range=[-16.917,-16.697]
+paired clock1       ratio_vs_cur_median=0.1595 range=[0.1628,0.1733] cur_minus_variant_us_median=0.305 range=[0.304,0.288]
+paired clock0       ratio_vs_cur_median=0.0007 range=[0.0007,0.0008] cur_minus_variant_us_median=0.363 range=[0.363,0.349]
+paired clock284     minus_clock0_us_median=17.372 range=[17.280,17.045]
+paired clock1       minus_clock0_us_median=0.058 range=[0.059,0.060]
+== run1 done loadavg: 9.77 6.89 5.66 9/490 77085 ==
+== run2 loadavg: 9.77 6.89 5.66 9/490 77086 ==
+exact curAA        checksum=c3a1bf198736cc12 MATCH
+exact preresolved  checksum=c3a1bf198736cc12 MATCH
+exact nodispatch   checksum=c3a1bf198736cc12 MATCH
+exact shuffled     checksum=c3a1bf198736cc12 MATCH
+exact misc58 checksum=58 (expect 58)
+sink=14282192697886974104 rounds=31 steps/round=5000 [VM t1 CPU-time]
+cur          median_us_per_step=0.364 min=0.349 max=0.500
+curAA        median_us_per_step=0.355 min=0.348 max=0.409
+preresolved  median_us_per_step=0.606 min=0.587 max=0.676
+nodispatch   median_us_per_step=0.123 min=0.119 max=0.135
+shuffled     median_us_per_step=0.382 min=0.374 max=0.440
+misc58       median_us_per_step=0.103 min=0.101 max=0.136
+clock284     median_us_per_step=17.327 min=16.982 max=21.075
+clock1       median_us_per_step=0.057 min=0.057 max=0.121
+clock0       median_us_per_step=0.000 min=0.000 max=0.001
+paired curAA        ratio_vs_cur_median=0.9821 range=[0.9644,0.9793] cur_minus_variant_us_median=0.006 range=[0.013,0.007]
+paired preresolved  ratio_vs_cur_median=1.6707 range=[1.6205,1.7037] cur_minus_variant_us_median=-0.241 range=[-0.228,-0.253]
+paired nodispatch   ratio_vs_cur_median=0.3369 range=[0.3369,0.3404] cur_minus_variant_us_median=0.243 range=[0.244,0.237]
+paired shuffled     ratio_vs_cur_median=1.0533 range=[1.0279,1.0437] cur_minus_variant_us_median=-0.019 range=[-0.010,-0.016]
+paired misc58       ratio_vs_cur_median=0.2824 range=[0.2821,0.2862] cur_minus_variant_us_median=0.262 range=[0.264,0.256]
+paired clock284     ratio_vs_cur_median=47.7535 range=[46.8507,47.9219] cur_minus_variant_us_median=-16.943 range=[-16.873,-16.844]
+paired clock1       ratio_vs_cur_median=0.1588 range=[0.1549,0.1645] cur_minus_variant_us_median=0.307 range=[0.311,0.300]
+paired clock0       ratio_vs_cur_median=0.0007 range=[0.0007,0.0007] cur_minus_variant_us_median=0.364 range=[0.368,0.359]
+paired clock284     minus_clock0_us_median=17.326 range=[17.240,17.203]
+paired clock1       minus_clock0_us_median=0.057 range=[0.057,0.059]
+== run2 done loadavg: 9.18 7.03 5.74 14/481 77225 ==

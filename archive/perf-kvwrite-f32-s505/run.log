@@ -1,0 +1,19 @@
+s505 start loadavg=(4.00732421875, 5.82568359375, 5.09716796875) core=1
+{'bin': 'base', 'kv': 'f32', 'decode': 20.91, 'prefill': 39.89, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 11.97, 'pin_ok': True, 'load1': 3.39, 'round': 0}
+{'bin': 'cand', 'kv': 'f32', 'decode': 19.23, 'prefill': 36.5, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 12.03, 'pin_ok': True, 'load1': 2.64, 'round': 0}
+{'bin': 'cand', 'kv': 'f32', 'decode': 14.45, 'prefill': 38.35, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 14.45, 'pin_ok': True, 'load1': 2.53, 'round': 0}
+{'bin': 'base', 'kv': 'f32', 'decode': 17.42, 'prefill': 27.75, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 15.93, 'pin_ok': True, 'load1': 2.31, 'round': 0}
+{'bin': 'cand', 'kv': 'f32', 'decode': 18.47, 'prefill': 37.55, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 12.45, 'pin_ok': True, 'load1': 1.95, 'round': 1}
+{'bin': 'base', 'kv': 'f32', 'decode': 15.82, 'prefill': 34.17, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 15.05, 'pin_ok': True, 'load1': 1.52, 'round': 1}
+{'bin': 'base', 'kv': 'f32', 'decode': 18.46, 'prefill': 34.54, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 13.03, 'pin_ok': True, 'load1': 1.18, 'round': 1}
+{'bin': 'cand', 'kv': 'f32', 'decode': 18.18, 'prefill': 34.66, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 13.02, 'pin_ok': True, 'load1': 1.08, 'round': 1}
+{'bin': 'base', 'kv': 'f32', 'decode': 19.21, 'prefill': 34.88, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 12.64, 'pin_ok': True, 'load1': 2.8, 'round': 2}
+{'bin': 'cand', 'kv': 'f32', 'decode': 18.27, 'prefill': 37.84, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 12.58, 'pin_ok': True, 'load1': 3.29, 'round': 2}
+{'bin': 'cand', 'kv': 'f32', 'decode': 17.92, 'prefill': 33.85, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 13.27, 'pin_ok': True, 'load1': 4.46, 'round': 2}
+{'bin': 'base', 'kv': 'f32', 'decode': 11.65, 'prefill': 27.12, 'gen_sha': '6f9867799d6f', 'n_gen': 128, 'wall_s': 18.05, 'pin_ok': True, 'load1': 5.73, 'round': 2}
+{'bin': 'base', 'kv': 'f16', 'decode': 14.14, 'prefill': 22.49, 'gen_sha': '4a9dee8c4031', 'n_gen': 128, 'wall_s': 18.01, 'pin_ok': True, 'load1': 6.72, 'round': 0}
+{'bin': 'cand', 'kv': 'f16', 'decode': 12.02, 'prefill': 20.66, 'gen_sha': '4a9dee8c4031', 'n_gen': 128, 'wall_s': 19.74, 'pin_ok': True, 'load1': 7.08, 'round': 0}
+pins 14/14
+round 0 decode base=[20.91, 17.42] cand=[19.23, 14.45] ratio=0.8787
+round 1 decode base=[15.82, 18.46] cand=[18.47, 18.18] ratio=1.0691
+round 2 decode base=[19.21, 11.65] cand=[18.27, 17.92] ratio=1.1727

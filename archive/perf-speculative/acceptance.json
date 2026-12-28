@@ -1,0 +1,2002 @@
+{
+ "qa_sky": {
+  "kind": "gen",
+  "ctx_len": 49,
+  "target_len": 160,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 156,
+    "draft_rounds": 13,
+    "coverage": 0.08333333333333333,
+    "drafted": 26,
+    "accepted": 4,
+    "alpha_per_drafted": 0.15384615384615385,
+    "tokens_per_round": 1.0256410256410255,
+    "tokens": 160
+   },
+   "n2k4": {
+    "rounds": 156,
+    "draft_rounds": 13,
+    "coverage": 0.08333333333333333,
+    "drafted": 52,
+    "accepted": 4,
+    "alpha_per_drafted": 0.07692307692307693,
+    "tokens_per_round": 1.0256410256410255,
+    "tokens": 160
+   },
+   "n2k6": {
+    "rounds": 156,
+    "draft_rounds": 13,
+    "coverage": 0.08333333333333333,
+    "drafted": 78,
+    "accepted": 4,
+    "alpha_per_drafted": 0.05128205128205128,
+    "tokens_per_round": 1.0256410256410255,
+    "tokens": 160
+   },
+   "n2k8": {
+    "rounds": 156,
+    "draft_rounds": 13,
+    "coverage": 0.08333333333333333,
+    "drafted": 104,
+    "accepted": 4,
+    "alpha_per_drafted": 0.038461538461538464,
+    "tokens_per_round": 1.0256410256410255,
+    "tokens": 160
+   },
+   "n3k2": {
+    "rounds": 160,
+    "draft_rounds": 6,
+    "coverage": 0.0375,
+    "drafted": 12,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n3k4": {
+    "rounds": 160,
+    "draft_rounds": 6,
+    "coverage": 0.0375,
+    "drafted": 24,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n3k6": {
+    "rounds": 160,
+    "draft_rounds": 6,
+    "coverage": 0.0375,
+    "drafted": 36,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n3k8": {
+    "rounds": 160,
+    "draft_rounds": 6,
+    "coverage": 0.0375,
+    "drafted": 48,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k2": {
+    "rounds": 160,
+    "draft_rounds": 1,
+    "coverage": 0.00625,
+    "drafted": 2,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k4": {
+    "rounds": 160,
+    "draft_rounds": 1,
+    "coverage": 0.00625,
+    "drafted": 4,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k6": {
+    "rounds": 160,
+    "draft_rounds": 1,
+    "coverage": 0.00625,
+    "drafted": 6,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k8": {
+    "rounds": 160,
+    "draft_rounds": 1,
+    "coverage": 0.00625,
+    "drafted": 8,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k2": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k4": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k6": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k8": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   }
+  }
+ },
+ "code_fib": {
+  "kind": "gen",
+  "ctx_len": 54,
+  "target_len": 160,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 145,
+    "draft_rounds": 20,
+    "coverage": 0.13793103448275862,
+    "drafted": 40,
+    "accepted": 15,
+    "alpha_per_drafted": 0.375,
+    "tokens_per_round": 1.103448275862069,
+    "tokens": 160
+   },
+   "n2k4": {
+    "rounds": 144,
+    "draft_rounds": 19,
+    "coverage": 0.13194444444444445,
+    "drafted": 76,
+    "accepted": 16,
+    "alpha_per_drafted": 0.21052631578947367,
+    "tokens_per_round": 1.1111111111111112,
+    "tokens": 160
+   },
+   "n2k6": {
+    "rounds": 143,
+    "draft_rounds": 18,
+    "coverage": 0.1258741258741259,
+    "drafted": 107,
+    "accepted": 17,
+    "alpha_per_drafted": 0.1588785046728972,
+    "tokens_per_round": 1.118881118881119,
+    "tokens": 160
+   },
+   "n2k8": {
+    "rounds": 143,
+    "draft_rounds": 18,
+    "coverage": 0.1258741258741259,
+    "drafted": 140,
+    "accepted": 17,
+    "alpha_per_drafted": 0.12142857142857143,
+    "tokens_per_round": 1.118881118881119,
+    "tokens": 160
+   },
+   "n3k2": {
+    "rounds": 154,
+    "draft_rounds": 11,
+    "coverage": 0.07142857142857142,
+    "drafted": 22,
+    "accepted": 6,
+    "alpha_per_drafted": 0.2727272727272727,
+    "tokens_per_round": 1.0389610389610389,
+    "tokens": 160
+   },
+   "n3k4": {
+    "rounds": 152,
+    "draft_rounds": 9,
+    "coverage": 0.05921052631578947,
+    "drafted": 36,
+    "accepted": 8,
+    "alpha_per_drafted": 0.2222222222222222,
+    "tokens_per_round": 1.0526315789473684,
+    "tokens": 160
+   },
+   "n3k6": {
+    "rounds": 152,
+    "draft_rounds": 9,
+    "coverage": 0.05921052631578947,
+    "drafted": 53,
+    "accepted": 8,
+    "alpha_per_drafted": 0.1509433962264151,
+    "tokens_per_round": 1.0526315789473684,
+    "tokens": 160
+   },
+   "n3k8": {
+    "rounds": 152,
+    "draft_rounds": 9,
+    "coverage": 0.05921052631578947,
+    "drafted": 68,
+    "accepted": 8,
+    "alpha_per_drafted": 0.11764705882352941,
+    "tokens_per_round": 1.0526315789473684,
+    "tokens": 160
+   },
+   "n4k2": {
+    "rounds": 156,
+    "draft_rounds": 4,
+    "coverage": 0.02564102564102564,
+    "drafted": 8,
+    "accepted": 4,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.0256410256410255,
+    "tokens": 160
+   },
+   "n4k4": {
+    "rounds": 155,
+    "draft_rounds": 3,
+    "coverage": 0.01935483870967742,
+    "drafted": 12,
+    "accepted": 5,
+    "alpha_per_drafted": 0.4166666666666667,
+    "tokens_per_round": 1.032258064516129,
+    "tokens": 160
+   },
+   "n4k6": {
+    "rounds": 155,
+    "draft_rounds": 3,
+    "coverage": 0.01935483870967742,
+    "drafted": 18,
+    "accepted": 5,
+    "alpha_per_drafted": 0.2777777777777778,
+    "tokens_per_round": 1.032258064516129,
+    "tokens": 160
+   },
+   "n4k8": {
+    "rounds": 155,
+    "draft_rounds": 3,
+    "coverage": 0.01935483870967742,
+    "drafted": 23,
+    "accepted": 5,
+    "alpha_per_drafted": 0.21739130434782608,
+    "tokens_per_round": 1.032258064516129,
+    "tokens": 160
+   },
+   "n5k2": {
+    "rounds": 157,
+    "draft_rounds": 2,
+    "coverage": 0.012738853503184714,
+    "drafted": 4,
+    "accepted": 3,
+    "alpha_per_drafted": 0.75,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n5k4": {
+    "rounds": 157,
+    "draft_rounds": 2,
+    "coverage": 0.012738853503184714,
+    "drafted": 8,
+    "accepted": 3,
+    "alpha_per_drafted": 0.375,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n5k6": {
+    "rounds": 157,
+    "draft_rounds": 2,
+    "coverage": 0.012738853503184714,
+    "drafted": 12,
+    "accepted": 3,
+    "alpha_per_drafted": 0.25,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n5k8": {
+    "rounds": 157,
+    "draft_rounds": 2,
+    "coverage": 0.012738853503184714,
+    "drafted": 16,
+    "accepted": 3,
+    "alpha_per_drafted": 0.1875,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   }
+  }
+ },
+ "list_primes": {
+  "kind": "gen",
+  "ctx_len": 52,
+  "target_len": 160,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 138,
+    "draft_rounds": 68,
+    "coverage": 0.4927536231884058,
+    "drafted": 136,
+    "accepted": 23,
+    "alpha_per_drafted": 0.16911764705882354,
+    "tokens_per_round": 1.1594202898550725,
+    "tokens": 160
+   },
+   "n2k4": {
+    "rounds": 138,
+    "draft_rounds": 68,
+    "coverage": 0.4927536231884058,
+    "drafted": 272,
+    "accepted": 23,
+    "alpha_per_drafted": 0.08455882352941177,
+    "tokens_per_round": 1.1594202898550725,
+    "tokens": 160
+   },
+   "n2k6": {
+    "rounds": 138,
+    "draft_rounds": 68,
+    "coverage": 0.4927536231884058,
+    "drafted": 403,
+    "accepted": 23,
+    "alpha_per_drafted": 0.05707196029776675,
+    "tokens_per_round": 1.1594202898550725,
+    "tokens": 160
+   },
+   "n2k8": {
+    "rounds": 138,
+    "draft_rounds": 68,
+    "coverage": 0.4927536231884058,
+    "drafted": 532,
+    "accepted": 23,
+    "alpha_per_drafted": 0.043233082706766915,
+    "tokens_per_round": 1.1594202898550725,
+    "tokens": 160
+   },
+   "n3k2": {
+    "rounds": 159,
+    "draft_rounds": 37,
+    "coverage": 0.23270440251572327,
+    "drafted": 74,
+    "accepted": 1,
+    "alpha_per_drafted": 0.013513513513513514,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n3k4": {
+    "rounds": 159,
+    "draft_rounds": 37,
+    "coverage": 0.23270440251572327,
+    "drafted": 148,
+    "accepted": 1,
+    "alpha_per_drafted": 0.006756756756756757,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n3k6": {
+    "rounds": 159,
+    "draft_rounds": 37,
+    "coverage": 0.23270440251572327,
+    "drafted": 222,
+    "accepted": 1,
+    "alpha_per_drafted": 0.0045045045045045045,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n3k8": {
+    "rounds": 159,
+    "draft_rounds": 37,
+    "coverage": 0.23270440251572327,
+    "drafted": 296,
+    "accepted": 1,
+    "alpha_per_drafted": 0.0033783783783783786,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n4k2": {
+    "rounds": 160,
+    "draft_rounds": 4,
+    "coverage": 0.025,
+    "drafted": 8,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k4": {
+    "rounds": 160,
+    "draft_rounds": 4,
+    "coverage": 0.025,
+    "drafted": 16,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k6": {
+    "rounds": 160,
+    "draft_rounds": 4,
+    "coverage": 0.025,
+    "drafted": 24,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n4k8": {
+    "rounds": 160,
+    "draft_rounds": 4,
+    "coverage": 0.025,
+    "drafted": 32,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k2": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k4": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k6": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   },
+   "n5k8": {
+    "rounds": 160,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 160
+   }
+  }
+ },
+ "copy_para": {
+  "kind": "gen",
+  "ctx_len": 109,
+  "target_len": 102,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 68,
+    "draft_rounds": 23,
+    "coverage": 0.3382352941176471,
+    "drafted": 46,
+    "accepted": 34,
+    "alpha_per_drafted": 0.7391304347826086,
+    "tokens_per_round": 1.5,
+    "tokens": 102
+   },
+   "n2k4": {
+    "rounds": 62,
+    "draft_rounds": 17,
+    "coverage": 0.27419354838709675,
+    "drafted": 68,
+    "accepted": 40,
+    "alpha_per_drafted": 0.5882352941176471,
+    "tokens_per_round": 1.6451612903225807,
+    "tokens": 102
+   },
+   "n2k6": {
+    "rounds": 60,
+    "draft_rounds": 15,
+    "coverage": 0.25,
+    "drafted": 90,
+    "accepted": 42,
+    "alpha_per_drafted": 0.4666666666666667,
+    "tokens_per_round": 1.7,
+    "tokens": 102
+   },
+   "n2k8": {
+    "rounds": 60,
+    "draft_rounds": 15,
+    "coverage": 0.25,
+    "drafted": 120,
+    "accepted": 42,
+    "alpha_per_drafted": 0.35,
+    "tokens_per_round": 1.7,
+    "tokens": 102
+   },
+   "n3k2": {
+    "rounds": 76,
+    "draft_rounds": 19,
+    "coverage": 0.25,
+    "drafted": 38,
+    "accepted": 26,
+    "alpha_per_drafted": 0.6842105263157895,
+    "tokens_per_round": 1.3421052631578947,
+    "tokens": 102
+   },
+   "n3k4": {
+    "rounds": 72,
+    "draft_rounds": 15,
+    "coverage": 0.20833333333333334,
+    "drafted": 60,
+    "accepted": 30,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.4166666666666667,
+    "tokens": 102
+   },
+   "n3k6": {
+    "rounds": 70,
+    "draft_rounds": 13,
+    "coverage": 0.18571428571428572,
+    "drafted": 78,
+    "accepted": 32,
+    "alpha_per_drafted": 0.41025641025641024,
+    "tokens_per_round": 1.457142857142857,
+    "tokens": 102
+   },
+   "n3k8": {
+    "rounds": 69,
+    "draft_rounds": 12,
+    "coverage": 0.17391304347826086,
+    "drafted": 96,
+    "accepted": 33,
+    "alpha_per_drafted": 0.34375,
+    "tokens_per_round": 1.4782608695652173,
+    "tokens": 102
+   },
+   "n4k2": {
+    "rounds": 84,
+    "draft_rounds": 16,
+    "coverage": 0.19047619047619047,
+    "drafted": 32,
+    "accepted": 18,
+    "alpha_per_drafted": 0.5625,
+    "tokens_per_round": 1.2142857142857142,
+    "tokens": 102
+   },
+   "n4k4": {
+    "rounds": 79,
+    "draft_rounds": 11,
+    "coverage": 0.13924050632911392,
+    "drafted": 44,
+    "accepted": 23,
+    "alpha_per_drafted": 0.5227272727272727,
+    "tokens_per_round": 1.2911392405063291,
+    "tokens": 102
+   },
+   "n4k6": {
+    "rounds": 79,
+    "draft_rounds": 11,
+    "coverage": 0.13924050632911392,
+    "drafted": 66,
+    "accepted": 23,
+    "alpha_per_drafted": 0.3484848484848485,
+    "tokens_per_round": 1.2911392405063291,
+    "tokens": 102
+   },
+   "n4k8": {
+    "rounds": 78,
+    "draft_rounds": 10,
+    "coverage": 0.1282051282051282,
+    "drafted": 80,
+    "accepted": 24,
+    "alpha_per_drafted": 0.3,
+    "tokens_per_round": 1.3076923076923077,
+    "tokens": 102
+   },
+   "n5k2": {
+    "rounds": 87,
+    "draft_rounds": 10,
+    "coverage": 0.11494252873563218,
+    "drafted": 20,
+    "accepted": 15,
+    "alpha_per_drafted": 0.75,
+    "tokens_per_round": 1.1724137931034482,
+    "tokens": 102
+   },
+   "n5k4": {
+    "rounds": 84,
+    "draft_rounds": 7,
+    "coverage": 0.08333333333333333,
+    "drafted": 28,
+    "accepted": 18,
+    "alpha_per_drafted": 0.6428571428571429,
+    "tokens_per_round": 1.2142857142857142,
+    "tokens": 102
+   },
+   "n5k6": {
+    "rounds": 83,
+    "draft_rounds": 6,
+    "coverage": 0.07228915662650602,
+    "drafted": 36,
+    "accepted": 19,
+    "alpha_per_drafted": 0.5277777777777778,
+    "tokens_per_round": 1.2289156626506024,
+    "tokens": 102
+   },
+   "n5k8": {
+    "rounds": 82,
+    "draft_rounds": 5,
+    "coverage": 0.06097560975609756,
+    "drafted": 40,
+    "accepted": 20,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.2439024390243902,
+    "tokens": 102
+   }
+  }
+ },
+ "json_people": {
+  "kind": "gen",
+  "ctx_len": 56,
+  "target_len": 160,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 102,
+    "draft_rounds": 38,
+    "coverage": 0.37254901960784315,
+    "drafted": 76,
+    "accepted": 58,
+    "alpha_per_drafted": 0.7631578947368421,
+    "tokens_per_round": 1.5686274509803921,
+    "tokens": 160
+   },
+   "n2k4": {
+    "rounds": 96,
+    "draft_rounds": 32,
+    "coverage": 0.3333333333333333,
+    "drafted": 128,
+    "accepted": 64,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.6666666666666667,
+    "tokens": 160
+   },
+   "n2k6": {
+    "rounds": 88,
+    "draft_rounds": 24,
+    "coverage": 0.2727272727272727,
+    "drafted": 144,
+    "accepted": 72,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.8181818181818181,
+    "tokens": 160
+   },
+   "n2k8": {
+    "rounds": 84,
+    "draft_rounds": 20,
+    "coverage": 0.23809523809523808,
+    "drafted": 160,
+    "accepted": 76,
+    "alpha_per_drafted": 0.475,
+    "tokens_per_round": 1.9047619047619047,
+    "tokens": 160
+   },
+   "n3k2": {
+    "rounds": 116,
+    "draft_rounds": 35,
+    "coverage": 0.3017241379310345,
+    "drafted": 70,
+    "accepted": 44,
+    "alpha_per_drafted": 0.6285714285714286,
+    "tokens_per_round": 1.3793103448275863,
+    "tokens": 160
+   },
+   "n3k4": {
+    "rounds": 102,
+    "draft_rounds": 21,
+    "coverage": 0.20588235294117646,
+    "drafted": 84,
+    "accepted": 58,
+    "alpha_per_drafted": 0.6904761904761905,
+    "tokens_per_round": 1.5686274509803921,
+    "tokens": 160
+   },
+   "n3k6": {
+    "rounds": 102,
+    "draft_rounds": 21,
+    "coverage": 0.20588235294117646,
+    "drafted": 126,
+    "accepted": 58,
+    "alpha_per_drafted": 0.4603174603174603,
+    "tokens_per_round": 1.5686274509803921,
+    "tokens": 160
+   },
+   "n3k8": {
+    "rounds": 98,
+    "draft_rounds": 17,
+    "coverage": 0.17346938775510204,
+    "drafted": 136,
+    "accepted": 62,
+    "alpha_per_drafted": 0.45588235294117646,
+    "tokens_per_round": 1.6326530612244898,
+    "tokens": 160
+   },
+   "n4k2": {
+    "rounds": 124,
+    "draft_rounds": 29,
+    "coverage": 0.23387096774193547,
+    "drafted": 58,
+    "accepted": 36,
+    "alpha_per_drafted": 0.6206896551724138,
+    "tokens_per_round": 1.2903225806451613,
+    "tokens": 160
+   },
+   "n4k4": {
+    "rounds": 116,
+    "draft_rounds": 21,
+    "coverage": 0.1810344827586207,
+    "drafted": 84,
+    "accepted": 44,
+    "alpha_per_drafted": 0.5238095238095238,
+    "tokens_per_round": 1.3793103448275863,
+    "tokens": 160
+   },
+   "n4k6": {
+    "rounds": 112,
+    "draft_rounds": 17,
+    "coverage": 0.15178571428571427,
+    "drafted": 102,
+    "accepted": 48,
+    "alpha_per_drafted": 0.47058823529411764,
+    "tokens_per_round": 1.4285714285714286,
+    "tokens": 160
+   },
+   "n4k8": {
+    "rounds": 112,
+    "draft_rounds": 17,
+    "coverage": 0.15178571428571427,
+    "drafted": 136,
+    "accepted": 48,
+    "alpha_per_drafted": 0.35294117647058826,
+    "tokens_per_round": 1.4285714285714286,
+    "tokens": 160
+   },
+   "n5k2": {
+    "rounds": 130,
+    "draft_rounds": 21,
+    "coverage": 0.16153846153846155,
+    "drafted": 42,
+    "accepted": 30,
+    "alpha_per_drafted": 0.7142857142857143,
+    "tokens_per_round": 1.2307692307692308,
+    "tokens": 160
+   },
+   "n5k4": {
+    "rounds": 130,
+    "draft_rounds": 21,
+    "coverage": 0.16153846153846155,
+    "drafted": 84,
+    "accepted": 30,
+    "alpha_per_drafted": 0.35714285714285715,
+    "tokens_per_round": 1.2307692307692308,
+    "tokens": 160
+   },
+   "n5k6": {
+    "rounds": 126,
+    "draft_rounds": 17,
+    "coverage": 0.1349206349206349,
+    "drafted": 102,
+    "accepted": 34,
+    "alpha_per_drafted": 0.3333333333333333,
+    "tokens_per_round": 1.2698412698412698,
+    "tokens": 160
+   },
+   "n5k8": {
+    "rounds": 126,
+    "draft_rounds": 17,
+    "coverage": 0.1349206349206349,
+    "drafted": 136,
+    "accepted": 34,
+    "alpha_per_drafted": 0.25,
+    "tokens_per_round": 1.2698412698412698,
+    "tokens": 160
+   }
+  }
+ },
+ "count_words": {
+  "kind": "gen",
+  "ctx_len": 59,
+  "target_len": 19,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 19,
+    "draft_rounds": 2,
+    "coverage": 0.10526315789473684,
+    "drafted": 4,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n2k4": {
+    "rounds": 19,
+    "draft_rounds": 2,
+    "coverage": 0.10526315789473684,
+    "drafted": 8,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n2k6": {
+    "rounds": 19,
+    "draft_rounds": 2,
+    "coverage": 0.10526315789473684,
+    "drafted": 10,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n2k8": {
+    "rounds": 19,
+    "draft_rounds": 2,
+    "coverage": 0.10526315789473684,
+    "drafted": 10,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n3k2": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n3k4": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n3k6": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n3k8": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n4k2": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n4k4": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n4k6": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n4k8": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n5k2": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n5k4": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n5k6": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   },
+   "n5k8": {
+    "rounds": 19,
+    "draft_rounds": 0,
+    "coverage": 0.0,
+    "drafted": 0,
+    "accepted": 0,
+    "alpha_per_drafted": 0.0,
+    "tokens_per_round": 1.0,
+    "tokens": 19
+   }
+  }
+ },
+ "essay_cache": {
+  "kind": "gen",
+  "ctx_len": 57,
+  "target_len": 160,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 153,
+    "draft_rounds": 8,
+    "coverage": 0.05228758169934641,
+    "drafted": 16,
+    "accepted": 8,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.0457516339869282,
+    "tokens": 160
+   },
+   "n2k4": {
+    "rounds": 151,
+    "draft_rounds": 6,
+    "coverage": 0.039735099337748346,
+    "drafted": 24,
+    "accepted": 10,
+    "alpha_per_drafted": 0.4166666666666667,
+    "tokens_per_round": 1.0596026490066226,
+    "tokens": 160
+   },
+   "n2k6": {
+    "rounds": 151,
+    "draft_rounds": 6,
+    "coverage": 0.039735099337748346,
+    "drafted": 36,
+    "accepted": 10,
+    "alpha_per_drafted": 0.2777777777777778,
+    "tokens_per_round": 1.0596026490066226,
+    "tokens": 160
+   },
+   "n2k8": {
+    "rounds": 151,
+    "draft_rounds": 6,
+    "coverage": 0.039735099337748346,
+    "drafted": 48,
+    "accepted": 10,
+    "alpha_per_drafted": 0.20833333333333334,
+    "tokens_per_round": 1.0596026490066226,
+    "tokens": 160
+   },
+   "n3k2": {
+    "rounds": 155,
+    "draft_rounds": 4,
+    "coverage": 0.025806451612903226,
+    "drafted": 8,
+    "accepted": 5,
+    "alpha_per_drafted": 0.625,
+    "tokens_per_round": 1.032258064516129,
+    "tokens": 160
+   },
+   "n3k4": {
+    "rounds": 154,
+    "draft_rounds": 3,
+    "coverage": 0.01948051948051948,
+    "drafted": 12,
+    "accepted": 7,
+    "alpha_per_drafted": 0.5833333333333334,
+    "tokens_per_round": 1.0389610389610389,
+    "tokens": 160
+   },
+   "n3k6": {
+    "rounds": 154,
+    "draft_rounds": 3,
+    "coverage": 0.01948051948051948,
+    "drafted": 18,
+    "accepted": 7,
+    "alpha_per_drafted": 0.3888888888888889,
+    "tokens_per_round": 1.0389610389610389,
+    "tokens": 160
+   },
+   "n3k8": {
+    "rounds": 154,
+    "draft_rounds": 3,
+    "coverage": 0.01948051948051948,
+    "drafted": 24,
+    "accepted": 7,
+    "alpha_per_drafted": 0.2916666666666667,
+    "tokens_per_round": 1.0389610389610389,
+    "tokens": 160
+   },
+   "n4k2": {
+    "rounds": 157,
+    "draft_rounds": 3,
+    "coverage": 0.01910828025477707,
+    "drafted": 6,
+    "accepted": 4,
+    "alpha_per_drafted": 0.6666666666666666,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n4k4": {
+    "rounds": 157,
+    "draft_rounds": 3,
+    "coverage": 0.01910828025477707,
+    "drafted": 12,
+    "accepted": 4,
+    "alpha_per_drafted": 0.3333333333333333,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n4k6": {
+    "rounds": 157,
+    "draft_rounds": 3,
+    "coverage": 0.01910828025477707,
+    "drafted": 18,
+    "accepted": 4,
+    "alpha_per_drafted": 0.2222222222222222,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n4k8": {
+    "rounds": 157,
+    "draft_rounds": 3,
+    "coverage": 0.01910828025477707,
+    "drafted": 24,
+    "accepted": 4,
+    "alpha_per_drafted": 0.16666666666666666,
+    "tokens_per_round": 1.019108280254777,
+    "tokens": 160
+   },
+   "n5k2": {
+    "rounds": 159,
+    "draft_rounds": 2,
+    "coverage": 0.012578616352201259,
+    "drafted": 4,
+    "accepted": 2,
+    "alpha_per_drafted": 0.5,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n5k4": {
+    "rounds": 159,
+    "draft_rounds": 2,
+    "coverage": 0.012578616352201259,
+    "drafted": 8,
+    "accepted": 2,
+    "alpha_per_drafted": 0.25,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n5k6": {
+    "rounds": 159,
+    "draft_rounds": 2,
+    "coverage": 0.012578616352201259,
+    "drafted": 12,
+    "accepted": 2,
+    "alpha_per_drafted": 0.16666666666666666,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   },
+   "n5k8": {
+    "rounds": 159,
+    "draft_rounds": 2,
+    "coverage": 0.012578616352201259,
+    "drafted": 16,
+    "accepted": 2,
+    "alpha_per_drafted": 0.125,
+    "tokens_per_round": 1.0062893081761006,
+    "tokens": 160
+   }
+  }
+ },
+ "repo_readme": {
+  "kind": "repo",
+  "ctx_len": 64,
+  "target_len": 2072,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 1887,
+    "draft_rounds": 441,
+    "coverage": 0.23370429252782193,
+    "drafted": 882,
+    "accepted": 185,
+    "alpha_per_drafted": 0.20975056689342403,
+    "tokens_per_round": 1.0980392156862746,
+    "tokens": 2072
+   },
+   "n2k4": {
+    "rounds": 1866,
+    "draft_rounds": 420,
+    "coverage": 0.22508038585209003,
+    "drafted": 1676,
+    "accepted": 206,
+    "alpha_per_drafted": 0.12291169451073986,
+    "tokens_per_round": 1.1103965702036442,
+    "tokens": 2072
+   },
+   "n2k6": {
+    "rounds": 1855,
+    "draft_rounds": 409,
+    "coverage": 0.22048517520215632,
+    "drafted": 2435,
+    "accepted": 217,
+    "alpha_per_drafted": 0.0891170431211499,
+    "tokens_per_round": 1.1169811320754717,
+    "tokens": 2072
+   },
+   "n2k8": {
+    "rounds": 1854,
+    "draft_rounds": 408,
+    "coverage": 0.22006472491909385,
+    "drafted": 3216,
+    "accepted": 218,
+    "alpha_per_drafted": 0.06778606965174129,
+    "tokens_per_round": 1.1175836030204962,
+    "tokens": 2072
+   },
+   "n3k2": {
+    "rounds": 1968,
+    "draft_rounds": 152,
+    "coverage": 0.07723577235772358,
+    "drafted": 304,
+    "accepted": 104,
+    "alpha_per_drafted": 0.34210526315789475,
+    "tokens_per_round": 1.0528455284552845,
+    "tokens": 2072
+   },
+   "n3k4": {
+    "rounds": 1954,
+    "draft_rounds": 138,
+    "coverage": 0.07062436028659161,
+    "drafted": 551,
+    "accepted": 118,
+    "alpha_per_drafted": 0.21415607985480944,
+    "tokens_per_round": 1.060388945752303,
+    "tokens": 2072
+   },
+   "n3k6": {
+    "rounds": 1950,
+    "draft_rounds": 134,
+    "coverage": 0.06871794871794872,
+    "drafted": 799,
+    "accepted": 122,
+    "alpha_per_drafted": 0.15269086357947434,
+    "tokens_per_round": 1.0625641025641026,
+    "tokens": 2072
+   },
+   "n3k8": {
+    "rounds": 1949,
+    "draft_rounds": 133,
+    "coverage": 0.06824012314007183,
+    "drafted": 1049,
+    "accepted": 123,
+    "alpha_per_drafted": 0.11725452812202097,
+    "tokens_per_round": 1.0631092868137506,
+    "tokens": 2072
+   },
+   "n4k2": {
+    "rounds": 2016,
+    "draft_rounds": 82,
+    "coverage": 0.040674603174603176,
+    "drafted": 164,
+    "accepted": 56,
+    "alpha_per_drafted": 0.34146341463414637,
+    "tokens_per_round": 1.0277777777777777,
+    "tokens": 2072
+   },
+   "n4k4": {
+    "rounds": 2005,
+    "draft_rounds": 71,
+    "coverage": 0.03541147132169576,
+    "drafted": 284,
+    "accepted": 67,
+    "alpha_per_drafted": 0.23591549295774647,
+    "tokens_per_round": 1.0334164588528678,
+    "tokens": 2072
+   },
+   "n4k6": {
+    "rounds": 2002,
+    "draft_rounds": 68,
+    "coverage": 0.03396603396603397,
+    "drafted": 408,
+    "accepted": 70,
+    "alpha_per_drafted": 0.1715686274509804,
+    "tokens_per_round": 1.034965034965035,
+    "tokens": 2072
+   },
+   "n4k8": {
+    "rounds": 2001,
+    "draft_rounds": 67,
+    "coverage": 0.033483258370814596,
+    "drafted": 536,
+    "accepted": 71,
+    "alpha_per_drafted": 0.13246268656716417,
+    "tokens_per_round": 1.0354822588705648,
+    "tokens": 2072
+   },
+   "n5k2": {
+    "rounds": 2034,
+    "draft_rounds": 40,
+    "coverage": 0.01966568338249754,
+    "drafted": 80,
+    "accepted": 38,
+    "alpha_per_drafted": 0.475,
+    "tokens_per_round": 1.0186823992133727,
+    "tokens": 2072
+   },
+   "n5k4": {
+    "rounds": 2031,
+    "draft_rounds": 37,
+    "coverage": 0.018217626784835055,
+    "drafted": 148,
+    "accepted": 41,
+    "alpha_per_drafted": 0.27702702702702703,
+    "tokens_per_round": 1.0201870999507632,
+    "tokens": 2072
+   },
+   "n5k6": {
+    "rounds": 2029,
+    "draft_rounds": 35,
+    "coverage": 0.01724987678659438,
+    "drafted": 210,
+    "accepted": 43,
+    "alpha_per_drafted": 0.20476190476190476,
+    "tokens_per_round": 1.0211927057663874,
+    "tokens": 2072
+   },
+   "n5k8": {
+    "rounds": 2028,
+    "draft_rounds": 34,
+    "coverage": 0.016765285996055226,
+    "drafted": 272,
+    "accepted": 44,
+    "alpha_per_drafted": 0.16176470588235295,
+    "tokens_per_round": 1.0216962524654833,
+    "tokens": 2072
+   }
+  }
+ },
+ "repo_engine_v17_readme": {
+  "kind": "repo",
+  "ctx_len": 64,
+  "target_len": 2475,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 2128,
+    "draft_rounds": 747,
+    "coverage": 0.35103383458646614,
+    "drafted": 1482,
+    "accepted": 347,
+    "alpha_per_drafted": 0.2341430499325236,
+    "tokens_per_round": 1.1630639097744362,
+    "tokens": 2475
+   },
+   "n2k4": {
+    "rounds": 2083,
+    "draft_rounds": 702,
+    "coverage": 0.3370139222275564,
+    "drafted": 2770,
+    "accepted": 392,
+    "alpha_per_drafted": 0.14151624548736463,
+    "tokens_per_round": 1.1881901104176669,
+    "tokens": 2475
+   },
+   "n2k6": {
+    "rounds": 2070,
+    "draft_rounds": 689,
+    "coverage": 0.3328502415458937,
+    "drafted": 4051,
+    "accepted": 405,
+    "alpha_per_drafted": 0.09997531473710194,
+    "tokens_per_round": 1.1956521739130435,
+    "tokens": 2475
+   },
+   "n2k8": {
+    "rounds": 2063,
+    "draft_rounds": 682,
+    "coverage": 0.3305865244789142,
+    "drafted": 5316,
+    "accepted": 412,
+    "alpha_per_drafted": 0.07750188111361926,
+    "tokens_per_round": 1.1997091614154145,
+    "tokens": 2475
+   },
+   "n3k2": {
+    "rounds": 2244,
+    "draft_rounds": 304,
+    "coverage": 0.1354723707664884,
+    "drafted": 605,
+    "accepted": 231,
+    "alpha_per_drafted": 0.38181818181818183,
+    "tokens_per_round": 1.1029411764705883,
+    "tokens": 2475
+   },
+   "n3k4": {
+    "rounds": 2220,
+    "draft_rounds": 280,
+    "coverage": 0.12612612612612611,
+    "drafted": 1108,
+    "accepted": 255,
+    "alpha_per_drafted": 0.23014440433212996,
+    "tokens_per_round": 1.114864864864865,
+    "tokens": 2475
+   },
+   "n3k6": {
+    "rounds": 2209,
+    "draft_rounds": 269,
+    "coverage": 0.12177455862381167,
+    "drafted": 1586,
+    "accepted": 266,
+    "alpha_per_drafted": 0.1677175283732661,
+    "tokens_per_round": 1.120416478044364,
+    "tokens": 2475
+   },
+   "n3k8": {
+    "rounds": 2205,
+    "draft_rounds": 265,
+    "coverage": 0.12018140589569161,
+    "drafted": 2065,
+    "accepted": 270,
+    "alpha_per_drafted": 0.13075060532687652,
+    "tokens_per_round": 1.1224489795918366,
+    "tokens": 2475
+   },
+   "n4k2": {
+    "rounds": 2343,
+    "draft_rounds": 187,
+    "coverage": 0.07981220657276995,
+    "drafted": 371,
+    "accepted": 132,
+    "alpha_per_drafted": 0.3557951482479784,
+    "tokens_per_round": 1.056338028169014,
+    "tokens": 2475
+   },
+   "n4k4": {
+    "rounds": 2322,
+    "draft_rounds": 166,
+    "coverage": 0.0714900947459087,
+    "drafted": 652,
+    "accepted": 153,
+    "alpha_per_drafted": 0.23466257668711657,
+    "tokens_per_round": 1.065891472868217,
+    "tokens": 2475
+   },
+   "n4k6": {
+    "rounds": 2317,
+    "draft_rounds": 161,
+    "coverage": 0.06948640483383686,
+    "drafted": 942,
+    "accepted": 158,
+    "alpha_per_drafted": 0.16772823779193205,
+    "tokens_per_round": 1.0681916271040137,
+    "tokens": 2475
+   },
+   "n4k8": {
+    "rounds": 2315,
+    "draft_rounds": 159,
+    "coverage": 0.06868250539956804,
+    "drafted": 1227,
+    "accepted": 160,
+    "alpha_per_drafted": 0.13039934800325997,
+    "tokens_per_round": 1.0691144708423326,
+    "tokens": 2475
+   },
+   "n5k2": {
+    "rounds": 2394,
+    "draft_rounds": 113,
+    "coverage": 0.04720133667502088,
+    "drafted": 224,
+    "accepted": 81,
+    "alpha_per_drafted": 0.36160714285714285,
+    "tokens_per_round": 1.0338345864661653,
+    "tokens": 2475
+   },
+   "n5k4": {
+    "rounds": 2376,
+    "draft_rounds": 95,
+    "coverage": 0.03998316498316498,
+    "drafted": 373,
+    "accepted": 99,
+    "alpha_per_drafted": 0.26541554959785524,
+    "tokens_per_round": 1.0416666666666667,
+    "tokens": 2475
+   },
+   "n5k6": {
+    "rounds": 2373,
+    "draft_rounds": 92,
+    "coverage": 0.03876949009692372,
+    "drafted": 538,
+    "accepted": 102,
+    "alpha_per_drafted": 0.1895910780669145,
+    "tokens_per_round": 1.0429835651074588,
+    "tokens": 2475
+   },
+   "n5k8": {
+    "rounds": 2372,
+    "draft_rounds": 91,
+    "coverage": 0.03836424957841484,
+    "drafted": 701,
+    "accepted": 103,
+    "alpha_per_drafted": 0.14693295292439373,
+    "tokens_per_round": 1.0434232715008431,
+    "tokens": 2475
+   }
+  }
+ },
+ "repo_claude": {
+  "kind": "repo",
+  "ctx_len": 64,
+  "target_len": 850,
+  "by_nk": {
+   "n2k2": {
+    "rounds": 791,
+    "draft_rounds": 102,
+    "coverage": 0.12895069532237674,
+    "drafted": 204,
+    "accepted": 59,
+    "alpha_per_drafted": 0.28921568627450983,
+    "tokens_per_round": 1.0745891276864727,
+    "tokens": 850
+   },
+   "n2k4": {
+    "rounds": 782,
+    "draft_rounds": 93,
+    "coverage": 0.11892583120204604,
+    "drafted": 372,
+    "accepted": 68,
+    "alpha_per_drafted": 0.1827956989247312,
+    "tokens_per_round": 1.0869565217391304,
+    "tokens": 850
+   },
+   "n2k6": {
+    "rounds": 781,
+    "draft_rounds": 92,
+    "coverage": 0.117797695262484,
+    "drafted": 545,
+    "accepted": 69,
+    "alpha_per_drafted": 0.12660550458715597,
+    "tokens_per_round": 1.088348271446863,
+    "tokens": 850
+   },
+   "n2k8": {
+    "rounds": 778,
+    "draft_rounds": 89,
+    "coverage": 0.11439588688946016,
+    "drafted": 695,
+    "accepted": 72,
+    "alpha_per_drafted": 0.10359712230215827,
+    "tokens_per_round": 1.0925449871465296,
+    "tokens": 850
+   },
+   "n3k2": {
+    "rounds": 809,
+    "draft_rounds": 40,
+    "coverage": 0.049443757725587144,
+    "drafted": 80,
+    "accepted": 41,
+    "alpha_per_drafted": 0.5125,
+    "tokens_per_round": 1.0506798516687268,
+    "tokens": 850
+   },
+   "n3k4": {
+    "rounds": 802,
+    "draft_rounds": 33,
+    "coverage": 0.04114713216957606,
+    "drafted": 132,
+    "accepted": 48,
+    "alpha_per_drafted": 0.36363636363636365,
+    "tokens_per_round": 1.059850374064838,
+    "tokens": 850
+   },
+   "n3k6": {
+    "rounds": 801,
+    "draft_rounds": 32,
+    "coverage": 0.039950062421972535,
+    "drafted": 190,
+    "accepted": 49,
+    "alpha_per_drafted": 0.2578947368421053,
+    "tokens_per_round": 1.0611735330836454,
+    "tokens": 850
+   },
+   "n3k8": {
+    "rounds": 797,
+    "draft_rounds": 28,
+    "coverage": 0.03513174404015056,
+    "drafted": 220,
+    "accepted": 53,
+    "alpha_per_drafted": 0.2409090909090909,
+    "tokens_per_round": 1.066499372647428,
+    "tokens": 850
+   },
+   "n4k2": {
+    "rounds": 820,
+    "draft_rounds": 26,
+    "coverage": 0.03170731707317073,
+    "drafted": 52,
+    "accepted": 30,
+    "alpha_per_drafted": 0.5769230769230769,
+    "tokens_per_round": 1.0365853658536586,
+    "tokens": 850
+   },
+   "n4k4": {
+    "rounds": 814,
+    "draft_rounds": 20,
+    "coverage": 0.02457002457002457,
+    "drafted": 80,
+    "accepted": 36,
+    "alpha_per_drafted": 0.45,
+    "tokens_per_round": 1.0442260442260443,
+    "tokens": 850
+   },
+   "n4k6": {
+    "rounds": 813,
+    "draft_rounds": 19,
+    "coverage": 0.023370233702337023,
+    "drafted": 114,
+    "accepted": 37,
+    "alpha_per_drafted": 0.32456140350877194,
+    "tokens_per_round": 1.045510455104551,
+    "tokens": 850
+   },
+   "n4k8": {
+    "rounds": 810,
+    "draft_rounds": 16,
+    "coverage": 0.019753086419753086,
+    "drafted": 128,
+    "accepted": 40,
+    "alpha_per_drafted": 0.3125,
+    "tokens_per_round": 1.0493827160493827,
+    "tokens": 850
+   },
+   "n5k2": {
+    "rounds": 825,
+    "draft_rounds": 18,
+    "coverage": 0.02181818181818182,
+    "drafted": 36,
+    "accepted": 25,
+    "alpha_per_drafted": 0.6944444444444444,
+    "tokens_per_round": 1.0303030303030303,
+    "tokens": 850
+   },
+   "n5k4": {
+    "rounds": 821,
+    "draft_rounds": 14,
+    "coverage": 0.01705237515225335,
+    "drafted": 56,
+    "accepted": 29,
+    "alpha_per_drafted": 0.5178571428571429,
+    "tokens_per_round": 1.0353227771010962,
+    "tokens": 850
+   },
+   "n5k6": {
+    "rounds": 818,
+    "draft_rounds": 11,
+    "coverage": 0.013447432762836185,
+    "drafted": 66,
+    "accepted": 32,
+    "alpha_per_drafted": 0.48484848484848486,
+    "tokens_per_round": 1.039119804400978,
+    "tokens": 850
+   },
+   "n5k8": {
+    "rounds": 816,
+    "draft_rounds": 9,
+    "coverage": 0.011029411764705883,
+    "drafted": 72,
+    "accepted": 34,
+    "alpha_per_drafted": 0.4722222222222222,
+    "tokens_per_round": 1.0416666666666667,
+    "tokens": 850
+   }
+  }
+ },
+ "POOLED_gen": {
+  "kind": "gen",
+  "by_nk": {
+   "n2k2": {
+    "rounds": 781,
+    "draft_rounds": 172,
+    "drafted": 344,
+    "accepted": 142,
+    "tokens": 921,
+    "coverage": 0.22023047375160051,
+    "alpha_per_drafted": 0.4127906976744186,
+    "tokens_per_round": 1.179257362355954
+   },
+   "n2k4": {
+    "rounds": 766,
+    "draft_rounds": 157,
+    "drafted": 628,
+    "accepted": 157,
+    "tokens": 921,
+    "coverage": 0.20496083550913838,
+    "alpha_per_drafted": 0.25,
+    "tokens_per_round": 1.2023498694516972
+   },
+   "n2k6": {
+    "rounds": 755,
+    "draft_rounds": 146,
+    "drafted": 868,
+    "accepted": 168,
+    "tokens": 921,
+    "coverage": 0.19337748344370861,
+    "alpha_per_drafted": 0.1935483870967742,
+    "tokens_per_round": 1.2198675496688742
+   },
+   "n2k8": {
+    "rounds": 751,
+    "draft_rounds": 142,
+    "drafted": 1114,
+    "accepted": 172,
+    "tokens": 921,
+    "coverage": 0.18908122503328895,
+    "alpha_per_drafted": 0.15439856373429084,
+    "tokens_per_round": 1.2263648468708388
+   },
+   "n3k2": {
+    "rounds": 839,
+    "draft_rounds": 112,
+    "drafted": 224,
+    "accepted": 82,
+    "tokens": 921,
+    "coverage": 0.133492252681764,
+    "alpha_per_drafted": 0.36607142857142855,
+    "tokens_per_round": 1.0977353992848629
+   },
+   "n3k4": {
+    "rounds": 818,
+    "draft_rounds": 91,
+    "drafted": 364,
+    "accepted": 104,
+    "tokens": 921,
+    "coverage": 0.11124694376528117,
+    "alpha_per_drafted": 0.2857142857142857,
+    "tokens_per_round": 1.125916870415648
+   },
+   "n3k6": {
+    "rounds": 816,
+    "draft_rounds": 89,
+    "drafted": 533,
+    "accepted": 106,
+    "tokens": 921,
+    "coverage": 0.1090686274509804,
+    "alpha_per_drafted": 0.19887429643527205,
+    "tokens_per_round": 1.1286764705882353
+   },
+   "n3k8": {
+    "rounds": 811,
+    "draft_rounds": 84,
+    "drafted": 668,
+    "accepted": 111,
+    "tokens": 921,
+    "coverage": 0.10357583230579531,
+    "alpha_per_drafted": 0.1661676646706587,
+    "tokens_per_round": 1.1356350184956843
+   },
+   "n4k2": {
+    "rounds": 860,
+    "draft_rounds": 57,
+    "drafted": 114,
+    "accepted": 62,
+    "tokens": 921,
+    "coverage": 0.06627906976744186,
+    "alpha_per_drafted": 0.543859649122807,
+    "tokens_per_round": 1.0709302325581396
+   },
+   "n4k4": {
+    "rounds": 846,
+    "draft_rounds": 43,
+    "drafted": 172,
+    "accepted": 76,
+    "tokens": 921,
+    "coverage": 0.0508274231678487,
+    "alpha_per_drafted": 0.4418604651162791,
+    "tokens_per_round": 1.0886524822695036
+   },
+   "n4k6": {
+    "rounds": 842,
+    "draft_rounds": 39,
+    "drafted": 234,
+    "accepted": 80,
+    "tokens": 921,
+    "coverage": 0.04631828978622328,
+    "alpha_per_drafted": 0.3418803418803419,
+    "tokens_per_round": 1.0938242280285035
+   },
+   "n4k8": {
+    "rounds": 841,
+    "draft_rounds": 38,
+    "drafted": 303,
+    "accepted": 81,
+    "tokens": 921,
+    "coverage": 0.04518430439952437,
+    "alpha_per_drafted": 0.26732673267326734,
+    "tokens_per_round": 1.0951248513674197
+   },
+   "n5k2": {
+    "rounds": 872,
+    "draft_rounds": 35,
+    "drafted": 70,
+    "accepted": 50,
+    "tokens": 921,
+    "coverage": 0.040137614678899085,
+    "alpha_per_drafted": 0.7142857142857143,
+    "tokens_per_round": 1.0561926605504588
+   },
+   "n5k4": {
+    "rounds": 869,
+    "draft_rounds": 32,
+    "drafted": 128,
+    "accepted": 53,
+    "tokens": 921,
+    "coverage": 0.03682393555811277,
+    "alpha_per_drafted": 0.4140625,
+    "tokens_per_round": 1.0598388952819333
+   },
+   "n5k6": {
+    "rounds": 864,
+    "draft_rounds": 27,
+    "drafted": 162,
+    "accepted": 58,
+    "tokens": 921,
+    "coverage": 0.03125,
+    "alpha_per_drafted": 0.35802469135802467,
+    "tokens_per_round": 1.0659722222222223
+   },
+   "n5k8": {
+    "rounds": 863,
+    "draft_rounds": 26,
+    "drafted": 208,
+    "accepted": 59,
+    "tokens": 921,
+    "coverage": 0.030127462340672075,
+    "alpha_per_drafted": 0.28365384615384615,
+    "tokens_per_round": 1.06720741599073
+   }
+  }
+ },
+ "POOLED_repo": {
+  "kind": "repo",
+  "by_nk": {
+   "n2k2": {
+    "rounds": 4806,
+    "draft_rounds": 1290,
+    "drafted": 2568,
+    "accepted": 591,
+    "tokens": 5397,
+    "coverage": 0.26841448189762795,
+    "alpha_per_drafted": 0.23014018691588786,
+    "tokens_per_round": 1.1229712858926342
+   },
+   "n2k4": {
+    "rounds": 4731,
+    "draft_rounds": 1215,
+    "drafted": 4818,
+    "accepted": 666,
+    "tokens": 5397,
+    "coverage": 0.2568167406467977,
+    "alpha_per_drafted": 0.1382316313823163,
+    "tokens_per_round": 1.1407736207989854
+   },
+   "n2k6": {
+    "rounds": 4706,
+    "draft_rounds": 1190,
+    "drafted": 7031,
+    "accepted": 691,
+    "tokens": 5397,
+    "coverage": 0.25286867828304294,
+    "alpha_per_drafted": 0.098279049921775,
+    "tokens_per_round": 1.1468338291542712
+   },
+   "n2k8": {
+    "rounds": 4695,
+    "draft_rounds": 1179,
+    "drafted": 9227,
+    "accepted": 702,
+    "tokens": 5397,
+    "coverage": 0.2511182108626198,
+    "alpha_per_drafted": 0.07608106643546114,
+    "tokens_per_round": 1.1495207667731628
+   },
+   "n3k2": {
+    "rounds": 5021,
+    "draft_rounds": 496,
+    "drafted": 989,
+    "accepted": 376,
+    "tokens": 5397,
+    "coverage": 0.09878510256920932,
+    "alpha_per_drafted": 0.38018200202224467,
+    "tokens_per_round": 1.0748854809798845
+   },
+   "n3k4": {
+    "rounds": 4976,
+    "draft_rounds": 451,
+    "drafted": 1791,
+    "accepted": 421,
+    "tokens": 5397,
+    "coverage": 0.09063504823151125,
+    "alpha_per_drafted": 0.2350642099385818,
+    "tokens_per_round": 1.0846061093247588
+   },
+   "n3k6": {
+    "rounds": 4960,
+    "draft_rounds": 435,
+    "drafted": 2575,
+    "accepted": 437,
+    "tokens": 5397,
+    "coverage": 0.08770161290322581,
+    "alpha_per_drafted": 0.16970873786407767,
+    "tokens_per_round": 1.0881048387096774
+   },
+   "n3k8": {
+    "rounds": 4951,
+    "draft_rounds": 426,
+    "drafted": 3334,
+    "accepted": 446,
+    "tokens": 5397,
+    "coverage": 0.0860432235911937,
+    "alpha_per_drafted": 0.13377324535092983,
+    "tokens_per_round": 1.0900828115532215
+   },
+   "n4k2": {
+    "rounds": 5179,
+    "draft_rounds": 295,
+    "drafted": 587,
+    "accepted": 218,
+    "tokens": 5397,
+    "coverage": 0.05696080324386947,
+    "alpha_per_drafted": 0.37137989778534924,
+    "tokens_per_round": 1.0420930681598763
+   },
+   "n4k4": {
+    "rounds": 5141,
+    "draft_rounds": 257,
+    "drafted": 1016,
+    "accepted": 256,
+    "tokens": 5397,
+    "coverage": 0.04999027426570706,
+    "alpha_per_drafted": 0.25196850393700787,
+    "tokens_per_round": 1.0497957595798484
+   },
+   "n4k6": {
+    "rounds": 5132,
+    "draft_rounds": 248,
+    "drafted": 1464,
+    "accepted": 265,
+    "tokens": 5397,
+    "coverage": 0.048324240062353856,
+    "alpha_per_drafted": 0.18101092896174864,
+    "tokens_per_round": 1.0516367887763056
+   },
+   "n4k8": {
+    "rounds": 5126,
+    "draft_rounds": 242,
+    "drafted": 1891,
+    "accepted": 271,
+    "tokens": 5397,
+    "coverage": 0.04721030042918455,
+    "alpha_per_drafted": 0.14331041776837652,
+    "tokens_per_round": 1.0528677331252438
+   },
+   "n5k2": {
+    "rounds": 5253,
+    "draft_rounds": 171,
+    "drafted": 340,
+    "accepted": 144,
+    "tokens": 5397,
+    "coverage": 0.03255282695602513,
+    "alpha_per_drafted": 0.4235294117647059,
+    "tokens_per_round": 1.027412906910337
+   },
+   "n5k4": {
+    "rounds": 5228,
+    "draft_rounds": 146,
+    "drafted": 577,
+    "accepted": 169,
+    "tokens": 5397,
+    "coverage": 0.0279265493496557,
+    "alpha_per_drafted": 0.292894280762565,
+    "tokens_per_round": 1.0323259372609028
+   },
+   "n5k6": {
+    "rounds": 5220,
+    "draft_rounds": 138,
+    "drafted": 814,
+    "accepted": 177,
+    "tokens": 5397,
+    "coverage": 0.026436781609195402,
+    "alpha_per_drafted": 0.21744471744471744,
+    "tokens_per_round": 1.0339080459770116
+   },
+   "n5k8": {
+    "rounds": 5216,
+    "draft_rounds": 134,
+    "drafted": 1045,
+    "accepted": 181,
+    "tokens": 5397,
+    "coverage": 0.025690184049079755,
+    "alpha_per_drafted": 0.17320574162679425,
+    "tokens_per_round": 1.0347009202453987
+   }
+  }
+ }
+}

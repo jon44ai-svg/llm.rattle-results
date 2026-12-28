@@ -1,0 +1,14 @@
+repo_readme: current-file exact=False s169-commit(6c629ab)-file exact=True ref_len=2136
+repo_engine_v17_readme: current-file exact=True s169-commit(6c629ab)-file exact=True ref_len=2539
+repo_claude: current-file exact=False s169-commit(6c629ab)-file exact=True ref_len=914
+qa_sky: positions=161 draft_mismatches=0
+code_fib: positions=161 draft_mismatches=0
+list_primes: positions=161 draft_mismatches=0
+copy_para: positions=103 draft_mismatches=0
+json_people: positions=161 draft_mismatches=0
+count_words: positions=20 draft_mismatches=0
+essay_cache: positions=161 draft_mismatches=0
+repo_readme: positions=2073 draft_mismatches=0
+repo_engine_v17_readme: positions=2476 draft_mismatches=0
+repo_claude: positions=851 draft_mismatches=0
+TOTAL mismatches=0

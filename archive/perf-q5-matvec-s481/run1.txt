@@ -1,0 +1,65 @@
+cpu_path avx2
+exact odd 37x512               r1 IDENTICAL
+exact odd 37x512               r2 IDENTICAL
+exact odd 37x512               r4 IDENTICAL
+exact odd 1x256                r1 IDENTICAL
+exact odd 1x256                r2 IDENTICAL
+exact odd 1x256                r4 IDENTICAL
+exact odd 3x768                r1 IDENTICAL
+exact odd 3x768                r2 IDENTICAL
+exact odd 3x768                r4 IDENTICAL
+exact odd 5x1024               r1 IDENTICAL
+exact odd 5x1024               r2 IDENTICAL
+exact odd 5x1024               r4 IDENTICAL
+exact odd 7x256                r1 IDENTICAL
+exact odd 7x256                r2 IDENTICAL
+exact odd 7x256                r4 IDENTICAL
+exact small 64x1024            r1 IDENTICAL
+exact small 64x1024            r2 IDENTICAL
+exact small 64x1024            r4 IDENTICAL
+rms_rel_err vs f32 (64x1024): 0.002907
+exact cache 2048x1024          r1 IDENTICAL
+exact cache 2048x1024          r2 IDENTICAL
+exact cache 2048x1024          r4 IDENTICAL
+loadavg before: 3.61 5.40 5.46 6/466 80171
+loadavg after : 3.61 5.40 5.46 4/467 80171
+bench cache 2048x1024          rows=2048 cols=1024 reps=30 rounds=11 [VM t1]
+  base  median  10.186 Gelem/s ( 7.00 GB/s packed)  paired vs base 1.0000x
+  r1    median  14.374 Gelem/s ( 9.88 GB/s packed)  paired vs base 1.4144x
+  r2    median   9.499 Gelem/s ( 6.53 GB/s packed)  paired vs base 0.9339x
+  r4    median   9.341 Gelem/s ( 6.42 GB/s packed)  paired vs base 0.9188x
+  checksum -1470.416354
+exact engine-gateup 3072x1024  r1 IDENTICAL
+exact engine-gateup 3072x1024  r2 IDENTICAL
+exact engine-gateup 3072x1024  r4 IDENTICAL
+loadavg before: 3.61 5.40 5.46 4/467 80171
+loadavg after : 3.61 5.40 5.46 4/467 80171
+bench engine-gateup 3072x1024  rows=3072 cols=1024 reps=20 rounds=11 [VM t1]
+  base  median  10.147 Gelem/s ( 6.98 GB/s packed)  paired vs base 1.0000x
+  r1    median  14.282 Gelem/s ( 9.82 GB/s packed)  paired vs base 1.4154x
+  r2    median   9.416 Gelem/s ( 6.47 GB/s packed)  paired vs base 0.9388x
+  r4    median   9.291 Gelem/s ( 6.39 GB/s packed)  paired vs base 0.9189x
+  checksum -20666.910825
+exact engine-down 1024x3072    r1 IDENTICAL
+exact engine-down 1024x3072    r2 IDENTICAL
+exact engine-down 1024x3072    r4 IDENTICAL
+loadavg before: 3.61 5.40 5.46 4/467 80171
+loadavg after : 3.61 5.40 5.46 4/467 80171
+bench engine-down 1024x3072    rows=1024 cols=3072 reps=20 rounds=11 [VM t1]
+  base  median   9.883 Gelem/s ( 6.79 GB/s packed)  paired vs base 1.0000x
+  r1    median  14.796 Gelem/s (10.17 GB/s packed)  paired vs base 1.4897x
+  r2    median   8.866 Gelem/s ( 6.10 GB/s packed)  paired vs base 0.9111x
+  r4    median   9.131 Gelem/s ( 6.28 GB/s packed)  paired vs base 0.9129x
+  checksum -996.932941
+exact stream 65536x1024        r1 IDENTICAL
+exact stream 65536x1024        r2 IDENTICAL
+exact stream 65536x1024        r4 IDENTICAL
+loadavg before: 3.61 5.40 5.46 4/466 80171
+loadavg after : 3.65 5.38 5.46 4/466 80171
+bench stream 65536x1024        rows=65536 cols=1024 reps=2 rounds=11 [VM t1]
+  base  median   9.867 Gelem/s ( 6.78 GB/s packed)  paired vs base 1.0000x
+  r1    median  14.066 Gelem/s ( 9.67 GB/s packed)  paired vs base 1.4324x
+  r2    median   5.756 Gelem/s ( 3.96 GB/s packed)  paired vs base 0.5943x
+  r4    median   5.362 Gelem/s ( 3.69 GB/s packed)  paired vs base 0.5483x
+  checksum -802161.523513
+ALL EXACT

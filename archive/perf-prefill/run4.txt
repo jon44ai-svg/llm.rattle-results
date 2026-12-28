@@ -1,0 +1,45 @@
+file len=396705472 data_start=5952192 tensors=310
+check q4_tlane_exact_SM rows=0..4 blocks=4 t=128 checked=2048 bad=0
+check q6_tlane_exact_T rows=0,9707,151645 blocks=4 t=128 checked=1536 bad=0
+check bit_identical blk.0.attn_q.weight variant=naive rows=2048 cols=1024 t=128 elems=262144 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.attn_q.weight variant=tlane rows=2048 cols=1024 t=128 elems=262144 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.attn_q.weight variant=tlane4 rows=2048 cols=1024 t=128 elems=262144 bad=0 max_diff=0.000000000e0
+check bit_identical token_embd.weight variant=naive rows=8192 cols=1024 t=128 elems=1048576 bad=0 max_diff=0.000000000e0
+check bit_identical token_embd.weight variant=tlane rows=8192 cols=1024 t=128 elems=1048576 bad=0 max_diff=0.000000000e0
+check bit_identical token_embd.weight variant=tlane4 rows=8192 cols=1024 t=128 elems=1048576 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.ffn_down.weight variant=naive rows=1024 cols=3072 t=128 elems=131072 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.ffn_down.weight variant=tlane rows=1024 cols=3072 t=128 elems=131072 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.ffn_down.weight variant=tlane4 rows=1024 cols=3072 t=128 elems=131072 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.attn_q.weight variant=naive rows=2048 cols=1024 t=32 elems=65536 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.attn_q.weight variant=tlane rows=2048 cols=1024 t=32 elems=65536 bad=0 max_diff=0.000000000e0
+check bit_identical blk.0.attn_q.weight variant=tlane4 rows=2048 cols=1024 t=32 elems=65536 bad=0 max_diff=0.000000000e0
+bench quantize_all t=128 cols=1024 best_us=294.06 per_token_us=2.297
+bench repack_acts t=128 cols=1024 best_us=198.73 per_token_us=1.553 gb_s=0.660
+bench blk.0.attn_q.weight variant=rep type=12 rows=2048 cols=1024 t=32 weight_bytes=1179648 rounds=15 best_ms=7.431 gelem_s_best=9.031 weight_gb_s_once=0.159 weight_gb_s_per_token_equiv=5.1 tensor_tok_s=4306.5 checksum=2.360265151e1
+bench blk.0.attn_q.weight variant=naive type=12 rows=2048 cols=1024 t=32 weight_bytes=1179648 rounds=15 best_ms=6.495 gelem_s_best=10.332 weight_gb_s_once=0.182 weight_gb_s_per_token_equiv=5.8 tensor_tok_s=4926.6 checksum=2.360265151e1
+bench blk.0.attn_q.weight variant=tlane type=12 rows=2048 cols=1024 t=32 weight_bytes=1179648 rounds=15 best_ms=3.199 gelem_s_best=20.979 weight_gb_s_once=0.369 weight_gb_s_per_token_equiv=11.8 tensor_tok_s=10003.5 checksum=2.360265151e1
+bench blk.0.attn_q.weight variant=tlane4 type=12 rows=2048 cols=1024 t=32 weight_bytes=1179648 rounds=15 best_ms=2.803 gelem_s_best=23.943 weight_gb_s_once=0.421 weight_gb_s_per_token_equiv=13.5 tensor_tok_s=11416.9 checksum=2.360265151e1
+bench blk.0.attn_q.weight variant=rep type=12 rows=2048 cols=1024 t=64 weight_bytes=1179648 rounds=15 best_ms=14.805 gelem_s_best=9.066 weight_gb_s_once=0.080 weight_gb_s_per_token_equiv=5.1 tensor_tok_s=4322.8 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=naive type=12 rows=2048 cols=1024 t=64 weight_bytes=1179648 rounds=15 best_ms=12.936 gelem_s_best=10.375 weight_gb_s_once=0.091 weight_gb_s_per_token_equiv=5.8 tensor_tok_s=4947.4 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=tlane type=12 rows=2048 cols=1024 t=64 weight_bytes=1179648 rounds=15 best_ms=6.672 gelem_s_best=20.118 weight_gb_s_once=0.177 weight_gb_s_per_token_equiv=11.3 tensor_tok_s=9593.0 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=tlane4 type=12 rows=2048 cols=1024 t=64 weight_bytes=1179648 rounds=15 best_ms=5.526 gelem_s_best=24.290 weight_gb_s_once=0.213 weight_gb_s_per_token_equiv=13.7 tensor_tok_s=11582.2 checksum=3.639643943e1
+bench blk.0.attn_q.weight variant=rep type=12 rows=2048 cols=1024 t=128 weight_bytes=1179648 rounds=15 best_ms=29.646 gelem_s_best=9.055 weight_gb_s_once=0.040 weight_gb_s_per_token_equiv=5.1 tensor_tok_s=4317.6 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=naive type=12 rows=2048 cols=1024 t=128 weight_bytes=1179648 rounds=15 best_ms=26.058 gelem_s_best=10.301 weight_gb_s_once=0.045 weight_gb_s_per_token_equiv=5.8 tensor_tok_s=4912.1 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=tlane type=12 rows=2048 cols=1024 t=128 weight_bytes=1179648 rounds=15 best_ms=13.547 gelem_s_best=19.816 weight_gb_s_once=0.087 weight_gb_s_per_token_equiv=11.1 tensor_tok_s=9448.9 checksum=-1.503115021e0
+bench blk.0.attn_q.weight variant=tlane4 type=12 rows=2048 cols=1024 t=128 weight_bytes=1179648 rounds=15 best_ms=11.198 gelem_s_best=23.973 weight_gb_s_once=0.105 weight_gb_s_per_token_equiv=13.5 tensor_tok_s=11431.1 checksum=-1.503115021e0
+bench token_embd.weight variant=rep type=14 rows=16384 cols=1024 t=128 weight_bytes=13762560 rounds=7 best_ms=524.817 gelem_s_best=4.092 weight_gb_s_once=0.026 weight_gb_s_per_token_equiv=3.4 tensor_tok_s=243.9 checksum=2.086315354e4
+bench token_embd.weight variant=naive type=14 rows=16384 cols=1024 t=128 weight_bytes=13762560 rounds=7 best_ms=325.903 gelem_s_best=6.589 weight_gb_s_once=0.042 weight_gb_s_per_token_equiv=5.4 tensor_tok_s=392.8 checksum=2.086315354e4
+bench token_embd.weight variant=tlane type=14 rows=16384 cols=1024 t=128 weight_bytes=13762560 rounds=7 best_ms=132.314 gelem_s_best=16.230 weight_gb_s_once=0.104 weight_gb_s_per_token_equiv=13.3 tensor_tok_s=967.4 checksum=2.086315354e4
+bench token_embd.weight variant=tlane4 type=14 rows=16384 cols=1024 t=128 weight_bytes=13762560 rounds=7 best_ms=514.564 gelem_s_best=4.173 weight_gb_s_once=0.027 weight_gb_s_per_token_equiv=3.4 tensor_tok_s=248.8 checksum=2.086315354e4
+bench blk.0.ffn_down.weight variant=rep type=14 rows=1024 cols=3072 t=128 weight_bytes=2580480 rounds=15 best_ms=94.400 gelem_s_best=4.265 weight_gb_s_once=0.027 weight_gb_s_per_token_equiv=3.5 tensor_tok_s=1355.9 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=naive type=14 rows=1024 cols=3072 t=128 weight_bytes=2580480 rounds=15 best_ms=46.027 gelem_s_best=8.748 weight_gb_s_once=0.056 weight_gb_s_per_token_equiv=7.2 tensor_tok_s=2781.0 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=tlane type=14 rows=1024 cols=3072 t=128 weight_bytes=2580480 rounds=15 best_ms=20.147 gelem_s_best=19.986 weight_gb_s_once=0.128 weight_gb_s_per_token_equiv=16.4 tensor_tok_s=6353.4 checksum=-3.844712488e1
+bench blk.0.ffn_down.weight variant=tlane4 type=14 rows=1024 cols=3072 t=128 weight_bytes=2580480 rounds=15 best_ms=95.008 gelem_s_best=4.238 weight_gb_s_once=0.027 weight_gb_s_per_token_equiv=3.5 tensor_tok_s=1347.3 checksum=-3.844712488e1
+bench blk.0.ffn_gate.weight variant=rep type=12 rows=3072 cols=1024 t=128 weight_bytes=1769472 rounds=15 best_ms=44.484 gelem_s_best=9.052 weight_gb_s_once=0.040 weight_gb_s_per_token_equiv=5.1 tensor_tok_s=2877.4 checksum=-1.310862560e3
+bench blk.0.ffn_gate.weight variant=naive type=12 rows=3072 cols=1024 t=128 weight_bytes=1769472 rounds=15 best_ms=38.919 gelem_s_best=10.346 weight_gb_s_once=0.045 weight_gb_s_per_token_equiv=5.8 tensor_tok_s=3288.9 checksum=-1.310862560e3
+bench blk.0.ffn_gate.weight variant=tlane type=12 rows=3072 cols=1024 t=128 weight_bytes=1769472 rounds=15 best_ms=20.346 gelem_s_best=19.790 weight_gb_s_once=0.087 weight_gb_s_per_token_equiv=11.1 tensor_tok_s=6291.2 checksum=-1.310862560e3
+bench blk.0.ffn_gate.weight variant=tlane4 type=12 rows=3072 cols=1024 t=128 weight_bytes=1769472 rounds=15 best_ms=16.777 gelem_s_best=24.001 weight_gb_s_once=0.105 weight_gb_s_per_token_equiv=13.5 tensor_tok_s=7629.6 checksum=-1.310862560e3
+bench stream_q4_28xattn_q variant=rep t=128 weight_bytes=33030144 rounds=5 best_ms=1142.092 layer_min_sum_ms=834.815 gelem_s_layer_min_sum=9.003 gelem_s_best=6.581 weight_gb_s_once=0.029 weight_gb_s_per_token_equiv=3.7 tensor_tok_s=3138.1 checksum=-1.656055821e2
+bench stream_q4_28xattn_q variant=naive t=128 weight_bytes=33030144 rounds=5 best_ms=1018.728 layer_min_sum_ms=755.055 gelem_s_layer_min_sum=9.954 gelem_s_best=7.378 weight_gb_s_once=0.032 weight_gb_s_per_token_equiv=4.2 tensor_tok_s=3518.1 checksum=-1.656055821e2
+bench stream_q4_28xattn_q variant=tlane t=128 weight_bytes=33030144 rounds=5 best_ms=572.561 layer_min_sum_ms=383.080 gelem_s_layer_min_sum=19.620 gelem_s_best=13.127 weight_gb_s_once=0.058 weight_gb_s_per_token_equiv=7.4 tensor_tok_s=6259.6 checksum=-1.656055821e2
+bench stream_q4_28xattn_q variant=tlane4 t=128 weight_bytes=33030144 rounds=5 best_ms=424.268 layer_min_sum_ms=312.408 gelem_s_layer_min_sum=24.059 gelem_s_best=17.716 weight_gb_s_once=0.078 weight_gb_s_per_token_equiv=10.0 tensor_tok_s=8447.5 checksum=-1.656055821e2

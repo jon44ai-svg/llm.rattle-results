@@ -1,0 +1,34 @@
+g32 -> /tmp/s468/g32.rt (328571 B)
+g64 -> /tmp/s468/g64.rt (328571 B)
+g128 -> /tmp/s468/g128.rt (328573 B)
+g1000000 -> /tmp/s468/gall.rt (328581 B)
+=== build ship 2026-12-28T01:32:27+00:00
+note: `engine_ship::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_ship_s=23
+1
+-rwxrwx--- 1 root root 870016 Dec 28 01:32 /tmp/s468/engine_ship
+=== build g32 2026-12-28T01:32:50+00:00
+note: `engine_g32::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_g32_s=17
+1
+-rwxrwx--- 1 root root 874032 Dec 28 01:33 /tmp/s468/engine_g32
+=== build g64 2026-12-28T01:33:07+00:00
+note: `engine_g64::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_g64_s=21
+1
+-rwxrwx--- 1 root root 874032 Dec 28 01:33 /tmp/s468/engine_g64
+=== build g128 2026-12-28T01:33:28+00:00
+note: `engine_g128::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_g128_s=17
+1
+-rwxrwx--- 1 root root 874112 Dec 28 01:33 /tmp/s468/engine_g128
+=== build gall 2026-12-28T01:33:45+00:00
+note: `engine_gall::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_gall_s=26
+1
+-rwxrwx--- 1 root root 874112 Dec 28 01:34 /tmp/s468/engine_gall

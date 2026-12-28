@@ -1,0 +1,40 @@
+[v17] PASS expect=['Paris'] Q: What is the capital of France?
+  A: 'The capital of France is **Paris**.'
+[kvf16] PASS expect=['Paris'] Q: What is the capital of France?
+  A: 'The capital of France is **Paris**.'
+  gen agree 10/10 first_divergence=None pre-div top1 10/10
+[v17] PASS expect=['Tokyo'] Q: What is the capital of Japan?
+  A: 'The capital of Japan is Tokyo.'
+[kvf16] PASS expect=['Tokyo'] Q: What is the capital of Japan?
+  A: 'The capital of Japan is Tokyo.'
+  gen agree 8/8 first_divergence=None pre-div top1 8/8
+[v17] PASS expect=['Jupiter'] Q: What is the largest planet in the Solar System?
+  A: 'The largest planet in the Solar System is **Jupiter**.'
+[kvf16] PASS expect=['Jupiter'] Q: What is the largest planet in the Solar System?
+  A: 'The largest planet in the Solar System is **Jupiter**.'
+  gen agree 14/14 first_divergence=None pre-div top1 14/14
+[v17] PASS expect=['Au'] Q: What is the chemical symbol for gold?
+  A: 'The chemical symbol for gold is **Au**.'
+[kvf16] PASS expect=['Au'] Q: What is the chemical symbol for gold?
+  A: 'The chemical symbol for gold is **Au**.'
+  gen agree 11/11 first_divergence=None pre-div top1 11/11
+[v17] PASS expect=['42'] Q: What is 17 + 25?
+  A: '17 + 25 = 42.'
+[kvf16] PASS expect=['42'] Q: What is 17 + 25?
+  A: '17 + 25 = 42.'
+  gen agree 12/12 first_divergence=None pre-div top1 12/12
+[v17] PASS expect=['Shakespeare'] Q: Who wrote the play Hamlet?
+  A: 'The play *Hamlet* was written by **William Shakespeare**. It is one of the most famous plays in the English language and is often considered one of'
+[kvf16] PASS expect=['Shakespeare'] Q: Who wrote the play Hamlet?
+  A: 'The play *Hamlet* was written by **William Shakespeare**. It is one of his most famous works and is a cornerstone of English literature.'
+  gen agree 20/31 first_divergence=18 pre-div top1 18/19
+[v17] FAIL expect=['superset'] Q: What is the difference between JavaScript and TypeScript?
+  A: 'JavaScript and TypeScript are both programming languages used in web development, but they differ in several key aspects:\n\n### 1. **Language Type System**\n- **JavaScript'
+[kvf16] FAIL expect=['superset'] Q: What is the difference between JavaScript and TypeScript?
+  A: 'JavaScript and TypeScript are both programming languages used in web development, but they have key differences:\n\n### 1. **JavaScript**:\n- **Static Typing**:'
+  gen agree 14/32 first_divergence=14 pre-div top1 14/15
+[v17] PASS expect=['i'] Q: What is the square root of -1?
+  A: 'The square root of a negative number is not defined in the real number system. In the complex number system, the square root of -1 is $i$,'
+[kvf16] PASS expect=['i'] Q: What is the square root of -1?
+  A: 'The square root of a negative number is not defined in the real number system. In the complex number system, the square root of -1 is $i$,'
+  gen agree 32/32 first_divergence=None pre-div top1 32/32

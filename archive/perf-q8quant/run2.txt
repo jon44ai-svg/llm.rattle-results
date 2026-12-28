@@ -1,0 +1,15 @@
+correctness: 200 trials x 12 blocks, avx2+avx-vnni memcmp-identical to scalar (d bits, qs, bsums)
+cols=1024 blocks=4 reps/round=8000 rounds=31 [VM t1]
+  scalar    median   2661.7 ns/row    0.38 Gelem/s  1.00x scalar  (min 1900.0 max 9470.3)
+  avx2      median    884.1 ns/row    1.16 Gelem/s  3.01x scalar  (min 818.9 max 5010.6)
+  avx-vnni  median    908.8 ns/row    1.13 Gelem/s  2.93x scalar  (min 834.5 max 6536.4)
+  paired median speedup avx2      2.97x scalar (IQR 2.38-7.04)
+  paired median speedup avx-vnni  3.03x scalar (IQR 2.48-6.81)
+  sink=-19873635
+cols=3072 blocks=12 reps/round=3000 rounds=31 [VM t1]
+  scalar    median   9986.1 ns/row    0.31 Gelem/s  1.00x scalar  (min 5666.3 max 25783.6)
+  avx2      median   2702.3 ns/row    1.14 Gelem/s  3.70x scalar  (min 2565.0 max 12675.8)
+  avx-vnni  median   2710.7 ns/row    1.13 Gelem/s  3.68x scalar  (min 2564.3 max 19678.0)
+  paired median speedup avx2      3.58x scalar (IQR 2.25-7.30)
+  paired median speedup avx-vnni  3.46x scalar (IQR 2.27-7.32)
+  sink=3817371

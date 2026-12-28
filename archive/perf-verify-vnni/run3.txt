@@ -1,0 +1,21 @@
+s232 vnni verify spike [VM t1] loadavg_start=5.18 5.75 5.00 13/538 117098
+oracle bad=0 (Q4 128x512 + Q6 64x512, 5 tokens, vnni256/vnni512/vnni512nib/rowlane bitwise)
+aggregate elem=595984384 rowlane_bytes=457668608 (457.7 MB) vnni_bytes=648509440 (648.5 MB)
+aggregate vnni-vs-5-decode-steps bad=0 (all mats, 5 tokens, bitwise)
+aggregate vnni512nib bytes=457668608 (457.7 MB) bad_mats=0 (bitwise vs 5 decode steps)
+round 0: rowlane1=210.4ms c=1.000 vnni256_N5=892.0ms c=4.239 vnni512_N5=405.1ms c=1.925 vnni512nib_N5=383.6ms c=1.823 vnni256_N1=182.2ms c=0.866 vnni512_N1=113.0ms c=0.537
+round 1: rowlane1=192.6ms c=1.000 vnni256_N5=853.2ms c=4.430 vnni512_N5=396.6ms c=2.059 vnni512nib_N5=414.6ms c=2.153 vnni256_N1=184.2ms c=0.956 vnni512_N1=155.7ms c=0.809
+round 2: rowlane1=366.1ms c=1.000 vnni256_N5=1210.0ms c=3.306 vnni512_N5=457.8ms c=1.251 vnni512nib_N5=473.9ms c=1.295 vnni256_N1=224.8ms c=0.614 vnni512_N1=202.8ms c=0.554
+round 3: rowlane1=321.5ms c=1.000 vnni256_N5=1305.4ms c=4.061 vnni512_N5=647.0ms c=2.013 vnni512nib_N5=442.8ms c=1.377 vnni256_N1=280.2ms c=0.871 vnni512_N1=259.2ms c=0.806
+round 4: rowlane1=179.7ms c=1.000 vnni256_N5=570.7ms c=3.176 vnni512_N5=317.3ms c=1.766 vnni512nib_N5=309.8ms c=1.724 vnni256_N1=146.6ms c=0.816 vnni512_N1=112.9ms c=0.628
+
+summary [VM t1] paired same-round c=T_var/T_rowlane1, median of 5:
+rowlane1 N=1 med=210.4ms c_matvec=1.000 [1.000..1.000] Gelem/s=2.8 GB/s=2.2 c_step_est=1.000
+vnni256_N5 N=5 med=892.0ms c_matvec=4.061 [3.176..4.430] Gelem/s=3.3 GB/s=0.7 c_step_est=4.195
+vnni512_N5 N=5 med=405.1ms c_matvec=1.925 [1.251..2.059] Gelem/s=7.4 GB/s=1.6 c_step_est=2.365
+vnni512nib_N5 N=5 med=414.6ms c_matvec=1.724 [1.295..2.153] Gelem/s=7.2 GB/s=1.1 c_step_est=2.192
+vnni256_N1 N=1 med=184.2ms c_matvec=0.866 [0.614..0.956] Gelem/s=3.2 GB/s=3.5 c_step_est=0.885
+vnni512_N1 N=1 med=155.7ms c_matvec=0.628 [0.537..0.809] Gelem/s=3.8 GB/s=4.2 c_step_est=0.681
+gate c(k=4)=c_step_est(best=vnni512nib_N5,N=5)=2.192 <=2.2 ? PASS (c_matvec med=1.724, need c_matvec<=1.733)
+info c vs vnni N1: vnni256 4.843 vnni512 2.601 (matvec only)
+sink=-129.622337 loadavg_end=2.97 4.82 4.73 6/671 119133

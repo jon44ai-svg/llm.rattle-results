@@ -1,0 +1,15 @@
+cpu supports avx2-maddubs     yes
+cpu supports avx-vnni-256     yes
+cpu supports avx512-vnni-512  yes
+
+cache  (2048 rows x 1024, 2 MiB u)  scalar checksum 3639030
+avx2-maddubs     median   15.825 ms    26.50 Gelem/s   14.91 GB/s packed-equiv (0.5625 B/elem)  min   13.962 ms
+avx-vnni-256     median   10.269 ms    40.84 Gelem/s   22.97 GB/s packed-equiv (0.5625 B/elem)  min    9.339 ms
+avx512-vnni-512  median    9.108 ms    46.05 Gelem/s   25.90 GB/s packed-equiv (0.5625 B/elem)  min    8.358 ms
+
+stream (131072 rows x 1024, 128 MiB u)  scalar checksum 264307829
+avx2-maddubs     median    9.188 ms    29.22 Gelem/s   16.43 GB/s packed-equiv (0.5625 B/elem)  min    9.051 ms
+avx-vnni-256     median    6.794 ms    39.51 Gelem/s   22.22 GB/s packed-equiv (0.5625 B/elem)  min    6.571 ms
+avx512-vnni-512  median   14.552 ms    18.45 Gelem/s   10.38 GB/s packed-equiv (0.5625 B/elem)  min   14.292 ms
+
+ALL CHECKSUMS MATCH scalar oracle

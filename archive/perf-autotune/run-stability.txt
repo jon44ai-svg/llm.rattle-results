@@ -1,0 +1,13 @@
+# s279 autotune stability rerun [VM t1] taskset -c 3, 2026-12-27T17:21:29Z, loadavg 4.00 3.64 2.89
+prefill/cache: spread 2.5x implausible (contamination), static pick avx-vnni-256
+choice decode=avx-vnni-256 prefill=avx-vnni-256 source=autotune overhead=29.38 ms checksum=OK
+prefill/cache: spread 2.6x implausible (contamination), static pick avx-vnni-256
+choice decode=avx-vnni-256 prefill=avx-vnni-256 source=autotune overhead=29.02 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.59 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=33.57 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.98 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=36.63 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.59 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.27 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.61 ms checksum=OK
+choice decode=avx-vnni-256 prefill=avx512-vnni-512 source=autotune overhead=30.27 ms checksum=OK

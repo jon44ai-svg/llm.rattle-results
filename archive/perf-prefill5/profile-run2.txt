@@ -1,0 +1,8 @@
+round0 v17 pp_s=7.097 dec_s=11.066 quant_ms=344.9 quant_share=1.90% sha=6f9867799d6f
+round0 kvauto pp_s=5.433 dec_s=9.282 quant_ms=345.9 quant_share=2.35% sha=6f9867799d6f
+round1 kvauto pp_s=5.271 dec_s=9.767 quant_ms=463.8 quant_share=3.08% sha=6f9867799d6f
+round1 v17 pp_s=5.305 dec_s=9.895 quant_ms=308.7 quant_share=2.03% sha=6f9867799d6f
+MEDIAN v17 pp 20.64 tok/s dec 12.12 tok/s pp_share=37.2% dec_share=62.8% quant_share=1.97% shas=['6f9867799d6f']
+MEDIAN kvauto pp 23.92 tok/s dec 13.33 tok/s pp_share=36.0% dec_share=64.0% quant_share=2.72% shas=['6f9867799d6f']
+PAIRED kvauto/v17 pp=1.156 dec=1.103 (v17/kvauto time, >1 kvauto faster)
+MODELLED matmat share (profile2 v11): prefill 79.89%, decode 85.93%

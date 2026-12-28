@@ -1,0 +1,62 @@
+== run1 loadavg: 7.63 5.95 5.29 8/485 76376 ==
+exact random scale=1               PASS
+exact random scale=0.01            PASS
+exact random scale=30              PASS
+exact random scale=0.0001          PASS
+exact random scale=300             PASS
+exact random scale=1e-06           PASS
+exact random scale=3               PASS
+exact random scale=0.3             PASS
+exact all zero (amax=0)            PASS
+exact proj==-x cancellation        PASS
+exact +-0 mix + spike              PASS
+exact amax tie +5 before -5        PASS
+exact amax tie -5 before +5        PASS
+exact tiny/subnormal y             PASS
+exact huge finite ss               PASS
+exact single spike last, w<0       PASS
+exact total 16/16
+sink=615.852
+cur             median 2.919 us/norm  min 2.811 max 5.235
+curAA           median 2.882 us/norm  min 2.808 max 4.656
+fuse            median 2.761 us/norm  min 2.705 max 3.876
+fuse_recompute  median 3.320 us/norm  min 3.287 max 4.651
+noresid         median 2.745 us/norm  min 2.711 max 3.730
+paired cur/curAA           median 0.9984  range [0.7005, 1.8585]
+paired cur/fuse            median 1.0504  range [0.8981, 1.9014]
+paired cur/fuse_recompute  median 0.8690  range [0.6044, 1.5800]
+paired cur/noresid         median 1.0528  range [0.8696, 1.9172]
+paired saving fuse vs cur median 0.138 us/norm -> x56 7.7 us/step, 0.024% of 32.7ms decode
+paired saving recompute vs fuse median -0.573 us/norm
+== run1 done loadavg: 7.66 5.99 5.30 9/491 76475 ==
+== run2 loadavg: 7.66 5.99 5.30 9/491 76476 ==
+exact random scale=1               PASS
+exact random scale=0.01            PASS
+exact random scale=30              PASS
+exact random scale=0.0001          PASS
+exact random scale=300             PASS
+exact random scale=1e-06           PASS
+exact random scale=3               PASS
+exact random scale=0.3             PASS
+exact all zero (amax=0)            PASS
+exact proj==-x cancellation        PASS
+exact +-0 mix + spike              PASS
+exact amax tie +5 before -5        PASS
+exact amax tie -5 before +5        PASS
+exact tiny/subnormal y             PASS
+exact huge finite ss               PASS
+exact single spike last, w<0       PASS
+exact total 16/16
+sink=615.852
+cur             median 2.880 us/norm  min 2.820 max 4.025
+curAA           median 2.919 us/norm  min 2.812 max 3.560
+fuse            median 2.748 us/norm  min 2.707 max 3.098
+fuse_recompute  median 3.386 us/norm  min 3.288 max 3.964
+noresid         median 2.821 us/norm  min 2.710 max 3.953
+paired cur/curAA           median 1.0027  range [0.8440, 1.3806]
+paired cur/fuse            median 1.0450  range [0.9388, 1.4095]
+paired cur/fuse_recompute  median 0.8612  range [0.7183, 1.1858]
+paired cur/noresid         median 1.0383  range [0.8077, 1.4594]
+paired saving fuse vs cur median 0.123 us/norm -> x56 6.9 us/step, 0.021% of 32.7ms decode
+paired saving recompute vs fuse median -0.607 us/norm
+== run2 done loadavg: 8.01 6.12 5.35 10/493 76570 ==

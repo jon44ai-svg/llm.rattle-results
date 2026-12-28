@@ -1,0 +1,76 @@
+configs=788 audit_bad=0 gen_tokens=921 copy_tokens=262
+replication (s426: pooled best 1.007 m5k1, copy best 1.058 m3k1):
+  pooled_gen fixed_m5_k1: speedup=1.0072 tpr=1.0407 cov=0.054 alpha=0.771
+  pooled_gen fixed_m3_k1: speedup=0.9868 tpr=1.0772 cov=0.150 alpha=0.523
+  pooled_gen fixed_m2_k4: speedup=0.7340 tpr=1.2087 cov=0.201 alpha=0.263
+  copy_json fixed_m5_k1: speedup=1.0262 tpr=1.1441 cov=0.188 alpha=0.767
+  copy_json fixed_m3_k1: speedup=1.0581 tpr=1.2718 cov=0.330 alpha=0.824
+  copy_json fixed_m2_k4: speedup=0.8764 tpr=1.7013 cov=0.292 alpha=0.600
+
+[pooled_gen] best per family:
+  adapt        adaptT_m5_T10_K2             speedup=1.0072 tpr=1.0419 cov=0.053 alpha=0.776 flip_scale=0.0035224249312566743
+  agree        agree_m5_k1                  speedup=1.0086 tpr=1.0407 cov=0.052 alpha=0.804 flip_scale=-0.023293676870111663
+  agree_adapt  agreeadaptT_m5_T10_K2        speedup=1.0085 tpr=1.0419 cov=0.051 alpha=0.809 flip_scale=-0.023277980745433188
+  chain        chain_m5_k1                  speedup=1.0072 tpr=1.0407 cov=0.054 alpha=0.771 flip_scale=0.0035247011053489365
+  chain_adapt  chainadaptT_m5_T10_K2        speedup=1.0072 tpr=1.0419 cov=0.053 alpha=0.776 flip_scale=0.0035224249312566743
+  fixed        fixed_m5_k1                  speedup=1.0072 tpr=1.0407 cov=0.054 alpha=0.771 flip_scale=0.0035247011053489365
+  oracle       oracle_gate_m2_k1            speedup=1.0460 tpr=1.1301 cov=0.131 alpha=1.000 flip_scale=0.7494766312975559
+
+[copy_json] best per family:
+  adapt        adaptT_m3_T10_K2             speedup=1.0579 tpr=1.2780 cov=0.327 alpha=0.826 flip_scale=0.9135175731933168
+  agree        agree_m3_k1                  speedup=1.0660 tpr=1.2718 cov=0.316 alpha=0.862 flip_scale=0.9274844262437326
+  agree_adapt  agreeadaptT_m2_T8_K2         speedup=1.0565 tpr=1.3505 cov=0.392 alpha=0.800 flip_scale=0.9245395310584446
+  chain        chain_m3_k1                  speedup=1.0581 tpr=1.2718 cov=0.330 alpha=0.824 flip_scale=0.9139342630803741
+  chain_adapt  chainadaptT_m3_T10_K2        speedup=1.0579 tpr=1.2780 cov=0.327 alpha=0.826 flip_scale=0.9135175731933168
+  fixed        fixed_m3_k1                  speedup=1.0581 tpr=1.2718 cov=0.330 alpha=0.824 flip_scale=0.9139342630803741
+  oracle       oracle_gate_m2_k1            speedup=1.1047 tpr=1.3232 cov=0.323 alpha=1.000 flip_scale=1.0098268666817065
+
+[noncopy_gen] best per family:
+  adapt        adaptT_m5_T8_K2              speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  agree        agree_m5_k1                  speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  agree_adapt  agreeadaptT_m5_T8_K2         speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  chain        chain_m5_k1                  speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  chain_adapt  chainadaptT_m5_T8_K2         speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  fixed        fixed_m5_k1                  speedup=0.9999 tpr=1.0046 cov=0.008 alpha=0.800 flip_scale=-6.4403338596887085
+  oracle       oracle_gate_m2_k1            speedup=1.0244 tpr=1.0681 cov=0.070 alpha=1.000 flip_scale=0.36197860653974884
+
+[pooled_repo_s169] best per family:
+  adapt        adaptT_m5_T10_K2             speedup=0.9969 tpr=1.0222 cov=0.037 alpha=0.549 flip_scale=-0.5295978592404864
+  agree        agree_m5_k1                  speedup=1.0003 tpr=1.0202 cov=0.033 alpha=0.622 flip_scale=-0.763302713790367
+  agree_adapt  agreeadaptT_m5_T10_K2        speedup=0.9994 tpr=1.0210 cov=0.032 alpha=0.610 flip_scale=-0.7492878868343826
+  chain        chain_m5_k1                  speedup=0.9980 tpr=1.0214 cov=0.038 alpha=0.559 flip_scale=-0.539383963210252
+  chain_adapt  chainadaptT_m5_T10_K2        speedup=0.9969 tpr=1.0222 cov=0.037 alpha=0.549 flip_scale=-0.5295978592404864
+  fixed        fixed_m5_k1                  speedup=0.9980 tpr=1.0214 cov=0.038 alpha=0.559 flip_scale=-0.539383963210252
+  oracle       oracle_gate_m2_k1            speedup=1.0341 tpr=1.0930 cov=0.093 alpha=1.000 flip_scale=0.5775902360342301
+
+best implementable [copy_json]: agree_m3_k1 speedup=1.0660 tpr=1.2718 cov=0.316 alpha=0.862 mean_cost=1.1931 flip_scale_to_1.10=0.9275; same config pooled_gen speedup=0.9966
+
+best implementable [pooled_gen]: agree_m5_k1 speedup=1.0086 tpr=1.0407 cov=0.052 alpha=0.804 mean_cost=1.0318 flip_scale_to_1.10=-0.0233; same config pooled_gen speedup=1.0086
+
+chain vs fixed at matched (m,k), speedup diff:
+  pooled_gen: speedup diff min=-0.0032 max=+0.0000; tpr diff min=+0.0000 max=+0.0000
+  copy_json: speedup diff min=+0.0000 max=+0.0000; tpr diff min=+0.0000 max=+0.0000
+
+agreement gate k=1 copy_json vs ungated:
+  m2: alpha 0.719->0.808 cov 0.449->0.392 speedup 1.0378->1.0619
+  m3: alpha 0.824->0.862 cov 0.330->0.316 speedup 1.0581->1.0660
+  m4: alpha 0.678->0.780 cov 0.266->0.224 speedup 1.0151->1.0331
+  m5: alpha 0.767->0.805 cov 0.188->0.179 speedup 1.0262->1.0311
+
+oracle ceilings:
+  copy_json oracle_gate_m2_k1: speedup=1.1047 tpr=1.3232 cov=0.323
+  copy_json oracle_k_m2: speedup=1.0382 tpr=1.7703 cov=0.264
+  copy_json oracle_gate_m3_k1: speedup=1.0904 tpr=1.2718 cov=0.272
+  copy_json oracle_k_m3: speedup=1.0384 tpr=1.5595 cov=0.179
+  copy_json oracle_gate_m4_k1: speedup=1.0630 tpr=1.1802 cov=0.180
+  copy_json oracle_k_m4: speedup=1.0219 tpr=1.3789 cov=0.142
+  copy_json oracle_gate_m5_k1: speedup=1.0514 tpr=1.1441 cov=0.144
+  copy_json oracle_k_m5: speedup=1.0251 tpr=1.2536 cov=0.110
+  pooled_gen oracle_gate_m2_k1: speedup=1.0460 tpr=1.1301 cov=0.131
+  pooled_gen oracle_k_m2: speedup=0.9807 tpr=1.2199 cov=0.193
+  pooled_gen oracle_gate_m3_k1: speedup=1.0279 tpr=1.0772 cov=0.078
+  pooled_gen oracle_k_m3: speedup=0.9810 tpr=1.1342 cov=0.105
+  pooled_gen oracle_gate_m4_k1: speedup=1.0193 tpr=1.0514 cov=0.051
+  pooled_gen oracle_k_m4: speedup=1.0025 tpr=1.0951 cov=0.045
+  pooled_gen oracle_gate_m5_k1: speedup=1.0147 tpr=1.0407 cov=0.042
+  pooled_gen oracle_k_m5: speedup=1.0078 tpr=1.0660 cov=0.031

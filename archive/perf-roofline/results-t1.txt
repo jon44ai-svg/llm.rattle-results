@@ -1,0 +1,34 @@
+cpu: AMD EPYC 9D25 126-Core Processor
+compiler: 13.3.0
+threads: 1, pinned to cpu3
+cache cpu3: L1 Data 48K shared by cpus 2-3
+cache cpu3: L1 Instruction 32K shared by cpus 2-3
+cache cpu3: L2 Unified 1024K shared by cpus 2-3
+cache cpu3: L3 Unified 32768K shared by cpus 0-3
+samples per point: 21 (median reported), target counted traffic per sample: 256 MiB/thread
+array_KiB  kernel   median_GBps   min_GBps   max_GBps
+8          copy         176.16      92.20     194.68
+8          scale        197.46     185.42     207.68
+8          add          227.48     217.88     243.70
+8          triad        227.02     219.95     228.09
+64         copy          89.49      83.95      90.25
+64         scale         88.15      82.49      89.12
+64         add           90.32      89.38      90.79
+64         triad         90.08      88.82      90.75
+512        copy          68.71      57.36      71.46
+512        scale         66.99      64.35      67.91
+512        add           53.43      52.54      54.42
+512        triad         53.51      49.89      54.54
+4096       copy          44.70      39.94      45.33
+4096       scale         52.09      41.70      56.61
+4096       add           48.45      43.62      53.71
+4096       triad         55.43      42.37      55.94
+16384      copy          50.51      46.41      51.20
+16384      scale         47.57      42.53      51.67
+16384      add           43.70      42.45      46.07
+16384      triad         43.77      42.77      44.81
+65536      copy          40.50      38.42      41.10
+65536      scale         38.70      37.86      40.79
+65536      add           38.15      35.43      39.17
+65536      triad         38.10      37.11      38.64
+checksum: PASS (all sizes, warmup and post-timing)

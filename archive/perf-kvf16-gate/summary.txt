@@ -1,0 +1,9 @@
+ppl v17   n=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+ppl kvf16 n=315 mean_nll=3.088904 ppl=21.9530 top1=127/315
+delta mean_nll=-0.056297 ppl_ratio=0.9453 per-token dnll median=-0.0001 mean_abs=0.3834 max_abs=3.5501
+teacher-forced top1 agreement 276/315 = 0.876
+dnll sd=0.6084 se_mean=0.0343 (tokens autocorrelated: SE understates) frac|dnll|>0.5=0.289 dnll<0 164 dnll>0 151
+ppl_excl_first10 v17 mean_nll=3.050009 ppl=21.1155 n=305
+ppl_excl_first10 kvf16 mean_nll=2.994900 ppl=19.9834 n=305
+QA expected-substring pass v17 7/8 kvf16 7/8
+QA gen-id agreement 121/150, pre-divergence top1 119/121, |dlogit| median=0.1797 max=1.0215 (n=119)

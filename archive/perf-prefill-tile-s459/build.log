@@ -1,0 +1,20 @@
+wrote /tmp/s459/n8.rt R=8 339197 bytes
+wrote /tmp/s459/n16.rt R=16 347049 bytes
+=== build n4 2026-12-28T01:16:05+00:00
+note: `engine_n4::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_n4_s=6
+1
+-rwxrwx--- 1 root root 869856 Dec 28 01:16 /tmp/s459/engine_n4
+=== build n8 2026-12-28T01:16:11+00:00
+note: `engine_n8::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_n8_s=12
+1
+-rwxrwx--- 1 root root 906768 Dec 28 01:16 /tmp/s459/engine_n8
+=== build n16 2026-12-28T01:16:23+00:00
+note: `engine_n16::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it
+build_n16_s=13
+1
+-rwxrwx--- 1 root root 935520 Dec 28 01:16 /tmp/s459/engine_n16

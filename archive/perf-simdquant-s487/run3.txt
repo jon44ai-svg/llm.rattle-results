@@ -1,0 +1,75 @@
+rounding sweep: 1040401 values, 0 cvtps-vs-magic diffs
+exact: scalar         memcmp-identical over 4096 blocks
+exact: base           memcmp-identical over 4096 blocks
+exact: baseAA         memcmp-identical over 4096 blocks
+exact: cvt            memcmp-identical over 4096 blocks
+exact: cvt_sad        memcmp-identical over 4096 blocks
+exact: cvt_sad_fused  memcmp-identical over 4096 blocks
+exact: cvt_pack256    memcmp-identical over 4096 blocks
+exact: cvt_nobsums    memcmp-identical over 4096 blocks (qs/d)
+exact: cvt_sad_x2     memcmp-identical over 4096 blocks
+exact: guard_scalar   memcmp-identical over 4096 blocks
+exact: guard_simd     memcmp-identical over 4096 blocks
+exact: guard_qs       memcmp-identical over 4096 blocks
+guard NaN@0    scalar=1 simd=1 qs=1
+guard NaN@255  scalar=1 simd=1 qs=2
+guard +inf@100 scalar=1 simd=1 qs=2
+guard -inf@100 scalar=1 simd=1 qs=2
+guard_qs NaN+zeros=1 all-NaN=2 all-zero=0
+
+cols=1024 (4 blocks/row) [VM t1] CPU-time, 21 rounds rotated
+variant          ns/block      vs base   paired med
+scalar              252.1       0.585x       0.592x
+base                147.5       1.000x       1.000x
+baseAA              146.7       1.006x       1.004x
+cvt                 141.1       1.045x       1.045x
+cvt_sad             131.9       1.119x       1.135x
+cvt_sad_fused       131.3       1.124x       1.125x
+cvt_pack256         129.7       1.138x       1.135x
+cvt_nobsums         119.6       1.233x       1.240x
+cvt_sad_x2          134.6       1.096x       1.099x
+guard_scalar        313.4       0.471x       0.470x
+guard_simd          137.8       1.071x       1.072x
+guard_qs            135.8       1.087x       1.089x
+paired cvt/base                     median 1.045x  range [0.788, 2.152]
+paired cvt_sad/cvt                  median 1.076x  range [0.386, 1.465]
+paired cvt_sad_fused/cvt_sad        median 0.988x  range [0.846, 2.917]
+paired cvt_nobsums/cvt_sad_fused    median 1.108x  range [0.531, 1.278]
+paired cvt_pack256/cvt_sad_fused    median 1.014x  range [0.717, 1.127]
+paired cvt_sad_x2/cvt_sad_fused     median 0.976x  range [0.564, 1.156]
+paired guard_scalar/cvt_sad_fused   median 0.420x  range [0.396, 0.495]
+paired guard_simd/cvt_sad_fused     median 0.951x  range [0.834, 1.119]
+paired baseAA/base                  median 1.004x  range [0.820, 2.058]
+paired cvt_sad_fused/base           median 1.125x  range [0.944, 2.296]
+paired cvt_pack256/base             median 1.135x  range [0.862, 2.352]
+paired guard_qs/cvt_sad_fused       median 0.967x  range [0.860, 1.153]
+paired guard_qs/guard_simd          median 1.023x  range [0.856, 1.064]
+
+cols=3072 (12 blocks/row) [VM t1] CPU-time, 21 rounds rotated
+variant          ns/block      vs base   paired med
+scalar              253.8       0.619x       0.623x
+base                157.2       1.000x       1.000x
+baseAA              157.8       0.996x       0.992x
+cvt                 151.7       1.036x       1.039x
+cvt_sad             140.6       1.118x       1.121x
+cvt_sad_fused       141.4       1.111x       1.118x
+cvt_pack256         144.6       1.087x       1.087x
+cvt_nobsums         130.7       1.202x       1.201x
+cvt_sad_x2          147.2       1.068x       1.082x
+guard_scalar        323.8       0.485x       0.487x
+guard_simd          148.1       1.061x       1.070x
+guard_qs            144.3       1.089x       1.084x
+paired cvt/base                     median 1.039x  range [0.777, 2.343]
+paired cvt_sad/cvt                  median 1.083x  range [0.975, 1.156]
+paired cvt_sad_fused/cvt_sad        median 0.987x  range [0.794, 1.192]
+paired cvt_nobsums/cvt_sad_fused    median 1.076x  range [0.868, 1.176]
+paired cvt_pack256/cvt_sad_fused    median 0.976x  range [0.913, 1.186]
+paired cvt_sad_x2/cvt_sad_fused     median 0.968x  range [0.587, 1.078]
+paired guard_scalar/cvt_sad_fused   median 0.436x  range [0.356, 0.671]
+paired guard_simd/cvt_sad_fused     median 0.949x  range [0.613, 1.674]
+paired baseAA/base                  median 0.992x  range [0.930, 1.751]
+paired cvt_sad_fused/base           median 1.118x  range [0.651, 2.455]
+paired cvt_pack256/base             median 1.087x  range [0.772, 2.357]
+paired guard_qs/cvt_sad_fused       median 0.973x  range [0.707, 1.718]
+paired guard_qs/guard_simd          median 1.025x  range [0.926, 1.628]
+sink=-69156

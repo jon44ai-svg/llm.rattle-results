@@ -1,0 +1,14 @@
+ 02:21:27 up  3:42,  0 user,  load average: 0.78, 2.61, 3.60
+exactness: 112/112 variant-cases bit-identical
+rounds=21 iters=3000 (1 iter = 1 layer) [VM t1 CPU-time]
+cur         median   3.760 us/layer  paired-vs-cur median 1.0000 range [1.0000, 1.0000]
+curAA       median   3.764 us/layer  paired-vs-cur median 1.0012 range [0.8718, 1.1922]
+ss2         median   2.642 us/layer  paired-vs-cur median 1.4171 range [1.1235, 1.5902]
+ss4         median   2.051 us/layer  paired-vs-cur median 1.8031 range [1.4578, 2.1383]
+ss8         median   1.936 us/layer  paired-vs-cur median 1.9160 range [1.2317, 2.2327]
+chunkouter  median   3.639 us/layer  paired-vs-cur median 1.0277 range [0.8724, 1.2326]
+v2          median   2.210 us/layer  paired-vs-cur median 1.6852 range [1.3559, 1.9757]
+hoist       median   3.740 us/layer  paired-vs-cur median 1.0150 range [0.5544, 1.2227]
+ss16x       median   2.022 us/layer  paired-vs-cur median 1.8333 range [1.0629, 2.1762]
+v2ss8x      median   2.033 us/layer  paired-vs-cur median 1.8164 range [1.3966, 2.1302]
+sink=-0.777464

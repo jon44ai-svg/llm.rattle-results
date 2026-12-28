@@ -1,0 +1,32 @@
+load_before: 4.64 5.16 2.92 8/454 14353
+check chunk_start=512 variant=cur bad_bits=0/1048576
+check chunk_start=512 variant=slab2 bad_bits=0/1048576
+check chunk_start=512 variant=slab2r bad_bits=0/1048576
+check chunk_start=512 variant=slab4r bad_bits=0/1048576
+check chunk_start=512 variant=cur_aa bad_bits=0/1048576
+bench chunk_start=512 avg_ctx=576 variant=cur reps=8 med_ms=55.0377 min_ms=48.8435 paired_vs_cur_median=1.0000 paired_min=1.0000 paired_max=1.0000 checksum=-1.792547682e1
+raw chunk_start=512 variant=cur times_ms=77.1687,80.8553,70.5053,48.8435,51.2940,55.0377,51.7266,51.3710,
+bench chunk_start=512 avg_ctx=576 variant=slab2 reps=8 med_ms=73.3127 min_ms=72.5036 paired_vs_cur_median=0.7024 paired_min=0.6720 paired_max=0.8656 checksum=-1.792547682e1
+raw chunk_start=512 variant=slab2 times_ms=109.8647,117.7893,81.4554,72.6890,73.3127,73.2020,72.5036,73.1832,
+bench chunk_start=512 avg_ctx=576 variant=slab2r reps=8 med_ms=82.5213 min_ms=80.0307 paired_vs_cur_median=0.6409 paired_min=0.5935 paired_max=0.8431 checksum=-1.792547682e1
+raw chunk_start=512 variant=slab2r times_ms=125.0777,136.2456,83.6294,80.7113,80.0307,82.5213,80.1979,81.7302,
+bench chunk_start=512 avg_ctx=576 variant=slab4r reps=8 med_ms=82.8039 min_ms=79.4523 paired_vs_cur_median=0.6434 paired_min=0.6044 paired_max=0.6647 checksum=-1.792547682e1
+raw chunk_start=512 variant=slab4r times_ms=120.3780,122.2509,116.6608,80.1805,81.7990,82.8039,79.4523,79.8414,
+bench chunk_start=512 avg_ctx=576 variant=cur_aa reps=8 med_ms=51.9253 min_ms=49.9808 paired_vs_cur_median=1.0043 paired_min=0.9723 paired_max=1.0599 checksum=-1.792547682e1
+raw chunk_start=512 variant=cur_aa times_ms=77.9752,83.1563,70.2029,49.9808,50.0284,51.9253,50.3287,51.7996,
+check chunk_start=1920 variant=cur bad_bits=0/1048576
+check chunk_start=1920 variant=slab2 bad_bits=0/1048576
+check chunk_start=1920 variant=slab2r bad_bits=0/1048576
+check chunk_start=1920 variant=slab4r bad_bits=0/1048576
+check chunk_start=1920 variant=cur_aa bad_bits=0/1048576
+bench chunk_start=1920 avg_ctx=1984 variant=cur reps=4 med_ms=205.7135 min_ms=197.6013 paired_vs_cur_median=1.0000 paired_min=1.0000 paired_max=1.0000 checksum=3.645234354e1
+raw chunk_start=1920 variant=cur times_ms=202.6074,202.8384,197.6013,251.7862,199.9689,207.6604,205.7135,205.8350,
+bench chunk_start=1920 avg_ctx=1984 variant=slab2 reps=4 med_ms=251.5930 min_ms=236.5719 paired_vs_cur_median=0.8069 paired_min=0.7650 paired_max=1.0643 checksum=3.645234354e1
+raw chunk_start=1920 variant=slab2 times_ms=264.8522,251.5930,247.2838,236.5719,247.8354,248.1882,252.4441,267.4484,
+bench chunk_start=1920 avg_ctx=1984 variant=slab2r reps=4 med_ms=280.4356 min_ms=276.2248 paired_vs_cur_median=0.7258 paired_min=0.6909 paired_max=0.9032 checksum=3.645234354e1
+raw chunk_start=1920 variant=slab2r times_ms=279.1668,281.0636,285.7155,278.7668,276.7165,276.2248,280.4356,297.9149,
+bench chunk_start=1920 avg_ctx=1984 variant=slab4r reps=4 med_ms=279.7219 min_ms=273.2951 paired_vs_cur_median=0.7317 paired_min=0.6995 paired_max=0.9071 checksum=3.645234354e1
+raw chunk_start=1920 variant=slab4r times_ms=279.6115,279.7219,282.4741,277.5786,273.2951,282.7634,277.4784,284.8233,
+bench chunk_start=1920 avg_ctx=1984 variant=cur_aa reps=4 med_ms=203.8973 min_ms=194.9048 paired_vs_cur_median=1.0260 paired_min=0.9873 paired_max=1.0743 checksum=3.645234354e1
+raw chunk_start=1920 variant=cur_aa times_ms=203.8973,203.9439,200.1418,234.3761,194.9048,200.2375,204.1348,200.4541,
+load_after: 3.07 4.50 2.89 2/449 14618

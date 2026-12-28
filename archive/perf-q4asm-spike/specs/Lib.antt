@@ -1,0 +1,36 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+
+pub mod Maddubs
+pub from Maddubs use body as maddubs_body
+
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from RattleIntegers.Integer use negative, pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌≤ℤ◌
+from native.List use get_or, length
+from std.List use List, [], ◌∷◌
+
+abbrev pub at_u : List ℕ → (index : ℕ) → ℕ
+at_u all i = get_or all i 0
+
+abbrev pub at_q : List ℤ → (index : ℕ) → ℤ
+at_q all i = get_or all i (pos 0)
+
+-- The exact integer dot. Recursive on both lists so induction proofs
+-- step one element at a time; mismatched tails contribute nothing, and
+-- the contract requires equal lengths anyway.
+abbrev pub dot : List ℕ → List ℤ → ℤ
+dot [] _ = pos 0
+dot (_ ∷ _) [] = pos 0
+dot (x ∷ xs) (y ∷ ys) = pos x *ℤ y +ℤ dot xs ys
+
+-- Every unpacked Q4 value fits a nibble. Load-bearing for the
+-- `vpmaddubsw` saturation bound: |pair| <= 2 * 15 * 127 = 3810.
+abbrev pub AllU4 : List ℕ → Type 0
+AllU4 u = (i : ℕ) → i < length u → at_u u i ≤ 15
+
+-- Every Q8_K activation is in the quantizer's range [-127, 127]
+-- (never -128). Also load-bearing for the saturation bound above.
+abbrev pub AllQ8 : List ℤ → Type 0
+AllQ8 q =
+    (i : ℕ) → i < length q
+    → (negative 127 ≤ℤ at_q q i) × (at_q q i ≤ℤ pos 127)

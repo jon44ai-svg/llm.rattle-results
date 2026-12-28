@@ -1,0 +1,421 @@
+loadavg=(1.3466796875, 1.31396484375, 1.07177734375) rounds=7 [VM t1] taskset -c 3
+exact n4 gen_sha=6f9867799d6f pin=6f9867799d6f match=True prefill=9.84 decode=9.27 wall=44.67
+exact n8 gen_sha=6f9867799d6f pin=6f9867799d6f match=True prefill=17.68 decode=4.48 wall=41.14
+exact n16 gen_sha=6f9867799d6f pin=6f9867799d6f match=True prefill=5.18 decode=6.35 wall=56.03
+warmup n4 prefill=15.99 decode=7.97
+warmup n8 prefill=14.1 decode=8.13
+warmup n16 prefill=8.81 decode=7.74
+r1 n8 prefill=14.95 decode=7.97 sha32=ff4a1374eb22 wall=19.2 load=5.13
+r1 n16 prefill=8.9 decode=7.47 sha32=ff4a1374eb22 wall=25.33 load=4.74
+r1 n4 prefill=16.57 decode=7.44 sha32=ff4a1374eb22 wall=18.48 load=4.75
+r2 n16 prefill=11.25 decode=8.04 sha32=ff4a1374eb22 wall=23.44 load=4.54
+r2 n4 prefill=16.72 decode=7.8 sha32=ff4a1374eb22 wall=18.75 load=4.45
+r2 n8 prefill=15.09 decode=7.8 sha32=ff4a1374eb22 wall=18.96 load=4.32
+r3 n4 prefill=16.6 decode=7.81 sha32=ff4a1374eb22 wall=19.74 load=4.30
+r3 n8 prefill=15.31 decode=7.81 sha32=ff4a1374eb22 wall=18.79 load=4.22
+r3 n16 prefill=11.24 decode=7.96 sha32=ff4a1374eb22 wall=22.98 load=4.15
+r4 n8 prefill=15.3 decode=7.71 sha32=ff4a1374eb22 wall=19.33 load=4.11
+r4 n16 prefill=9.36 decode=7.74 sha32=ff4a1374eb22 wall=24.46 load=4.21
+r4 n4 prefill=16.56 decode=7.54 sha32=ff4a1374eb22 wall=19.43 load=4.15
+r5 n16 prefill=11.29 decode=8.05 sha32=ff4a1374eb22 wall=22.45 load=4.10
+r5 n4 prefill=17.26 decode=7.55 sha32=ff4a1374eb22 wall=18.47 load=4.07
+r5 n8 prefill=15.14 decode=7.93 sha32=ff4a1374eb22 wall=19.59 load=4.13
+r6 n4 prefill=20.87 decode=9.43 sha32=ff4a1374eb22 wall=14.5 load=4.34
+r6 n8 prefill=20.02 decode=9.73 sha32=ff4a1374eb22 wall=15.19 load=4.05
+r6 n16 prefill=14.32 decode=9.75 sha32=ff4a1374eb22 wall=17.97 load=4.12
+r7 n8 prefill=18.19 decode=10.68 sha32=ff4a1374eb22 wall=16.27 load=3.80
+r7 n16 prefill=12.34 decode=10.34 sha32=ff4a1374eb22 wall=19.02 load=3.57
+r7 n4 prefill=20.31 decode=10.45 sha32=ff4a1374eb22 wall=15.08 load=3.45
+{
+ "exact": {
+  "4": {
+   "tile": 4,
+   "prefill": 9.84,
+   "decode": 9.27,
+   "sha": "6f9867799d6f",
+   "n_gen": 128,
+   "wall_s": 44.67
+  },
+  "8": {
+   "tile": 8,
+   "prefill": 17.68,
+   "decode": 4.48,
+   "sha": "6f9867799d6f",
+   "n_gen": 128,
+   "wall_s": 41.14
+  },
+  "16": {
+   "tile": 16,
+   "prefill": 5.18,
+   "decode": 6.35,
+   "sha": "6f9867799d6f",
+   "n_gen": 128,
+   "wall_s": 56.03
+  }
+ },
+ "rows": [
+  {
+   "tile": 8,
+   "prefill": 14.95,
+   "decode": 7.97,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.2,
+   "round": 1
+  },
+  {
+   "tile": 16,
+   "prefill": 8.9,
+   "decode": 7.47,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 25.33,
+   "round": 1
+  },
+  {
+   "tile": 4,
+   "prefill": 16.57,
+   "decode": 7.44,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 18.48,
+   "round": 1
+  },
+  {
+   "tile": 16,
+   "prefill": 11.25,
+   "decode": 8.04,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 23.44,
+   "round": 2
+  },
+  {
+   "tile": 4,
+   "prefill": 16.72,
+   "decode": 7.8,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 18.75,
+   "round": 2
+  },
+  {
+   "tile": 8,
+   "prefill": 15.09,
+   "decode": 7.8,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 18.96,
+   "round": 2
+  },
+  {
+   "tile": 4,
+   "prefill": 16.6,
+   "decode": 7.81,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.74,
+   "round": 3
+  },
+  {
+   "tile": 8,
+   "prefill": 15.31,
+   "decode": 7.81,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 18.79,
+   "round": 3
+  },
+  {
+   "tile": 16,
+   "prefill": 11.24,
+   "decode": 7.96,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 22.98,
+   "round": 3
+  },
+  {
+   "tile": 8,
+   "prefill": 15.3,
+   "decode": 7.71,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.33,
+   "round": 4
+  },
+  {
+   "tile": 16,
+   "prefill": 9.36,
+   "decode": 7.74,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 24.46,
+   "round": 4
+  },
+  {
+   "tile": 4,
+   "prefill": 16.56,
+   "decode": 7.54,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.43,
+   "round": 4
+  },
+  {
+   "tile": 16,
+   "prefill": 11.29,
+   "decode": 8.05,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 22.45,
+   "round": 5
+  },
+  {
+   "tile": 4,
+   "prefill": 17.26,
+   "decode": 7.55,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 18.47,
+   "round": 5
+  },
+  {
+   "tile": 8,
+   "prefill": 15.14,
+   "decode": 7.93,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.59,
+   "round": 5
+  },
+  {
+   "tile": 4,
+   "prefill": 20.87,
+   "decode": 9.43,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 14.5,
+   "round": 6
+  },
+  {
+   "tile": 8,
+   "prefill": 20.02,
+   "decode": 9.73,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 15.19,
+   "round": 6
+  },
+  {
+   "tile": 16,
+   "prefill": 14.32,
+   "decode": 9.75,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 17.97,
+   "round": 6
+  },
+  {
+   "tile": 8,
+   "prefill": 18.19,
+   "decode": 10.68,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 16.27,
+   "round": 7
+  },
+  {
+   "tile": 16,
+   "prefill": 12.34,
+   "decode": 10.34,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 19.02,
+   "round": 7
+  },
+  {
+   "tile": 4,
+   "prefill": 20.31,
+   "decode": 10.45,
+   "sha": "ff4a1374eb22",
+   "n_gen": 32,
+   "wall_s": 15.08,
+   "round": 7
+  }
+ ],
+ "loadavg_end": [
+  3.44580078125,
+  3.904296875,
+  2.8701171875
+ ],
+ "prefill_n4": {
+  "median": 16.72,
+  "min": 16.56,
+  "max": 20.87,
+  "vals": [
+   16.57,
+   16.72,
+   16.6,
+   16.56,
+   17.26,
+   20.87,
+   20.31
+  ]
+ },
+ "prefill_n8": {
+  "median": 15.3,
+  "min": 14.95,
+  "max": 20.02,
+  "vals": [
+   14.95,
+   15.09,
+   15.31,
+   15.3,
+   15.14,
+   20.02,
+   18.19
+  ]
+ },
+ "prefill_n16": {
+  "median": 11.25,
+  "min": 8.9,
+  "max": 14.32,
+  "vals": [
+   8.9,
+   11.25,
+   11.24,
+   9.36,
+   11.29,
+   14.32,
+   12.34
+  ]
+ },
+ "prefill_paired_n8_vs_n4": {
+  "median": 0.9025,
+  "min": 0.8772,
+  "max": 0.9593,
+  "vals": [
+   0.9022,
+   0.9025,
+   0.9223,
+   0.9239,
+   0.8772,
+   0.9593,
+   0.8956
+  ]
+ },
+ "prefill_paired_n16_vs_n4": {
+  "median": 0.6541,
+  "min": 0.5371,
+  "max": 0.6862,
+  "vals": [
+   0.5371,
+   0.6728,
+   0.6771,
+   0.5652,
+   0.6541,
+   0.6862,
+   0.6076
+  ]
+ },
+ "prefill_paired_n16_vs_n8": {
+  "median": 0.7153,
+  "min": 0.5953,
+  "max": 0.7457,
+  "vals": [
+   0.5953,
+   0.7455,
+   0.7342,
+   0.6118,
+   0.7457,
+   0.7153,
+   0.6784
+  ]
+ },
+ "decode_n4": {
+  "median": 7.8,
+  "min": 7.44,
+  "max": 10.45,
+  "vals": [
+   7.44,
+   7.8,
+   7.81,
+   7.54,
+   7.55,
+   9.43,
+   10.45
+  ]
+ },
+ "decode_n8": {
+  "median": 7.93,
+  "min": 7.71,
+  "max": 10.68,
+  "vals": [
+   7.97,
+   7.8,
+   7.81,
+   7.71,
+   7.93,
+   9.73,
+   10.68
+  ]
+ },
+ "decode_n16": {
+  "median": 8.04,
+  "min": 7.47,
+  "max": 10.34,
+  "vals": [
+   7.47,
+   8.04,
+   7.96,
+   7.74,
+   8.05,
+   9.75,
+   10.34
+  ]
+ },
+ "decode_paired_n8_vs_n4": {
+  "median": 1.0225,
+  "min": 1.0,
+  "max": 1.0712,
+  "vals": [
+   1.0712,
+   1.0,
+   1.0,
+   1.0225,
+   1.0503,
+   1.0318,
+   1.022
+  ]
+ },
+ "decode_paired_n16_vs_n4": {
+  "median": 1.0265,
+  "min": 0.9895,
+  "max": 1.0662,
+  "vals": [
+   1.004,
+   1.0308,
+   1.0192,
+   1.0265,
+   1.0662,
+   1.0339,
+   0.9895
+  ]
+ },
+ "decode_paired_n16_vs_n8": {
+  "median": 1.0039,
+  "min": 0.9373,
+  "max": 1.0308,
+  "vals": [
+   0.9373,
+   1.0308,
+   1.0192,
+   1.0039,
+   1.0151,
+   1.0021,
+   0.9682
+  ]
+ }
+}
+EXACT_ALL=True

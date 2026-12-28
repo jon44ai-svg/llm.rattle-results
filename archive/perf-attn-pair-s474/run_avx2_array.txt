@@ -1,0 +1,242 @@
+== run1 loadavg: 8.01 6.12 5.35 10/493 76568 ==
+EXACT f32 ctx1 norm pairshare      PASS
+EXACT f32 ctx1 norm pairfused      PASS
+EXACT f32 ctx1 norm scalar_dot pair PASS
+EXACT f32 ctx1 adv pairshare       PASS
+EXACT f32 ctx1 adv pairfused       PASS
+EXACT f32 ctx1 adv scalar_dot pair PASS
+EXACT f16 ctx1 norm pairshare      PASS
+EXACT f16 ctx1 norm pairfused      PASS
+EXACT f16 ctx1 adv pairshare       PASS
+EXACT f16 ctx1 adv pairfused       PASS
+EXACT f32 ctx3 norm pairshare      PASS
+EXACT f32 ctx3 norm pairfused      PASS
+EXACT f32 ctx3 norm scalar_dot pair PASS
+EXACT f32 ctx3 adv pairshare       PASS
+EXACT f32 ctx3 adv pairfused       PASS
+EXACT f32 ctx3 adv scalar_dot pair PASS
+EXACT f16 ctx3 norm pairshare      PASS
+EXACT f16 ctx3 norm pairfused      PASS
+EXACT f16 ctx3 adv pairshare       PASS
+EXACT f16 ctx3 adv pairfused       PASS
+EXACT f32 ctx37 norm pairshare     PASS
+EXACT f32 ctx37 norm pairfused     PASS
+EXACT f32 ctx37 norm scalar_dot pair PASS
+EXACT f32 ctx37 adv pairshare      PASS
+EXACT f32 ctx37 adv pairfused      PASS
+EXACT f32 ctx37 adv scalar_dot pair PASS
+EXACT f16 ctx37 norm pairshare     PASS
+EXACT f16 ctx37 norm pairfused     PASS
+EXACT f16 ctx37 adv pairshare      PASS
+EXACT f16 ctx37 adv pairfused      PASS
+EXACT f32 ctx32 pairshare          PASS
+EXACT f32 ctx32 pairfused          PASS
+CONFIG f32 ctx32 nbuf256 iters1024 footprintMiB64
+  perhead      layer_us median 19.18 [17.96..24.68] ms/token28 0.537
+  pairshare    layer_us median 21.43 [18.89..27.60] ms/token28 0.600
+  pairfused    layer_us median 19.77 [18.84..25.30] ms/token28 0.553
+  pairfusedAA  layer_us median 20.03 [17.96..26.36] ms/token28 0.561
+  PAIRED pairfused/perhead    median 0.9743 [0.8446..1.0529]
+  PAIRED pairshare/perhead    median 0.9286 [0.6508..1.1124]
+  PAIRED pairfused/pairshare  median 0.9883 [0.8770..1.4655]
+  PAIRED AA/pairfused         median 1.0064 [0.7747..1.2628]
+EXACT f32 ctx128 pairshare         PASS
+EXACT f32 ctx128 pairfused         PASS
+CONFIG f32 ctx128 nbuf64 iters256 footprintMiB64
+  perhead      layer_us median 71.59 [67.10..81.93] ms/token28 2.005
+  pairshare    layer_us median 74.75 [70.24..90.98] ms/token28 2.093
+  pairfused    layer_us median 75.34 [69.85..97.33] ms/token28 2.109
+  pairfusedAA  layer_us median 75.83 [71.37..85.11] ms/token28 2.123
+  PAIRED pairfused/perhead    median 0.9472 [0.7278..1.0668]
+  PAIRED pairshare/perhead    median 0.9490 [0.8543..1.0467]
+  PAIRED pairfused/pairshare  median 1.0000 [0.7871..1.1008]
+  PAIRED AA/pairfused         median 0.9872 [0.9266..1.3212]
+EXACT f32 ctx512 pairshare         PASS
+EXACT f32 ctx512 pairfused         PASS
+CONFIG f32 ctx512 nbuf16 iters64 footprintMiB64
+  perhead      layer_us median 269.17 [260.17..303.74] ms/token28 7.537
+  pairshare    layer_us median 274.20 [254.69..294.77] ms/token28 7.678
+  pairfused    layer_us median 279.06 [269.29..327.85] ms/token28 7.814
+  pairfusedAA  layer_us median 285.36 [269.45..316.40] ms/token28 7.990
+  PAIRED pairfused/perhead    median 0.9586 [0.8648..1.0394]
+  PAIRED pairshare/perhead    median 0.9880 [0.8955..1.1421]
+  PAIRED pairfused/pairshare  median 0.9708 [0.8536..1.0940]
+  PAIRED AA/pairfused         median 1.0077 [0.8539..1.1112]
+EXACT f32 ctx2048 pairshare        PASS
+EXACT f32 ctx2048 pairfused        PASS
+CONFIG f32 ctx2048 nbuf4 iters16 footprintMiB64
+  perhead      layer_us median 1163.54 [1119.62..1838.07] ms/token28 32.579
+  pairshare    layer_us median 1103.22 [1000.35..1598.76] ms/token28 30.890
+  pairfused    layer_us median 1136.37 [1038.31..1292.79] ms/token28 31.818
+  pairfusedAA  layer_us median 1133.69 [1043.17..1251.76] ms/token28 31.743
+  PAIRED pairfused/perhead    median 1.0343 [0.9000..1.5583]
+  PAIRED pairshare/perhead    median 1.0700 [0.8648..1.1988]
+  PAIRED pairfused/pairshare  median 0.9636 [0.8522..1.3554]
+  PAIRED AA/pairfused         median 1.0061 [0.9122..1.1399]
+EXACT f32 ctx4096 pairshare        PASS
+EXACT f32 ctx4096 pairfused        PASS
+CONFIG f32 ctx4096 nbuf2 iters8 footprintMiB64
+  perhead      layer_us median 2546.95 [2363.43..2830.66] ms/token28 71.315
+  pairshare    layer_us median 2223.28 [2015.45..2492.90] ms/token28 62.252
+  pairfused    layer_us median 2278.04 [2128.17..2620.42] ms/token28 63.785
+  pairfusedAA  layer_us median 2291.17 [2104.02..2476.21] ms/token28 64.153
+  PAIRED pairfused/perhead    median 1.1378 [0.9286..1.2250]
+  PAIRED pairshare/perhead    median 1.1417 [1.0318..1.2732]
+  PAIRED pairfused/pairshare  median 0.9965 [0.8363..1.0839]
+  PAIRED AA/pairfused         median 0.9935 [0.8985..1.1469]
+EXACT f16 ctx2048 pairshare        PASS
+EXACT f16 ctx2048 pairfused        PASS
+CONFIG f16 ctx2048 nbuf8 iters16 footprintMiB64
+  perhead      layer_us median 763.45 [721.09..980.56] ms/token28 21.376
+  pairshare    layer_us median 702.83 [666.00..746.03] ms/token28 19.679
+  pairfused    layer_us median 725.14 [691.09..1079.47] ms/token28 20.304
+  pairfusedAA  layer_us median 728.29 [666.11..782.52] ms/token28 20.392
+  PAIRED pairfused/perhead    median 1.0432 [0.6749..1.3522]
+  PAIRED pairshare/perhead    median 1.0889 [0.9765..1.3952]
+  PAIRED pairfused/pairshare  median 0.9692 [0.6911..1.0217]
+  PAIRED AA/pairfused         median 1.0078 [0.9016..1.5666]
+EXACT f16 ctx4096 pairshare        PASS
+EXACT f16 ctx4096 pairfused        PASS
+CONFIG f16 ctx4096 nbuf4 iters8 footprintMiB64
+  perhead      layer_us median 1635.63 [1586.44..2095.58] ms/token28 45.798
+  pairshare    layer_us median 1498.61 [1425.20..1817.55] ms/token28 41.961
+  pairfused    layer_us median 1508.25 [1451.52..1848.19] ms/token28 42.231
+  pairfusedAA  layer_us median 1489.28 [1424.07..1774.88] ms/token28 41.700
+  PAIRED pairfused/perhead    median 1.0907 [0.9149..1.3786]
+  PAIRED pairshare/perhead    median 1.1076 [1.0104..1.1912]
+  PAIRED pairfused/pairshare  median 0.9882 [0.8624..1.1573]
+  PAIRED AA/pairfused         median 1.0090 [0.9392..1.2255]
+EXACT f16 ctx8192 pairshare        PASS
+EXACT f16 ctx8192 pairfused        PASS
+CONFIG f16 ctx8192 nbuf2 iters4 footprintMiB64
+  perhead      layer_us median 3378.60 [3250.15..3822.57] ms/token28 94.601
+  pairshare    layer_us median 2877.18 [2637.38..4044.62] ms/token28 80.561
+  pairfused    layer_us median 2958.62 [2745.76..3355.05] ms/token28 82.841
+  pairfusedAA  layer_us median 2861.60 [2765.64..3437.79] ms/token28 80.125
+  PAIRED pairfused/perhead    median 1.1420 [0.9848..1.3200]
+  PAIRED pairshare/perhead    median 1.1760 [0.8723..1.3609]
+  PAIRED pairfused/pairshare  median 0.9700 [0.7997..1.2120]
+  PAIRED AA/pairfused         median 1.0234 [0.8692..1.1783]
+EXACT_FAILS 0 sink -1.934229
+== run1 done loadavg: 8.57 7.03 5.77 8/476 77354 ==
+== run2 loadavg: 8.57 7.03 5.77 6/476 77355 ==
+EXACT f32 ctx1 norm pairshare      PASS
+EXACT f32 ctx1 norm pairfused      PASS
+EXACT f32 ctx1 norm scalar_dot pair PASS
+EXACT f32 ctx1 adv pairshare       PASS
+EXACT f32 ctx1 adv pairfused       PASS
+EXACT f32 ctx1 adv scalar_dot pair PASS
+EXACT f16 ctx1 norm pairshare      PASS
+EXACT f16 ctx1 norm pairfused      PASS
+EXACT f16 ctx1 adv pairshare       PASS
+EXACT f16 ctx1 adv pairfused       PASS
+EXACT f32 ctx3 norm pairshare      PASS
+EXACT f32 ctx3 norm pairfused      PASS
+EXACT f32 ctx3 norm scalar_dot pair PASS
+EXACT f32 ctx3 adv pairshare       PASS
+EXACT f32 ctx3 adv pairfused       PASS
+EXACT f32 ctx3 adv scalar_dot pair PASS
+EXACT f16 ctx3 norm pairshare      PASS
+EXACT f16 ctx3 norm pairfused      PASS
+EXACT f16 ctx3 adv pairshare       PASS
+EXACT f16 ctx3 adv pairfused       PASS
+EXACT f32 ctx37 norm pairshare     PASS
+EXACT f32 ctx37 norm pairfused     PASS
+EXACT f32 ctx37 norm scalar_dot pair PASS
+EXACT f32 ctx37 adv pairshare      PASS
+EXACT f32 ctx37 adv pairfused      PASS
+EXACT f32 ctx37 adv scalar_dot pair PASS
+EXACT f16 ctx37 norm pairshare     PASS
+EXACT f16 ctx37 norm pairfused     PASS
+EXACT f16 ctx37 adv pairshare      PASS
+EXACT f16 ctx37 adv pairfused      PASS
+EXACT f32 ctx32 pairshare          PASS
+EXACT f32 ctx32 pairfused          PASS
+CONFIG f32 ctx32 nbuf256 iters1024 footprintMiB64
+  perhead      layer_us median 17.44 [16.97..22.14] ms/token28 0.488
+  pairshare    layer_us median 17.89 [16.49..21.62] ms/token28 0.501
+  pairfused    layer_us median 17.49 [16.45..28.84] ms/token28 0.490
+  pairfusedAA  layer_us median 17.22 [16.64..32.27] ms/token28 0.482
+  PAIRED pairfused/perhead    median 1.0083 [0.6267..1.1697]
+  PAIRED pairshare/perhead    median 1.0125 [0.8919..1.0852]
+  PAIRED pairfused/pairshare  median 1.0219 [0.6050..1.1563]
+  PAIRED AA/pairfused         median 1.0213 [0.8935..1.2355]
+EXACT f32 ctx128 pairshare         PASS
+EXACT f32 ctx128 pairfused         PASS
+CONFIG f32 ctx128 nbuf64 iters256 footprintMiB64
+  perhead      layer_us median 61.11 [59.59..71.15] ms/token28 1.711
+  pairshare    layer_us median 63.24 [56.83..73.86] ms/token28 1.771
+  pairfused    layer_us median 63.87 [61.16..71.54] ms/token28 1.788
+  pairfusedAA  layer_us median 63.30 [61.20..73.00] ms/token28 1.772
+  PAIRED pairfused/perhead    median 0.9623 [0.8794..1.1139]
+  PAIRED pairshare/perhead    median 0.9918 [0.8140..1.1040]
+  PAIRED pairfused/pairshare  median 0.9885 [0.8777..1.1218]
+  PAIRED AA/pairfused         median 0.9887 [0.9299..1.0724]
+EXACT f32 ctx512 pairshare         PASS
+EXACT f32 ctx512 pairfused         PASS
+CONFIG f32 ctx512 nbuf16 iters64 footprintMiB64
+  perhead      layer_us median 235.54 [229.49..289.10] ms/token28 6.595
+  pairshare    layer_us median 246.85 [221.47..267.53] ms/token28 6.912
+  pairfused    layer_us median 236.50 [229.86..284.70] ms/token28 6.622
+  pairfusedAA  layer_us median 236.29 [220.74..286.65] ms/token28 6.616
+  PAIRED pairfused/perhead    median 0.9984 [0.9392..1.0854]
+  PAIRED pairshare/perhead    median 0.9853 [0.8917..1.1169]
+  PAIRED pairfused/pairshare  median 1.0200 [0.9258..1.0961]
+  PAIRED AA/pairfused         median 1.0008 [0.8345..1.2503]
+EXACT f32 ctx2048 pairshare        PASS
+EXACT f32 ctx2048 pairfused        PASS
+CONFIG f32 ctx2048 nbuf4 iters16 footprintMiB64
+  perhead      layer_us median 1017.92 [961.37..1640.43] ms/token28 28.502
+  pairshare    layer_us median 960.02 [877.83..1263.11] ms/token28 26.880
+  pairfused    layer_us median 968.20 [899.96..1168.55] ms/token28 27.110
+  pairfusedAA  layer_us median 947.30 [906.15..1069.57] ms/token28 26.524
+  PAIRED pairfused/perhead    median 1.0561 [0.8461..1.7935]
+  PAIRED pairshare/perhead    median 1.0708 [0.8786..1.2987]
+  PAIRED pairfused/pairshare  median 0.9993 [0.8215..1.3810]
+  PAIRED AA/pairfused         median 1.0133 [0.9052..1.1749]
+EXACT f32 ctx4096 pairshare        PASS
+EXACT f32 ctx4096 pairfused        PASS
+CONFIG f32 ctx4096 nbuf2 iters8 footprintMiB64
+  perhead      layer_us median 2198.85 [2039.44..2719.40] ms/token28 61.568
+  pairshare    layer_us median 1964.91 [1816.01..2289.05] ms/token28 55.018
+  pairfused    layer_us median 1967.01 [1817.67..2132.10] ms/token28 55.076
+  pairfusedAA  layer_us median 1990.97 [1883.48..2519.32] ms/token28 55.747
+  PAIRED pairfused/perhead    median 1.1022 [1.0079..1.3733]
+  PAIRED pairshare/perhead    median 1.1159 [0.9606..1.4152]
+  PAIRED pairfused/pairshare  median 0.9753 [0.9033..1.1409]
+  PAIRED AA/pairfused         median 0.9910 [0.8463..1.0731]
+EXACT f16 ctx2048 pairshare        PASS
+EXACT f16 ctx2048 pairfused        PASS
+CONFIG f16 ctx2048 nbuf8 iters16 footprintMiB64
+  perhead      layer_us median 825.82 [775.52..1098.91] ms/token28 23.123
+  pairshare    layer_us median 759.36 [714.47..853.66] ms/token28 21.262
+  pairfused    layer_us median 772.86 [719.58..1292.59] ms/token28 21.640
+  pairfusedAA  layer_us median 768.74 [734.07..1224.14] ms/token28 21.525
+  PAIRED pairfused/perhead    median 1.0600 [0.8502..1.1677]
+  PAIRED pairshare/perhead    median 1.0796 [1.0251..1.3068]
+  PAIRED pairfused/pairshare  median 0.9929 [0.6506..1.0785]
+  PAIRED AA/pairfused         median 1.0131 [0.8186..1.0731]
+EXACT f16 ctx4096 pairshare        PASS
+EXACT f16 ctx4096 pairfused        PASS
+CONFIG f16 ctx4096 nbuf4 iters8 footprintMiB64
+  perhead      layer_us median 1645.01 [1601.11..2100.34] ms/token28 46.060
+  pairshare    layer_us median 1553.20 [1458.21..1778.58] ms/token28 43.490
+  pairfused    layer_us median 1523.67 [1459.34..1849.40] ms/token28 42.663
+  pairfusedAA  layer_us median 1535.13 [1415.48..1824.30] ms/token28 42.984
+  PAIRED pairfused/perhead    median 1.0785 [0.8749..1.4047]
+  PAIRED pairshare/perhead    median 1.0636 [0.9754..1.3428]
+  PAIRED pairfused/pairshare  median 1.0099 [0.8459..1.1413]
+  PAIRED AA/pairfused         median 1.0094 [0.9198..1.1246]
+EXACT f16 ctx8192 pairshare        PASS
+EXACT f16 ctx8192 pairfused        PASS
+CONFIG f16 ctx8192 nbuf2 iters4 footprintMiB64
+  perhead      layer_us median 3207.96 [3058.72..3788.29] ms/token28 89.823
+  pairshare    layer_us median 2741.50 [2566.05..3386.02] ms/token28 76.762
+  pairfused    layer_us median 2723.23 [2589.17..3271.20] ms/token28 76.250
+  pairfusedAA  layer_us median 2813.04 [2685.69..3568.26] ms/token28 78.765
+  PAIRED pairfused/perhead    median 1.1906 [1.1077..1.3821]
+  PAIRED pairshare/perhead    median 1.1778 [0.9642..1.3711]
+  PAIRED pairfused/pairshare  median 1.0025 [0.8989..1.1926]
+  PAIRED AA/pairfused         median 0.9689 [0.7662..1.0725]
+EXACT_FAILS 0 sink -1.934229
+== run2 done loadavg: 7.17 6.92 5.82 6/472 77695 ==

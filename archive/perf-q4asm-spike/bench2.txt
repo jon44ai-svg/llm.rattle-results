@@ -1,0 +1,60 @@
+asm=15360 simd=15360 expect=15360
+check ok
+asm round=1 ns=450527 checksum=-5030454
+asm round=2 ns=421994 checksum=-5030454
+asm round=3 ns=9455969 checksum=-5030454
+asm round=4 ns=420702 checksum=-5030454
+asm round=5 ns=443176 checksum=-5030454
+asm round=6 ns=442164 checksum=-5030454
+asm round=7 ns=421794 checksum=-5030454
+asm round=8 ns=448865 checksum=-5030454
+asm round=9 ns=429636 checksum=-5030454
+simd round=1 ns=193351 checksum=-5030454
+simd round=2 ns=193311 checksum=-5030454
+simd round=3 ns=193450 checksum=-5030454
+simd round=4 ns=9273645 checksum=-5030454
+simd round=5 ns=193601 checksum=-5030454
+simd round=6 ns=193210 checksum=-5030454
+simd round=7 ns=202685 checksum=-5030454
+simd round=8 ns=285239 checksum=-5030454
+simd round=9 ns=193050 checksum=-5030454
+asm=15360 simd=15360 expect=15360
+check ok
+asm round=1 ns=225138 checksum=-5030454
+asm round=2 ns=245609 checksum=-5030454
+asm round=3 ns=218177 checksum=-5030454
+asm round=4 ns=225209 checksum=-5030454
+asm round=5 ns=219479 checksum=-5030454
+asm round=6 ns=34323948 checksum=-5030454
+asm round=7 ns=427612 checksum=-5030454
+asm round=8 ns=455505 checksum=-5030454
+asm round=9 ns=423336 checksum=-5030454
+simd round=1 ns=188663 checksum=-5030454
+simd round=2 ns=188173 checksum=-5030454
+simd round=3 ns=188414 checksum=-5030454
+simd round=4 ns=200822 checksum=-5030454
+simd round=5 ns=203907 checksum=-5030454
+simd round=6 ns=189675 checksum=-5030454
+simd round=7 ns=189064 checksum=-5030454
+simd round=8 ns=189725 checksum=-5030454
+simd round=9 ns=212118 checksum=-5030454
+asm=15360 simd=15360 expect=15360
+check ok
+asm round=1 ns=428404 checksum=-5030454
+asm round=2 ns=450457 checksum=-5030454
+asm round=3 ns=426681 checksum=-5030454
+asm round=4 ns=419630 checksum=-5030454
+asm round=5 ns=9454597 checksum=-5030454
+asm round=6 ns=422344 checksum=-5030454
+asm round=7 ns=444768 checksum=-5030454
+asm round=8 ns=419591 checksum=-5030454
+asm round=9 ns=450327 checksum=-5030454
+simd round=1 ns=117647 checksum=-5030454
+simd round=2 ns=134122 checksum=-5030454
+simd round=3 ns=131207 checksum=-5030454
+simd round=4 ns=117808 checksum=-5030454
+simd round=5 ns=117828 checksum=-5030454
+simd round=6 ns=118028 checksum=-5030454
+simd round=7 ns=117777 checksum=-5030454
+simd round=8 ns=117747 checksum=-5030454
+simd round=9 ns=117977 checksum=-5030454

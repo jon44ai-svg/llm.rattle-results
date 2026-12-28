@@ -1,0 +1,5 @@
+loadavg=(2.328125, 2.05224609375, 2.2373046875) [VM t1]
+model: 2042496 patterns, 0 mismatches
+kv=f32 rc=0 gen_sha=6f9867799d6f want=6f9867799d6f ['timing prefill_tokens=128 prefill_s=5.724 prefill_tok_s=22.36 decode_steps=127 decode_s=14.601 decode_tok_s=8.70 total_s=20.386']
+kv=f16 rc=0 gen_sha=4a9dee8c4031 want=4a9dee8c4031 ['timing prefill_tokens=128 prefill_s=6.911 prefill_tok_s=18.52 decode_steps=127 decode_s=12.850 decode_tok_s=9.88 total_s=19.778']
+ALL PASS

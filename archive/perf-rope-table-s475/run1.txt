@@ -1,0 +1,27 @@
+probe.c: In function 'main':
+probe.c:147:16: warning: format '%d' expects argument of type 'int', but argument 8 has type 'long int' [-Wformat=]
+  147 |         printf("exact theta=%g cap=%d freqhoist_memcmp_diff=%d "
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+probe.c:148:65: note: format string is defined here
+  148 |                "onfly_diff_rows=%ld/%d sincos_diff_entries=%ld/%d max_ulp=%d\n",
+      |                                                                ~^
+      |                                                                 |
+      |                                                                 int
+      |                                                                %ld
+probe.c:120:5: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  120 |     system("cat /proc/loadavg");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+probe.c:246:5: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
+  246 |     system("cat /proc/loadavg");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+loadavg: 7.70 5.88 5.25 9/483 76346
+exact theta=1e+06 cap=4096 freqhoist_memcmp_diff=0 onfly_diff_rows=0/4096 sincos_diff_entries=0/524288 max_ulp=0
+exact theta=10000 cap=4096 freqhoist_memcmp_diff=0 onfly_diff_rows=0/4096 sincos_diff_entries=0/524288 max_ulp=0
+exact apply reload_vs_hoist q_diff=0 k_diff=0 (256 pos)
+build cap=256 table_KiB=128 cur_ms_med=1.910 freqhoist_ms_med=0.730 paired_speedup_med=2.528 chk=9.002847
+build cap=4096 table_KiB=2048 cur_ms_med=52.693 freqhoist_ms_med=19.946 paired_speedup_med=2.776 chk=9.045618
+build cap=40960 table_KiB=20480 cur_ms_med=653.356 freqhoist_ms_med=286.190 paired_speedup_med=2.312 chk=9.445628
+onfly_row_us_med=3.703 sincos_row_us_med=3.795 (64 cos+64 sin / token)
+apply24heads reload_us_med=2.785 hoist_us_med=2.258 aa_us_med=3.688 paired_hoist_speedup_med=1.225 paired_aa_med=0.881 chk=220034.751029
+apply per decode token x28 layers: reload=77.98 us hoist=63.24 us
+loadavg: 8.08 6.20 5.39 11/488 76617

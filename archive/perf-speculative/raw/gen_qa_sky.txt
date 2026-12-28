@@ -1,0 +1,351 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.754
+prompt source=chatml prompt_len=49 gen_count=160 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,840,20772,3170,279,12884,374,6303,11,304,7716,11,369,264,21321,5458,13,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=7.555 load_s=8.356
+rss stage=after_load rss_kb=455136 hwm_kb=475576
+v17 attn=simd debug=false chunk=128 rope_table_bytes=107008
+chunk pos=0 n=49 t=64 phase=prefill ms=7224.8 next=785
+rss stage=after_prefill rss_kb=469312 hwm_kb=475576
+step pos=49 tok=785 phase=decode ms=195.1 next=12884
+step pos=50 tok=12884 phase=decode ms=259.7 next=7952
+step pos=51 tok=7952 phase=decode ms=130.6 next=6303
+step pos=52 tok=6303 phase=decode ms=188.3 next=4152
+step pos=53 tok=4152 phase=decode ms=193.1 next=311
+step pos=54 tok=311 phase=decode ms=199.6 next=279
+step pos=55 tok=279 phase=decode ms=210.7 next=3070
+step pos=56 tok=3070 phase=decode ms=269.7 next=29795
+step pos=57 tok=29795 phase=decode ms=203.5 next=1325
+step pos=58 tok=1325 phase=decode ms=204.4 next=315
+step pos=59 tok=315 phase=decode ms=286.3 next=3100
+step pos=60 tok=3100 phase=decode ms=301.6 next=334
+step pos=61 tok=334 phase=decode ms=299.5 next=979
+step pos=62 tok=979 phase=decode ms=216.2 next=39020
+step pos=63 tok=39020 phase=decode ms=281.1 next=83161
+step pos=64 tok=83161 phase=decode ms=401.2 next=448
+step pos=65 tok=448 phase=decode ms=389.2 next=279
+step pos=66 tok=279 phase=decode ms=302.9 next=9237
+step pos=67 tok=9237 phase=decode ms=291.5 next=594
+step pos=68 tok=594 phase=decode ms=206.9 next=16566
+step pos=69 tok=16566 phase=decode ms=208.7 next=13
+step pos=70 tok=13 phase=decode ms=379.9 next=5692
+step pos=71 tok=5692 phase=decode ms=402.0 next=594
+step pos=72 tok=594 phase=decode ms=305.9 next=264
+step pos=73 tok=264 phase=decode ms=208.5 next=11682
+step pos=74 tok=11682 phase=decode ms=278.2 next=16148
+step pos=75 tok=16148 phase=decode ms=300.4 next=1447
+step pos=76 tok=1447 phase=decode ms=309.2 next=44364
+step pos=77 tok=44364 phase=decode ms=474.1 next=14374
+step pos=78 tok=14374 phase=decode ms=441.1 next=3070
+step pos=79 tok=3070 phase=decode ms=421.6 next=16
+step pos=80 tok=16 phase=decode ms=383.7 next=13
+step pos=81 tok=13 phase=decode ms=223.2 next=8658
+step pos=82 tok=8658 phase=decode ms=280.3 next=323
+step pos=83 tok=323 phase=decode ms=229.4 next=279
+step pos=84 tok=279 phase=decode ms=263.0 next=9237
+step pos=85 tok=9237 phase=decode ms=204.3 next=594
+step pos=86 tok=594 phase=decode ms=237.9 next=53828
+step pos=87 tok=53828 phase=decode ms=254.6 next=8023
+step pos=88 tok=8023 phase=decode ms=207.1 next=56177
+step pos=89 tok=56177 phase=decode ms=204.0 next=4498
+step pos=90 tok=4498 phase=decode ms=206.1 next=39020
+step pos=91 tok=39020 phase=decode ms=212.0 next=24491
+step pos=92 tok=24491 phase=decode ms=207.4 next=279
+step pos=93 tok=279 phase=decode ms=198.8 next=9237
+step pos=94 tok=9237 phase=decode ms=200.3 next=594
+step pos=95 tok=594 phase=decode ms=308.0 next=16566
+step pos=96 tok=16566 phase=decode ms=482.3 next=11
+step pos=97 tok=11 phase=decode ms=288.8 next=432
+step pos=98 tok=432 phase=decode ms=224.3 next=374
+step pos=99 tok=374 phase=decode ms=278.8 next=36967
+step pos=100 tok=36967 phase=decode ms=305.6 next=553
+step pos=101 tok=553 phase=decode ms=315.7 next=279
+step pos=102 tok=279 phase=decode ms=380.4 next=34615
+step pos=103 tok=34615 phase=decode ms=305.6 next=320
+step pos=104 tok=320 phase=decode ms=405.6 next=4803
+step pos=105 tok=4803 phase=decode ms=384.1 next=46403
+step pos=106 tok=46403 phase=decode ms=414.6 next=323
+step pos=107 tok=323 phase=decode ms=435.0 next=23552
+step pos=108 tok=23552 phase=decode ms=409.6 next=8
+step pos=109 tok=8 phase=decode ms=319.8 next=304
+step pos=110 tok=304 phase=decode ms=399.7 next=279
+step pos=111 tok=279 phase=decode ms=391.6 next=3720
+step pos=112 tok=3720 phase=decode ms=384.9 next=13
+step pos=113 tok=13 phase=decode ms=584.1 next=4220
+step pos=114 tok=4220 phase=decode ms=405.6 next=34615
+step pos=115 tok=34615 phase=decode ms=386.9 next=34306
+step pos=116 tok=34306 phase=decode ms=304.2 next=3654
+step pos=117 tok=3654 phase=decode ms=320.8 next=92859
+step pos=118 tok=92859 phase=decode ms=397.7 next=315
+step pos=119 tok=315 phase=decode ms=322.4 next=3100
+step pos=120 tok=3100 phase=decode ms=375.6 next=11
+step pos=121 tok=11 phase=decode ms=309.5 next=323
+step pos=122 tok=323 phase=decode ms=303.3 next=279
+step pos=123 tok=279 phase=decode ms=312.2 next=36967
+step pos=124 tok=36967 phase=decode ms=312.0 next=3100
+step pos=125 tok=3100 phase=decode ms=261.7 next=374
+step pos=126 tok=374 phase=decode ms=156.4 next=4237
+step pos=127 tok=4237 phase=decode ms=197.2 next=304
+step pos=128 tok=304 phase=decode ms=250.1 next=678
+step pos=129 tok=678 phase=decode ms=230.8 next=17961
+step pos=130 tok=17961 phase=decode ms=361.4 next=382
+step pos=131 tok=382 phase=decode ms=388.6 next=12
+step pos=132 tok=12 phase=decode ms=298.3 next=3070
+step pos=133 tok=3070 phase=decode ms=224.7 next=5715
+step pos=134 tok=5715 phase=decode ms=308.5 next=3100
+step pos=135 tok=3100 phase=decode ms=285.2 next=334
+step pos=136 tok=334 phase=decode ms=293.9 next=320
+step pos=137 tok=320 phase=decode ms=285.1 next=21036
+step pos=138 tok=21036 phase=decode ms=212.9 next=1075
+step pos=139 tok=1075 phase=decode ms=200.9 next=2518
+step pos=140 tok=2518 phase=decode ms=203.2 next=11
+step pos=141 tok=11 phase=decode ms=206.9 next=18575
+step pos=142 tok=18575 phase=decode ms=278.1 next=11
+step pos=143 tok=11 phase=decode ms=180.1 next=13753
+step pos=144 tok=13753 phase=decode ms=174.1 next=11
+step pos=145 tok=11 phase=decode ms=237.2 next=6176
+step pos=146 tok=6176 phase=decode ms=246.5 next=11
+step pos=147 tok=11 phase=decode ms=170.2 next=6303
+step pos=148 tok=6303 phase=decode ms=178.1 next=11
+step pos=149 tok=11 phase=decode ms=199.2 next=1257
+step pos=150 tok=1257 phase=decode ms=171.6 next=7836
+step pos=151 tok=7836 phase=decode ms=189.5 next=11
+step pos=152 tok=11 phase=decode ms=210.4 next=79736
+step pos=153 tok=79736 phase=decode ms=168.7 next=8
+step pos=154 tok=8 phase=decode ms=173.6 next=374
+step pos=155 tok=374 phase=decode ms=165.4 next=36967
+step pos=156 tok=36967 phase=decode ms=173.8 next=803
+step pos=157 tok=803 phase=decode ms=177.4 next=29720
+step pos=158 tok=29720 phase=decode ms=245.4 next=1091
+step pos=159 tok=1091 phase=decode ms=166.2 next=1008
+step pos=160 tok=1008 phase=decode ms=168.7 next=7987
+step pos=161 tok=7987 phase=decode ms=162.5 next=624
+step pos=162 tok=624 phase=decode ms=181.2 next=12
+step pos=163 tok=12 phase=decode ms=187.3 next=576
+step pos=164 tok=576 phase=decode ms=196.2 next=6303
+step pos=165 tok=6303 phase=decode ms=191.0 next=3100
+step pos=166 tok=3100 phase=decode ms=230.0 next=702
+step pos=167 tok=702 phase=decode ms=264.3 next=264
+step pos=168 tok=264 phase=decode ms=318.4 next=3070
+step pos=169 tok=3070 phase=decode ms=236.6 next=8676
+step pos=170 tok=8676 phase=decode ms=210.0 next=261
+step pos=171 tok=261 phase=decode ms=191.4 next=45306
+step pos=172 tok=45306 phase=decode ms=183.6 next=334
+step pos=173 tok=334 phase=decode ms=177.2 next=7707
+step pos=174 tok=7707 phase=decode ms=169.1 next=311
+step pos=175 tok=311 phase=decode ms=169.7 next=2518
+step pos=176 tok=2518 phase=decode ms=225.7 next=11
+step pos=177 tok=11 phase=decode ms=168.3 next=323
+step pos=178 tok=323 phase=decode ms=183.6 next=432
+step pos=179 tok=432 phase=decode ms=169.7 next=374
+step pos=180 tok=374 phase=decode ms=182.3 next=36967
+step pos=181 tok=36967 phase=decode ms=166.2 next=803
+step pos=182 tok=803 phase=decode ms=177.5 next=1091
+step pos=183 tok=1091 phase=decode ms=221.5 next=279
+step pos=184 tok=279 phase=decode ms=274.7 next=2518
+step pos=185 tok=2518 phase=decode ms=291.6 next=3100
+step pos=186 tok=3100 phase=decode ms=175.6 next=382
+step pos=187 tok=382 phase=decode ms=182.0 next=44364
+step pos=188 tok=44364 phase=decode ms=167.8 next=14374
+step pos=189 tok=14374 phase=decode ms=193.1 next=3070
+step pos=190 tok=3070 phase=decode ms=179.3 next=17
+step pos=191 tok=17 phase=decode ms=196.6 next=13
+step pos=192 tok=13 phase=decode ms=212.7 next=13255
+step pos=193 tok=13255 phase=decode ms=288.0 next=62969
+step pos=194 tok=62969 phase=decode ms=311.7 next=2463
+step pos=195 tok=2463 phase=decode ms=304.9 next=30336
+step pos=196 tok=30336 phase=decode ms=170.1 next=56177
+step pos=197 tok=56177 phase=decode ms=179.8 next=1986
+step pos=198 tok=1986 phase=decode ms=178.9 next=374
+step pos=199 tok=374 phase=decode ms=169.4 next=279
+step pos=200 tok=279 phase=decode ms=182.1 next=1376
+step pos=201 tok=1376 phase=decode ms=178.6 next=24844
+step pos=202 tok=24844 phase=decode ms=168.8 next=8480
+step pos=203 tok=8480 phase=decode ms=177.9 next=369
+step pos=204 tok=369 phase=decode ms=173.1 next=279
+step pos=205 tok=279 phase=decode ms=192.4 next=6303
+step pos=206 tok=6303 phase=decode ms=174.7 next=1894
+step pos=207 tok=1894 phase=decode ms=168.0 next=315
+gen 0 785
+gen 1 12884
+gen 2 7952
+gen 3 6303
+gen 4 4152
+gen 5 311
+gen 6 279
+gen 7 3070
+gen 8 29795
+gen 9 1325
+gen 10 315
+gen 11 3100
+gen 12 334
+gen 13 979
+gen 14 39020
+gen 15 83161
+gen 16 448
+gen 17 279
+gen 18 9237
+gen 19 594
+gen 20 16566
+gen 21 13
+gen 22 5692
+gen 23 594
+gen 24 264
+gen 25 11682
+gen 26 16148
+gen 27 1447
+gen 28 44364
+gen 29 14374
+gen 30 3070
+gen 31 16
+gen 32 13
+gen 33 8658
+gen 34 323
+gen 35 279
+gen 36 9237
+gen 37 594
+gen 38 53828
+gen 39 8023
+gen 40 56177
+gen 41 4498
+gen 42 39020
+gen 43 24491
+gen 44 279
+gen 45 9237
+gen 46 594
+gen 47 16566
+gen 48 11
+gen 49 432
+gen 50 374
+gen 51 36967
+gen 52 553
+gen 53 279
+gen 54 34615
+gen 55 320
+gen 56 4803
+gen 57 46403
+gen 58 323
+gen 59 23552
+gen 60 8
+gen 61 304
+gen 62 279
+gen 63 3720
+gen 64 13
+gen 65 4220
+gen 66 34615
+gen 67 34306
+gen 68 3654
+gen 69 92859
+gen 70 315
+gen 71 3100
+gen 72 11
+gen 73 323
+gen 74 279
+gen 75 36967
+gen 76 3100
+gen 77 374
+gen 78 4237
+gen 79 304
+gen 80 678
+gen 81 17961
+gen 82 382
+gen 83 12
+gen 84 3070
+gen 85 5715
+gen 86 3100
+gen 87 334
+gen 88 320
+gen 89 21036
+gen 90 1075
+gen 91 2518
+gen 92 11
+gen 93 18575
+gen 94 11
+gen 95 13753
+gen 96 11
+gen 97 6176
+gen 98 11
+gen 99 6303
+gen 100 11
+gen 101 1257
+gen 102 7836
+gen 103 11
+gen 104 79736
+gen 105 8
+gen 106 374
+gen 107 36967
+gen 108 803
+gen 109 29720
+gen 110 1091
+gen 111 1008
+gen 112 7987
+gen 113 624
+gen 114 12
+gen 115 576
+gen 116 6303
+gen 117 3100
+gen 118 702
+gen 119 264
+gen 120 3070
+gen 121 8676
+gen 122 261
+gen 123 45306
+gen 124 334
+gen 125 7707
+gen 126 311
+gen 127 2518
+gen 128 11
+gen 129 323
+gen 130 432
+gen 131 374
+gen 132 36967
+gen 133 803
+gen 134 1091
+gen 135 279
+gen 136 2518
+gen 137 3100
+gen 138 382
+gen 139 44364
+gen 140 14374
+gen 141 3070
+gen 142 17
+gen 143 13
+gen 144 13255
+gen 145 62969
+gen 146 2463
+gen 147 30336
+gen 148 56177
+gen 149 1986
+gen 150 374
+gen 151 279
+gen 152 1376
+gen 153 24844
+gen 154 8480
+gen 155 369
+gen 156 279
+gen 157 6303
+gen 158 1894
+gen 159 315
+text_begin
+The sky appears blue due to the **dispersion of light** when sunlight interacts with the Earth's atmosphere. Here's a detailed explanation:
+
+---
+
+### **1. Light and the Earth's Atmosphere**
+
+When sunlight reaches the Earth's atmosphere, it is scattered by the molecules (like nitrogen and oxygen) in the air. These molecules absorb certain wavelengths of light, and the scattered light is distributed in all directions.
+
+- **Visible light** (colors like red, orange, yellow, green, blue, indigo, violet) is scattered more efficiently than other colors.
+- The blue light has a **shorter wavelength** compared to red, and it is scattered more than the red light.
+
+---
+
+### **2. Rayleigh Scattering**
+
+This is the key phenomenon responsible for the blue color of
+text_end
+checksum 0.0000000000
+timing prefill_tokens=49 prefill_s=7.225 prefill_tok_s=6.78 decode_steps=159 decode_s=40.536 decode_tok_s=3.92 total_s=48.254
+quant calls=23456 blocks=163712 total_ms=507.811 ns_per_block=3101.9 ms_per_step=2.4414 share_of_step_pct=1.063
+rss stage=end rss_kb=503360 hwm_kb=503360
+done gen=160

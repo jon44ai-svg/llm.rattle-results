@@ -1,0 +1,22 @@
+model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf data_off=5952192 data_len=390753280 chunk=65536 loadavg=5.54 6.22 4.77 5/472 18189
+warm round 0: raw-t1=0.287s raw-t2=0.196s raw-t4=0.127s sim-t1=0.469s sim-t2=0.305s sim-t4=0.226s
+warm round 1: raw-t1=0.359s raw-t2=0.247s raw-t4=0.215s sim-t1=0.466s sim-t2=0.335s sim-t4=0.174s
+warm round 2: raw-t1=0.361s raw-t2=0.311s raw-t4=0.147s sim-t1=0.434s sim-t2=0.313s sim-t4=0.160s
+warm round 3: raw-t1=0.490s raw-t2=0.390s raw-t4=0.198s sim-t1=0.653s sim-t2=0.294s sim-t4=0.184s
+warm round 4: raw-t1=0.795s raw-t2=0.400s raw-t4=0.308s sim-t1=0.914s sim-t2=0.411s sim-t4=0.208s
+RESULT phase=warm mode=pread-only threads=1 label=[VM t1] median_s=0.361 GBps=1.08 paired_ratio_vs_serial=1.000
+RESULT phase=warm mode=pread-only threads=2 label=[VM t2] median_s=0.311 GBps=1.26 paired_ratio_vs_serial=1.455
+RESULT phase=warm mode=pread-only threads=4 label=[VM t4] median_s=0.198 GBps=1.97 paired_ratio_vs_serial=2.455
+RESULT phase=warm mode=pread+sim threads=1 label=[VM t1] median_s=0.469 GBps=0.83 paired_ratio_vs_serial=1.000
+RESULT phase=warm mode=pread+sim threads=2 label=[VM t2] median_s=0.313 GBps=1.25 paired_ratio_vs_serial=1.537
+RESULT phase=warm mode=pread+sim threads=4 label=[VM t4] median_s=0.184 GBps=2.12 paired_ratio_vs_serial=2.709
+cold round 0: raw-t1=3.166s raw-t2=7.448s raw-t4=7.380s sim-t1=7.377s sim-t2=7.239s sim-t4=7.280s
+cold round 1: raw-t1=7.220s raw-t2=7.267s raw-t4=7.270s sim-t1=7.407s sim-t2=7.100s sim-t4=7.259s
+cold round 2: raw-t1=7.261s raw-t2=7.061s raw-t4=7.293s sim-t1=7.210s sim-t2=7.135s sim-t4=6.961s
+RESULT phase=cold mode=pread-only threads=1 label=[VM t1] median_s=7.220 GBps=0.05 paired_ratio_vs_serial=1.000
+RESULT phase=cold mode=pread-only threads=2 label=[VM t2] median_s=7.267 GBps=0.05 paired_ratio_vs_serial=0.993
+RESULT phase=cold mode=pread-only threads=4 label=[VM t4] median_s=7.293 GBps=0.05 paired_ratio_vs_serial=0.993
+RESULT phase=cold mode=pread+sim threads=1 label=[VM t1] median_s=7.377 GBps=0.05 paired_ratio_vs_serial=1.000
+RESULT phase=cold mode=pread+sim threads=2 label=[VM t2] median_s=7.135 GBps=0.05 paired_ratio_vs_serial=1.019
+RESULT phase=cold mode=pread+sim threads=4 label=[VM t4] median_s=7.259 GBps=0.05 paired_ratio_vs_serial=1.020
+checksum_raw=e62942d4da4c94e8 checksum_sim=f630a9d367b84121 ALL CHECKSUMS MATCH

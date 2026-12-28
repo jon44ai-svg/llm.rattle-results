@@ -1,0 +1,30 @@
+PASS H1 exact S/M/T 2010 cases diff=0 max|S|=30723840 max|T|=132128768 (bounds 30.7M/132M, i32 headroom x16)
+PASS H2 epilogue pinned bit-identical 2010 cases
+PASS H2 reassociation differs somewhere 991/2010 cases differ in bits -> op order must be pinned
+PASS H3 op counts Q4 {'loads': 8, 'unpack': 32, 'sdot': 16, 'vpadd': 0}
+PASS H3 op counts Q6 {'loads': 16, 'unpack': 0, 'sdot': 16, 'vpadd': 0}
+PASS H4 dispatch safety 20 combos, 0 unsafe selections
+   dispatch dp=0 i8mm=0 override=None -> scalar (static)
+   dispatch dp=0 i8mm=0 override=scalar -> scalar (override)
+   dispatch dp=0 i8mm=0 override=neon-sdot -> scalar (warn-fallback)
+   dispatch dp=0 i8mm=0 override=neon-usdot -> scalar (warn-fallback)
+   dispatch dp=0 i8mm=0 override=bogus -> scalar (warn-fallback)
+   dispatch dp=0 i8mm=1 override=None -> scalar (static)
+   dispatch dp=0 i8mm=1 override=scalar -> scalar (override)
+   dispatch dp=0 i8mm=1 override=neon-sdot -> scalar (warn-fallback)
+   dispatch dp=0 i8mm=1 override=neon-usdot -> scalar (warn-fallback)
+   dispatch dp=0 i8mm=1 override=bogus -> scalar (warn-fallback)
+   dispatch dp=1 i8mm=0 override=None -> neon-sdot (static)
+   dispatch dp=1 i8mm=0 override=scalar -> scalar (override)
+   dispatch dp=1 i8mm=0 override=neon-sdot -> neon-sdot (override)
+   dispatch dp=1 i8mm=0 override=neon-usdot -> scalar (warn-fallback)
+   dispatch dp=1 i8mm=0 override=bogus -> scalar (warn-fallback)
+   dispatch dp=1 i8mm=1 override=None -> neon-usdot-eligible (static)
+   dispatch dp=1 i8mm=1 override=scalar -> scalar (override)
+   dispatch dp=1 i8mm=1 override=neon-sdot -> neon-sdot (override)
+   dispatch dp=1 i8mm=1 override=neon-usdot -> neon-usdot (override)
+   dispatch dp=1 i8mm=1 override=bogus -> scalar (warn-fallback)
+   orig 390.5 MB repacked 457.7 MB (+17.2%); @20GB/s modelled ceiling orig 51.2 vs repacked 43.7 tok/s
+PASS H5 traffic totals reproduces s135 totals within rounding
+PASS H6 R=4 interleave + pad=0 6 rows padded to 8, all exact
+RESULT PASS all (2010 block cases)
