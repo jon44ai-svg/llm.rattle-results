@@ -1,0 +1,23 @@
+cpu:  AMD EPYC 9D64 88-Core Processor
+loadavg before: 0.67 4.55 5.93
+oracle Q4 rows32 bad=0
+oracle Q4 rows48 bad=0
+oracle Q4 rows64 bad=0
+oracle Q4 rows80 bad=0
+oracle Q6 rows32 bad=0
+oracle Q6 rows48 bad=0
+oracle Q6 rows64 bad=0
+oracle Q6 rows80 bad=0
+{
+ "shapes": [
+  {"shape":"q4_q_2048x1024","pairs":201,"variants":{"base":{"speed_med":0.9985,"speed_p25":0.9916,"speed_p75":1.0097,"base_us_med":46.09},"g2":{"speed_med":1.0618,"speed_p25":0.9626,"speed_p75":1.2416,"base_us_med":46.09},"g4":{"speed_med":1.0914,"speed_p25":0.9518,"speed_p75":1.3066,"base_us_med":46.10},"g8":{"speed_med":0.9155,"speed_p25":0.8212,"speed_p75":1.1341,"base_us_med":46.10}}},
+  {"shape":"q4_gate_3072x1024","pairs":201,"variants":{"base":{"speed_med":1.0052,"speed_p25":0.9926,"speed_p75":1.0301,"base_us_med":52.72},"g2":{"speed_med":0.9513,"speed_p25":0.9314,"speed_p75":0.9901,"base_us_med":52.19},"g4":{"speed_med":0.9397,"speed_p25":0.9171,"speed_p75":0.9923,"base_us_med":52.06},"g8":{"speed_med":0.8250,"speed_p25":0.7922,"speed_p75":0.8478,"base_us_med":52.78}}},
+  {"shape":"q6_down_1024x3072","pairs":201,"variants":{"base":{"speed_med":1.0006,"speed_p25":0.9949,"speed_p75":1.0156,"base_us_med":48.90},"g2":{"speed_med":1.0044,"speed_p25":0.9847,"speed_p75":1.0143,"base_us_med":48.14},"g4":{"speed_med":0.9994,"speed_p25":0.9902,"speed_p75":1.0173,"base_us_med":48.29},"g8":{"speed_med":0.8620,"speed_p25":0.8419,"speed_p75":0.8811,"base_us_med":49.13}}},
+  {"shape":"q6_headshard_16384x1024","pairs":100,"variants":{"base":{"speed_med":0.9429,"speed_p25":0.2061,"speed_p75":2.5376,"base_us_med":1085.52},"g2":{"speed_med":0.7872,"speed_p25":0.2700,"speed_p75":3.5841,"base_us_med":1088.85},"g4":{"speed_med":0.9707,"speed_p25":0.2161,"speed_p75":3.6704,"base_us_med":1413.98},"g8":{"speed_med":0.9264,"speed_p25":0.2465,"speed_p75":3.2907,"base_us_med":957.93}}}
+ ],
+ "aggregate_token_us_base": 18070.75,
+ "aggregate_speed": {"base":0.9680,"g2":0.8710,"g4":0.9877,"g8":0.8996},
+ "aggregate_speed_excl_head": {"base":1.0014,"g2":1.0056,"g4":1.0100,"g8":0.8681},
+ "exact_bad": 0
+}
+loadavg after: 0.64 4.42 5.88
