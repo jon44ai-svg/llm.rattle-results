@@ -108,3 +108,11 @@ s674 Q8K form. Next decode lever is not row-group ILP;
 see plan candidates s708 head Q6 / s704 threading.
 Archive rule 13: this dir moves to archive/ on close
 in the closing PR.
+
+Addendum (landed s709, from closed duplicate PR #383):
+[GH Actions t1 EPYC 9V74, run 52405974270] 5 sessions g4
+excl-head 0.948/0.950/0.933/0.956/0.953, incl-head
+0.921-0.940, g2 excl-head 0.963-0.971, A/A 0.998-1.001,
+exact_bad=0 — consistent with the 9V45 EPYC stratum above,
+below the 1.02 kill line. DEAD-ENDS entry 31 records the
+closure (docs/DEAD-ENDS.md, s709 update).
