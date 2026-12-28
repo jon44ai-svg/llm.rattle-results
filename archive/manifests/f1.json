@@ -1,0 +1,613 @@
+{
+  "slice": "F1",
+  "kanban": "s670",
+  "base_commit": "adbfb77c8b1c8ac6d83fb312872789bde23b79516f36d109328fe7a4930090c0",
+  "scope": "engine-v15 only; Jo approved defaults 2026-12-28 (harness status quo, dupes delete nothing, header/flags defer)",
+  "moved_dirs": 1,
+  "moved_files": 97,
+  "moved_lines": 16110,
+  "dropped": [],
+  "excluded": [],
+  "pointer_edits": {
+    "files": [
+      "engine-v17/transform.py",
+      "engine-v17/check.py",
+      "engine-v17/bench.py",
+      "engine-v17/README.md",
+      "engine-v17/run_checks.sh",
+      "engine-v17/build.sh",
+      "docs/INDEX.md"
+    ],
+    "strings": 9,
+    "keep_list": "engine-v15 removed from tools/archive_keep.json"
+  },
+  "readers_reverified": "grep whole live tree: only engine-v17 transform/check/bench + README/run_checks/build comments + docs/INDEX; no CI/notebook/tools readers",
+  "codegraph_evidence": "local rattle-plugin build, CODEGRAPH_TELEMETRY=0, 772 files indexed; engine-v15 transform.py/check.py/engine.rt: no other indexed file depends on them",
+  "live_top_dirs_before": 35,
+  "live_top_dirs_after": 34,
+  "files": [
+    {
+      "path": "archive/engine-v15/README.md",
+      "old_path": "engine-v15/README.md",
+      "lines": 112,
+      "sha256": "026ff868349457330fd3c5a5b98ad20fa59bd18800ffd6db69c38306dff11c15"
+    },
+    {
+      "path": "archive/engine-v15/bench.py",
+      "old_path": "engine-v15/bench.py",
+      "lines": 118,
+      "sha256": "7b69e043be333834b7dc77771303088b6dcb2d434c652b4fa104149e08f86670"
+    },
+    {
+      "path": "archive/engine-v15/bench.txt",
+      "old_path": "engine-v15/bench.txt",
+      "lines": 198,
+      "sha256": "8df18271cf78e6026a65466921d016df5ca51ae9c08d691b5afcf25e67fd11e6"
+    },
+    {
+      "path": "archive/engine-v15/bench_probe.txt",
+      "old_path": "engine-v15/bench_probe.txt",
+      "lines": 272,
+      "sha256": "1fcef849095f92124f5f54393ad69ee98cf2442038a652e5b2258c4a2d2cba18"
+    },
+    {
+      "path": "archive/engine-v15/bench_probe2.txt",
+      "old_path": "engine-v15/bench_probe2.txt",
+      "lines": 272,
+      "sha256": "91f6a576e984cbd531f8adb9f1779cea7a58a9490a9b11b0243101dbe4e53cb5"
+    },
+    {
+      "path": "archive/engine-v15/build.log",
+      "old_path": "engine-v15/build.log",
+      "lines": 3,
+      "sha256": "514c52944e268c2064236b306e4739ab76d90cbe615b53cdac9065c70840e047"
+    },
+    {
+      "path": "archive/engine-v15/build.sh",
+      "old_path": "engine-v15/build.sh",
+      "lines": 25,
+      "sha256": "6096ce8a39c60986dff810eca55766b6d868a7f33cc0746e2a3f5fda84150a8e"
+    },
+    {
+      "path": "archive/engine-v15/check.py",
+      "old_path": "engine-v15/check.py",
+      "lines": 89,
+      "sha256": "9d6ca38d6c7ed285135733f65e9abab2f332fb7c9bed627054d143e3d184bf31"
+    },
+    {
+      "path": "archive/engine-v15/check.txt",
+      "old_path": "engine-v15/check.txt",
+      "lines": 11,
+      "sha256": "a60c2a3423c94a1acac7de283012117c94b7468261c9ba098c3f61051980607f"
+    },
+    {
+      "path": "archive/engine-v15/engine.rt",
+      "old_path": "engine-v15/engine.rt",
+      "lines": 6253,
+      "sha256": "b50d9b10a660330b226c1eac8c939d681c77f7b3b1a1f0f87e385597199799f6"
+    },
+    {
+      "path": "archive/engine-v15/ids_pp128.txt",
+      "old_path": "engine-v15/ids_pp128.txt",
+      "lines": 1,
+      "sha256": "ddcf2ed8ba5864dd450c59f27e1c076bfc93ca7896ad960f11448618fd374910"
+    },
+    {
+      "path": "archive/engine-v15/ids_q1.txt",
+      "old_path": "engine-v15/ids_q1.txt",
+      "lines": 0,
+      "sha256": "2ac6a0dbdfae13cd193477014128f398eb24503ae2e06b090569921c87c8c7dd"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_orig_wdebug.txt",
+      "old_path": "engine-v15/run_pp128gen128_orig_wdebug.txt",
+      "lines": 407,
+      "sha256": "0e53fd66c0ed0c10c9dbfb98742dad976a77d8d9939284938aa2af5561b82e71"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_1.txt",
+      "lines": 35,
+      "sha256": "b476bc2d05cb5f5c6fa4b659c0353b7b33511bf747a473378efaa1bc2bf6e25b"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_2.txt",
+      "lines": 35,
+      "sha256": "da8692fe103081daec8d3b8ec0487f2179d583131f2dea0d2bdf71c9627ed421"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_3.txt",
+      "lines": 35,
+      "sha256": "e3f3077fad604c3a27fe28ba695ce0610948fde8f81812890ed48eec42c5ee0c"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_4.txt",
+      "lines": 35,
+      "sha256": "c16f95e2d31bc8634180bc43836c890a787dce2642f659410072bd44fa3f2c18"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_5.txt",
+      "lines": 35,
+      "sha256": "3f64822e7acb6ecc96226ec7cedb9c51c2f1aa0ff46e06efac857ce51f733b54"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_6.txt",
+      "lines": 35,
+      "sha256": "f99b8dd9a3d8b4076031d1157210c14ee8d3017d7d1063701166ebe81377e4b6"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14orig_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14orig_7.txt",
+      "lines": 35,
+      "sha256": "cb44a03269ca5b410cf3ada471eb7cde41f7955c4a467eeb4f02444a7ed84abd"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_1.txt",
+      "lines": 33,
+      "sha256": "c7c81c2db4ee8e43cb8056349761416031c4b3e9ea1e9225194a29d8ed556b5a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_2.txt",
+      "lines": 33,
+      "sha256": "9b7ae245903c33dff5c43bbbe37615b279e5b43a68191374a02ed8262a456066"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_3.txt",
+      "lines": 33,
+      "sha256": "08365ac7c73eda70ada7b0ba45d789dddefc3181c4831d512fe74093dc42e66a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_4.txt",
+      "lines": 33,
+      "sha256": "ae351c6db20de76b2c36d56f46727875d1eb877e1d5c63f768eedbbb78fac290"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_5.txt",
+      "lines": 33,
+      "sha256": "d02bcf27becc1d0a62085758b49be0e682d3f544bbf183f7c92a6927e970ebdb"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_6.txt",
+      "lines": 33,
+      "sha256": "fb26f2ee17dc241e014db5dc9430b9cc8f0b54ce78ab953bed46894e5de9bc01"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v14rep_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v14rep_7.txt",
+      "lines": 33,
+      "sha256": "63bf83be66e064a9cca466160e9ef5ad17b8c3087db9df531d8c0099deefa60c"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_1.txt",
+      "lines": 35,
+      "sha256": "8ad04c7fd7b6bb207d3acdb50ed0a44842480e37f6dcfadf6ed96e6dd9f1f393"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_2.txt",
+      "lines": 35,
+      "sha256": "4a515aada5f480733a8ed8c521cb89be2ce38b35c054217f0a659a6392bcc2c1"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_3.txt",
+      "lines": 35,
+      "sha256": "a262d04af4e965a0651c65548f06d11fb0e14d4a2b900a0676c0e0e66bb05d1d"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_4.txt",
+      "lines": 35,
+      "sha256": "55d5eca78fd0265881145f764d0798964a1bbb7534642de4a7d441d1f8df3447"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_5.txt",
+      "lines": 35,
+      "sha256": "a877fbe666e0828d501b6c74551eac2107294b1208483d0121f6e8ee6934411c"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_6.txt",
+      "lines": 35,
+      "sha256": "6d9ba3a83fc3849f287de321239167962ad3e6f28ac74617bee8ffede156202a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15orig_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15orig_7.txt",
+      "lines": 35,
+      "sha256": "9ec7bba62b0acde473f0946610537bbc8feffdcfc53ccf193ba9812276c39e0a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_1.txt",
+      "lines": 33,
+      "sha256": "5f2ceef87c813be4b8b720eb028d5ea1406436d98c3a5464082754d5387c36f0"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_2.txt",
+      "lines": 33,
+      "sha256": "35dd1964aaff4243fef2184fc0d7019c28832bf667d0740f8c7d0dc47a2cf624"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_3.txt",
+      "lines": 33,
+      "sha256": "ea61740620fb4d8f50d6e080b23676ea642e2f673955b1e43ff421a1b299b962"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_4.txt",
+      "lines": 33,
+      "sha256": "208250e2a882980ca73b29c83fb1328f38ede169aeef5a853614470d755f4a46"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_5.txt",
+      "lines": 33,
+      "sha256": "8adf53d6329b86fe6a12d9ef76127c5898340591dabce3067a02983b7c539f9d"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_6.txt",
+      "lines": 33,
+      "sha256": "2da476ece5238daa45de4c6b2cbe651a73fd20b8ebe0c9021e785cc6dff24b0a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe2_v15rep_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe2_v15rep_7.txt",
+      "lines": 33,
+      "sha256": "c707a404b2952092ac69552d8d63eb282562f892720fcfb4ab44f3ce9c258cac"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_1.txt",
+      "lines": 35,
+      "sha256": "f3c089f2750e732c8bf0c49b1a7a15474e7a65baaddc50cf7fb792c7c87ab74e"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_2.txt",
+      "lines": 35,
+      "sha256": "a793464a85546942ece5e7d6d3354a33bd7700bb500177711a2fb40493d51668"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_3.txt",
+      "lines": 35,
+      "sha256": "954465f182221c87d93082d21318b314a47992f361fdc6ad9dcacf9d3407eba5"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_4.txt",
+      "lines": 35,
+      "sha256": "6c8ff449cee5f521e6ee86f3c1c2b988c5b0c7f2475cbd30d64c3987b366b05e"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_5.txt",
+      "lines": 35,
+      "sha256": "35a8aa0412e2c4fff2e9d79304ab6636d841d03d94af57d8d9caaabbf8f1ef53"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_6.txt",
+      "lines": 35,
+      "sha256": "81aa885cb865b1089b3036707a3da548fb045a4ae0547ff589048c94a4724972"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14orig_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14orig_7.txt",
+      "lines": 35,
+      "sha256": "ff3a69cff0b9c8af7884e5c37c71d79b5df5da6dd3d93c257afb4e1cfc514849"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_1.txt",
+      "lines": 33,
+      "sha256": "0b66313cfa525df1c680cf2613e1704ae14e5fe9c8aff82e11eaa501efba659a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_2.txt",
+      "lines": 33,
+      "sha256": "8811739ac89318e8732017c3fa2af4f62dcc9aeecaa575820c863977a76a0e81"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_3.txt",
+      "lines": 33,
+      "sha256": "f96acef0b9423f8c0c133aea3f6165354fab7936198138e90bf4d382f388c5f0"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_4.txt",
+      "lines": 33,
+      "sha256": "a61706209d86dbcc25f35d2eddd16a1ab8ed06cfec71c022e7b30249e7c817d4"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_5.txt",
+      "lines": 33,
+      "sha256": "da7deec3d1d36e51e2aaeae6ec25f42d41375e430982d7a2b37fe52983ad363d"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_6.txt",
+      "lines": 33,
+      "sha256": "ec83ee4d082734ae79182150b809706e023f8f80f26b2862d272c0b017360efe"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v14rep_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v14rep_7.txt",
+      "lines": 33,
+      "sha256": "15ff00d505f024de584809eaf879cf8cfcd9556327fbd4e8cbf6e84fe80266c4"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_1.txt",
+      "lines": 35,
+      "sha256": "7c488495f54d0fd74d2b434a06a0a9d09260e7d19523db17096d8a17691ee317"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_2.txt",
+      "lines": 35,
+      "sha256": "bdb4b933b083d9283b4f82c4a50e535d420ca86721edf82283bf46556eae8b88"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_3.txt",
+      "lines": 35,
+      "sha256": "74662685633834033fa5fa3e47b69979a4bbbd2e2f5ef407cc1a58d33c3f9e1d"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_4.txt",
+      "lines": 35,
+      "sha256": "8ebc6e4d4d2170a40308e7df8c02b1d11992e61dedeb5c856234e995a0152bfa"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_5.txt",
+      "lines": 35,
+      "sha256": "101be8727b22cfb5984202d9c18efea6f8e94db8e163e35ac9677841163c0823"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_6.txt",
+      "lines": 35,
+      "sha256": "d3c23c17a41b699ec619a0c31a6d711f24d45474072b65eae8b0a49907cd225e"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15orig_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15orig_7.txt",
+      "lines": 35,
+      "sha256": "87a223ba3025959cc8bb8277755f2691feb61e9f4934e04b3b5a987efacbb8a0"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_1.txt",
+      "lines": 33,
+      "sha256": "603a0c04c2a137d8e693b7328f74a86e08295a0230120ad08b8eae6ce06482ec"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_2.txt",
+      "lines": 33,
+      "sha256": "b5631d287343ac123efdac4a16af214df7dcb5173e34b7446c22894a12a04626"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_3.txt",
+      "lines": 33,
+      "sha256": "e303552ce5aed59e03b2cd40c7462289c000fbf68f1a5b9b229233f766f37d87"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_4.txt",
+      "lines": 33,
+      "sha256": "e0bee61711b4c8a1f1bcb5ac7b3cea1b2baca5c68f7ccec5e304ddb4ef71f61b"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_5.txt",
+      "lines": 33,
+      "sha256": "9f621f89e5154e344328c7d3a3d389362974aae8b7a1d69f00a8b44cb45cb479"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_6.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_6.txt",
+      "lines": 33,
+      "sha256": "58801ef779f76b4aa813de45b78a2bfbe02a079497f84416204c25d3da8ecf76"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_probe_v15rep_7.txt",
+      "old_path": "engine-v15/run_pp128gen128_probe_v15rep_7.txt",
+      "lines": 33,
+      "sha256": "130e667b43e9e99ea0e5616427572e82effa669f344e54fa76420bf8f51eb4a8"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14orig_1.txt",
+      "lines": 281,
+      "sha256": "9f19fad07b455de1e94ae2bbdb457cc4bcba8b134684363761b36c84ac1a4a57"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14orig_2.txt",
+      "lines": 281,
+      "sha256": "4efd90c2043413329d47522863a70638a58ad9bfa77f5b5bea4064215c507ba4"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14orig_3.txt",
+      "lines": 281,
+      "sha256": "92593cf901163868811895f841d19e32102f117f494e3db3a2753e2cd8aeee21"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14orig_4.txt",
+      "lines": 281,
+      "sha256": "8c3e9788ed8ac2d4e46f314d60ede5768e48c6a0332981d450a01b3c6b3fb189"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14orig_5.txt",
+      "lines": 281,
+      "sha256": "a5895cb2386fe6075404eb3bc7ed98ed1d4bdc12516633b00655685959cfc11a"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14rep_1.txt",
+      "lines": 279,
+      "sha256": "057d869c0a412adb852610772d8778adbaa255eb3a52c24d91fcc651b4365101"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14rep_2.txt",
+      "lines": 279,
+      "sha256": "118f3ea4c18a5c021f92ed2470afd77d5306c2533a99cf186a7e6d994aa355ca"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14rep_3.txt",
+      "lines": 279,
+      "sha256": "c60248b016d893d557b8af069cf3c052abe7bed23446f02545b88cee65d68180"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14rep_4.txt",
+      "lines": 279,
+      "sha256": "be63baddd9133792ae781e2ce559c5a517559307b47d10aeffe1799e56f5a66c"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v14rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_v14rep_5.txt",
+      "lines": 279,
+      "sha256": "877a9d591a4c01ab38f2c51adf42ffb4f27283b776536f41ea637e5347add7fe"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15orig_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15orig_1.txt",
+      "lines": 281,
+      "sha256": "6e367b438ea635e5ca27fc75b03cc4a43094be6c959b15d771a6c1505d8922d9"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15orig_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15orig_2.txt",
+      "lines": 281,
+      "sha256": "6e1b268530fcdd82e4c171c44b8f3ec86f27d9f226ec7bea4ccc154266b35c27"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15orig_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15orig_3.txt",
+      "lines": 281,
+      "sha256": "11a76ecee57edff70776cc5352a0b34df73c27eb784fa8f4aad0eb7100ad2e87"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15orig_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15orig_4.txt",
+      "lines": 281,
+      "sha256": "c61d269dc12996425e331dd684c051a2905c49107a4c713fc92deb9152249b3e"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15orig_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15orig_5.txt",
+      "lines": 281,
+      "sha256": "e0264a7a2af9c834940fce339b01903413b289ad2d983fdb035ac121940bb801"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15rep_1.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15rep_1.txt",
+      "lines": 279,
+      "sha256": "9fd8a34d1a9f076c7b02a74235991e2cb773d863b9ea93390268f4285dc2d42f"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15rep_2.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15rep_2.txt",
+      "lines": 279,
+      "sha256": "820df59e9766d7951b988a4b3117bbc560d3c3017ef702ade41abbc5a1768519"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15rep_3.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15rep_3.txt",
+      "lines": 279,
+      "sha256": "3fca636f60161ad5d4a0bdcfde7a4ceae1387d9d9ee2c3599cbb0c0c02795545"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15rep_4.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15rep_4.txt",
+      "lines": 279,
+      "sha256": "f989d40cf550285649c8fae3629443a0d9bd81cb899d41f2347207fd5b4c5eb5"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_v15rep_5.txt",
+      "old_path": "engine-v15/run_pp128gen128_v15rep_5.txt",
+      "lines": 279,
+      "sha256": "b67b266bfb80d8f19b08599bfcbf3f7db5749e6b6094c162467855089929b79d"
+    },
+    {
+      "path": "archive/engine-v15/run_pp128gen128_wdebug_chunk128.txt",
+      "old_path": "engine-v15/run_pp128gen128_wdebug_chunk128.txt",
+      "lines": 405,
+      "sha256": "ba1aa6eb443a5b52d7a7b66d5372b2684e57ca24801b870ae5126d6c1ecdeacc"
+    },
+    {
+      "path": "archive/engine-v15/run_q1_orig_wdebug.txt",
+      "old_path": "engine-v15/run_q1_orig_wdebug.txt",
+      "lines": 47,
+      "sha256": "4b9619fd9e487ffa19eca3edda89a9ccb660ce0ea1cdcb68c4be5af666d6f3e0"
+    },
+    {
+      "path": "archive/engine-v15/run_q1_origdefault.txt",
+      "old_path": "engine-v15/run_q1_origdefault.txt",
+      "lines": 37,
+      "sha256": "6b16b7bafc106284cd4ffcd8f3861b8b9ee4c96b4d3910fe09f841def3843be2"
+    },
+    {
+      "path": "archive/engine-v15/run_q1_text.txt",
+      "old_path": "engine-v15/run_q1_text.txt",
+      "lines": 36,
+      "sha256": "a751bcff81611885da7ce0a9b976cd49ad1c19eb8541df9f71af525f312cfab1"
+    },
+    {
+      "path": "archive/engine-v15/run_q1_wdebug_chunk128.txt",
+      "old_path": "engine-v15/run_q1_wdebug_chunk128.txt",
+      "lines": 46,
+      "sha256": "48fab644e492fdcbea6c89110f3e39caab527acf519a3467d9a9cfc5548e85df"
+    },
+    {
+      "path": "archive/engine-v15/run_tail13_orig_wdebug.txt",
+      "old_path": "engine-v15/run_tail13_orig_wdebug.txt",
+      "lines": 65,
+      "sha256": "e0da43344008954c17004b69e67232c45959d5b404f3609b1ee9c1b33521cd35"
+    },
+    {
+      "path": "archive/engine-v15/run_tail13_wdebug.txt",
+      "old_path": "engine-v15/run_tail13_wdebug.txt",
+      "lines": 64,
+      "sha256": "08f81ebd7fa34b6a710092911fb0a95b6c5a3cf88c45588fedf35d8fa9198f61"
+    },
+    {
+      "path": "archive/engine-v15/transform.py",
+      "old_path": "engine-v15/transform.py",
+      "lines": 145,
+      "sha256": "3d055d725ba41b378fb78beb1ca9f5009a8a5480e227b086830e1a1f4f4d9131"
+    }
+  ],
+  "check_gate_note": "check.py simplify PASS, pair1 PASS; pairs2-8 v17 logs absent from repo pre-existing, all 8 archive/engine-v15 logs present"
+}

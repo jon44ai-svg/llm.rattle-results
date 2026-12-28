@@ -1,0 +1,35 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.203
+prompt source=ids prompt_len=128 gen_count=8 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=orig-drop attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,3838,374,279,6672,1948,12914,323,87457,30,151645,198,151644,77091,198,151667,271,151668,271,151644,8948
+weights mode=orig-drop q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=390753280 resident_bytes=848421888 repack_s=0.945 load_s=1.483
+rss stage=after_load rss_kb=836536 hwm_kb=856944
+v15 attn=simd debug=false chunk=64 rope_table_bytes=69632
+chunk pos=0 n=64 t=64 phase=prefill ms=1034.0 next=-1
+chunk pos=64 n=64 t=64 phase=prefill ms=1119.0 next=198
+arena dropped after prefill
+rss stage=after_prefill rss_kb=486848 hwm_kb=872696
+step pos=128 tok=198 phase=decode ms=31.1 next=32313
+step pos=129 tok=32313 phase=decode ms=31.4 next=11
+step pos=130 tok=11 phase=decode ms=30.4 next=279
+step pos=131 tok=279 phase=decode ms=31.2 next=1196
+step pos=132 tok=1196 phase=decode ms=30.3 next=374
+step pos=133 tok=374 phase=decode ms=30.6 next=10161
+step pos=134 tok=10161 phase=decode ms=30.3 next=911
+gen 0 198
+gen 1 32313
+gen 2 11
+gen 3 279
+gen 4 1196
+gen 5 374
+gen 6 10161
+gen 7 911
+text_begin
+
+Okay, the user is asking about
+text_end
+checksum 0.0000000000
+timing prefill_tokens=128 prefill_s=2.153 prefill_tok_s=59.45 decode_steps=7 decode_s=0.215 decode_tok_s=32.53 total_s=2.409
+quant calls=15128 blocks=105872 total_ms=73.507 ns_per_block=694.3 ms_per_step=0.5445 share_of_step_pct=3.104
+rss stage=end rss_kb=486848 hwm_kb=872696
+done gen=8

@@ -1,0 +1,11 @@
+simplify notes in build.log: 0 total, 0 for ('matmat_rep_q6_n8', 'matmat_rep_q4')
+PASS simplify gate: no refusal for new/changed fns
+PASS run_q1_text.txt vs engine-v14/run_q1_text.txt: lines 20v20 gen_n=10 gen_sha=1b5d1aac0789
+PASS run_q1_origdefault.txt vs engine-v14/run_q1_origdefault.txt: lines 21v21 gen_n=10 gen_sha=1b5d1aac0789
+PASS run_q1_wdebug_chunk128.txt vs engine-v14/run_q1_wdebug_chunk128.txt: lines 30v30 gen_n=10 gen_sha=1b5d1aac0789
+PASS run_q1_orig_wdebug.txt vs engine-v14/run_q1_orig_wdebug.txt: lines 31v31 gen_n=10 gen_sha=1b5d1aac0789
+PASS run_pp128gen128_wdebug_chunk128.txt vs engine-v14/run_pp128gen128_wdebug_chunk128.txt: lines 271v271 gen_n=128 gen_sha=dec864eb86fb
+PASS run_pp128gen128_orig_wdebug.txt vs engine-v14/run_pp128gen128_orig_wdebug.txt: lines 272v272 gen_n=128 gen_sha=dec864eb86fb
+PASS run_tail13_wdebug.txt vs engine-v14/run_tail13_wdebug.txt: lines 42v42 gen_n=16 gen_sha=3a362b0f6531
+PASS run_tail13_orig_wdebug.txt vs engine-v14/run_tail13_orig_wdebug.txt: lines 43v43 gen_n=16 gen_sha=3a362b0f6531
+CHECK PASS
