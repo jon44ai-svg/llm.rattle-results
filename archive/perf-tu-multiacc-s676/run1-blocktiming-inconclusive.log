@@ -1,0 +1,17 @@
+cpu:  AMD EPYC 9D64 88-Core Processor
+loadavg before: 1.99 1.29 1.57
+loadavg at start: 1.99 1.29 1.57 (waited 0s)
+oracle Q4 bad=0
+oracle Q6 bad=0
+{
+ "shapes": [
+  {"shape":"q4_q_2048x1024","reps":300,"variants":{"base":{"speed_med":1.8267,"speed_min":0.9506,"speed_max":3.9475,"base_us_med":143.25},"acc2":{"speed_med":1.0792,"speed_min":0.2286,"speed_max":4.2213,"base_us_med":56.55},"acc4":{"speed_med":2.6970,"speed_min":0.9085,"speed_max":3.7277,"base_us_med":160.59},"jpar2":{"speed_med":0.9984,"speed_min":0.2784,"speed_max":4.3300,"base_us_med":61.81},"jpar4":{"speed_med":0.9675,"speed_min":0.2945,"speed_max":2.5068,"base_us_med":47.02},"g2":{"speed_med":0.9928,"speed_min":0.2107,"speed_max":3.7718,"base_us_med":47.77}}},
+  {"shape":"q4_gate_3072x1024","reps":200,"variants":{"base":{"speed_med":0.9813,"speed_min":0.3212,"speed_max":2.8799,"base_us_med":70.36},"acc2":{"speed_med":0.9719,"speed_min":0.9455,"speed_max":4.7857,"base_us_med":73.73},"acc4":{"speed_med":0.9382,"speed_min":0.2594,"speed_max":4.3977,"base_us_med":77.79},"jpar2":{"speed_med":0.8020,"speed_min":0.2650,"speed_max":1.1356,"base_us_med":84.94},"jpar4":{"speed_med":1.2042,"speed_min":0.2094,"speed_max":3.5305,"base_us_med":94.81},"g2":{"speed_med":1.0060,"speed_min":0.3410,"speed_max":4.5441,"base_us_med":86.83}}},
+  {"shape":"q6_down_1024x3072","reps":200,"variants":{"base":{"speed_med":1.1125,"speed_min":0.3280,"speed_max":3.8009,"base_us_med":291.72},"acc2":{"speed_med":0.9284,"speed_min":0.2673,"speed_max":3.9600,"base_us_med":99.76},"acc4":{"speed_med":3.3188,"speed_min":0.2414,"speed_max":4.0965,"base_us_med":358.54},"jpar2":{"speed_med":1.7023,"speed_min":0.2258,"speed_max":4.5072,"base_us_med":350.84},"jpar4":{"speed_med":1.2234,"speed_min":0.2948,"speed_max":3.8885,"base_us_med":370.07},"g2":{"speed_med":4.5488,"speed_min":0.2524,"speed_max":4.9878,"base_us_med":357.92}}},
+  {"shape":"q6_headshard_32768x1024","reps":20,"variants":{"base":{"speed_med":1.0518,"speed_min":0.6956,"speed_max":1.5861,"base_us_med":5929.38},"acc2":{"speed_med":0.9967,"speed_min":0.6231,"speed_max":1.5590,"base_us_med":5175.87},"acc4":{"speed_med":0.9165,"speed_min":0.2623,"speed_max":1.7069,"base_us_med":5599.92},"jpar2":{"speed_med":0.9591,"speed_min":0.5480,"speed_max":1.8064,"base_us_med":5352.54},"jpar4":{"speed_med":1.1256,"speed_min":0.6168,"speed_max":2.1454,"base_us_med":4770.28},"g2":{"speed_med":1.4650,"speed_min":0.4477,"speed_max":1.9368,"base_us_med":5185.75}}}
+ ],
+ "aggregate_token_us_base": 52351.67,
+ "aggregate_speed": {"base":1.1522,"acc2":0.9941,"acc4":1.2707,"jpar2":1.0466,"jpar4":1.1148,"g2":1.4882},
+ "exact_bad": 0
+}
+loadavg after: 1.83 1.31 1.57
