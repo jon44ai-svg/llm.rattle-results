@@ -1,0 +1,602 @@
+{
+ "slice": "S6",
+ "base": "a7d31f7",
+ "branch": "jewel/archive-s6-docs",
+ "moved_files": 26,
+ "moved_lines": 3416,
+ "keep_files": 43,
+ "pointer_edits": {
+  "README.md": 1,
+  ".github/workflows/ci.yml": 1,
+  "docs/CACHE-REEXPORT-S98.md": 1,
+  "docs/COLAB-TOKEN-REFRESH.md": 2,
+  "docs/DEAD-ENDS.md": 1,
+  "docs/FINDINGS-2026-12-27.md": 6,
+  "docs/GOFILE-DELETE-AFTER-RESTORE-S178.md": 1,
+  "docs/GOFILE-INVENTORY-S99.md": 6,
+  "docs/INDEX.md": 21,
+  "notebooks/llm-rattle-bench-colab.ipynb": 1,
+  "tools/check_promotion_prep.py": 5,
+  "tools/final_report.py": 1
+ },
+ "pointer_strings": 47,
+ "verdicts": [
+  {
+   "path": "docs/ADOPTION-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "adoption decision executed (kvauto/decode2/v20 promotions supersede)",
+   "lines": 291,
+   "sha256": "a6caeca0dd3ffcdced1bc41a690707a52da2cd5093ab69c9f7ba9adc37f2fed0"
+  },
+  {
+   "path": "docs/AUDIT-SAMPLER-LOADER-TOKENIZER-2026-12-27.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 103,
+   "sha256": "25af7256a451f2bc032d01579c1089a2f34a7925a7840bff52e5318754316278"
+  },
+  {
+   "path": "docs/CACHE-REEXPORT-S98.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 175,
+   "sha256": "8f45fd8598a1eace6fc3454952120bb264735544bee6cf0b4efd13d1157b3d51"
+  },
+  {
+   "path": "docs/CI-AUDIT-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "older CI-audit generation; FINAL3 is live generation",
+   "lines": 195,
+   "sha256": "46d5577f49c77bbb858a22205f14c9f7dccbaae65e5ede7965c4873fddfb5143"
+  },
+  {
+   "path": "docs/CI-AUDIT-FINAL2-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "older CI-audit generation; FINAL3 is live generation",
+   "lines": 55,
+   "sha256": "1ae3206f7904dd8058269d328b5de854c411d1ead3e9c885f350c7853e6f95c3"
+  },
+  {
+   "path": "docs/CI-AUDIT-FINAL3-2026-12-27.md",
+   "verdict": "keep",
+   "reason": "latest CI-audit generation",
+   "lines": 38,
+   "sha256": "5da0bcbd066d5a4be2ba4f9b8628d5e08e1b1f0585ff4ea8a04c0d5c4eb6944e"
+  },
+  {
+   "path": "docs/CI-PIP-CACHE-PROOF-PARALLEL.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 121,
+   "sha256": "9c766a66225ecdf5376746428cb217f27848db6284bfb960218d7b36e5f5c2f8"
+  },
+  {
+   "path": "docs/CI-SPEED-AUDIT-2026-12-27.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 104,
+   "sha256": "5f86188fcab07038c78e5d166b5aa39f0bf3df51186e2abf9e4a098ced723a09"
+  },
+  {
+   "path": "docs/COLAB-PROVED-CACHE-REEXPORT-S177.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 171,
+   "sha256": "6accd637cba12318ec5f79a3fb6b3fc14f40944a636dbf664dabf2d10abaf5d3"
+  },
+  {
+   "path": "docs/COLAB-TOKEN-REFRESH.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 149,
+   "sha256": "85d61762142d0da05bde2fd82ada95c64288540482c1f3ae5edba9bfa62e6a6e"
+  },
+  {
+   "path": "docs/CPU-LLMS-IDEAS.md",
+   "verdict": "keep",
+   "reason": "active idea log/dead-end marks",
+   "lines": 188,
+   "sha256": "f166abe439f52f94dec47228517d0896b5b23f1f36ae39068d64fbe12e6c70eb"
+  },
+  {
+   "path": "docs/DEAD-ENDS.md",
+   "verdict": "keep",
+   "reason": "live dead-end registry with reopen conditions",
+   "lines": 266,
+   "sha256": "6d758512061c7eb25917011e48710b41518b993796074b09bd5b9ea892cfbd18"
+  },
+  {
+   "path": "docs/DECODE-ATTENTION-KV-AUDIT.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 50,
+   "sha256": "bd1260da16a3c95728b7cd7632feac38a62e85d2fec77e3e63bafab5fdbb4c0f"
+  },
+  {
+   "path": "docs/DISPATCH-AUTOTUNE-ENGINE.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 76,
+   "sha256": "407432411c1b77ff4ebde316a73d32459c5eecd4cdcf5aef56cc82afb590010e"
+  },
+  {
+   "path": "docs/DISPATCH-FOREIGN-TRUST.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 61,
+   "sha256": "54ed6780c74d191dc46bf7de8a11599488f63e69d724158e867b9db1f2d1e172"
+  },
+  {
+   "path": "docs/DOCS-AUDIT-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "dated docs audit superseded by archive cleanup S0-S6 + INDEX",
+   "lines": 62,
+   "sha256": "a1dc8cf5e15ee44409bb467e77102fd90b367ff4bd249259d1465c8029010fe7"
+  },
+  {
+   "path": "docs/FALSE-SHARING-AUDIT.md",
+   "verdict": "keep",
+   "reason": "audit gate-pinned by tools/check_threadpool_audit.py",
+   "lines": 337,
+   "sha256": "f6547e6014f34a4c8efd61b94f348cb2f42e87afe6d41157b1d511ae29d94df2"
+  },
+  {
+   "path": "docs/FINAL-GATES-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "dated final-gates snapshot; gates now in CI/tools",
+   "lines": 53,
+   "sha256": "b1fac44b826ab62531ac6fe17f39dcb4a482862edd6398165909cbc583ec3c20"
+  },
+  {
+   "path": "docs/FINDINGS-2026-12-27.md",
+   "verdict": "keep",
+   "reason": "findings index linked from INDEX/notebook",
+   "lines": 415,
+   "sha256": "459e5927c0c0ebbb66cc7a0e7e7dfd5857ecb42fd424e6ced0a2d74aa70f8ea5"
+  },
+  {
+   "path": "docs/GGUF-METADATA-AUDIT.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 177,
+   "sha256": "5eca7a560119e46170be011c294404cc81ee5149b6ed073642e60480f3516a54"
+  },
+  {
+   "path": "docs/GITHUB-ACTIONS.md",
+   "verdict": "keep",
+   "reason": "CI operating notes referenced by ci.yml/README",
+   "lines": 195,
+   "sha256": "b2b6d2bbcb31f1bbed0baab57dda0bbe1be78c01761a56d5d76b0ae4586d39f4"
+  },
+  {
+   "path": "docs/GOFILE-DELETE-AFTER-RESTORE-S178.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 141,
+   "sha256": "7ac8e1b4685c2fbfc958588d69fe3007b4a924878e574d0dfca6155ab9525202"
+  },
+  {
+   "path": "docs/GOFILE-INVENTORY-S99.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 112,
+   "sha256": "c5f814f1e9e3463f43c657f8e7dc5d654f763ac57a5ca7b58a2f786f388e2450"
+  },
+  {
+   "path": "docs/INDEX.md",
+   "verdict": "keep",
+   "reason": "live index; names live generations + docs/archive",
+   "lines": 276,
+   "sha256": "f3e1cefc05efb89565439df16a945a7573cb37333fd8c98ccb73e0507e71c50b"
+  },
+  {
+   "path": "docs/KV-AUTO-THRESHOLD.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 81,
+   "sha256": "e805df189d0e9108ff1eb0fe54943161ea7e9f05dd605291c7905b27354bff16"
+  },
+  {
+   "path": "docs/LLAMA-RESTORE.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 116,
+   "sha256": "f5397cc1397c42a02d880ba8b2f8ef175175b4d543354339285624625f4fe715"
+  },
+  {
+   "path": "docs/MEMORY-TOPIC-UPDATE-DRAFT-2026-12-28.md",
+   "verdict": "archive",
+   "reason": "stale memory draft (pre-decode2/v20 promotions)",
+   "lines": 129,
+   "sha256": "4c283f48191612ac4d25ca4ae8e8e19907a9f67a21b7351b11b48ebeec6ce075"
+  },
+  {
+   "path": "docs/OVERNIGHT-2026-12-26.md",
+   "verdict": "archive",
+   "reason": "dated overnight log (v2-v17 lineage history)",
+   "lines": 723,
+   "sha256": "0d2c4fecbad1ea46fedb9dd080ceabe98f8f6ef136099e91e463524cc61bdf01"
+  },
+  {
+   "path": "docs/OVERNIGHT-SYNC-S101.md",
+   "verdict": "archive",
+   "reason": "dated overnight/sync log, dry-run superseded",
+   "lines": 87,
+   "sha256": "d0b9a13df5fff5799ec22675d5b42621e894989fe84f8236a140332cdb931c54"
+  },
+  {
+   "path": "docs/PREFILL-INTEGRATION.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 86,
+   "sha256": "30926bb1e4eae728e1948de8fb64bb30e99e0e5d93b7635722444614f15c76a4"
+  },
+  {
+   "path": "docs/PRODUCER-OBLIGATIONS.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 93,
+   "sha256": "decf028bf53d07b73f650b494d17560c0e0793b4094d4fdd71a57e4c9455dd60"
+  },
+  {
+   "path": "docs/PROJECTS-REFRESH-S104.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 91,
+   "sha256": "44d6aa91dee01d2cace1487eb283b756813ab4aade106e3f1509f38c46007f31"
+  },
+  {
+   "path": "docs/PROMOTION-CHECKLIST-DECODE2-S547.md",
+   "verdict": "archive",
+   "reason": "decode2 promotion executed, rollback now; tool pointer updated",
+   "lines": 232,
+   "sha256": "68db921e7a21e30e6a3f70df3054b88cc5ae49f26043ac3fe18db2c43c86f12b"
+  },
+  {
+   "path": "docs/PROMOTION-CHECKLIST.md",
+   "verdict": "archive",
+   "reason": "superseded promotion generation (combine-strict); tool pointer updated",
+   "lines": 90,
+   "sha256": "1737c809fe5a593765896d75be5b683acfb9de6e48cdff25e1d69d8b7ea8071f"
+  },
+  {
+   "path": "docs/PROMOTION-DECISION.md",
+   "verdict": "archive",
+   "reason": "promotion decision executed/superseded by v20; tool pointer updated",
+   "lines": 126,
+   "sha256": "514b2ee891492b159905a2149c9425adea38d8fcc8570fd173db874d0facae20"
+  },
+  {
+   "path": "docs/PROMOTION-EXECUTION.md",
+   "verdict": "archive",
+   "reason": "promotion runbook executed/superseded; tool pointer updated",
+   "lines": 67,
+   "sha256": "2e329d34bba4c25149d02706c594c9465b0c60a9a2c9ab8e70526587320025de"
+  },
+  {
+   "path": "docs/PROOF-HARNESS-AUDIT.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 25,
+   "sha256": "2cb34327df56091a8ba6cffe776db23d0259c01f68ee9865619b0c3aedbaca2a"
+  },
+  {
+   "path": "docs/PROVED-CI-AUDIT.md",
+   "verdict": "keep",
+   "reason": "audit with open gaps/current reference; doubt=keep",
+   "lines": 13,
+   "sha256": "98cd828533ee6e0d50e1712c00dae1990f5929e9a71c2a3a79aa420c7671ac70"
+  },
+  {
+   "path": "docs/QUEUE-AUDIT.md",
+   "verdict": "archive",
+   "reason": "older queue-audit generation; QUEUE-FINAL4 live",
+   "lines": 132,
+   "sha256": "a5b9517395adf5ee86e3f2bbb0280578d7198add8b663958f111a61bd7955baa"
+  },
+  {
+   "path": "docs/QUEUE-BATCH2.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 165,
+   "sha256": "6fd91b26b5ba6f583a1f8f2faeaeba60116b6a7424a34b03cc91072e2921cd52"
+  },
+  {
+   "path": "docs/QUEUE-BATCH3.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 38,
+   "sha256": "97261a8eba454ad479f87b760b0dbc5492bda38b5c987e51b3e9cc3af1a53334"
+  },
+  {
+   "path": "docs/QUEUE-BATCH4.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 41,
+   "sha256": "0925637c129e5e60924005d2aba1e31135e9a293b512704633423558f893383f"
+  },
+  {
+   "path": "docs/QUEUE-BATCH5.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 68,
+   "sha256": "56fb6d5ae53588d98f75468a6d47b54b0dd0e4d789c1e431196f27d2a5e93d2d"
+  },
+  {
+   "path": "docs/QUEUE-BATCH6.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 80,
+   "sha256": "ffa0047003d3eecfc7904c0a890c951716f225fe0424d0f0ac0ee872eb92e612"
+  },
+  {
+   "path": "docs/QUEUE-BATCH7.md",
+   "verdict": "archive",
+   "reason": "older queue refill generation; QUEUE-FINAL4 live",
+   "lines": 75,
+   "sha256": "93b311e14f136e2ba35bd048096b293d02070060a5b3f7fb5fa53f66bd0f0903"
+  },
+  {
+   "path": "docs/QUEUE-FINAL.md",
+   "verdict": "archive",
+   "reason": "older queue-final generation; QUEUE-FINAL4 live",
+   "lines": 43,
+   "sha256": "3ff28fb56f4ed87b327dcec4b80c9741a6cec0ae870a7ad5edbff6de16e1eecb"
+  },
+  {
+   "path": "docs/QUEUE-FINAL2.md",
+   "verdict": "archive",
+   "reason": "older queue-final generation; QUEUE-FINAL4 live",
+   "lines": 28,
+   "sha256": "3df80d9ba13f39f20a228d944689774d8600e8bd8f7db49719317eeef90170e8"
+  },
+  {
+   "path": "docs/QUEUE-FINAL3.md",
+   "verdict": "archive",
+   "reason": "older queue-final generation; QUEUE-FINAL4 live",
+   "lines": 33,
+   "sha256": "b6d5aaa0d76ffe705da343a2bf9aac1782241bd81e6cdd4e50f5801b4c76dd05"
+  },
+  {
+   "path": "docs/QUEUE-FINAL4.md",
+   "verdict": "keep",
+   "reason": "latest queue generation",
+   "lines": 34,
+   "sha256": "d23a2c55c809f93c9871def54bb4605885056c6d64f78b11e15f32a610e33429"
+  },
+  {
+   "path": "docs/QUEUE-HYGIENE.md",
+   "verdict": "keep",
+   "reason": "Jon-gated hygiene plan, not executed",
+   "lines": 98,
+   "sha256": "58ae86df469ab325ba74d0dda7f27d1daaaedc18b48fc8b2d43c23ed74be655b"
+  },
+  {
+   "path": "docs/RELEASE-v19-candidate.md",
+   "verdict": "archive",
+   "reason": "v19 candidate release notes superseded by shipped v20; tool pointer updated",
+   "lines": 267,
+   "sha256": "c84e81f0bf991ed9c8f435555a77edaa11f9f26ad87427e7492f0ba7858cfa7f"
+  },
+  {
+   "path": "docs/RUN-SUMMARY-2026-12-27.md",
+   "verdict": "archive",
+   "reason": "dated run summary superseded by STATUS/board/archive manifests",
+   "lines": 144,
+   "sha256": "ec833613e1eb106379e10bbd003cd7394e6fa1aa368b9b9855f3c4bcff3c679c"
+  },
+  {
+   "path": "docs/THREADPOOL-DESIGN.md",
+   "verdict": "keep",
+   "reason": "design gate-pinned by tools/check_threadpool_audit.py",
+   "lines": 284,
+   "sha256": "600e495f9721dc58fa3608d95edf94a27a1445cab38b40fd86ec8848dc183756"
+  },
+  {
+   "path": "docs/UPSTREAM-ASKS.md",
+   "verdict": "keep",
+   "reason": "consolidated upstream asks; filing active",
+   "lines": 205,
+   "sha256": "2aa8bbec554d671ab65a46b027fb807358aa204c90cf195d5390605002aeb635"
+  },
+  {
+   "path": "docs/VNNI-INTEGRATION.md",
+   "verdict": "keep",
+   "reason": "active design/trust/obligation doc; doubt=keep",
+   "lines": 76,
+   "sha256": "ae3f27a827b7e957336e94c18d1014812c4ad98aa4f8a3a3919bbc4e16fd961f"
+  },
+  {
+   "path": "docs/VNNI-PREFILL-DECODE-DISPATCH-FINAL.md",
+   "verdict": "keep",
+   "reason": "live procedure/reference or doubt=keep (conservative)",
+   "lines": 126,
+   "sha256": "4b6c2dd1b03c3c4a6521e4eb43b25d27e4c943940b9cbb9f743873096155db07"
+  },
+  {
+   "path": "docs/design/qwen4-expert-shelf/README.md",
+   "verdict": "keep",
+   "reason": "active Qwen4 design (download gated)",
+   "lines": 315,
+   "sha256": "6ae4884810e30890a675cef8fc8fc5dd745669df4a172f46d528efc3ce843e50"
+  },
+  {
+   "path": "docs/design/qwen4-expert-shelf/math.py",
+   "verdict": "keep",
+   "reason": "active Qwen4 design (download gated)",
+   "lines": 69,
+   "sha256": "48c83cbde8157a6f69b36c0490a1d723051535b20b1b35fbc6e5a26d19a97be3"
+  },
+  {
+   "path": "docs/design/qwen4-expert-shelf/results.txt",
+   "verdict": "keep",
+   "reason": "active Qwen4 design (download gated)",
+   "lines": 65,
+   "sha256": "cb7b69ce9e67d1a27438031ce1a5a0007f494db9b9b3f5eb5d54be477e8284dc"
+  },
+  {
+   "path": "docs/final-report-s102/DRYRUN.md",
+   "verdict": "archive",
+   "reason": "dated dry-run output, not final report",
+   "lines": 120,
+   "sha256": "994506f196af77bc72f1f1a835e678b940eafe6e5af998ce095f1187f4f9a59b"
+  },
+  {
+   "path": "docs/final-report-s102/README.md",
+   "verdict": "archive",
+   "reason": "dry-run template record; generator tools/final_report.py live, pointer updated",
+   "lines": 72,
+   "sha256": "6835f08827811b714291cdd34f55abfa0f79d2ca35e276bdbc9272089f37c0c6"
+  },
+  {
+   "path": "docs/upstream/01-simd-float-int-cast.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 58,
+   "sha256": "40e300f8979258212c317b10f06f632a4300c8cb7a6cc980fce02dd6cdd91182"
+  },
+  {
+   "path": "docs/upstream/02-advise-pages.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 64,
+   "sha256": "f4b592e2dd9ae175478e083cb59039ec2d91d441d609e924c38f11a896177ae3"
+  },
+  {
+   "path": "docs/upstream/03-mixed-verdict-linking.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 73,
+   "sha256": "2d074f3c2b16c637d720b85124fd1f05a51cd4ab5758224b7cdc37e5896eb441"
+  },
+  {
+   "path": "docs/upstream/04-unproved-asm-optin.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 41,
+   "sha256": "a230e5b52e27b47665007550f9f60a8f408a9d86a3f3d4df96419043af8c9ce9"
+  },
+  {
+   "path": "docs/upstream/05-aarch64-neon.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 56,
+   "sha256": "0eaaf88406921e1cbdee9c723af60c23edd89b354690f240d64c66972ca5e200"
+  },
+  {
+   "path": "docs/upstream/06-f32-spec-lemmas.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 86,
+   "sha256": "8421885277253dc5928a767e455d4713c84b8b61a05b89df0670ca11bc5d4972"
+  },
+  {
+   "path": "docs/upstream/FILING-PACKET.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 68,
+   "sha256": "d900a8e9a75be0a9fecc33f3b08a9d4cd3da6bfd10340defc307432bd3cefe48"
+  },
+  {
+   "path": "docs/upstream/README.md",
+   "verdict": "keep",
+   "reason": "active upstream filing packet/drafts, nothing filed in-repo",
+   "lines": 39,
+   "sha256": "20a36adc33bd296a7f834318703fb67c827204290d44670aa259346e24eeb83a"
+  }
+ ],
+ "final_live_docs": [
+  "docs/AUDIT-SAMPLER-LOADER-TOKENIZER-2026-12-27.md",
+  "docs/CACHE-REEXPORT-S98.md",
+  "docs/CI-AUDIT-FINAL3-2026-12-27.md",
+  "docs/CI-PIP-CACHE-PROOF-PARALLEL.md",
+  "docs/CI-SPEED-AUDIT-2026-12-27.md",
+  "docs/COLAB-PROVED-CACHE-REEXPORT-S177.md",
+  "docs/COLAB-TOKEN-REFRESH.md",
+  "docs/CPU-LLMS-IDEAS.md",
+  "docs/DEAD-ENDS.md",
+  "docs/DECODE-ATTENTION-KV-AUDIT.md",
+  "docs/DISPATCH-AUTOTUNE-ENGINE.md",
+  "docs/DISPATCH-FOREIGN-TRUST.md",
+  "docs/FALSE-SHARING-AUDIT.md",
+  "docs/FINDINGS-2026-12-27.md",
+  "docs/GGUF-METADATA-AUDIT.md",
+  "docs/GITHUB-ACTIONS.md",
+  "docs/GOFILE-DELETE-AFTER-RESTORE-S178.md",
+  "docs/GOFILE-INVENTORY-S99.md",
+  "docs/INDEX.md",
+  "docs/KV-AUTO-THRESHOLD.md",
+  "docs/LLAMA-RESTORE.md",
+  "docs/PREFILL-INTEGRATION.md",
+  "docs/PRODUCER-OBLIGATIONS.md",
+  "docs/PROJECTS-REFRESH-S104.md",
+  "docs/PROOF-HARNESS-AUDIT.md",
+  "docs/PROVED-CI-AUDIT.md",
+  "docs/QUEUE-FINAL4.md",
+  "docs/QUEUE-HYGIENE.md",
+  "docs/THREADPOOL-DESIGN.md",
+  "docs/UPSTREAM-ASKS.md",
+  "docs/VNNI-INTEGRATION.md",
+  "docs/VNNI-PREFILL-DECODE-DISPATCH-FINAL.md",
+  "docs/design/qwen4-expert-shelf/README.md",
+  "docs/design/qwen4-expert-shelf/math.py",
+  "docs/design/qwen4-expert-shelf/results.txt",
+  "docs/upstream/01-simd-float-int-cast.md",
+  "docs/upstream/02-advise-pages.md",
+  "docs/upstream/03-mixed-verdict-linking.md",
+  "docs/upstream/04-unproved-asm-optin.md",
+  "docs/upstream/05-aarch64-neon.md",
+  "docs/upstream/06-f32-spec-lemmas.md",
+  "docs/upstream/FILING-PACKET.md",
+  "docs/upstream/README.md"
+ ],
+ "final_top_level_dirs": [
+  "archive",
+  "bench-actions",
+  "bench-fair6",
+  "bench-perplexity",
+  "bench-qa",
+  "bench-runpod",
+  "crates",
+  "docs",
+  "engine-synth",
+  "engine-v15",
+  "engine-v17",
+  "engine-v19-kvauto",
+  "engine-v19-kvauto-decode2",
+  "engine-v20-vnni",
+  "fuzz-gguf",
+  "fuzz-tokenizer",
+  "kernels",
+  "loader",
+  "notebooks",
+  "perf-attention",
+  "perf-vnni-decode",
+  "proof-f32",
+  "proof-q8quant",
+  "proof-repack",
+  "proof-rmsnorm",
+  "proof-softmax",
+  "proved-attn-softmax-scope-s510",
+  "proved-loader-gguf-s512",
+  "proved-q8k-lemmas-s509",
+  "proved-tokenizer-bpe-s511",
+  "qa-bench",
+  "sampler",
+  "tokenizer",
+  "tools",
+  "vnni-prefill"
+ ],
+ "cumulative": {
+  "S1_S5_dirs": 268,
+  "S1_S5_lines": 1226422,
+  "S6_docs_files": 26,
+  "S6_lines": 3416,
+  "total_lines_out": 1229838,
+  "final_live_top_dirs": 35
+ },
+ "hidden_top_level_dirs": [
+  ".github",
+  ".kanban"
+ ]
+}
