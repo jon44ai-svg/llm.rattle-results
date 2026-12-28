@@ -1,0 +1,32 @@
+loadavg (2.19775390625, 3.00146484375, 2.5)
+ours baseline done
+ours attn_exact done
+ours attn_w done
+ours kv_f16 done
+ours vnni_auto done
+default        vs baseline     KLmean=0.1052 top4=0.936 flips=3 gap30=1.586 gap18=0.581 gap26=0.918
+default        vs attn_exact   KLmean=0.0563 top4=0.899 flips=1 gap30=0.326 gap18=0.628 gap26=0.667
+default        vs attn_w       KLmean=0.0563 top4=0.899 flips=1 gap30=0.326 gap18=0.628 gap26=0.667
+default        vs kv_f16       KLmean=0.0512 top4=0.861 flips=1 gap30=-0.481 gap18=0.383 gap26=-0.178
+default        vs vnni_auto    KLmean=0.1052 top4=0.936 flips=3 gap30=1.586 gap18=0.581 gap26=0.918
+f32kv          vs baseline     KLmean=0.1052 top4=0.936 flips=3 gap30=1.586 gap18=0.581 gap26=0.918
+f32kv          vs attn_exact   KLmean=0.0563 top4=0.899 flips=1 gap30=0.326 gap18=0.628 gap26=0.667
+f32kv          vs attn_w       KLmean=0.0563 top4=0.899 flips=1 gap30=0.326 gap18=0.628 gap26=0.667
+f32kv          vs kv_f16       KLmean=0.0512 top4=0.861 flips=1 gap30=-0.481 gap18=0.383 gap26=-0.178
+f32kv          vs vnni_auto    KLmean=0.1052 top4=0.936 flips=3 gap30=1.586 gap18=0.581 gap26=0.918
+faoff          vs baseline     KLmean=0.0997 top4=0.888 flips=3 gap30=1.598 gap18=0.495 gap26=-0.090
+faoff          vs attn_exact   KLmean=0.0526 top4=0.808 flips=1 gap30=0.338 gap18=0.349 gap26=0.084
+faoff          vs attn_w       KLmean=0.0526 top4=0.808 flips=1 gap30=0.338 gap18=0.349 gap26=0.084
+faoff          vs kv_f16       KLmean=0.0570 top4=0.910 flips=3 gap30=-0.470 gap18=0.652 gap26=-0.022
+faoff          vs vnni_auto    KLmean=0.0997 top4=0.888 flips=3 gap30=1.598 gap18=0.495 gap26=-0.090
+f32kv_faoff    vs baseline     KLmean=0.0445 top4=0.868 flips=2 gap30=0.839 gap18=0.165 gap26=0.093
+f32kv_faoff    vs attn_exact   KLmean=0.0309 top4=0.814 flips=1 gap30=0.458 gap18=0.213 gap26=0.267
+f32kv_faoff    vs attn_w       KLmean=0.0309 top4=0.814 flips=1 gap30=0.458 gap18=0.213 gap26=0.267
+f32kv_faoff    vs kv_f16       KLmean=0.0739 top4=0.935 flips=3 gap30=0.023 gap18=-0.032 gap26=0.161
+f32kv_faoff    vs vnni_auto    KLmean=0.0445 top4=0.868 flips=2 gap30=0.839 gap18=0.165 gap26=0.093
+ours diff vs baseline baseline 0.0
+ours diff vs baseline attn_exact 2.139633080755484
+ours diff vs baseline attn_w 2.139633080755484
+ours diff vs baseline kv_f16 5.205887145741219
+ours diff vs baseline vnni_auto 0.0
+wrote results.json loadavg (2.181640625, 2.984375, 2.4970703125)
