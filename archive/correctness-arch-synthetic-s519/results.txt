@@ -1,0 +1,91 @@
+loadavg=(12.87255859375, 5.29638671875, 1.9638671875) [VM t1] bin=/tmp/s519/engine_v19kvauto
+  group3-nq6nkv2d128                 rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 group3-nq6nkv2d128 
+  group16-nq16nkv1d32                rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(6, 0) fb=2 config H=256 L=1 NQ=16 NKV=1 D=32 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 group16-nq16nkv1d32 
+  mha-nq=nkv8d64                     rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=8 D=64 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 mha-nq=nkv8d64 
+  d16-nq16                           rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=16 NKV=4 D=16 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 d16-nq16 
+  d512-nq2                           rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=512 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 d512-nq2 
+  L8-tiny                            rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(57, 0) fb=0 config H=256 L=8 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H1 L8-tiny 
+  h768-ffn1536-nq4                   rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=768 L=1 NQ=4 NKV=2 D=128 I=1536 V=512 tied=true bos=261 eos=258
+PASS H1 h768-ffn1536-nq4 
+  w0.6B-L1                           rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=1024 L=1 NQ=16 NKV=8 D=128 I=3072 V=512 tied=true bos=261 eos=258
+PASS H1 w0.6B-L1 
+  w1.7B-L1                           rc=0 gen=[0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=2048 L=1 NQ=16 NKV=8 D=128 I=6144 V=512 tied=true bos=261 eos=258
+PASS H1 w1.7B-L1 
+  vocab65536                         rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=65536 tied=true bos=261 eos=258
+PASS H1 vocab65536 
+  base-group2d128-zero               rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  base-group2d128-patterned          rc=0 gen=[64, 64, 64, 64] cksum=117465769.48626041 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  base-group2d128-repeat             rc=0 gen=[64, 64, 64, 64] cksum=117465769.48626041 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  base-group2d128-theta1e4           rc=0 gen=[64, 64, 64, 64] cksum=117468667.68136978 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  base-group2d128-eps1e-3            rc=0 gen=[64, 64, 64, 64] cksum=117462174.4953165 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H2 base-group2d128 nonzero!=zero nz=117465769.48626041 zero=0.0
+PASS H2 base-group2d128 repeat-identical 
+PASS H2 base-group2d128 theta-sensitive theta=117468667.68136978
+PASS H2 base-group2d128 eps-sensitive eps=117462174.4953165
+  group4-d64-zero                    rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+  group4-d64-patterned               rc=0 gen=[64, 64, 64, 64] cksum=117832833.74870586 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+  group4-d64-repeat                  rc=0 gen=[64, 64, 64, 64] cksum=117832833.74870586 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+  group4-d64-theta1e4                rc=0 gen=[64, 64, 64, 64] cksum=117836124.25207329 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+  group4-d64-eps1e-3                 rc=0 gen=[64, 64, 64, 64] cksum=117817594.0740633 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+PASS H2 group4-d64 nonzero!=zero nz=117832833.74870586 zero=0.0
+PASS H2 group4-d64 repeat-identical 
+PASS H2 group4-d64 theta-sensitive theta=117836124.25207329
+PASS H2 group4-d64 eps-sensitive eps=117817594.0740633
+  group3-d128-zero                   rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+  group3-d128-patterned              rc=0 gen=[64, 64, 64, 64] cksum=118121602.38877583 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+  group3-d128-repeat                 rc=0 gen=[64, 64, 64, 64] cksum=118121602.38877583 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+  group3-d128-theta1e4               rc=0 gen=[64, 64, 64, 64] cksum=118117946.23760223 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+  group3-d128-eps1e-3                rc=0 gen=[64, 64, 64, 64] cksum=118115913.6095829 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=6 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H2 group3-d128 nonzero!=zero nz=118121602.38877583 zero=0.0
+PASS H2 group3-d128 repeat-identical 
+PASS H2 group3-d128 theta-sensitive theta=118117946.23760223
+PASS H2 group3-d128 eps-sensitive eps=118115913.6095829
+  d96-nq8-zero                       rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+  d96-nq8-patterned                  rc=0 gen=[64, 64, 64, 64] cksum=118129111.25570107 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+  d96-nq8-repeat                     rc=0 gen=[64, 64, 64, 64] cksum=118129111.25570107 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+  d96-nq8-theta1e4                   rc=0 gen=[64, 64, 64, 64] cksum=118135868.37387943 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+  d96-nq8-eps1e-3                    rc=0 gen=[64, 64, 64, 64] cksum=118121740.34678936 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+PASS H2 d96-nq8 nonzero!=zero nz=118129111.25570107 zero=0.0
+PASS H2 d96-nq8 repeat-identical 
+PASS H2 d96-nq8 theta-sensitive theta=118135868.37387943
+PASS H2 d96-nq8 eps-sensitive eps=118121740.34678936
+  all-q6                             rc=0 gen=[104, 104, 104, 104] cksum=170956.6500544656 q4/q6=(0, 8) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  all-q6-repeat                      rc=0 gen=[104, 104, 104, 104] cksum=170956.6500544656 q4/q6=(0, 8) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H3 all-q6 counts=(0, 8) want=(0, 8)
+  embd-q6                            rc=0 gen=[183, 183, 183, 183] cksum=3580.345857493 q4/q6=(7, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  embd-q6-repeat                     rc=0 gen=[183, 183, 183, 183] cksum=3580.345857493 q4/q6=(7, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H3 embd-q6 counts=(7, 1) want=(7, 1)
+  down-q6                            rc=0 gen=[64, 64, 64, 64] cksum=92716391.3494854 q4/q6=(7, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+  down-q6-repeat                     rc=0 gen=[64, 64, 64, 64] cksum=92716391.3494854 q4/q6=(7, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H3 down-q6 counts=(7, 1) want=(7, 1)
+  untied-output-q6                   rc=0 gen=[255, 255, 255, 255] cksum=-139300.281507897 q4/q6=(8, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=false bos=261 eos=258
+  untied-output-q6-repeat            rc=0 gen=[255, 255, 255, 255] cksum=-139300.281507897 q4/q6=(8, 1) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=false bos=261 eos=258
+PASS H3 untied-output-q6 counts=(8, 1) want=(8, 1)
+  partial-rope-dim64                 rc=1 gen=[] cksum=None q4/q6=None fb=None error: rope.dimension_count 64 != key_length 128 (partial RoPE unsupported)
+PASS H4 partial-rope-dim64 error: rope.dimension_count 64 != key_length 128 (partial RoPE unsupported)
+  rope-scaling-factor                rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata qwen3.rope.scaling.factor is not implemented (unsupported)
+PASS H4 rope-scaling-factor error: metadata qwen3.rope.scaling.factor is not implemented (unsupported)
+  sliding-window                     rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata qwen3.attention.sliding_window is not implemented (unsupported)
+PASS H4 sliding-window error: metadata qwen3.attention.sliding_window is not implemented (unsupported)
+  add-eos                            rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata tokenizer.ggml.add_eos_token is not implemented (unsupported)
+PASS H4 add-eos error: metadata tokenizer.ggml.add_eos_token is not implemented (unsupported)
+  nkv-zero                           rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata qwen3.attention.head_count_kv missing, wrong type, or zero
+PASS H4 nkv-zero error: metadata qwen3.attention.head_count_kv missing, wrong type, or zero
+  layers-zero                        rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata qwen3.block_count missing, wrong type, or zero
+PASS H4 layers-zero error: metadata qwen3.block_count missing, wrong type, or zero
+  d-zero                             rc=1 gen=[] cksum=None q4/q6=None fb=None error: metadata qwen3.attention.key_length missing, wrong type, or zero
+PASS H4 d-zero error: metadata qwen3.attention.key_length missing, wrong type, or zero
+  context11-cap12                    rc=1 gen=[] cksum=None q4/q6=None fb=None config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H4 context11-cap12 error: prompt+gen 12 exceeds context_length 11
+  context12-cap12                    rc=0 gen=[0, 0, 0, 0] cksum=0.0 q4/q6=(8, 0) fb=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS H4 context12-cap12 runs 
+  h768-load1                         rc=0 gen=[259, 259, 259, 259] cksum=370764324.2136154 q4/q6=(8, 0) fb=0 config H=768 L=1 NQ=4 NKV=2 D=128 I=1536 V=512 tied=true bos=261 eos=258
+  h768-load4                         rc=0 gen=[259, 259, 259, 259] cksum=370764324.2136154 q4/q6=(8, 0) fb=0 config H=768 L=1 NQ=4 NKV=2 D=128 I=1536 V=512 tied=true bos=261 eos=258
+PASS H5 load-threads 1==4 370764324.2136154 vs 370764324.2136154
+failures=0 []

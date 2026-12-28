@@ -1,0 +1,42 @@
+expert_bytes 2654208 elem 4718592
+check gate avx2_vs_scalarint bitdiff 0/768 rel_rms_vs_f32 0.004076
+check up avx2_vs_scalarint bitdiff 0/768 rel_rms_vs_f32 0.004116
+check down avx2_vs_scalarint bitdiff 0/2048 rel_rms_vs_f32 0.003767
+check expert avx2_vs_scalarint bitdiff 0/2048 rel_rms_vs_f32 0.015339 ysum -1.277817
+quant cols 2048 median 44.325 us
+quant cols 768 median 7.831 us
+gate_warm round 0 A 11.8369 ms B 1.1323 ms ratio 10.454
+gate_warm round 1 A 11.8447 ms B 0.2926 ms ratio 40.479
+gate_warm round 2 A 12.5143 ms B 0.2470 ms ratio 50.664
+gate_warm round 3 A 11.6256 ms B 1.1593 ms ratio 10.028
+gate_warm round 4 A 12.5751 ms B 0.2772 ms ratio 45.362
+gate_warm round 5 A 12.8692 ms B 1.2437 ms ratio 10.347
+gate_warm round 6 A 12.9846 ms B 0.3824 ms ratio 33.952
+gate_warm MIN A 11.6256 ms 0.135 Gelem/s | B 0.2470 ms 6.368 Gelem/s | min ratio 47.066
+gate_warm MEDIAN A 12.5143 ms 0.126 Gelem/s | B 0.3824 ms 4.113 Gelem/s 2.313 GB/s | paired ratio 33.952
+down_warm round 0 A 13.5822 ms B 0.2626 ms ratio 51.722
+down_warm round 1 A 11.7863 ms B 1.1498 ms ratio 10.251
+down_warm round 2 A 5.0269 ms B 1.1820 ms ratio 4.253
+down_warm round 3 A 20.4870 ms B 0.2950 ms ratio 69.441
+down_warm round 4 A 5.0676 ms B 1.1935 ms ratio 4.246
+down_warm round 5 A 11.7326 ms B 0.3412 ms ratio 34.388
+down_warm round 6 A 11.3466 ms B 0.2791 ms ratio 40.660
+down_warm MIN A 5.0269 ms 0.313 Gelem/s | B 0.2626 ms 5.990 Gelem/s | min ratio 19.143
+down_warm MEDIAN A 11.7326 ms 0.134 Gelem/s | B 0.3412 ms 4.610 Gelem/s 2.593 GB/s | paired ratio 34.388
+expert_warm round 0 A 30.1417 ms B 2.4884 ms ratio 12.113
+expert_warm round 1 A 29.6404 ms B 3.0413 ms ratio 9.746
+expert_warm round 2 A 28.7355 ms B 2.7022 ms ratio 10.634
+expert_warm round 3 A 38.6126 ms B 1.1674 ms ratio 33.075
+expert_warm round 4 A 29.9549 ms B 2.0696 ms ratio 14.474
+expert_warm round 5 A 39.9492 ms B 1.3240 ms ratio 30.173
+expert_warm round 6 A 30.6844 ms B 2.3410 ms ratio 13.108
+expert_warm MIN A 28.7355 ms 0.164 Gelem/s | B 1.1674 ms 4.042 Gelem/s | min ratio 24.615
+expert_warm MEDIAN A 30.1417 ms 0.157 Gelem/s | B 2.3410 ms 2.016 Gelem/s 1.134 GB/s | paired ratio 13.108
+expert_stream8 round 0 A 282.5098 ms B 24.2077 ms ratio 11.670
+expert_stream8 round 1 A 344.7617 ms B 19.6079 ms ratio 17.583
+expert_stream8 round 2 A 293.9278 ms B 17.1668 ms ratio 17.122
+expert_stream8 round 3 A 263.1751 ms B 7.5467 ms ratio 34.873
+expert_stream8 round 4 A 145.2150 ms B 14.8342 ms ratio 9.789
+expert_stream8 MIN A 145.2150 ms 0.260 Gelem/s | B 7.5467 ms 5.002 Gelem/s | min ratio 19.242
+expert_stream8 MEDIAN A 282.5098 ms 0.134 Gelem/s | B 17.1668 ms 2.199 Gelem/s 1.237 GB/s | paired ratio 17.122
+sink -2425.966045

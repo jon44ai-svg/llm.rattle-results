@@ -1,0 +1,46 @@
+loadavg_start=(2.35791015625, 1.2470703125, 1.29736328125) [VM t1]
+binary cached /home/hatch/workspace/llm-rattle-s441/q6k-only-s441/out/engine_v19kvauto
+[tiny q6only-v512] rc=0 wall_s=0.01 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny q6only-v512 rc=0 rc=0
+[tiny q6only-v512-again] rc=0 wall_s=0.01 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny q6only-v512-again rc=0 rc=0
+  PASS tiny q6only deterministic ids=['0', '0', '0', '0']
+[tiny q6only-v528-rows32ne16] rc=0 wall_s=0.01 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny q6only-v528-rows32ne16 rc=0 rc=0
+[tiny q6only-v521-rows8ne1] rc=0 wall_s=0.04 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny q6only-v521-rows8ne1 rc=0 rc=0
+[tiny mixed-q4q6] rc=0 wall_s=0.01 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny mixed-q4q6 rc=0 rc=0
+[tiny q6only-untied-output] rc=0 wall_s=0.01 ids=['0', '0', '0', '0'] err=done gen=4
+  PASS tiny q6only-untied-output rc=0 rc=0
+[tiny reject-q5k13] rc=1 wall_s=0.01 ids=[] err=error: GGUF header parse failed (corrupt or unsupported)
+  PASS tiny reject-q5k13 rc=1 rc=1
+[tiny reject-q8_0-8] rc=1 wall_s=0.01 ids=[] err=error: tensor blk.0.attn_q.weight has ggml type 8, engine dispatches only Q4_K(12)/Q6_K(14) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 unsupported)
+  PASS tiny reject-q8_0-8 rc=1 rc=1
+  PASS tiny reject-q8_0-8 names blk.0.attn_q.weight 
+[tiny reject-f16-1] rc=1 wall_s=0.01 ids=[] err=error: tensor blk.0.attn_q.weight has ggml type 1, engine dispatches only Q4_K(12)/Q6_K(14) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 unsupported)
+  PASS tiny reject-f16-1 rc=1 rc=1
+  PASS tiny reject-f16-1 names blk.0.attn_q.weight 
+[tiny reject-norm-q6] rc=1 wall_s=0.01 ids=[] err=error: tensor blk.0.attn_norm.weight has ggml type 14, engine dispatches only F32(0) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 unsupported)
+  PASS tiny reject-norm-q6 rc=1 rc=1
+  PASS tiny reject-norm-q6 names blk.0.attn_norm.weight 
+[requant stats] {'max_err': 0.01866745948791504, 'max_ratio': 1.0, 'sse': 117.84774947504631, 'wss': 311204.9048064552, 'n': 381681664, 'rms_ratio': 0.01945975777334616, 'converted_tensors': 168, 'dst_bytes': 495107776, 'src_bytes': 396705472, 'dst_census': {'0': 113, '14': 197}}
+  PASS census Q6-only {'0': 113, '14': 197}
+  PASS err bound ratio<=1 max_ratio=1.000000 max_err=0.0186675
+  PASS rms ratio<0.02 rms_ratio=0.01946
+  PASS size 480-530MB dst=495107776 src=396705472
+[real orig-q4km] rc=0 wall_s=6.6 [VM t1] gen_sha=ff4a1374eb22 n=32 banner=v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=81920 kv=f32 kv_auto=off kv_bytes_token=229376 err=
+  PASS real orig-q4km rc 
+[real q6only-1] rc=0 wall_s=10.1 [VM t1] gen_sha=a9400605ca46 n=32 banner=v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=81920 kv=f32 kv_auto=off kv_bytes_token=229376 err=
+  PASS real q6only-1 rc 
+[real q6only-2] rc=0 wall_s=6.6 [VM t1] gen_sha=a9400605ca46 n=32 banner=v19-kvauto attn=simd debug=false chunk=128 rope_table_bytes=81920 kv=f32 kv_auto=off kv_bytes_token=229376 err=
+  PASS real q6only-2 rc 
+  PASS q6only deterministic a9400605ca46
+[agree] 17/32 first_diff=17 orig=['198', '32313', '11', '279', '1196', '374', '10161', '911', '279', '6672', '1948', '12914', '323', '87457', '13', '6771', '752', '1438', '419', '1495', '382', '5338', '11', '358', '1184', '311', '19091', '279', '6770', '11799', '13', '12914'] q6=['198', '32313', '11', '279', '1196', '374', '10161', '911', '279', '6672', '1948', '12914', '323', '87457', '13', '6771', '752', '1191', '553', '88646', '1128', '358', '1414', '13', '12914', '374', '264', '15473', '4128', '429', '8473', '389']
+  PASS greedy exact prefix >=16 prefix=17 positionwise=17/32
+[score orig-q4km] rc=0 wall_s=13.7 [VM t1] ppl tokens_scored=315 mean_nll=3.145201 ppl=23.2243 top1=129/315
+  PASS score orig-q4km rc 
+[score q6only] rc=0 wall_s=25.1 [VM t1] ppl tokens_scored=315 mean_nll=3.209268 ppl=24.7610 top1=125/315
+  PASS score q6only rc 
+loadavg_end=(2.5302734375, 1.4921875, 1.3779296875)
+ALL PASS

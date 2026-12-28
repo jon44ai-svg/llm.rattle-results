@@ -1,0 +1,42 @@
+PASS H1 mark-free 'Hello world' ['Hello', ' world']
+PASS H1 mark-free "don't we're I'LL" ['don', "'t", ' we', "'re", ' I', "'LL"]
+PASS H1 mark-free 'abc123def' ['abc', '1', '2', '3', 'def']
+PASS H1 mark-free 'a  b\n\nc' ['a', ' ', ' b', '\n\n', 'c']
+PASS H1 mark-free 'x = f(y) + 42; // ok\r\n' ['x', ' =', ' f', '(y', ')', ' +', ' ', '4', '2', ';', ' //', ' ok', '\r\n']
+PASS H1 mark-free 'héllo wörld' ['héllo', ' wörld']
+PASS H1 mark-free 'שלום עולם' ['שלום', ' עולם']
+PASS H1 mark-free 'emoji 😀 test' ['emoji', ' 😀', ' test']
+PASS H1 mark-free 'trailing   ' ['trailing', '   ']
+PASS H1 mark-free '  lead' [' ', ' lead']
+PASS H1 mark-free 'a\tb' ['a', '\tb']
+PASS H1 mark 'éclair' ['éclair'] qwen2=['e', '́clair']
+PASS H1 mark 'שָׁלוֹם' ['שָׁלוֹם'] qwen2=['ש', 'ָׁ', 'לו', 'ֹם']
+PASS H1 mark 'بِسْم' ['بِسْم'] qwen2=['ب', 'ِس', 'ْم']
+PASS H1 mark '1́x' ['1', '́x'] qwen2=['1', '́x']
+PASS H1 mark '1́!' ['1', '́', '!'] qwen2=['1', '́!']
+PASS H1 mark 'a!́b' ['a', '!́b'] qwen2=['a', '!́', 'b']
+PASS H2 whole-hit beats merges [256]
+PASS H2 merges-only splits hello [258, 260]
+PASS H2 miss: no tiktoken subword use [97, 98, 257] want [97, 98, 257] (ab=256 unused)
+PASS H2 merges-absent hit 
+PASS H2 merges-absent miss=bytes [104, 101, 108, 108, 111, 111]
+PASS H3 added ids never emitted [115, 101, 99, 114, 101, 116, 32, 104, 97, 108, 116, 32, 112, 97, 100, 119, 111, 114, 100]
+PASS H3 kind_fenced counted {'hit': 0, 'miss': 0, 'kind_fenced': 3}
+PASS H3 fenced roundtrip 
+PASS H3 duplicate symbol duplicate symbol 'hello' ids 256,257
+PASS H3 duplicate across kinds duplicate symbol 'hello' ids 256,257
+PASS H3 empty symbol empty symbol at id 256
+PASS H3 missing byte symbol missing byte symbol for byte 0
+PASS H3 merge into added symbol merge 'se'+'cret': 'secret' not encodable vocab
+PASS H4 im_end literal ordinary [60, 124, 105, 109, 95, 101, 110, 100, 124, 62]
+PASS H4 im_end roundtrip 
+PASS H5 fuzz roundtrip merges 500/500
+PASS H5 fuzz roundtrip no-merges 500/500
+PASS H5 fuzz roundtrip fenced 500/500
+PASS H5 empty 
+hit ids cand=400 merges-only=2800
+H6 hit ratio median=23.842 rounds=[24.71, 46.237, 24.745, 23.301, 23.842, 23.414, 15.938]
+H6 miss ratio median=0.983 rounds=[0.192, 1.001, 0.983, 0.993, 0.978, 6.941, 0.967]
+PASS H6 hit >=1.5x 23.842
+PASS H6 miss within 0.9-1.1x 0.983
+ALL PASS 38/38

@@ -1,0 +1,38 @@
+ok   H1 no-mark equal "Hello world, don't" ['Hello', ' world', ',', ' don', "'t", ' split', ' ', '1', '2', '3', '4', '5', '.']
+ok   H1 no-mark equal 'שלום עולם' ['שלום', ' עולם']
+ok   H1 no-mark equal 'مرحبا بالعالم' ['مرحبا', ' بالعالم']
+ok   H1 no-mark equal '你好世界 test' ['你好世界', ' test']
+ok   H1 no-mark equal 'def f(x):\n    retu' ['def', ' f', '(x', '):\n', '   ', ' return', ' x', '+', '1', '\r\n']
+ok   H1 no-mark equal 'a  b\tc' ['a', ' ', ' b', '\tc']
+ok   H1 no-mark equal '👨\u200d👩\u200d👧 flag 🇮🇱' ['👨\u200d👩\u200d👧', ' flag', ' 🇮🇱']
+ok   H1 no-mark equal 'café naïve' ['café', ' naïve']
+ok   H1 no-mark equal 'x=1; y=2!?' ['x', '=', '1', ';', ' y', '=', '2', '!?']
+ok   H1 no-mark equal "'Tis 'RE ok" ["'T", 'is', " '", 'RE', ' ok']
+ok   H1 mark case 'café' qwen2=['cafe', '́'] qwen35=['café']
+ok   H1 mark case 'שָׁלוֹם' differs, mark stays in word qwen2=['ש', 'ָׁ', 'לו', 'ֹם'] qwen35=['שָׁלוֹם']
+ok   H1 mark case 'بِسْم' differs, mark stays in word qwen2=['ب', 'ِس', 'ْم'] qwen35=['بِسْم']
+ok   H1 mark case 'कि' differs, mark stays in word qwen2=['क', 'ि'] qwen35=['कि']
+ok   H1 mark case '1́' qwen2=['1', '́'] qwen35=['1', '́']
+ok   H1 mark case ' ́a' qwen2=[' ́', 'a'] qwen35=[' ́a']
+ok   H1 mark case '❤️' qwen2=['❤️'] qwen35=['❤️']
+ok   H1 fuzz: partition diff => text contains a \p{M} codepoint diff_with_mark=2725/4000 diff_without=0
+ok   H2 file size delta = +1 byte ("qwen2"->"qwen35") 5928681 -> 5928682
+ok   H2 same metadata keys only-qwen2=[] only-qwen35=[]
+ok   H2 only differing metadata value is tokenizer.ggml.pre diff=[('tokenizer.ggml.pre', 'qwen2', 'qwen35')]
+ok   H2 tokenizer.ggml.tokens identical len=151936 sha=fe21c7508a89
+ok   H2 tokenizer.ggml.merges identical len=151387 sha=1001809dc6dc
+ok   H2 tokenizer.ggml.token_type identical len=151936 sha=f4330ba49123
+ok   H2 stripped vocab file: only endoftext/im_start/im_end real types normal=151643 control=3 user_defined=290
+ok   H2 placeholder ids (NOT model facts): bos=eos=pad=151643, no add_bos 
+info chat_template in vocab gguf (generic placeholder): len=327 sha=af9c0233881b
+ok   H3 qwen35 default generation prompt opens think 
+ok   H3 qwen35 trims content, qwen3 does not 
+ok   H4 tool-call XML vs JSON 
+ok   H5 strict + vision in qwen35 only 
+ok   H6 assistant-history think always re-rendered (qwen35) 
+ok   H3 render35 default ends assistant+think-open 
+ok   H3 render35 thinking=false = Qwen3 empty-think suffix 
+ok   H3 render35 trims user content 
+ok   H4 render35 tool response wrapper unchanged 
+
+ALL PASS

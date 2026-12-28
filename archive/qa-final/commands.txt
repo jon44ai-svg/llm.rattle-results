@@ -1,0 +1,10 @@
+=== q1_capital_emptythink : taskset -c 3 /home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is the capital of France? --gen 32
+q1_capital_emptythink exit=0 wall_s=5.314 loadavg=2.29 2.50 1.89 3/476 22485
+=== q2_potus_date : taskset -c 3 /home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt Who is the President of the United States (POTUS)? --date 26-12-2026 --gen 64
+q2_potus_date exit=0 wall_s=7.439 loadavg=2.19 2.47 1.88 2/477 22512
+=== q3_js_ts_think : taskset -c 3 /home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is the difference between JavaScript and TypeScript? --think --gen 512
+q3_js_ts_think exit=0 wall_s=29.666 loadavg=2.18 2.44 1.89 3/477 22605
+=== q4_date_date : taskset -c 3 /home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is today's date? Answer in dd-mm-yyyy format. --date 26-12-2026 --gen 32
+q4_date_date exit=0 wall_s=6.111 loadavg=2.17 2.44 1.89 4/483 22640
+=== q5_sqrt_i_think : taskset -c 3 /home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf --prompt What is the square root of i (the imaginary unit)? --think --gen 512
+q5_sqrt_i_think exit=0 wall_s=41.401 loadavg=1.88 2.35 1.89 5/473 22798

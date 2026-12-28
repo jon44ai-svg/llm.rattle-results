@@ -1,0 +1,42 @@
+{
+  "model": "Qwen3-0.6B",
+  "quant": "Q4_K_M",
+  "hardware": "VM t1 (taskset -c 3, engine_v12 defaults repack/simd)",
+  "answers": {
+    "capital-of-france": {
+      "text": "The capital of France is **Paris**.",
+      "prefill_tok_s": 20.31,
+      "generation_tok_s": 15.86,
+      "prompt_tokens": 40,
+      "generated_tokens": 10
+    },
+    "potus": {
+      "text": "The President of the United States is currently **Donald Trump**. As of the latest information available, he has been serving as the President since 2017.",
+      "prefill_tok_s": 28.58,
+      "generation_tok_s": 20.8,
+      "prompt_tokens": 62,
+      "generated_tokens": 35
+    },
+    "js-vs-ts": {
+      "text": "иров\nOkay, the user is asking about the difference between JavaScript and TypeScript. Let me start by recalling what I know about both languages.\n\nFirst, JavaScript is a client-side scripting language used for web development. It's widely used in web applications, but it's not as powerful as JavaScript in the browser. TypeScript is a superset of JavaScript, meaning it can be used with JavaScript code. But it's more powerful because it allows for more type safety and better code structure.\n\nI should explain that TypeScript adds type checking and compile-time validation, which helps prevent errors. It also supports features like interfaces, classes, and modules. JavaScript doesn't have these features, so it's more flexible but less powerful in terms of type safety.\n\nI need to mention that TypeScript is used in more complex projects, especially in web and enterprise applications. The user might be a developer looking to learn TypeScript, so highlighting the benefits like type safety and compile-time validation would be helpful.\n\nAlso, I should note that JavaScript is still used in web development, but TypeScript is becoming more popular. Maybe include an example of how TypeScript can be used in a project, like a web app with TypeScript.\n\nWait, I should make sure to clarify that TypeScript is a superset, so you can use JavaScript code with TypeScript. That's a key point to avoid confusion.\n\nAre there any other differences? Maybe mention that TypeScript is more powerful in terms of type safety and features, making it suitable for larger projects. Also, TypeScript supports features like interfaces and classes, which are not present in JavaScript.\n\nI should structure the answer clearly, starting with the main differences, then explaining each point, and conclude with the usage in modern web development.\nOkay, I think that covers it. Let me put it all together in a clear and concise way.\n",
+      "prefill_tok_s": 16.37,
+      "generation_tok_s": 15.21,
+      "prompt_tokens": 38,
+      "generated_tokens": 363
+    },
+    "date-dd-mm-yyyy": {
+      "text": "26-12-2026",
+      "prefill_tok_s": 23.03,
+      "generation_tok_s": 16.54,
+      "prompt_tokens": 62,
+      "generated_tokens": 11
+    },
+    "sqrt-of-i": {
+      "text": " really, i is the imaginary unit, and the square root of i is not a real number. The square root of i is a complex number. The square root of i is equal to i^0.5. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i. The square root of i is equal to -1 + i.",
+      "prefill_tok_s": 16.22,
+      "generation_tok_s": 14.21,
+      "prompt_tokens": 41,
+      "generated_tokens": 512
+    }
+  }
+}

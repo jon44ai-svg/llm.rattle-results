@@ -1,0 +1,50 @@
+--- ../engine-v12/engine.rt	2026-12-27 01:36:16.719277089 +0000
++++ engine.rt	2026-12-27 02:36:56.227995569 +0000
+@@ -4676,12 +4676,16 @@
+ 
+ // ---------- engine-v2: sampler (masked, greedy/temp/top-k) ----------
+ 
+-/// Generatable = normal/unknown, plus the two stop ids. PAD /
+-/// unused / other control / user-defined ids are masked out, as
+-/// are ids at or beyond the tokenizer vocab.
++/// Generatable = normal/unknown, plus the two stop ids and the
++/// think pair (<think>/</think>, kind=user-defined but the model
++/// must generate them in thinking mode). PAD / unused / other
++/// control / other user-defined ids are masked out, as are ids
++/// at or beyond the tokenizer vocab.
+ fn generatable(kind: &[u8], id: usize, stop_a: usize,
+-               stop_b: usize) -> bool {
+-    if id == stop_a || id == stop_b {
++               stop_b: usize, think_start: usize,
++               think_end: usize) -> bool {
++    if id == stop_a || id == stop_b
++        || id == think_start || id == think_end {
+         return true;
+     }
+     if id >= kind.len() {
+@@ -4694,11 +4698,13 @@
+ /// Precomputed generatable mask over embedding rows (sampler
+ /// scans this, not token_type, per step).
+ fn build_mask(kind: &[u8], vocab: usize, stop_a: usize,
+-              stop_b: usize) -> Vec<u8> {
++              stop_b: usize, think_start: usize,
++              think_end: usize) -> Vec<u8> {
+     let mut mask: Vec<u8> = Vec::new();
+     let mut i = 0;
+     while i < vocab {
+-        mask.push(if generatable(kind, i, stop_a, stop_b) { 1 } else { 0 });
++        mask.push(if generatable(kind, i, stop_a, stop_b,
++                                 think_start, think_end) { 1 } else { 0 });
+         i += 1;
+     }
+     mask
+@@ -5366,7 +5372,8 @@
+     let mut probs = vec![0.0f32; cap];
+     let mut scores_b = vec![0.0f32; cap]; // v6 GQA pair head
+     let mut probs_b = vec![0.0f32; cap];
+-    let mask = build_mask(&tok.enc.kind, vocab, stop_a, stop_b);
++    let mask = build_mask(&tok.enc.kind, vocab, stop_a, stop_b,
++                          tok.think_start, tok.think_end);
+     // f32 bias for masked SIMD argmax: 0 generatable, -1e30 masked.
+     let mut mask_bias = vec![0.0f32; vocab];
+     let mut mbi = 0;

@@ -1,0 +1,27 @@
+== KL_T union-renorm (missing lp imputed at floor; bracket floor-2) ==
+T=0.3: mean=0.2372 median=0.0090 max=3.1475@pos30 top4share=0.872 mean_floor-2=0.2372 tailbound_mean=0.0000 tailbound_max=0.0000
+T=0.5: mean=0.1217 median=0.0184 max=1.4436@pos30 top4share=0.771 mean_floor-2=0.1218 tailbound_mean=0.0000 tailbound_max=0.0010
+T=0.7: mean=0.0762 median=0.0214 max=0.7388@pos30 top4share=0.659 mean_floor-2=0.0768 tailbound_mean=0.0011 tailbound_max=0.0222
+T=1.0: mean=0.0491 median=0.0275 max=0.3185@pos30 top4share=0.494 mean_floor-2=0.0524 tailbound_mean=0.0170 tailbound_max=0.1345
+T=1.5: mean=0.0353 median=0.0210 max=0.1302@pos19 top4share=0.354 mean_floor-2=0.0480 tailbound_mean=0.8985 tailbound_max=0.9788
+T=2.0: mean=0.0235 median=0.0152 max=0.0953@pos19 top4share=0.349 mean_floor-2=0.0433 tailbound_mean=0.9705 tailbound_max=0.9856
+exact T=1 (s430): mean=0.0498
+
+== top-20 sampler truncation (mask applied, EOS allowed) ==
+T=0.5: ours_top20_mass mean=0.9966 min=0.9347 ggml_top20_mass mean=0.9964 min=0.9217 KL(ours20||ggml_full) mean=0.1244 median=0.0178 max=1.2020 KL(ggml20||ours_full) mean=0.1267 support_mismatch=32/32 masked_in_raw_top20=0
+T=0.7: ours_top20_mass mean=0.9774 min=0.7592 ggml_top20_mass mean=0.9784 min=0.7366 KL(ours20||ggml_full) mean=0.1000 median=0.0325 max=0.8570 KL(ggml20||ours_full) mean=0.1027 support_mismatch=32/32 masked_in_raw_top20=0
+T=1.0: ours_top20_mass mean=0.8855 min=0.4638 ggml_top20_mass mean=0.8944 min=0.4391 KL(ours20||ggml_full) mean=0.1750 median=0.0795 max=1.1150 KL(ggml20||ours_full) mean=0.1843 support_mismatch=32/32 masked_in_raw_top20=0
+
+== f32 shipped sampler arithmetic (ours top-20, exp=f64->f32) ==
+T=0.5: KL_f32 max=2.557e-07 mean=2.159e-08 KL_24bit_r max=2.557e-07 mean=5.083e-08
+T=0.7: KL_f32 max=1.626e-08 mean=1.186e-09 KL_24bit_r max=1.215e-07 mean=3.449e-08
+T=1.0: KL_f32 max=2.301e-10 mean=1.742e-11 KL_24bit_r max=3.576e-07 mean=4.099e-08
+
+== ours entropy & top1 prob vs T (union approx) ==
+T=0.3: H mean=0.383 top1p mean=0.851
+T=0.5: H mean=0.709 top1p mean=0.760
+T=0.7: H mean=1.158 top1p mean=0.668
+T=1.0: H mean=2.171 top1p mean=0.520
+T=1.5: H mean=4.265 top1p mean=0.280
+T=2.0: H mean=5.722 top1p mean=0.124
+PASS

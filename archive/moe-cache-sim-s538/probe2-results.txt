@@ -1,0 +1,23 @@
+== P1 LRU prefill pollution (zipf1.0 f=0.31) ==
+lru admit-all        decode hit tok2000-2499 = 0.6319
+lru count-not-admit  decode hit tok2000-2499 = 0.6320
+lru no-prefill       decode hit tok2000-2499 = 0.6316
+
+== P2 LFU aging sweep f=0.31 (512 = sim.py default) ==
+zipf1.0   age16=0.6746  age32=0.7061  age64=0.7226  age128=0.7318  age512=0.7368  age4096=0.7380
+temporal  age16=0.6640  age32=0.6025  age64=0.5614  age128=0.5371  age512=0.5173  age4096=0.5094
+uniform   age16=0.2940  age32=0.2961  age64=0.2986  age128=0.3003  age512=0.3037  age4096=0.3041
+
+== P3 TinyLFU admission + LRU eviction ==
+uniform   f=0.31 tinylfu=0.3118
+uniform   f=0.55 tinylfu=0.5467
+zipf0.5   f=0.31 tinylfu=0.5152
+zipf0.5   f=0.55 tinylfu=0.7074
+zipf1.0   f=0.31 tinylfu=0.7409
+zipf1.0   f=0.55 tinylfu=0.8617
+temporal  f=0.31 tinylfu=0.5076
+temporal  f=0.55 tinylfu=0.7009
+hetero    f=0.31 tinylfu=0.5253
+hetero    f=0.55 tinylfu=0.7037
+
+probe2 done (compare lru/lfu in results.txt)

@@ -1,0 +1,138 @@
+loadavg_start (2.5732421875, 2.259765625, 2.29931640625)
+tokenization gate: engine 319 ids, ggml 319 ids, equal=True
+engine score dump 26.7s
+ggml pos 16 5.1s
+ggml pos 17 5.2s
+ggml pos 18 4.7s
+ggml pos 19 4.8s
+ggml pos 20 4.8s
+ggml pos 21 6.4s
+ggml pos 22 8.7s
+ggml pos 23 6.9s
+ggml pos 24 4.1s
+ggml pos 25 3.9s
+ggml pos 26 3.9s
+ggml pos 27 4.0s
+ggml pos 28 4.0s
+ggml pos 29 4.0s
+ggml pos 30 4.1s
+ggml pos 31 4.0s
+ggml pos 32 4.0s
+ggml pos 33 4.4s
+ggml pos 34 4.2s
+ggml pos 35 4.2s
+ggml pos 36 5.8s
+ggml pos 37 3.3s
+ggml pos 38 3.8s
+ggml pos 39 3.4s
+ggml pos 40 3.3s
+ggml pos 41 3.3s
+ggml pos 42 3.4s
+ggml pos 43 3.5s
+ggml pos 44 3.7s
+ggml pos 45 3.7s
+ggml pos 46 3.6s
+ggml pos 47 3.8s
+pos 16 KL(g||o)=0.021788 KL(o||g)=0.020818 ov20=18 top1_agree=True
+pos 17 KL(g||o)=0.039694 KL(o||g)=0.060393 ov20=19 top1_agree=True
+pos 18 KL(g||o)=0.144892 KL(o||g)=0.156741 ov20=19 top1_agree=True
+pos 19 KL(g||o)=0.074852 KL(o||g)=0.083510 ov20=16 top1_agree=True
+pos 20 KL(g||o)=0.010652 KL(o||g)=0.016664 ov20=17 top1_agree=True
+pos 21 KL(g||o)=0.045751 KL(o||g)=0.068516 ov20=18 top1_agree=True
+pos 22 KL(g||o)=0.031802 KL(o||g)=0.034495 ov20=19 top1_agree=True
+pos 23 KL(g||o)=0.065585 KL(o||g)=0.076088 ov20=19 top1_agree=True
+pos 24 KL(g||o)=0.001606 KL(o||g)=0.001368 ov20=17 top1_agree=True
+pos 25 KL(g||o)=0.005861 KL(o||g)=0.006971 ov20=19 top1_agree=True
+pos 26 KL(g||o)=0.129084 KL(o||g)=0.128395 ov20=18 top1_agree=False
+pos 27 KL(g||o)=0.025449 KL(o||g)=0.026699 ov20=17 top1_agree=True
+pos 28 KL(g||o)=0.030397 KL(o||g)=0.029539 ov20=19 top1_agree=True
+pos 29 KL(g||o)=0.001656 KL(o||g)=0.001657 ov20=16 top1_agree=True
+pos 30 KL(g||o)=0.318308 KL(o||g)=0.256045 ov20=19 top1_agree=False
+pos 31 KL(g||o)=0.023777 KL(o||g)=0.019184 ov20=16 top1_agree=True
+pos 32 KL(g||o)=0.193932 KL(o||g)=0.201257 ov20=15 top1_agree=False
+pos 33 KL(g||o)=0.054299 KL(o||g)=0.051682 ov20=19 top1_agree=False
+pos 34 KL(g||o)=0.039952 KL(o||g)=0.035096 ov20=17 top1_agree=True
+pos 35 KL(g||o)=0.002699 KL(o||g)=0.003073 ov20=18 top1_agree=True
+pos 36 KL(g||o)=0.012086 KL(o||g)=0.009300 ov20=18 top1_agree=True
+pos 37 KL(g||o)=0.016530 KL(o||g)=0.018514 ov20=19 top1_agree=True
+pos 38 KL(g||o)=0.022161 KL(o||g)=0.021926 ov20=18 top1_agree=True
+pos 39 KL(g||o)=0.057338 KL(o||g)=0.059693 ov20=18 top1_agree=True
+pos 40 KL(g||o)=0.011878 KL(o||g)=0.011969 ov20=16 top1_agree=True
+pos 41 KL(g||o)=0.036139 KL(o||g)=0.036746 ov20=19 top1_agree=True
+pos 42 KL(g||o)=0.067234 KL(o||g)=0.067908 ov20=19 top1_agree=True
+pos 43 KL(g||o)=0.022168 KL(o||g)=0.024672 ov20=18 top1_agree=True
+pos 44 KL(g||o)=0.043548 KL(o||g)=0.044401 ov20=17 top1_agree=True
+pos 45 KL(g||o)=0.022040 KL(o||g)=0.024383 ov20=17 top1_agree=True
+pos 46 KL(g||o)=0.012643 KL(o||g)=0.013222 ov20=17 top1_agree=True
+pos 47 KL(g||o)=0.008280 KL(o||g)=0.008818 ov20=18 top1_agree=True
+{
+ "label": "[VM t1] taskset -c 3, ggml -t 1",
+ "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+ "alice_sha256": "c1d6f8d0f51eef980a186d2f98d193a67955dfb4081272e11613c197adf8f55e",
+ "engine_full_log_sha256": "b5ea60ab0f08513be091f76d865d498a016111410b79421d953e40a19d1a2003",
+ "engine_full_log_bytes": 50688666,
+ "tokenization_gate_equal": true,
+ "n_positions": 32,
+ "positions": [
+  16,
+  47
+ ],
+ "vocab": 151936,
+ "loadavg_start": [
+  3.69580078125,
+  3.07763671875,
+  2.6298828125
+ ],
+ "engine_score_secs": 26.663294792175293,
+ "ggml_secs_per_pos_mean": 4.379339374601841,
+ "total_secs": 202.38453149795532,
+ "kl_ggml_ours": {
+  "mean": 0.04981510747479634,
+  "median": 0.02792275267082063,
+  "min": 0.0016063767396752636,
+  "max": 0.3183084607527449
+ },
+ "kl_ours_ggml": {
+  "mean": 0.05061696006512385,
+  "median": 0.028118841593374227,
+  "min": 0.0013675310255202833,
+  "max": 0.2560445933588291
+ },
+ "top20_overlap": {
+  "mean": 17.78125,
+  "median": 18.0,
+  "min": 15.0,
+  "max": 19.0
+ },
+ "top1_agree": "28/32",
+ "tail1000_ggml": {
+  "mean": 0.01463704658582321,
+  "median": 0.003061638087166585,
+  "min": 1.7896651606230662e-05,
+  "max": 0.1344800202020452
+ },
+ "tail1000_ours": {
+  "mean": 0.015856855604300592,
+  "median": 0.004461098865415847,
+  "min": 3.92030053411041e-05,
+  "max": 0.10554413296187493
+ },
+ "tail10000_ggml": {
+  "mean": 0.0014674411267118874,
+  "median": 0.00040567519606016234,
+  "min": 8.975481865514112e-07,
+  "max": 0.011226970384793922
+ },
+ "nll_ggml": {
+  "mean": 3.931447627961384,
+  "median": 2.4511590440785973,
+  "min": 0.007202925699282427,
+  "max": 12.710454276159401
+ },
+ "nll_ours": {
+  "mean": 3.8497963945798475,
+  "median": 2.8743034646229617,
+  "min": 0.007550711461206561,
+  "max": 10.949053517846819
+ }
+}

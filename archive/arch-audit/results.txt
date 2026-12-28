@@ -1,0 +1,28 @@
+loadavg=(2.70263671875, 2.134765625, 2.26318359375) [VM t1] bin=/tmp/s449/engine_v19kvauto
+PASS run    base-tiny                    rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS run    h512-L2-ffn768               rc=0 gen=2 config H=512 L=2 NQ=2 NKV=1 D=128 I=768 V=512 tied=true bos=261 eos=258
+PASS run    group1-nq=nkv                rc=0 gen=2 config H=256 L=1 NQ=2 NKV=2 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS run    group4-d64                   rc=0 gen=2 config H=256 L=1 NQ=8 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+PASS run    group8-d32                   rc=0 gen=2 config H=256 L=1 NQ=8 NKV=1 D=32 I=256 V=512 tied=true bos=261 eos=258
+PASS run    d64-nq4                      rc=0 gen=2 config H=256 L=1 NQ=4 NKV=2 D=64 I=256 V=512 tied=true bos=261 eos=258
+PASS run    d96-nq8                      rc=0 gen=2 config H=256 L=1 NQ=8 NKV=2 D=96 I=256 V=512 tied=true bos=261 eos=258
+PASS run    d256-nq2                     rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=256 I=256 V=512 tied=true bos=261 eos=258
+PASS run    ffn512-L4                    rc=0 gen=2 config H=256 L=4 NQ=2 NKV=1 D=128 I=512 V=512 tied=true bos=261 eos=258
+PASS run    untied-output                rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=false bos=261 eos=258
+PASS run    vocab1000                    rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=1000 tied=true bos=261 eos=258
+PASS run    vocab262                     rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=262 tied=true bos=261 eos=258
+PASS run    eps1e-5-theta1e4             rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS reject cap>context                  rc=1 gen=0 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS reject meta-h512                    rc=1 gen=0 error: token_embd.weight dims=(256,512) expected (512,vocab)
+PASS reject meta-L2                      rc=1 gen=0 error: missing tensor blk.1.attn_norm.weight
+PASS reject meta-ffn512                  rc=1 gen=0 error: tensor blk.0.ffn_gate.weight has n_dims=2 dims=(256,256) expected n_dims=2 dims=(256,512)
+PASS reject meta-nq4                     rc=1 gen=0 error: tensor blk.0.attn_q.weight has n_dims=2 dims=(256,256) expected n_dims=2 dims=(256,512)
+PASS reject meta-nkv2                    rc=1 gen=0 error: tensor blk.0.attn_k.weight has n_dims=2 dims=(256,128) expected n_dims=2 dims=(256,256)
+PASS reject meta-d64                     rc=1 gen=0 error: tensor blk.0.attn_q.weight has n_dims=2 dims=(256,256) expected n_dims=2 dims=(256,128)
+PASS reject meta-arch-qwen3moe           rc=1 gen=0 error: general.architecture is Some("qwen3moe"), expected "qwen3"
+PASS reject policy-h128                  rc=1 gen=0 error: tensor token_embd.weight shape policy: quantized ne0=128 not a multiple of 256 (K block)
+PASS reject policy-ffn384                rc=1 gen=0 error: tensor blk.0.ffn_down.weight shape policy: quantized ne0=384 not a multiple of 256 (K block)
+PASS reject policy-qout128               rc=1 gen=0 error: tensor blk.0.attn_output.weight shape policy: quantized ne0=128 not a multiple of 256 (K block)
+PASS run    gap-rope-scaling-type        rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+PASS run    gap-query-pre-attn-scalar    rc=0 gen=2 config H=256 L=1 NQ=2 NKV=1 D=128 I=256 V=512 tied=true bos=261 eos=258
+cases=26 failures=0 []

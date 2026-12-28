@@ -1,0 +1,4 @@
+oracle cases PASS: 20009 (9 directed + 20000 random, ties/mask/k-edges/+-0)
+NaN scan case ids=[3, 1] vals=[3.0, 2.0]
+NaN in first-k collect ids=[0, 2, 1] (NaN retained, order not sorted-desc) -> requires finite
+PASS

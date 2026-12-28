@@ -1,0 +1,12 @@
+PASS H1 coherent MoE+PLE fused accepts, config echoes
+PASS H2 separate merge forms accept; flat HC norms accept
+PASS H2 fused+separate coexistence rejects ambiguous (each family)
+PASS H3 dense branch accepts; dense/MoE crossovers reject
+PASS H4 HC/indexer/compress-ratio strictness rejects
+PASS H5 PLE fences reject; scale/image-token accept
+PASS H6 inherited hybrid strictness; recurrent override
+PASS H7 unknown keys / extras / wrong types reject, zero silent
+PASS H8 nextn/MTP shape accepts and fences
+PASS H9 untied accepts; tokenizer pre fences
+PASS format errors surface as Qwen38Error, not tracebacks
+s110 gate: 11/11 cases pass [VM t1]

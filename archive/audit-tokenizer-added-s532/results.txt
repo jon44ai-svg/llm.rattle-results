@@ -1,0 +1,56 @@
+model sha256=ac2d97712095 vocab=151936 emb_rows=151936 kinds={1: 151643, 3: 20, 4: 6, 5: 267}
+  added id=151643 type=3 '<|endoftext|>'
+  added id=151644 type=3 '<|im_start|>'
+  added id=151645 type=3 '<|im_end|>'
+  added id=151646 type=3 '<|object_ref_start|>'
+  added id=151647 type=3 '<|object_ref_end|>'
+  added id=151648 type=3 '<|box_start|>'
+  added id=151649 type=3 '<|box_end|>'
+  added id=151650 type=3 '<|quad_start|>'
+  added id=151651 type=3 '<|quad_end|>'
+  added id=151652 type=3 '<|vision_start|>'
+  added id=151653 type=3 '<|vision_end|>'
+  added id=151654 type=3 '<|vision_pad|>'
+  added id=151655 type=3 '<|image_pad|>'
+  added id=151656 type=3 '<|video_pad|>'
+  added id=151657 type=4 '<tool_call>'
+  added id=151658 type=4 '</tool_call>'
+  added id=151659 type=3 '<|fim_prefix|>'
+  added id=151660 type=3 '<|fim_middle|>'
+  added id=151661 type=3 '<|fim_suffix|>'
+  added id=151662 type=3 '<|fim_pad|>'
+  added id=151663 type=3 '<|repo_name|>'
+  added id=151664 type=3 '<|file_sep|>'
+  added id=151665 type=4 '<tool_response>'
+  added id=151666 type=4 '</tool_response>'
+  added id=151667 type=4 '<think>'
+  added id=151668 type=4 '</think>'
+meta {'bos_token_id': None, 'eos_token_id': 151645, 'unk_token_id': None, 'pad_token_id': None, 'add_bos_token': False, 'add_eos_token': None, 'model': 'gpt2', 'pre': 'qwen2'}
+PASS H1 counts 20/6/267 (20, 6, 267)
+PASS H1 added ids>=151643 min=151643
+PASS H1 no dup added symbol
+PASS H1 no empty added
+PASS H1 no added/normal collision
+PASS H1 no added prefix pair []
+PASS H1 vocab==emb_rows (PADs in-vocab) vocab=151936 rows=151936
+  unused id range 151669..151935 contiguous=True sample='[PAD151669]'
+resolved {'<|im_start|>': 151644, '<|im_end|>': 151645, '<think>': 151667, '</think>': 151668, '<|endoftext|>': 151643} {'<|im_start|>': 3, '<|im_end|>': 3, '<think>': 4, '</think>': 4, '<|endoftext|>': 3}
+PASS H2 5 distinct, think type4 others type3
+PASS H2 find_special first-match no dup check
+PASS H3-measured eos==im_end eos=151645
+PASS H3-measured bos/pad/unk absent, add_bos False
+PASS H3 pad/unk never read pad=None unk=None
+PASS H3 stops hardcoded pair
+PASS H4 decode skips 3/4/5 empty
+PASS H4 no literal-print path
+PASS H5 generatable added == stops+think (4 of 26) [151643, 151645, 151667, 151668]
+PASS H5 generatable exceptions only stops+think
+PASS H5 tool_call masked (not exception) tool_call=151657
+PASS H6 ids path no kind/vocab-tok check
+PASS H6 encode asserts normal/unknown
+PASS H6 push_special kind check
+  --ids accepts e.g. unused PAD 151669..151935 and any added id (only >= 151936 rejected in prefill)
+PASS H7 fix rejects dup user_defined
+PASS H7 fix skips empty user_defined
+PASS H7 shipped has no added-dup guard
+RESULT ALL PASS

@@ -1,0 +1,51 @@
+jobs: ['proof-suites', 'proved', 'push', 'python', 'schedule', 'unproved']
+
+== H1 proved wiring ==
+q6k-block staged-in-loop: True | exact target: True | binary run: True | oracle --check: True | BUILD name ok: True
+matvec-q6-proved staged-in-loop: True | exact target: True | binary run: True | oracle --check: True | BUILD name ok: True
+stage copies BUILD/src/specs/proofs: True
+compiler sha256sum -c: True | pinned env: True
+unpinned actions: none
+
+== H2 per-push coverage asymmetry ==
+python {'q6k-block': 1, 'matvec-q6-proved': 0} | q6 oracle selftest: True | matvec-q6 oracle selftest: False | matvec-q6 unproved build: False
+unproved {'q6k-block': 2, 'matvec-q6-proved': 0} | q6 oracle selftest: False | matvec-q6 oracle selftest: False | matvec-q6 unproved build: False
+proved {'q6k-block': 4, 'matvec-q6-proved': 6} | q6 oracle selftest: False | matvec-q6 oracle selftest: False | matvec-q6 unproved build: False
+
+== H3 trigger latency ==
+push main: True | schedule cron: ['17 3 * * 1'] | proved if dispatch/schedule only: True | paths filter anywhere: False
+
+== H4 check_proved_ci.py mutation tests ==
+baseline: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+a delete matvec-q6 oracle --check line -> gate: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+b drop matvec-q6 from staging loop only -> gate: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+c rename bazel target suffix :q6k_block_typo -> gate: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+d delete q6k binary-run line -> gate: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+e delete both q6 oracle lines + staging (combined) -> gate: (0, ['proved-ci audit PASS: 5 crates staged+built+run, dispatch/schedule-only, q8k-quantize excluded'])
+f control: delete q6k-block name everywhere in proved -> gate: (1, ['q6k-block: no bazel target in ci.yml'])
+
+== H5 holes/axioms/trusted ==
+crates/q6k-block/src/main.rt {'unconfined': 4, 'trusted': 1}
+crates/matvec-q6-proved/proofs/Invariants.antt {'trusted': 1}
+crates/matvec-q6-proved/specs/Lib.antt {'trusted': 2}
+crates/matvec-q6-proved/src/main.rt {'unconfined': 6, 'trusted': 5}
+
+== H6 duplication drift ==
+specs/Maddubs.antt identical: True | identical-modulo-rename: True | diff lines modulo rename: 0 (60 vs 60 lines)
+proofs/Maddubs.antt identical: False | identical-modulo-rename: True | diff lines modulo rename: 0 (893 vs 893 lines)
+specs/Lib.antt identical: False | identical-modulo-rename: False | diff lines modulo rename: 75 (158 vs 211 lines)
+proofs/Lib.antt identical: False | identical-modulo-rename: False | diff lines modulo rename: 626 (792 vs 1365 lines)
+proofs/Invariants.antt identical: False | identical-modulo-rename: False | diff lines modulo rename: 75 (129 vs 184 lines)
+src/main.rt identical: False | identical-modulo-rename: False | diff lines modulo rename: 260 (385 vs 585 lines)
+
+== H7 oracles: selftest + --check negative ==
+q6k-block selftest rc 0 selftest ok: scale 256 bytes, unpack 256 positions exhaustive | synthetic-good rc 0 | one-digit-mutant rc 1 | truncated rc 1 | 20 expected lines
+matvec-q6-proved selftest rc 0  bytes, unpack 256 positions exhaustive, T bound attained, T f32 rounding pinned | synthetic-good rc 0 | one-digit-mutant rc 1 | truncated rc 1 | 34 expected lines
+
+== H8 doc staleness ==
+crates/q6k-block/PROOF-GOALS.md | mentions 52046339271: False | awaiting: 0 | expected remaining: True | unproved only: True
+crates/matvec-q6-proved/DESIGN.md | mentions 52046339271: False | awaiting: 0 | expected remaining: False | unproved only: False
+crates/matvec-q6-proved/PROOF-GOALS.md | mentions 52046339271: False | awaiting: 4 | expected remaining: True | unproved only: True
+
+== H9 cache ==
+key crates/**: True | restore-keys fallback: True | save success-only: True | timeout-minutes: ['60']

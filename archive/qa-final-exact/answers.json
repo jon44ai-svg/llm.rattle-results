@@ -1,0 +1,42 @@
+{
+  "model": "Qwen3-0.6B",
+  "quant": "Q4_K_M",
+  "hardware": "VM t1 (taskset -c 3, engine_v12 --attn w exact, prefill=repack chunk128)",
+  "answers": {
+    "capital-of-france": {
+      "text": "The capital of France is **Paris**.",
+      "prefill_tok_s": 14.87,
+      "generation_tok_s": 16.78,
+      "prompt_tokens": 40,
+      "generated_tokens": 10
+    },
+    "potus": {
+      "text": "The President of the United States is currently **Donald Trump**. As of the latest information available, he has been serving as the President since 2017.",
+      "prefill_tok_s": 20.09,
+      "generation_tok_s": 14.35,
+      "prompt_tokens": 62,
+      "generated_tokens": 35
+    },
+    "js-vs-ts": {
+      "text": "иров\nOkay, the user is asking about the difference between JavaScript and TypeScript. Let me start by recalling what I know about both languages.\n\nFirst, JavaScript is a general-purpose programming language that's used for web development. It's lightweight and widely used. TypeScript is a superset of JavaScript, meaning it adds type checking and features like interfaces and classes. So, the main difference is that TypeScript is more powerful and safer for developers.\n\nI should explain that JavaScript is simpler and more flexible, while TypeScript adds features that make it more robust. Also, TypeScript allows developers to write more complex code with better type safety. I need to mention that TypeScript is a superset, so any JavaScript code can be used with TypeScript, but it's more powerful.\n\nWait, are there any other differences? Maybe the syntax? TypeScript uses a different syntax, but the core features are similar. Also, TypeScript supports features like interfaces, classes, and modules, which are not present in JavaScript. That's a key point.\n\nI should also note that TypeScript is developed by Microsoft, while JavaScript is from Google. But the main difference is the added features. Let me make sure to structure the answer clearly, starting with the core differences, then the superset relationship, and any other points like type safety and features.\nOkay, I think that's covered. Let me put it all together in a clear and concise way.\n",
+      "prefill_tok_s": 13.4,
+      "generation_tok_s": 13.69,
+      "prompt_tokens": 38,
+      "generated_tokens": 281
+    },
+    "date-dd-mm-yyyy": {
+      "text": "26-12-2026",
+      "prefill_tok_s": 31.08,
+      "generation_tok_s": 19.46,
+      "prompt_tokens": 62,
+      "generated_tokens": 11
+    },
+    "sqrt-of-i": {
+      "text": "иров\nOkay, so I need to find the square root of the imaginary unit i. Let me start by recalling what i is. The imaginary unit i is defined as the square root of -1, right? So, i = √(-1). \n\nNow, the question is asking for the square root of i. Let me think. If I take the square root of i, I need to find a complex number such that when I square it, I get i. Let me denote the square root of i as some complex number z. So, z² = i. \n\nLet me express z in the standard form a + bi, where a and b are real numbers. Then, squaring both sides gives (a + bi)² = a² - b² + 2abi. This should equal i, which has no real part and a real part of 0. Therefore, the real part of the equation must be 0, and the imaginary part must be 1. \n\nSo, setting up the equations:\na² - b² = 0 (real part)\n2ab = 1 (imaginary part)\n\nFrom the first equation, a² = b². Let me consider possible values for a and b. If a = b, then substituting into the second equation gives 2a² = 1, so a² = 1/2, so a = ±√(1/2) = ±(1/√2). Similarly, if a = -b, then substituting into the second equation gives 2ab = 2a(-a) = -2a² = 1, which would mean a² = -1/2, which is not possible in real numbers. Therefore, the only valid solution is a = b = ±(1/√2). \n\nSo, the square root of i is either (1/√2) + (1/√2)i or -(1/√2) + (1/√2)i. Let me check if these are correct. Let's compute [(1/√2) + (1/√2)i]^2. \n\nFirst, (1/√2)^2 = 1/2, and (1/√2)^2 = 1/2. Then, cross terms: 2*(1/√2)*(1/√2)i = 2*(1/2)i = i. So yes, that works. Similarly, if we take -(1/",
+      "prefill_tok_s": 16.64,
+      "generation_tok_s": 12.7,
+      "prompt_tokens": 41,
+      "generated_tokens": 512
+    }
+  }
+}

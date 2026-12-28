@@ -1,0 +1,18 @@
+corpus_n=134
+hypotheses: 70/134 = 52.2%
+hypotheses_checked: 70/134 = 52.2%
+machine_thread_label: 128/134 = 95.5%
+load_note: 120/134 = 89.6%
+paired_interleaved: 119/134 = 88.8%
+median: 109/134 = 81.3%
+aa_spread: 30/134 = 22.4%
+exactness_gate: 128/134 = 95.5%
+pinned_reference: 104/134 = 77.6%
+warmup: 21/134 = 15.7%
+reps_rounds: 90/134 = 67.2%
+script: 132/134 = 98.5%
+raw_results: 111/134 = 82.8%
+both_hyp_sections: (70, 134, 52.2)
+checked_given_hypotheses: (70, 70, 100.0) []
+fair_lineage: {'bench-fair': (8, ['hypotheses', 'hypotheses_checked', 'aa_spread']), 'bench-fair2': (8, ['hypotheses', 'hypotheses_checked', 'aa_spread']), 'bench-fair3': (8, ['hypotheses', 'hypotheses_checked', 'aa_spread']), 'bench-fair4': (8, ['hypotheses', 'hypotheses_checked', 'aa_spread']), 'bench-fair5': (8, ['hypotheses', 'hypotheses_checked', 'aa_spread']), 'bench-fair6': (9, ['aa_spread', 'warmup'])}
+post_rule12_n: 70 {'hypotheses': 100.0, 'hypotheses_checked': 100.0, 'machine_thread_label': 98.6, 'load_note': 91.4, 'paired_interleaved': 95.7, 'median': 91.4, 'aa_spread': 35.7, 'exactness_gate': 98.6, 'pinned_reference': 77.1, 'warmup': 10.0, 'reps_rounds': 67.1}

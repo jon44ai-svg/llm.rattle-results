@@ -1,0 +1,3 @@
+wrote /home/hatch/workspace/llm-rattle-s430/quality-kl/engine_kl.rt 8102 lines
+note: `engine_kl::attn_head_prefill_simd_f16` is simplified only in part (simplify: the check of SSA form refused a step)
+note: this build checks no proof, so no theorem covers it

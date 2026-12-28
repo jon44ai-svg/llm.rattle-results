@@ -1,0 +1,11 @@
+cpu_path avx2
+dispatch rc_ok=0 rc_q8_ok=0 rc_bad13=-1 rc_bad14=-1 rc_bad_shape=-2
+q8_scalar_vs_dispatch_bitwise identical
+corner neg128_pos127 qs=-128 q=127 S=-520192 expect=-520192 OK dispatch_bitwise identical
+corner pos127_neg127 qs=127 q=-127 S=-516128 expect=-516128 OK dispatch_bitwise identical
+corner neg128_neg127 qs=-128 q=-127 S=520192 expect=520192 OK dispatch_bitwise identical
+corner pos127_pos127 qs=127 q=127 S=516128 expect=516128 OK dispatch_bitwise identical
+dequant bit-identical to gguf-py: 262144/262144 elem (8192 blocks)
+f32 matvec vs f64 oracle (64x1024): max abs err 3.154e-06, max rel err 9.389e-06
+q8 matvec vs f32 matvec: rms rel err 0.00434
+ALL GATES PASS

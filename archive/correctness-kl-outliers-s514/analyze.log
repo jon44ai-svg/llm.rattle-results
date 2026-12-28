@@ -1,0 +1,45 @@
+n=32 mean=0.0498 median=0.0279 max=0.3183 p75=0.0543 sum=1.5941
+top1: share=0.200 trimmed_mean_drop1=0.0412 ratio_to_mean=0.826
+top2: share=0.321 trimmed_mean_drop2=0.0361 ratio_to_mean=0.724
+top4: share=0.493 trimmed_mean_drop4=0.0289 ratio_to_mean=0.579
+top8: share=0.659 trimmed_mean_drop8=0.0226 ratio_to_mean=0.454
+positions KL>0.1: [(30, 0.3183), (32, 0.1939), (18, 0.1449), (26, 0.1291)]
+positions KL>3xmedian: [(30, 0.3183), (32, 0.1939), (18, 0.1449), (26, 0.1291)]
+KL<=0.01 count: 5  KL<=0.02: 10
+rho(KL,dEntropy)=0.235  dEntropy mean=+0.1174
+rho(KL,entropy_ggml)=0.607
+rho(KL,top20_overlap)=0.244
+rho(KL,pos)=-0.182
+rho(KL,tail1000_ggml)=0.536
+rho(KL,max_abs_dlogprob_top20)=0.167
+rho(KL,nll_ggml)=0.488
+
+top4 detail:
+ pos30 KL=0.3183 KLrev=0.2560 top1 700->11 agree=False ov20=19 H_g=3.104 H_o=3.553 dH=+0.449 tail1k_g=0.0058 tail1k_o=0.0095 nll_g=1.911 nll_o=2.624 dnll=+0.713 target=1119 ctx_tail_ids=[10917, 1340, 1030, 1051, 747]
+ pos32 KL=0.1939 KLrev=0.2013 top1 2311->3241 agree=False ov20=15 H_g=6.225 H_o=5.922 dH=-0.303 tail1k_g=0.1345 tail1k_o=0.1055 nll_g=2.700 nll_o=3.125 dnll=+0.425 target=2311 ctx_tail_ids=[1030, 1051, 747, 291, 1119]
+ pos18 KL=0.1449 KLrev=0.1567 top1 311->311 agree=True ov20=19 H_g=2.383 H_o=3.524 dH=+1.141 tail1k_g=0.0158 tail1k_o=0.0405 nll_g=7.748 nll_o=7.144 dnll=-0.604 target=4302 ctx_tail_ids=[279, 6073, 11, 323, 315]
+ pos26 KL=0.1291 KLrev=0.1284 top1 1030->1035 agree=False ov20=18 H_g=3.557 H_o=3.868 dH=+0.310 tail1k_g=0.0141 tail1k_o=0.0186 nll_g=1.575 nll_o=2.493 dnll=+0.918 target=1030 ctx_tail_ids=[653, 25, 3055, 476, 10917]
+top4 top1 flips: 3/4; all flips: [(26, 0.1291), (30, 0.3183), (32, 0.1939), (33, 0.0543)]
+top4 mean dnll=+0.3627 all mean dnll=-0.0817
+top4 mean dH=+0.3993 rest mean dH=+0.0771
+mean KL top1-agree=0.0321 flip=0.1739
+
+head-vs-tail KL contribution (union top1000 partial sum / exact KL):
+ pos30 KL=0.3183 union_partial=0.3206 share>=1.007 ggml_top1k_not_in_ours=115 mass=0.00069 ours_floor_lp=-11.90 ggml_floor_lp=-12.31
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.3844, 700, -1.42, -3.0), (0.1054, 1119, -1.91, -2.62), (0.0324, 705, -2.86, -3.43), (0.0023, 916, -4.95, -5.28), (0.0016, 4889, -6.19, -6.96)]
+ pos32 KL=0.1939 union_partial=0.1321 share>=0.681 ggml_top1k_not_in_ours=170 mass=0.02248 ours_floor_lp=-9.44 ggml_floor_lp=-9.31
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.0287, 6467, -3.42, -4.29), (0.0285, 2311, -2.7, -3.13), (0.0268, 6073, -3.61, -4.61), (0.017, 12884, -3.61, -4.23), (0.0157, 16803, -4.11, -5.07)]
+ pos18 KL=0.1449 union_partial=0.1598 share>=1.103 ggml_top1k_not_in_ours=121 mass=0.00157 ours_floor_lp=-10.62 ggml_floor_lp=-11.50
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.2972, 311, -0.67, -1.25), (0.0048, 419, -3.48, -3.63), (0.0039, 1059, -2.05, -2.08), (0.0003, 11, -5.55, -5.62), (0.0, 3432, -9.61, -10.02)]
+ pos26 KL=0.1291 union_partial=0.1321 share>=1.024 ggml_top1k_not_in_ours=75 mass=0.00139 ours_floor_lp=-10.89 ggml_floor_lp=-11.11
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.19, 1030, -1.57, -2.49), (0.0212, 572, -2.91, -3.3), (0.0135, 6009, -3.35, -3.74), (0.0046, 3381, -5.47, -6.56), (0.0033, 702, -3.74, -3.88)]
+ pos29 KL=0.0017 union_partial=0.0017 share>=1.010 ggml_top1k_not_in_ours=151 mass=0.00002 ours_floor_lp=-16.09 ggml_floor_lp=-16.52
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.0015, 6767, -6.63, -7.77), (0.0006, 74690, -6.29, -6.59), (0.0003, 291, -0.01, -0.01), (0.0002, 3884, -7.83, -8.38), (0.0001, 60192, -9.99, -11.93)]
+ pos24 KL=0.0016 union_partial=0.0015 share>=0.962 ggml_top1k_not_in_ours=108 mass=0.00001 ours_floor_lp=-16.87 ggml_floor_lp=-16.41
+   top contributors (contrib, tok, lp_ggml, lp_ours): [(0.0008, 279, -7.0, -7.85), (0.0007, 93566, -7.01, -7.82), (0.0006, 3055, -6.09, -6.34), (0.0005, 1549, -6.96, -7.5), (0.0002, 4302, -9.28, -11.24)]
+
+ggml-top1000 contribution lower bound (missing ours lp <= ours floor):
+ pos30 lb=0.3205 lb/KL=1.007
+ pos32 lb=0.1450 lb/KL=0.748
+ pos18 lb=0.1588 lb/KL=1.096
+ pos26 lb=0.1321 lb/KL=1.024

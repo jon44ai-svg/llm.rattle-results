@@ -1,0 +1,33 @@
+PASS H1 grouped norm per-stream  xn=[[0.848528137423857, 1.131370849898476], [2.82842712474619, 0.0]]
+PASS H1 grouped != flat norm
+PASS H1 zero-weight mix = 0.5*mean(xn), inject 0  mixed=[0.9192388155425117, 0.282842712474619]
+PASS H1 fused down_inject == separate (bitwise)
+PASS H1 inject scaled 1/hc
+PASS H2 inject=0 factor exactly 1
+PASS H2 inject=+large factor->2, -large ->0, streams independent  out=[[21.0, -18.0], [3.0, 4.0]]
+PASS H3 pooled = norm(mean(raw))
+PASS H3 order distinguishable  pooled=[0.848528137423857, 1.131370849898476] alt=[0.7071067811865476, 0.7071067811865475]
+PASS H4 relu head score  1.414213562373095
+PASS H4 causal: invisible pools -inf, tail cell 4 kept, pool0 picked  cells=[0, 1, 4] scores=[0.9999999999999999, 0.0, -inf, -inf]
+PASS H4 short selection: only existing pool, no padding leak  cells=[0, 1]
+PASS H4 completed block is pool not tail (pool1 picked, pool0 dropped)  cells=[2, 3]
+PASS H5 missing predecessors read as EOS  [2, 108, 209, 316] vs [2, 108, 209, 316]
+PASS H5 full window hash + head order  [3, 103, 204, 314] vs [3, 103, 204, 314]
+PASS H5 EOS in window resets older context  [1, 107, 201, 309] vs [1, 107, 201, 309]
+PASS H5 current EOS does not cut own context
+PASS H6 signed-sqrt gate  g=[0.8431417855037733, 0.15685821449622675, 0.5]
+PASS H6 dilated causal conv hand case  [0.7310585786300049, 1.7615941559557646, 2.8577223804673, 3.928055160151634, 4.966535745378576, 5.985164261060192, 7.997317198956269]
+PASS H6 chunked conv == single-shot
+PASS H7 top2 renormalised 2/3,1/3  [(0, 0.6666666666666666), (1, 0.3333333333333333)]
+PASS H7 tie -> lower index, weights sum to scale
+PASS H7 shared gate sigmoid
+PASS H8 identical logits
+PASS H8 constant shift: KL 0/top agree but max_abs=5 (max_abs must not gate)
+PASS H8 top1 flip caught at small rmse  {'max_abs': 1.0, 'rmse': 0.5744707709419746, 'cosine': 0.9351647381426799, 'kl': 0.37923952484662304, 'top1_agree': False, 'top5_overlap': 1.0}
+PASS H9 QA ci substring passes, cs regex 'au' fails  2/3 {'geo': [1, 1], 'sci': [0, 1], 'math': [1, 1]}
+PASS H9 gen agreement
+PASS H9 cross-machine bench refused
+PASS H9 same-label ratios
+PASS H9 A/A spread >2% inconclusive
+
+ALL PASS

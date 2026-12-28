@@ -1,0 +1,262 @@
+#![dialect(Rust)]
+
+// S0 synthetic 1-layer Qwen3-shaped forward, Rattle unproved mirror of
+// ref.py (see transformer/DESIGN.md S7). H=256 D=64 nq=4 nkv=2 I=512,
+// T=4 causal positions, KV cache, f32 everywhere, plain f32 matvec.
+// Same LCG generation spec/order as ref.py; dump format:
+//   vals <stage> <pos> <i> <value:.10>
+// No contracts: float accuracy is carried by compare.py tolerances,
+// per DESIGN.md S8 (bounds/totality contracts come with proved wiring).
+
+const H: usize = 256;
+const D: usize = 64;
+const NQ: usize = 4;
+const NKV: usize = 2;
+const I: usize = 512;
+const T: usize = 4;
+
+fn gen_u(seed: &mut u64) -> f32 {
+    *seed = seed
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
+    let word = *seed ^ (*seed >> 33);
+    ((word >> 40) as f32) / 16777216.0
+}
+
+fn gen_mat(n: usize, scale: f32, seed: &mut u64) -> Vec<f32> {
+    let mut v = vec![0.0f32; n];
+    let mut i = 0;
+    while i < n {
+        v[i] = (2.0 * gen_u(seed) - 1.0) * scale;
+        i += 1;
+    }
+    v
+}
+
+fn gen_norm(n: usize, seed: &mut u64) -> Vec<f32> {
+    let mut v = vec![0.0f32; n];
+    let mut i = 0;
+    while i < n {
+        v[i] = 1.0 + 0.1 * (2.0 * gen_u(seed) - 1.0);
+        i += 1;
+    }
+    v
+}
+
+fn gen_vec(n: usize, seed: &mut u64) -> Vec<f32> {
+    gen_mat(n, 1.0, seed)
+}
+
+fn matvec(w: &[f32], x: &[f32], rows: usize, cols: usize) -> Vec<f32> {
+    assert!(w.len() == rows * cols);
+    assert!(x.len() == cols);
+    let mut y = vec![0.0f32; rows];
+    let mut r = 0;
+    while r < rows {
+        let mut acc = 0.0f32;
+        let mut c = 0;
+        while c < cols {
+            acc += w[r * cols + c] * x[c];
+            c += 1;
+        }
+        y[r] = acc;
+        r += 1;
+    }
+    y
+}
+
+fn rmsnorm(x: &[f32], w: &[f32]) -> Vec<f32> {
+    assert!(x.len() == w.len());
+    let mut ss = 0.0f32;
+    let mut i = 0;
+    while i < x.len() {
+        ss += x[i] * x[i];
+        i += 1;
+    }
+    let inv = 1.0 / (ss / (x.len() as f32) + 0.000001).sqrt();
+    let mut y = vec![0.0f32; x.len()];
+    i = 0;
+    while i < x.len() {
+        y[i] = x[i] * w[i] * inv;
+        i += 1;
+    }
+    y
+}
+
+// Per-head RMSNorm over D with shared weight (QK-norm, before RoPE).
+fn head_norm(v: &[f32], w: &[f32], nheads: usize) -> Vec<f32> {
+    assert!(v.len() == nheads * D);
+    let mut y = vec![0.0f32; v.len()];
+    let mut j = 0;
+    while j < nheads {
+        let head = rmsnorm(&v[j * D..(j + 1) * D], w);
+        let mut d = 0;
+        while d < D {
+            y[j * D + d] = head[d];
+            d += 1;
+        }
+        j += 1;
+    }
+    y
+}
+
+// NeoX rotate-half RoPE: pairs (i, i+D/2), freq_i = theta^(-2i/D).
+fn rope(v: &[f32], pos: usize, nheads: usize) -> Vec<f32> {
+    assert!(v.len() == nheads * D);
+    let mut y = vec![0.0f32; v.len()];
+    let mut j = 0;
+    while j < nheads {
+        let base = j * D;
+        let mut i = 0;
+        while i < D / 2 {
+            let freq = (1000000.0f32).powf(-(2.0 * (i as f32)) / (D as f32));
+            let ang = (pos as f32) * freq;
+            let c = ang.cos();
+            let s = ang.sin();
+            let a = v[base + i];
+            let b = v[base + i + D / 2];
+            y[base + i] = a * c - b * s;
+            y[base + i + D / 2] = b * c + a * s;
+            i += 1;
+        }
+        j += 1;
+    }
+    y
+}
+
+fn dump(stage: &str, pos: usize, v: &[f32]) {
+    let mut i = 0;
+    while i < v.len() {
+        println!("vals {} {} {} {:.10}", stage, pos, i, v[i]);
+        i += 1;
+    }
+}
+
+fn main() {
+    let mut seed = 0x1234_5678_9abc_def0u64;
+    let attn_norm = gen_norm(H, &mut seed);
+    let wq = gen_mat(NQ * D * H, 0.0625, &mut seed);
+    let wk = gen_mat(NKV * D * H, 0.0625, &mut seed);
+    let wv = gen_mat(NKV * D * H, 0.0625, &mut seed);
+    let q_norm = gen_norm(D, &mut seed);
+    let k_norm = gen_norm(D, &mut seed);
+    let wo = gen_mat(H * NQ * D, 0.0625, &mut seed);
+    let ffn_norm = gen_norm(H, &mut seed);
+    let wgate = gen_mat(I * H, 0.0625, &mut seed);
+    let wup = gen_mat(I * H, 0.0625, &mut seed);
+    let wdown = gen_mat(H * I, 0.0441941738, &mut seed);
+    let inputs = gen_vec(T * H, &mut seed);
+
+    // KV cache [nkv][T][D] flat, f32 (DESIGN S5 slice-1 layout).
+    let mut kcache = vec![0.0f32; NKV * T * D];
+    let mut vcache = vec![0.0f32; NKV * T * D];
+    let group = NQ / NKV;
+    let scale = 1.0 / (D as f32).sqrt();
+
+    let mut pos = 0;
+    while pos < T {
+        let mut x = vec![0.0f32; H];
+        let mut i = 0;
+        while i < H {
+            x[i] = inputs[pos * H + i];
+            i += 1;
+        }
+        let h = rmsnorm(&x, &attn_norm);
+        let q = matvec(&wq, &h, NQ * D, H);
+        let k = matvec(&wk, &h, NKV * D, H);
+        let v = matvec(&wv, &h, NKV * D, H);
+        dump("h", pos, &h);
+        dump("q", pos, &q);
+        dump("k", pos, &k);
+        dump("v", pos, &v);
+        let qn = head_norm(&q, &q_norm, NQ);
+        let kn = head_norm(&k, &k_norm, NKV);
+        dump("qnorm", pos, &qn);
+        dump("knorm", pos, &kn);
+        let qr = rope(&qn, pos, NQ);
+        let kr = rope(&kn, pos, NKV);
+        dump("qrope", pos, &qr);
+        dump("krope", pos, &kr);
+        let mut j = 0;
+        while j < NKV {
+            let mut d = 0;
+            while d < D {
+                kcache[(j * T + pos) * D + d] = kr[j * D + d];
+                vcache[(j * T + pos) * D + d] = v[j * D + d];
+                d += 1;
+            }
+            j += 1;
+        }
+        let mut scores = vec![0.0f32; NQ * (pos + 1)];
+        let mut p = vec![0.0f32; NQ * (pos + 1)];
+        let mut attn = vec![0.0f32; NQ * D];
+        j = 0;
+        while j < NQ {
+            let kv = j / group;
+            let mut mx = -1000000.0f32;
+            let mut s = 0;
+            while s <= pos {
+                let mut dot = 0.0f32;
+                let mut d = 0;
+                while d < D {
+                    dot += qr[j * D + d] * kcache[(kv * T + s) * D + d];
+                    d += 1;
+                }
+                scores[j * (pos + 1) + s] = dot * scale;
+                if scores[j * (pos + 1) + s] > mx {
+                    mx = scores[j * (pos + 1) + s];
+                }
+                s += 1;
+            }
+            let mut denom = 0.0f32;
+            s = 0;
+            while s <= pos {
+                p[j * (pos + 1) + s] = (scores[j * (pos + 1) + s] - mx).exp();
+                denom += p[j * (pos + 1) + s];
+                s += 1;
+            }
+            s = 0;
+            while s <= pos {
+                p[j * (pos + 1) + s] /= denom;
+                let mut d = 0;
+                while d < D {
+                    attn[j * D + d] += p[j * (pos + 1) + s] * vcache[(kv * T + s) * D + d];
+                    d += 1;
+                }
+                s += 1;
+            }
+            j += 1;
+        }
+        dump("scores", pos, &scores);
+        dump("p", pos, &p);
+        dump("attn", pos, &attn);
+        let attn_out = matvec(&wo, &attn, H, NQ * D);
+        i = 0;
+        while i < H {
+            x[i] += attn_out[i];
+            i += 1;
+        }
+        dump("xmid", pos, &x);
+        let h2 = rmsnorm(&x, &ffn_norm);
+        let gate = matvec(&wgate, &h2, I, H);
+        let up = matvec(&wup, &h2, I, H);
+        let mut act = vec![0.0f32; I];
+        i = 0;
+        while i < I {
+            act[i] = (gate[i] / (1.0 + (-gate[i]).exp())) * up[i];
+            i += 1;
+        }
+        dump("h2", pos, &h2);
+        dump("gate", pos, &gate);
+        dump("up", pos, &up);
+        dump("act", pos, &act);
+        let down = matvec(&wdown, &act, H, I);
+        i = 0;
+        while i < H {
+            x[i] += down[i];
+            i += 1;
+        }
+        dump("xout", pos, &x);
+        pos += 1;
+    }
+}

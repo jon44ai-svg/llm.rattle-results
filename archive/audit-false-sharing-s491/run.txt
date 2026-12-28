@@ -1,0 +1,79 @@
+PASS H1 pool found 
+PASS H1 no repr/align on Pool 
+PASS H1 field n in order 
+PASS H1 field min_bytes in order 
+PASS H1 field spin in order 
+PASS H1 field generation in order 
+PASS H1 field _pad1 in order 
+PASS H1 field done in order 
+PASS H1 field _pad2 in order 
+PASS H1 field shutdown in order 
+PASS H1 field parked in order 
+PASS H1 field main_parked in order 
+PASS H1 field kind in order 
+PASS H1 field w_ptr in order 
+PASS H1 field w_len in order 
+PASS H1 field acts_ptr in order 
+PASS H1 field out_ptr in order 
+PASS H1 field rows in order 
+PASS H1 field cols in order 
+PASS H1 field t_count in order 
+PASS H1 field type_id in order 
+PASS H1 field units in order 
+PASS H1 field chunk in order 
+PASS H1 field argmax_slots in order 
+PASS H1 source order as table 
+offsets: {'n': 0, 'min_bytes': 8, 'spin': 16, 'generation': 24, '_pad1': 32, 'done': 88, '_pad2': 96, 'shutdown': 152, 'parked': 160, 'main_parked': 168, 'kind': 176, 'w_ptr': 184, 'w_len': 192, 'acts_ptr': 200, 'out_ptr': 208, 'rows': 216, 'cols': 224, 't_count': 232, 'type_id': 240, 'units': 248, 'chunk': 256, 'argmax_slots': 264} argmax end 328
+PASS H1 done-generation=64 
+PASS H1 generation line != done line (any base) 
+PASS H2 slots decl 
+PASS H2 slot store per idx 
+PASS H2 slots absent in shipped + s140 pool 
+H2 slots bytes 264..328; chunk 256..264
+  base%64=0: slot lines [4, 5], chunk line 4
+  base%64=16: slot lines [4, 5], chunk line 4
+PASS H2 base0 slots span 2 lines, 0-6 share chunk line 
+PASS H2 kind9 once/token call site 
+PASS H2 kind9 units=rows/32 
+PASS H3 k0 nib64 64rows=256B %64==0 
+PASS H3 k1 r32 32rows=128B %64==0 
+PASS H3 k3 n4 t=32=512B %64==0 
+PASS H3 k4 tlane t=32=128B %64==0 
+PASS H3 k5 n8 t=32=1024B %64==0 
+PASS H3 k6 tlane t=32=128B %64==0 
+PASS H3 k7 rep64 t=32=8192B %64==0 
+PASS H3 k8 rep32 t=32=4096B %64==0 
+PASS H3 t_count%32 asserted 
+PASS H3 kind2 units=rows (unit 4B) 
+PASS H3 no chunk%16 guard 
+PASS H3 qwen rows=1024 t2 chunk=512 %16==0 
+PASS H3 qwen rows=1024 t4 chunk=256 %16==0 
+PASS H3 qwen rows=2048 t2 chunk=1024 %16==0 
+PASS H3 qwen rows=2048 t4 chunk=512 %16==0 
+PASS H3 qwen rows=3072 t2 chunk=1536 %16==0 
+PASS H3 qwen rows=3072 t4 chunk=768 %16==0 
+PASS H3 qwen rows=151936 t2 chunk=75968 %16==0 
+PASS H3 qwen rows=151936 t4 chunk=37984 %16==0 
+H3 counterexample rows=1000 t4 chunk=250 boundary byte=1000 %64=40
+PASS H3 counterexample splits line 
+PASS H3 plain vec alloc: let mut logits = vec![0.0f32; vocab]; 
+PASS H3 plain vec alloc: let mut out_c = vec![0.0f32; max_rows *  
+PASS H3 plain vec alloc: let mut q = vec![0.0f32; nq * d]; 
+PASS H3 plain vec alloc: let mut gate = vec![0.0f32; ffn]; 
+PASS H3 no align64 alloc helper 
+PASS H4 tlane s/m stack 
+PASS H4 tlane t stack 
+PASS H4 no tlane vec scratch 
+PASS H4 load scope+group_range 
+PASS H4 pool never touches KV 
+PASS H5 gate pins threaded2 
+PASS H5 gate pins strict 
+PASS H5 gate does NOT pin candidate 
+PASS H5 gate does NOT pin argmax_slots 
+H6 pool atomic write targets: ['acts_ptr', 'argmax_slots', 'chunk', 'cols', 'd_dispatch_ns', 'd_par_bytes', 'd_par_calls', 'd_par_wall_ns', 'd_ser_bytes', 'd_ser_calls', 'd_ser_wall_ns', 'd_wait_ns', 'done', 'generation', 'kind', 'main_parked', 'out_ptr', 'p_dispatch_ns', 'p_par_bytes', 'p_par_calls', 'p_par_wall_ns', 'p_ser_bytes', 'p_ser_calls', 'p_ser_wall_ns', 'p_wait_ns', 'parked', 'rows', 'shutdown', 't_count', 'type_id', 'units', 'w_len', 'w_ptr']
+H6 worker-fn write targets (excl pool_exec): ['done', 'parked']
+PASS H6 worker writes = done/parked only 
+PASS H6 exec slot write is argmax only 
+H6 stats targets (main, post-barrier): ['d_dispatch_ns', 'd_par_bytes', 'd_par_calls', 'd_par_wall_ns', 'd_ser_bytes', 'd_ser_calls', 'd_ser_wall_ns', 'd_wait_ns', 'p_dispatch_ns', 'p_par_bytes', 'p_par_calls', 'p_par_wall_ns', 'p_ser_bytes', 'p_ser_calls', 'p_ser_wall_ns', 'p_wait_ns']
+PASS H6 stats after wait in pool_run 
+ALL PASS

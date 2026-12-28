@@ -1,0 +1,7 @@
+2026-12-27T23:17:33+00:00
+ 23:17:33 up 38 min,  0 user,  load average: 2.89, 2.31, 2.32
+ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a  /home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf
+c1d6f8d0f51eef980a186d2f98d193a67955dfb4081272e11613c197adf8f55e  ../bench-perplexity/corpus/alice.txt
+version: 1.2.0-dev (build 13368, commit 7b923e60a)
+built with GNU 11.4.0 for Linux x86_64
+ 23:21:11 up 42 min,  0 user,  load average: 3.70, 3.08, 2.63

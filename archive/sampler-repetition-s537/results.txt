@@ -1,0 +1,36 @@
+PASS H1 oracle has no penalty 
+PASS H1 engine has no penalty CLI/state 
+PASS H1 sample_token signature has no history 
+PASS H1 disabled (1.0) bit-identical 
+PASS H1 disabled (last_n=0) bit-identical 
+PASS H2 sign rule pos/neg/zero, untouched id [1.600000023841858, -2.5, 0.0, 3.0]
+PASS H2 naive divide would boost negative (the bug llama avoids) naive=-1.600000023841858 correct=-2.5
+PASS H2 repeat count-independent [1.8181817531585693] vs [1.8181817531585693]
+PASS H2 freq+presence additive after, count-scaled [1.2000000476837158]
+PASS H2 token leaving window unpenalized [2.0, 1.0]
+PASS H2 penalty<1 boosts repeats [4.0, -1.0]
+PASS H2 reject penalty=0.0 
+PASS H2 reject penalty=-1.0 
+PASS H2 reject penalty=nan 
+PASS H2 reject penalty=inf 
+PASS H2 reject penalty=1e-45 
+PASS H2 reject last_n=-1 (CLI level) 
+PASS H2 +/-inf preserved (masked tokens stay masked) [inf, -inf]
+PASS H3 penalty before top_k changes survivor 
+PASS H3 temp order argmax-invariant [2.597402572631836, 2.7142856121063232, 0.0] vs [2.597402572631836, 2.7142856121063232, 0.0]
+PASS H3 greedy sees penalized logits (flip) 
+PASS H4 pos loop 2.0 vs 1.9 penalty=1.05 flips=False penalized=[1.9047620296478271, 1.899999976158142]
+PASS H4 pos loop 2.0 vs 1.9 penalty=1.1 flips=True penalized=[1.8181817531585693, 1.899999976158142]
+PASS H4 pos loop 2.0 vs 1.9 penalty=1.2 flips=True penalized=[1.6666666269302368, 1.899999976158142]
+PASS H4 threshold is 2/1.9=1.05263 
+PASS H4 neg loop -1.0 vs -1.05 penalty=1.1 flips [-1.100000023841858, -1.0499999523162842]
+PASS H4 exact tie -> lowest id (repeated loses if higher id) [-1.0499999523162842, -1.0499999523162842]
+PASS H4 EOS penalized like any token (stop delayed) 
+PASS H5 scatter touches <=64 vs vocab scan ratio=2374x
+PASS H5 logits materialization 0.58 MiB 0.5796 MiB
+PASS H5 fused greedy takes additive mask_bias only 
+PASS H5 no fixed additive bias expresses it bias(2.0)=-0.1818 bias(4.0)=-0.3636
+PASS H6 f32 rounding is observable f32=0.9090908765792847 f64=0.9090909632769497
+golden penalty=1.1 hist=[0,1,2] logits=[2,-2,0,1.9] -> ['1.8181818', '-2.2', '0', '1.9']
+
+ALL PASS

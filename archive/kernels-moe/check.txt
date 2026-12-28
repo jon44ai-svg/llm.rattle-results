@@ -1,0 +1,26 @@
+dequant type 8 blocks 2048
+dequant type 12 blocks 2048
+dequant type 13 blocks 2048
+dequant type 14 blocks 2048
+route 1:0.30484727 4:0.276992738 7:0.418160021
+shared_gate 0.394483149
+routed_vs_dense_max_abs_diff 0
+mixed_rc 0
+tie rc 0 ids 0 1 weights 0.5 0.5
+guard unknown_type rc -1
+guard bad_shape_q4k rc -2
+guard bad_shape_q8 rc -2
+guard k_zero rc -3
+guard k_too_big rc -3
+guard bad_dim rc -4
+check done
+dequant Q8_0 bit-identical to gguf-py: 65536/65536 elem (2048 blocks)
+dequant Q4_K bit-identical to gguf-py: 524288/524288 elem (2048 blocks)
+dequant Q5_K bit-identical to gguf-py: 524288/524288 elem (2048 blocks)
+dequant Q6_K bit-identical to gguf-py: 524288/524288 elem (2048 blocks)
+route ids [1, 4, 7] weight max err 3.200e-08 sum 1.000000029 shared_gate err 1.337e-09
+moe output vs f64 oracle: max abs err 1.707e-06 rms rel err 1.681e-07
+routed vs dense max abs diff 0.000e+00
+mixed-type expert vs f64 oracle: max abs err 9.812e-07
+tie routing + all guard codes as expected
+ALL GATES PASS

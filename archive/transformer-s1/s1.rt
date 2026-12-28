@@ -1,0 +1,358 @@
+#![dialect(Rust)]
+
+// S1 synthetic multi-layer transformer + KV cache + greedy decode,
+// Rattle unproved mirror of ref.py (transformer/DESIGN.md S2/S5/S7,
+// stage between S0 one-layer and real-GGUF S1). This is the wiring
+// template for real Qwen3-0.6B shapes: dims are consts below, all
+// buffers preallocated once, weights in ONE flat f32 blob addressed
+// by (offset, rows, cols) -- the seam where a GGUF tensor table +
+// Q4_K/Q6_K matvec dispatch replaces gen_* + matvec_into later.
+//
+// DIMS (synthetic -> Qwen3-0.6B): H 64->1024, D 32->128 (NQ*D != H,
+// decoupled, as in the real model), NQ 4->16, NKV 2->8 (GQA group 2),
+// I 192->3072, V 128->151936, L 3->28, CTX cap 64->512/1024.
+// RoPE theta=1e6 NeoX rotate-half, RMSNorm eps=1e-6, QK-norm per
+// head BEFORE RoPE, SwiGLU silu(gate)*up, tied embeddings, no biases.
+// No contracts: float accuracy via compare.py (DESIGN.md S8).
+
+const H: usize = 64;
+const D: usize = 32;
+const NQ: usize = 4;
+const NKV: usize = 2;
+const I: usize = 192;
+const V: usize = 128;
+const L: usize = 3;
+const CTX: usize = 64;
+const GEN: usize = 20;
+const PROMPT_LEN: usize = 4;
+
+// Flat weight blob layout: emb[V*H], then L layers each:
+// attn_norm[H] wq[NQ*D,H] wk[NKV*D,H] wv[NKV*D,H] q_norm[D] k_norm[D]
+// wo[H,NQ*D] ffn_norm[H] wgate[I,H] wup[I,H] wdown[H,I]; output_norm[H].
+const EMB_SIZE: usize = V * H;
+const LAYER_SIZE: usize = H + NQ * D * H + 2 * NKV * D * H + 2 * D
+    + H * NQ * D + H + 2 * I * H + H * I;
+const W_SIZE: usize = EMB_SIZE + L * LAYER_SIZE + H;
+
+fn gen_u(seed: &mut u64) -> f32 {
+    *seed = seed
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
+    let word = *seed ^ (*seed >> 33);
+    ((word >> 40) as f32) / 16777216.0
+}
+
+// Fill w[off..off+n] with (2u-1)*scale; scale = f32(1/sqrt(fan_in)),
+// literals match ref.py exactly (fan_in 64 / 128 / 192).
+fn gen_mat(w: &mut [f32], off: usize, n: usize, scale: f32, seed: &mut u64) {
+    let mut i = 0;
+    while i < n {
+        w[off + i] = (2.0 * gen_u(seed) - 1.0) * scale;
+        i += 1;
+    }
+}
+
+fn gen_norm(w: &mut [f32], off: usize, n: usize, seed: &mut u64) {
+    let mut i = 0;
+    while i < n {
+        w[off + i] = 1.0 + 0.1 * (2.0 * gen_u(seed) - 1.0);
+        i += 1;
+    }
+}
+
+fn gen_weights() -> Vec<f32> {
+    let mut w = vec![0.0f32; W_SIZE];
+    let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+    let mut off = 0;
+    gen_mat(&mut w, off, EMB_SIZE, 0.125, &mut seed);
+    off += EMB_SIZE;
+    let mut li = 0;
+    while li < L {
+        gen_norm(&mut w, off, H, &mut seed); off += H;              // attn_norm
+        gen_mat(&mut w, off, NQ * D * H, 0.125, &mut seed); off += NQ * D * H;
+        gen_mat(&mut w, off, NKV * D * H, 0.125, &mut seed); off += NKV * D * H;
+        gen_mat(&mut w, off, NKV * D * H, 0.125, &mut seed); off += NKV * D * H;
+        gen_norm(&mut w, off, D, &mut seed); off += D;              // q_norm
+        gen_norm(&mut w, off, D, &mut seed); off += D;              // k_norm
+        gen_mat(&mut w, off, H * NQ * D, 0.088388346, &mut seed); off += H * NQ * D;
+        gen_norm(&mut w, off, H, &mut seed); off += H;              // ffn_norm
+        gen_mat(&mut w, off, I * H, 0.125, &mut seed); off += I * H;
+        gen_mat(&mut w, off, I * H, 0.125, &mut seed); off += I * H;
+        gen_mat(&mut w, off, H * I, 0.07216878, &mut seed); off += H * I;
+        li += 1;
+    }
+    gen_norm(&mut w, off, H, &mut seed); off += H;                  // output_norm
+    assert!(off == W_SIZE);
+    w
+}
+
+// THE matvec seam: y[0..rows] = W[off..off+rows*cols] (row-major
+// [out,in]) . x[0..cols]. Real model: dispatch on per-tensor type
+// (Q4_K/Q6_K x Q8_K) behind this signature; rows/cols runtime dims.
+fn matvec_into(w: &[f32], off: usize, x: &[f32], y: &mut [f32],
+               rows: usize, cols: usize) {
+    let mut r = 0;
+    while r < rows {
+        let mut acc = 0.0f32;
+        let mut c = 0;
+        while c < cols {
+            acc += w[off + r * cols + c] * x[c];
+            c += 1;
+        }
+        y[r] = acc;
+        r += 1;
+    }
+}
+
+// y[0..n] = rmsnorm(x[0..n], w[woff..woff+n]); x and y must not alias.
+fn rmsnorm_into(x: &[f32], w: &[f32], woff: usize, y: &mut [f32], n: usize) {
+    let mut ss = 0.0f32;
+    let mut i = 0;
+    while i < n {
+        ss += x[i] * x[i];
+        i += 1;
+    }
+    let inv = 1.0 / (ss / (n as f32) + 0.000001).sqrt();
+    i = 0;
+    while i < n {
+        y[i] = x[i] * w[woff + i] * inv;
+        i += 1;
+    }
+}
+
+// In-place per-head RMSNorm over D, shared weight (QK-norm).
+fn head_norm_inplace(v: &mut [f32], w: &[f32], woff: usize, nheads: usize) {
+    let mut head = vec![0.0f32; D];
+    let mut j = 0;
+    while j < nheads {
+        let mut d = 0;
+        while d < D {
+            head[d] = v[j * D + d];
+            d += 1;
+        }
+        let mut out = vec![0.0f32; D];
+        rmsnorm_into(&head, w, woff, &mut out, D);
+        d = 0;
+        while d < D {
+            v[j * D + d] = out[d];
+            d += 1;
+        }
+        j += 1;
+    }
+}
+
+// In-place NeoX rotate-half RoPE: pairs (i, i+D/2), theta=1e6.
+fn rope_inplace(v: &mut [f32], pos: usize, nheads: usize) {
+    let mut j = 0;
+    while j < nheads {
+        let base = j * D;
+        let mut i = 0;
+        while i < D / 2 {
+            let freq = (1000000.0f32).powf(-(2.0 * (i as f32)) / (D as f32));
+            let ang = (pos as f32) * freq;
+            let c = ang.cos();
+            let s = ang.sin();
+            let a = v[base + i];
+            let b = v[base + i + D / 2];
+            v[base + i] = a * c - b * s;
+            v[base + i + D / 2] = b * c + a * s;
+            i += 1;
+        }
+        j += 1;
+    }
+}
+
+fn main() {
+    assert!(NQ % NKV == 0);
+    let w = gen_weights();
+    let group = NQ / NKV;
+    let attn_scale = 1.0 / (D as f32).sqrt();
+
+    // KV cache [L][NKV][CTX][D] flat f32, K and V separate (DESIGN S5:
+    // scores/AV inner loops unit-stride in D; append strided, fine).
+    let mut kcache = vec![0.0f32; L * NKV * CTX * D];
+    let mut vcache = vec![0.0f32; L * NKV * CTX * D];
+
+    // Activation buffers, allocated once (no per-token allocation in
+    // the forward path except head_norm scratch -- see README).
+    let mut x = vec![0.0f32; H];
+    let mut h = vec![0.0f32; H];
+    let mut q = vec![0.0f32; NQ * D];
+    let mut k = vec![0.0f32; NKV * D];
+    let mut v = vec![0.0f32; NKV * D];
+    let mut attn = vec![0.0f32; NQ * D];
+    let mut proj = vec![0.0f32; H];
+    let mut gate = vec![0.0f32; I];
+    let mut up = vec![0.0f32; I];
+    let mut act = vec![0.0f32; I];
+    let mut logits = vec![0.0f32; V];
+    let mut scores = vec![0.0f32; CTX];
+    let mut p = vec![0.0f32; CTX];
+
+    let prompt = [3usize, 17, 42, 5];
+    let mut generated = vec![0usize; GEN];
+    let mut ngen = 0;
+    let mut pos = 0;
+    let mut tok = prompt[0];
+
+    // Prefill-as-decode + greedy loop: feed prompt, then feed each
+    // argmax back until GEN tokens generated (DESIGN S3/S7).
+    while ngen < GEN {
+        assert!(pos < CTX);
+        assert!(tok < V);
+        // Embedding lookup: tied row copy, no scale (trap #7). Real
+        // model: dequantize one Q6_K row into x here.
+        let mut i = 0;
+        while i < H {
+            x[i] = w[tok * H + i];
+            i += 1;
+        }
+
+        let mut li = 0;
+        while li < L {
+            // Weight cursor for this layer (layout at top of file).
+            let mut off = EMB_SIZE + li * LAYER_SIZE;
+            let attn_norm_off = off; off += H;
+            let wq_off = off; off += NQ * D * H;
+            let wk_off = off; off += NKV * D * H;
+            let wv_off = off; off += NKV * D * H;
+            let q_norm_off = off; off += D;
+            let k_norm_off = off; off += D;
+            let wo_off = off; off += H * NQ * D;
+            let ffn_norm_off = off; off += H;
+            let wgate_off = off; off += I * H;
+            let wup_off = off; off += I * H;
+            let wdown_off = off; off += H * I;
+            assert!(off == EMB_SIZE + (li + 1) * LAYER_SIZE);
+
+            rmsnorm_into(&x, &w, attn_norm_off, &mut h, H);
+            matvec_into(&w, wq_off, &h, &mut q, NQ * D, H);
+            matvec_into(&w, wk_off, &h, &mut k, NKV * D, H);
+            matvec_into(&w, wv_off, &h, &mut v, NKV * D, H);
+            head_norm_inplace(&mut q, &w, q_norm_off, NQ);   // before RoPE
+            head_norm_inplace(&mut k, &w, k_norm_off, NKV);
+            rope_inplace(&mut q, pos, NQ);
+            rope_inplace(&mut k, pos, NKV);                  // v NOT roped
+
+            let mut j = 0;
+            while j < NKV {
+                let base = ((li * NKV + j) * CTX + pos) * D;
+                let mut d = 0;
+                while d < D {
+                    kcache[base + d] = k[j * D + d];
+                    vcache[base + d] = v[j * D + d];
+                    d += 1;
+                }
+                j += 1;
+            }
+
+            j = 0;
+            while j < NQ {
+                let kv = j / group;  // GQA contiguous grouping (trap #5)
+                let kbase = (li * NKV + kv) * CTX * D;
+                let mut mx = -1000000.0f32;
+                let mut s = 0;
+                while s <= pos {  // causal by construction, no mask
+                    let mut dot = 0.0f32;
+                    let mut d = 0;
+                    while d < D {
+                        dot += q[j * D + d] * kcache[kbase + s * D + d];
+                        d += 1;
+                    }
+                    scores[s] = dot * attn_scale;
+                    if scores[s] > mx {
+                        mx = scores[s];
+                    }
+                    s += 1;
+                }
+                let mut denom = 0.0f32;
+                s = 0;
+                while s <= pos {
+                    p[s] = (scores[s] - mx).exp();
+                    denom += p[s];
+                    s += 1;
+                }
+                let mut d = 0;
+                while d < D {
+                    attn[j * D + d] = 0.0;
+                    d += 1;
+                }
+                s = 0;
+                while s <= pos {
+                    let ps = p[s] / denom;
+                    d = 0;
+                    while d < D {
+                        attn[j * D + d] += ps * vcache[kbase + s * D + d];
+                        d += 1;
+                    }
+                    s += 1;
+                }
+                j += 1;
+            }
+
+            matvec_into(&w, wo_off, &attn, &mut proj, H, NQ * D);
+            i = 0;
+            while i < H {
+                x[i] += proj[i];
+                i += 1;
+            }
+
+            rmsnorm_into(&x, &w, ffn_norm_off, &mut h, H);
+            matvec_into(&w, wgate_off, &h, &mut gate, I, H);
+            matvec_into(&w, wup_off, &h, &mut up, I, H);
+            i = 0;
+            while i < I {
+                act[i] = (gate[i] / (1.0 + (-gate[i]).exp())) * up[i];
+                i += 1;
+            }
+            matvec_into(&w, wdown_off, &act, &mut proj, H, I);
+            i = 0;
+            while i < H {
+                x[i] += proj[i];
+                i += 1;
+            }
+            li += 1;
+        }
+
+        // Final norm + tied output projection (emb rows as Wout).
+        let output_norm_off = EMB_SIZE + L * LAYER_SIZE;
+        rmsnorm_into(&x, &w, output_norm_off, &mut h, H);
+        matvec_into(&w, 0, &h, &mut logits, V, H);
+
+        // Argmax, first-max tie-break; also report top2 for gap check.
+        let mut best = 0;
+        let mut top2 = -1000000.0f32;
+        i = 1;
+        while i < V {
+            if logits[i] > logits[best] {
+                top2 = logits[best];
+                best = i;
+            } else if logits[i] > top2 {
+                top2 = logits[i];
+            }
+            i += 1;
+        }
+        println!("step {} {} {} {:.10} {:.10}", pos, tok, best,
+                 logits[best], top2);
+        i = 0;
+        while i < V {
+            println!("vals logits {} {} {:.10}", pos, i, logits[i]);
+            i += 1;
+        }
+
+        pos += 1;
+        if pos >= PROMPT_LEN {
+            generated[ngen] = best;
+            ngen += 1;
+            tok = best;
+        } else {
+            tok = prompt[pos];
+        }
+    }
+
+    let mut i = 0;
+    while i < GEN {
+        println!("gen {} {}", i, generated[i]);
+        i += 1;
+    }
+}

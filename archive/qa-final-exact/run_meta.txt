@@ -1,0 +1,5 @@
+date_ist=2026-12-27T03:56:40+02:00
+host=htch-runtime nproc=4 loadavg=1.22 2.02 1.81 6/475 23119
+bin=/home/hatch/workspace/llm-rattle-tier0/engine-v12/engine_v12 sha256=098a42275a598c56f2fc86fc44d5068533e01d1f681a60116f53008154956515
+model=/home/hatch/workspace/models/Qwen3-0.6B-Q4_K_M.gguf sha256=ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
+pinning=taskset -c 3 [VM t1] greedy temp=0 defaults prefill=repack chunk=auto128 attn=w (exact-order scalar dot + SIMD weighted-V, bit-identical path)

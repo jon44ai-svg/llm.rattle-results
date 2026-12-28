@@ -1,0 +1,9 @@
+PASS H1 gen=[63, 63, 63, 63, 63, 63, 63, 63] diff=0.0 positions=20
+PASS H2 restore diff=0.0 conv-zeroed diff=1.089e+01 pos-reset diff=1.054e+00
+PASS H3 fused-vs-separate diff=0.0
+PASS H4 pre diff=0.0 at-t diff=8.925e+00 token0->last diff=4.639e+00
+PASS H5 kinds=LLLFLLLF state@12=4224 floats formula=4224
+PASS H6 9/9 named rejects: missing=missing tensor blk.0.ssm_a; extra=unexpected tensor blk.0.ffn_norm.weight; wrong-shape=tensor blk.3.attn_q.weight shape (127, 32) expected (128, 32); fused+separate-linear=blk.0.attn_qkv_gate and attn_qkv both present (ambiguous); fused+separate-beta=blk.0.ssm_beta_alpha and ssm_beta both present (ambiguous); fused+separate-full=blk.3.attn_qkv and attn_q both present (ambiguous); linear-set-on-full=unexpected tensor blk.3.ssm_a; full-set-on-linear=unexpected tensor blk.0.attn_q_norm.weight; rope-section-4th=rope.dimension_sections[3] nonzero unsupported (3-axis IMROPE only)
+PASS H7 reset/interleaved diff=0.0
+PASS H8 finite untied-ok repeat diff=0.0 median step 7.93 ms [VM t1]
+total 3.87s ALL PASS

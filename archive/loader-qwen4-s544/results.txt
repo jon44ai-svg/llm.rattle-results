@@ -1,0 +1,13 @@
+  bindings=166 kernels=['f32_matvec', 'f32_param', 'logits_matvec', 'q4k_expert_matvec', 'q4k_matvec', 'q6k_expert_matvec', 'q6k_matvec'] total=19899840 repack=10528512 manifest=17f661cfae60
+PASS H1 base fused MoE binds once, dispatches, repack+mmap=total
+  strict error: no rattle kernel yet for Q5_K (s321), Q8_0 (s322); strict plan rejects (allow_mi... blocked={'output.weight': 'logits_matvec', 'blk.0.attn_qkv_gate.weight': 'q5k_matvec'}
+PASS H2 Q5_K+Q8_0 strict rejects named, allow_missing flags blocked
+  active base=13780416 ple+mtp=13994432 untied=13780626 dense=12686784 total_base=19899840
+PASS H3 decode active bytes exact (base / PLE+MTP / untied / dense)
+  shard bytes N=4: [4974944, 4974944, 4974976, 4974976] dormant=27 tensors
+PASS H4 shard partition exact/balanced/order-independent, N fence
+  bindings=814 total=96955584 active=66358464 ratio=0.684
+PASS H5 40-layer shape plans, 30L/10F, active identity holds
+  plan median 4.60 ms over 21, loadavg=(2.9580078125, 3.99560546875, 4.669921875)
+PASS H6 invalid arch propagates named; plan cost < 1s [VM t1]
+6/6 cases pass

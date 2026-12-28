@@ -1,0 +1,7 @@
+cpu_path avx2
+dispatch rc_ok=0 rc_bad_type=-1 rc_bad_shape=-2
+q8_scalar_vs_dispatch_bitwise identical
+dequant bit-identical to gguf-py: 2097152/2097152 elem (8192 blocks)
+f32 matvec vs f64 oracle (64x1024): max abs err 4.859e-05, max rel err 1.392e-06
+q8 matvec vs f32 matvec: rms rel err 0.00188
+ALL GATES PASS

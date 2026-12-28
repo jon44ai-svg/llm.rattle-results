@@ -1,0 +1,13 @@
+built kvauto 870496 B, 1 simplify note
+s518 sweep pp64/gen32 [VM t1] loadavg=(10.64599609375, 5.9638671875, 5.1669921875)
+temp=0.7 k=20 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=60.3s loadavg1=11.10
+temp=0.7 k=20 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=63.9s loadavg1=4.25
+temp=0.7 k=20 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=41.2s loadavg1=2.88
+temp=0.7 k=20 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=17.4s loadavg1=3.35
+temp=0.7 k=20 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=14.5s loadavg1=3.89
+temp=0.7 k=20 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=16.9s loadavg1=3.68
+temp=0.7 k=20 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=16.2s loadavg1=4.35
+temp=0.7 k=20 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=12.8s loadavg1=4.22
+temp=0.7 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=37.3s loadavg1=2.16
+temp=0.7 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=41.7s loadavg1=1.19
+temp=1.0 k=40 seed=0 debug=0 rc=0 gen=32 sha=9b8559d9455b wall=45.5s loadavg1=2.87

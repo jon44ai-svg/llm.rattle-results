@@ -1,0 +1,13 @@
+  bindings=177 kernels=['embedding_gather', 'f32_matvec', 'f32_param', 'ple_gather', 'q4k_expert_matvec', 'q4k_matvec', 'q6k_expert_matvec', 'q6k_matvec'] total_weight_bytes=9475776 manifest=2f1f5cf5ff7f
+PASS H1 base fused MoE+PLE binds once, schedules LLLFLLLF
+  dormant=1020928 active=6311616 total=7332544
+PASS H2 separate+dense+noPLE+MTP dormant, untied logits
+PASS H3 manifest/schedule order-independent, repeatable, no mutation
+  total=10877248 global=359424 expert_tensors=18
+PASS H4 byte accounting exact, expert slices exact
+  state_f32=2658304 state_f16=1609728 kv_per_full=1048576 indexer=65536 gdn=65536 conv=6144
+PASS H5 state formulas exact at ctx=1024, kv f16 halves KV only
+PASS H6 engine fences stricter than validator reject named
+  plan median 4.93 ms over 21 [VM t1], loadavg (3.19384765625, 5.265625, 5.17138671875)
+PASS H7 invalid arch propagates named; plan cost [VM t1]
+s543 gate: 7/7 cases pass [VM t1]

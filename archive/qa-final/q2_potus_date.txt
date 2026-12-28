@@ -1,0 +1,86 @@
+config H=1024 L=28 NQ=16 NKV=8 D=128 I=3072 V=151936 tied=true bos=none eos=151645
+tokenizer vocab=151936 merges=151387 im_start=151644 im_end=151645 think=151667 think_end=151668 endoftext=151643 stops=151645,151643 build_s=0.473
+prompt source=chatml prompt_len=62 gen_count=64 temp=0.000 top_k=0 seed=11400714819323198485 prefill_mode=repack attn=simd debug=false
+prompt_ids 151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,11201,594,2400,374,220,17,21,12,16,17,12,17,15,17,21,13,151645,198,151644,872,198,15191,374,279,4795,315,279,3639,4180,320,47,1793,2034,11843,151645,198,151644,77091,198,151667,271,151668,271
+weights mode=repack q4_tensors=168 q6_tensors=29 fallback=0 orig_bytes=390491136 repacked_bytes=457668608 fallback_bytes=0 arena_bytes=0 resident_bytes=457668608 repack_s=2.725 load_s=3.547
+rss stage=after_load rss_kb=455196 hwm_kb=475632
+v12 attn=simd debug=false chunk=128 rope_table_bytes=64512
+chunk pos=0 n=62 t=64 phase=prefill ms=2169.0 next=785
+rss stage=after_prefill rss_kb=472108 hwm_kb=476508
+step pos=62 tok=785 phase=decode ms=81.7 next=4795
+step pos=63 tok=4795 phase=decode ms=33.0 next=315
+step pos=64 tok=315 phase=decode ms=82.0 next=279
+step pos=65 tok=279 phase=decode ms=87.2 next=3639
+step pos=66 tok=3639 phase=decode ms=29.9 next=4180
+step pos=67 tok=4180 phase=decode ms=58.3 next=374
+step pos=68 tok=374 phase=decode ms=30.5 next=5023
+step pos=69 tok=5023 phase=decode ms=30.3 next=3070
+step pos=70 tok=3070 phase=decode ms=58.0 next=18234
+step pos=71 tok=18234 phase=decode ms=30.6 next=3339
+step pos=72 tok=3339 phase=decode ms=58.3 next=334
+step pos=73 tok=334 phase=decode ms=32.2 next=13
+step pos=74 tok=13 phase=decode ms=61.1 next=1634
+step pos=75 tok=1634 phase=decode ms=31.1 next=315
+step pos=76 tok=315 phase=decode ms=30.7 next=279
+step pos=77 tok=279 phase=decode ms=61.1 next=5535
+step pos=78 tok=5535 phase=decode ms=30.6 next=1995
+step pos=79 tok=1995 phase=decode ms=58.2 next=2500
+step pos=80 tok=2500 phase=decode ms=29.9 next=11
+step pos=81 tok=11 phase=decode ms=58.8 next=566
+step pos=82 tok=566 phase=decode ms=30.6 next=702
+step pos=83 tok=702 phase=decode ms=30.6 next=1012
+step pos=84 tok=1012 phase=decode ms=54.6 next=13480
+step pos=85 tok=13480 phase=decode ms=32.3 next=438
+step pos=86 tok=438 phase=decode ms=57.4 next=279
+step pos=87 tok=279 phase=decode ms=31.1 next=4795
+step pos=88 tok=4795 phase=decode ms=73.9 next=2474
+step pos=89 tok=2474 phase=decode ms=30.8 next=220
+step pos=90 tok=220 phase=decode ms=84.4 next=17
+step pos=91 tok=17 phase=decode ms=80.2 next=15
+step pos=92 tok=15 phase=decode ms=30.5 next=16
+step pos=93 tok=16 phase=decode ms=61.2 next=22
+step pos=94 tok=22 phase=decode ms=32.2 next=13
+step pos=95 tok=13 phase=decode ms=31.7 next=151645
+gen 0 785
+gen 1 4795
+gen 2 315
+gen 3 279
+gen 4 3639
+gen 5 4180
+gen 6 374
+gen 7 5023
+gen 8 3070
+gen 9 18234
+gen 10 3339
+gen 11 334
+gen 12 13
+gen 13 1634
+gen 14 315
+gen 15 279
+gen 16 5535
+gen 17 1995
+gen 18 2500
+gen 19 11
+gen 20 566
+gen 21 702
+gen 22 1012
+gen 23 13480
+gen 24 438
+gen 25 279
+gen 26 4795
+gen 27 2474
+gen 28 220
+gen 29 17
+gen 30 15
+gen 31 16
+gen 32 22
+gen 33 13
+gen 34 151645
+text_begin
+The President of the United States is currently **Donald Trump**. As of the latest information available, he has been serving as the President since 2017.
+text_end
+checksum 0.0000000000
+timing prefill_tokens=62 prefill_s=2.169 prefill_tok_s=28.58 decode_steps=34 decode_s=1.635 decode_tok_s=20.80 total_s=3.808
+quant calls=10787 blocks=75404 total_ms=76.237 ns_per_block=1011.0 ms_per_step=0.7941 share_of_step_pct=2.004
+rss stage=end rss_kb=479724 hwm_kb=479724
+done gen=35

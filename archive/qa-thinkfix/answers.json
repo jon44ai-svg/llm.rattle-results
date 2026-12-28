@@ -1,0 +1,73 @@
+{
+  "model": "Qwen3-0.6B",
+  "quant": "Q4_K_M",
+  "hardware": "VM t1 (taskset -c 3, engine_thinkfix = engine-v12 + think-mask fix, defaults repack/simd, greedy)",
+  "engine": "llm.rattle engine-v12+thinkfix (qa-thinkfix)",
+  "answers": {
+    "capital-of-france": {
+      "text": "The capital of France is **Paris**.",
+      "prefill_tok_s": 29.08,
+      "generation_tok_s": 32.26,
+      "prompt_tokens": 40,
+      "generated_tokens": 10,
+      "log": "q1_capital_emptythink.txt",
+      "think_start_emitted": false,
+      "think_start_index": null,
+      "think_end_emitted": false,
+      "think_end_index": null,
+      "eos_emitted": true
+    },
+    "potus": {
+      "text": "The President of the United States is currently **Donald Trump**. As of the latest information available, he has been serving as the President since 2017.",
+      "prefill_tok_s": 33.35,
+      "generation_tok_s": 18.54,
+      "prompt_tokens": 62,
+      "generated_tokens": 35,
+      "log": "q2_potus_date.txt",
+      "think_start_emitted": false,
+      "think_start_index": null,
+      "think_end_emitted": false,
+      "think_end_index": null,
+      "eos_emitted": true
+    },
+    "js-vs-ts": {
+      "text": "\nOkay, the user is asking about the difference between JavaScript and TypeScript. Let me start by recalling what I know about both languages.\n\nFirst, JavaScript is a client-side scripting language used for web development. It's widely used and has a lot of built-in features. TypeScript is a superset of JavaScript, which means it's a more powerful language that adds features like type checking and better syntax. So, the main difference is that TypeScript is a superset, allowing more advanced features.\n\nI should mention that JavaScript is more flexible and has a lot of features, while TypeScript adds type checking and better syntax. Also, TypeScript is used in modern web development, especially with frameworks like React and Angular. It's also used in enterprise applications.\n\nWait, are there any other differences? Maybe TypeScript has a more robust type system and better support for functional programming. Also, TypeScript is compiled to JavaScript, so it's compatible with existing code. I should make sure to highlight these points clearly.\n\nI need to structure the answer so it's easy to read. Start with the main difference: TypeScript is a superset. Then explain the added features. Mention the use cases in web development and enterprise applications. Also, note that TypeScript is not a full superset, but a more powerful language. That way, the user gets a comprehensive answer.\n\n\nThe main difference between JavaScript and TypeScript is that **JavaScript** is a **client-side scripting language** used for web development, while **TypeScript** is a **superset of JavaScript** that adds **type checking** and **more advanced features**. Here's a breakdown:\n\n### Key Differences:\n1. **Type Checking**:  \n   TypeScript adds type annotations and ensures that code is written with **correct data types** at compile time, preventing errors like type mismatches.\n\n2. **Syntax**:  \n   TypeScript has a **more robust syntax** and supports **functional programming** features (e.g., arrow functions, default parameters) that JavaScript does not.\n\n3. **Use Case**:  \n   - **JavaScript** is widely used for web development (e.g., HTML, CSS, and client-side apps).  \n   - **TypeScript** is preferred in modern web development (e.g., React, Angular) and for enterprise applications due to its type safety and scalability.\n\n4. **Compilation**:  \n   TypeScript is **compiled to JavaScript**, so it works with existing code but may require additional tools (e.g., TypeScript compiler).\n\n### Summary:\n- **JavaScript** is flexible and widely used.  \n",
+      "prefill_tok_s": 21.28,
+      "generation_tok_s": 19.33,
+      "prompt_tokens": 38,
+      "generated_tokens": 512,
+      "log": "q3_js_ts_think512.txt",
+      "think_start_emitted": true,
+      "think_start_index": 0,
+      "think_end_emitted": true,
+      "think_end_index": 268,
+      "eos_emitted": false
+    },
+    "date-dd-mm-yyyy": {
+      "text": "26-12-2026",
+      "prefill_tok_s": 31.65,
+      "generation_tok_s": 20.69,
+      "prompt_tokens": 62,
+      "generated_tokens": 11,
+      "log": "q4_date_date.txt",
+      "think_start_emitted": false,
+      "think_start_index": null,
+      "think_end_emitted": false,
+      "think_end_index": null,
+      "eos_emitted": true
+    },
+    "sqrt-of-i": {
+      "text": "\nOkay, so I need to find the square root of the imaginary unit i. Let me start by recalling what i is. The imaginary unit i is defined as the square root of -1, right? So, i = √(-1). \n\nNow, the question is asking for the square root of i. Let me think. If i is equal to √(-1), then taking the square root of both sides would give me √(i) = √(√(-1)). Wait, but that seems a bit confusing. Maybe I should approach this differently.\n\nI remember that when dealing with complex numbers, sometimes you can express them in polar form. The complex number i can be written as 0 + 1i, which has a magnitude of 1 and an angle of 90 degrees (or π/2 radians). The general formula for a complex number in polar form is a(cosθ + b sinθ), where a is the magnitude and θ is the angle. In this case, a = 1 and θ = π/2.\n\nTo find the square root of a complex number in polar form, you can use the formula: √(r(cosθ + i sinθ)) = r^(1/2)(cos(θ/2) + i sin(θ/2)). So, applying this to our case, r = 1, θ = π/2. Therefore, the square root would be 1^(1/2)(cos(π/4) + i sin(π/4)).\n\nCalculating the cosine and sine of π/4, we get cos(π/4) = √2/2 and sin(π/4) = √2/2. Therefore, the square root of i is √2/2 + i√2/2. \n\nAlternatively, if I consider the square root of i directly, since i is a complex number, taking the square root of it would involve both real and imaginary parts. Let me verify this. Let me suppose that √i = a + bi, where a and b are real numbers. Then, squaring both sides gives:\n\n(a + bi)^2 = a^2 - b^2 + 2abi.\n\nThis should equal the original complex number i, which is 0 + 1i. Therefore, equating the real and imaginary parts:\n\na^2 - b^2 = 0 (real part)\n2ab = ",
+      "prefill_tok_s": 23.58,
+      "generation_tok_s": 18.65,
+      "prompt_tokens": 41,
+      "generated_tokens": 512,
+      "log": "q5_sqrt_i_think512.txt",
+      "think_start_emitted": true,
+      "think_start_index": 0,
+      "think_end_emitted": false,
+      "think_end_index": null,
+      "eos_emitted": false
+    }
+  }
+}

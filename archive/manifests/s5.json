@@ -1,0 +1,613 @@
+{
+ "slice": "S5",
+ "kanban": "s668",
+ "base": "dcb1c8e",
+ "moved": [
+  "arch-audit",
+  "arch-qwen38",
+  "audit-false-sharing-s491",
+  "audit-i16-s488",
+  "audit-loader-metadata-s529",
+  "audit-proved-q4k-s507",
+  "audit-proved-sampler-topk-s513",
+  "audit-q6k-ci-s508",
+  "audit-tokenizer-added-s532",
+  "audit-tokenizer-byte-fallback-s533",
+  "audit-tokenizer-chat-template-s534",
+  "colab-cache-manifest-s557",
+  "correctness-arch-synthetic-s519",
+  "correctness-kl-outliers-s514",
+  "correctness-qwen38",
+  "correctness-sampler-s518",
+  "docs-bench-method-audit-s548",
+  "fuzz-gguf-s528",
+  "handoffs",
+  "hybrid-engine-s542",
+  "hybrid-s436",
+  "kernel-q4-roofline-s479",
+  "kernels-moe",
+  "kernels-q5k",
+  "kernels-q8",
+  "loader-mmap-s530",
+  "loader-qwen35",
+  "loader-qwen38",
+  "loader-qwen38-s543",
+  "loader-qwen4",
+  "loader-qwen4-s544",
+  "moe-cache-sim-s538",
+  "moe-q4-probe-s540",
+  "moe-q6-probe-s541",
+  "moe-topk-s539",
+  "probe-sampler-topp-s536",
+  "profile",
+  "profile2",
+  "q6k-only-s441",
+  "qa-final",
+  "qa-final-exact",
+  "qa-qwen35-s108",
+  "qa-thinkfix",
+  "quality-kl",
+  "qwen4-synth-s115",
+  "runtime-keepalive-s97",
+  "runtime-stop-s100",
+  "sampler-repetition-s537",
+  "sampler-temp-kl-s535",
+  "tokenizer-fix",
+  "tokenizer-golden",
+  "tokenizer-golden-s517",
+  "tokenizer-qwen35",
+  "tokenizer-qwen4-s545",
+  "transformer",
+  "transformer-s0",
+  "transformer-s1"
+ ],
+ "dropped": [
+  "fuzz-tokenizer",
+  "qa-bench"
+ ],
+ "excluded": [
+  "vnni-prefill"
+ ],
+ "files": 371,
+ "lines": 78105,
+ "pointer_files": {
+  "README.md": 5,
+  "docs/CPU-LLMS-IDEAS.md": 1,
+  "docs/DEAD-ENDS.md": 3,
+  "docs/OVERNIGHT-2026-12-26.md": 3,
+  "docs/THREADPOOL-DESIGN.md": 1,
+  "docs/design/qwen4-expert-shelf/README.md": 1,
+  "engine-synth/gen_gguf.py": 1,
+  "kernels/ref/elementwise.py": 1,
+  "kernels/ref/matvec.py": 1,
+  "perf-attention/attn_ref.py": 1,
+  "qa-bench/QA-FIX-2026-12-27.md": 1,
+  "tools/check_threadpool_audit.py": 1,
+  "docs/INDEX.md": 10
+ },
+ "remaining_live_dirs": [
+  "archive",
+  "bench-actions",
+  "bench-fair6",
+  "bench-perplexity",
+  "bench-qa",
+  "bench-runpod",
+  "crates",
+  "docs",
+  "engine-synth",
+  "engine-v15",
+  "engine-v17",
+  "engine-v19-kvauto",
+  "engine-v19-kvauto-decode2",
+  "engine-v20-vnni",
+  "fuzz-gguf",
+  "fuzz-tokenizer",
+  "kernels",
+  "loader",
+  "notebooks",
+  "perf-attention",
+  "perf-vnni-decode",
+  "proof-f32",
+  "proof-q8quant",
+  "proof-repack",
+  "proof-rmsnorm",
+  "proof-softmax",
+  "proved-attn-softmax-scope-s510",
+  "proved-loader-gguf-s512",
+  "proved-q8k-lemmas-s509",
+  "proved-tokenizer-bpe-s511",
+  "qa-bench",
+  "sampler",
+  "tokenizer",
+  "tools",
+  "vnni-prefill"
+ ],
+ "verdicts": {
+  "arch-audit": {
+   "files": 3,
+   "lines": 288,
+   "verdict": "moved",
+   "mentions": 6,
+   "ci": [],
+   "open_rows": []
+  },
+  "arch-qwen38": {
+   "files": 4,
+   "lines": 629,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-false-sharing-s491": {
+   "files": 3,
+   "lines": 331,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-i16-s488": {
+   "files": 3,
+   "lines": 342,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-loader-metadata-s529": {
+   "files": 4,
+   "lines": 871,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-proved-q4k-s507": {
+   "files": 1,
+   "lines": 84,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-proved-sampler-topk-s513": {
+   "files": 3,
+   "lines": 213,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-q6k-ci-s508": {
+   "files": 3,
+   "lines": 377,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-tokenizer-added-s532": {
+   "files": 3,
+   "lines": 301,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-tokenizer-byte-fallback-s533": {
+   "files": 3,
+   "lines": 251,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "audit-tokenizer-chat-template-s534": {
+   "files": 3,
+   "lines": 446,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "colab-cache-manifest-s557": {
+   "files": 2,
+   "lines": 397,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "correctness-arch-synthetic-s519": {
+   "files": 3,
+   "lines": 524,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "correctness-kl-outliers-s514": {
+   "files": 3,
+   "lines": 258,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "correctness-qwen38": {
+   "files": 7,
+   "lines": 1032,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "correctness-sampler-s518": {
+   "files": 9,
+   "lines": 884,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "docs-bench-method-audit-s548": {
+   "files": 4,
+   "lines": 2618,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "fuzz-gguf-s528": {
+   "files": 4,
+   "lines": 3333,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "fuzz-tokenizer": {
+   "files": 6,
+   "lines": 415,
+   "verdict": "dropped: CI-live, keep-listed",
+   "mentions": 9,
+   "ci": [
+    ".github/workflows/ci.yml"
+   ],
+   "open_rows": []
+  },
+  "handoffs": {
+   "files": 1,
+   "lines": 57,
+   "verdict": "moved",
+   "mentions": 3,
+   "ci": [],
+   "open_rows": []
+  },
+  "hybrid-engine-s542": {
+   "files": 4,
+   "lines": 717,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "hybrid-s436": {
+   "files": 3,
+   "lines": 651,
+   "verdict": "moved",
+   "mentions": 4,
+   "ci": [],
+   "open_rows": []
+  },
+  "kernel-q4-roofline-s479": {
+   "files": 9,
+   "lines": 1579,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "kernels-moe": {
+   "files": 12,
+   "lines": 1322,
+   "verdict": "moved",
+   "mentions": 6,
+   "ci": [],
+   "open_rows": []
+  },
+  "kernels-q5k": {
+   "files": 11,
+   "lines": 889,
+   "verdict": "moved",
+   "mentions": 3,
+   "ci": [],
+   "open_rows": []
+  },
+  "kernels-q8": {
+   "files": 13,
+   "lines": 929,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-mmap-s530": {
+   "files": 5,
+   "lines": 872,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-qwen35": {
+   "files": 4,
+   "lines": 818,
+   "verdict": "moved",
+   "mentions": 5,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-qwen38": {
+   "files": 4,
+   "lines": 1298,
+   "verdict": "moved",
+   "mentions": 4,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-qwen38-s543": {
+   "files": 4,
+   "lines": 524,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-qwen4": {
+   "files": 4,
+   "lines": 1159,
+   "verdict": "moved",
+   "mentions": 4,
+   "ci": [],
+   "open_rows": []
+  },
+  "loader-qwen4-s544": {
+   "files": 4,
+   "lines": 588,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "moe-cache-sim-s538": {
+   "files": 5,
+   "lines": 760,
+   "verdict": "moved",
+   "mentions": 2,
+   "ci": [],
+   "open_rows": []
+  },
+  "moe-q4-probe-s540": {
+   "files": 8,
+   "lines": 781,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "moe-q6-probe-s541": {
+   "files": 8,
+   "lines": 853,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "moe-topk-s539": {
+   "files": 8,
+   "lines": 1008,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "probe-sampler-topp-s536": {
+   "files": 3,
+   "lines": 310,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "profile": {
+   "files": 20,
+   "lines": 6635,
+   "verdict": "moved",
+   "mentions": 26,
+   "ci": [],
+   "open_rows": []
+  },
+  "profile2": {
+   "files": 19,
+   "lines": 5209,
+   "verdict": "moved",
+   "mentions": 12,
+   "ci": [],
+   "open_rows": []
+  },
+  "q6k-only-s441": {
+   "files": 5,
+   "lines": 726,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "qa-bench": {
+   "files": 13,
+   "lines": 1328,
+   "verdict": "dropped: CI-live, keep-listed",
+   "mentions": 14,
+   "ci": [
+    ".github/workflows/ci.yml"
+   ],
+   "open_rows": []
+  },
+  "qa-final": {
+   "files": 22,
+   "lines": 2163,
+   "verdict": "moved",
+   "mentions": 10,
+   "ci": [],
+   "open_rows": []
+  },
+  "qa-final-exact": {
+   "files": 22,
+   "lines": 2031,
+   "verdict": "moved",
+   "mentions": 5,
+   "ci": [],
+   "open_rows": []
+  },
+  "qa-qwen35-s108": {
+   "files": 6,
+   "lines": 978,
+   "verdict": "moved",
+   "mentions": 2,
+   "ci": [],
+   "open_rows": []
+  },
+  "qa-thinkfix": {
+   "files": 31,
+   "lines": 12329,
+   "verdict": "moved",
+   "mentions": 6,
+   "ci": [],
+   "open_rows": []
+  },
+  "quality-kl": {
+   "files": 18,
+   "lines": 1866,
+   "verdict": "moved",
+   "mentions": 6,
+   "ci": [],
+   "open_rows": []
+  },
+  "qwen4-synth-s115": {
+   "files": 7,
+   "lines": 1268,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "runtime-keepalive-s97": {
+   "files": 3,
+   "lines": 374,
+   "verdict": "moved",
+   "mentions": 1,
+   "ci": [],
+   "open_rows": []
+  },
+  "runtime-stop-s100": {
+   "files": 3,
+   "lines": 587,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "sampler-repetition-s537": {
+   "files": 3,
+   "lines": 343,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "sampler-temp-kl-s535": {
+   "files": 3,
+   "lines": 332,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "tokenizer-fix": {
+   "files": 7,
+   "lines": 8816,
+   "verdict": "moved",
+   "mentions": 4,
+   "ci": [],
+   "open_rows": []
+  },
+  "tokenizer-golden": {
+   "files": 4,
+   "lines": 1084,
+   "verdict": "moved",
+   "mentions": 6,
+   "ci": [],
+   "open_rows": []
+  },
+  "tokenizer-golden-s517": {
+   "files": 4,
+   "lines": 2333,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "tokenizer-qwen35": {
+   "files": 3,
+   "lines": 465,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "tokenizer-qwen4-s545": {
+   "files": 4,
+   "lines": 601,
+   "verdict": "moved",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  },
+  "transformer": {
+   "files": 1,
+   "lines": 443,
+   "verdict": "moved",
+   "mentions": 30,
+   "ci": [],
+   "open_rows": []
+  },
+  "transformer-s0": {
+   "files": 5,
+   "lines": 502,
+   "verdict": "moved",
+   "mentions": 4,
+   "ci": [],
+   "open_rows": []
+  },
+  "transformer-s1": {
+   "files": 6,
+   "lines": 726,
+   "verdict": "moved",
+   "mentions": 15,
+   "ci": [],
+   "open_rows": []
+  },
+  "vnni-prefill": {
+   "files": 9,
+   "lines": 673,
+   "verdict": "excluded: post-pin open lane, keep-listed",
+   "mentions": 0,
+   "ci": [],
+   "open_rows": []
+  }
+ },
+ "colab": "validate_manifest.py dependency re-verified false: no live reader outside colab-cache-manifest-s557 itself (grep whole live tree); loaders s543/s544 only sys.path ../loader-qwen38|qwen4 (moved together, sibling preserved) and ../loader/gguf (keep). Moved, removed from keep-list; no fold into tools/ needed.",
+ "codegraph": "telemetry off, 772 indexed, 116 files in candidate dirs, external dependents only tokenizer-golden-s517 (2 imports) + tokenizer-qwen4-s545 (9 calls), both grep-verified symbol collisions, no textual refs"
+}

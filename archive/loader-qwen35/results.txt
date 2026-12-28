@@ -1,0 +1,12 @@
+PASS H1 coherent hybrid fused accepts, config echoes
+PASS H2 separate linear forms accept; fused full qkv accepts
+PASS H2 fused+separate coexistence rejects ambiguous
+PASS H3 layer-kind mismatches reject
+PASS H3 recurrent_layers overrides interval; bad arrays reject
+PASS H4 metadata strictness rejects
+PASS H5 unknown keys / extras / wrong types reject, zero silent
+PASS H5 shape policy: quantized ne0 % 256 rejects
+PASS H6 nextn/MTP shape accepts and fences
+PASS H7 untied accepts; tokenizer fences reject
+PASS format errors surface as Qwen35Error, not tracebacks
+s106 gate: 11/11 cases pass [VM t1]

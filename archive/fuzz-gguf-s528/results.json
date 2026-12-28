@@ -1,0 +1,2855 @@
+[
+ {
+  "name": "base",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "base-gen8",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=8"
+ },
+ {
+  "name": "trunc-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-2",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-3",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.17,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-4",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-5",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-7",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-8",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-11",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-12",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-15",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-16",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-23",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-24",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-25",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-31",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-32",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-33",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-100",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-500",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.28,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-1000",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-2000",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-4000",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-5311",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-5312",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-5313",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-6000",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-8000",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-76080",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-152160",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-228240",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-303296",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-304220",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-304287",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-304288",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-304289-pad",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "trunc-304319-pad",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.27,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "tcount-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: missing tensor token_embd.weight"
+ },
+ {
+  "name": "tcount-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "tcount-plus1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "kvcount-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "kvcount-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "kvcount-plus1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "keylen-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "keylen-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "archlen-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "archlen-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "counts-swapped",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-4",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-999",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-4294967295",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "version-2",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.21,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "magic-lower",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "magic-nul",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-type-0",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-1",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-2",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-3",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-4",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-5",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-6",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.2,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-7",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-8",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-10",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-11",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-12",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.13,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-type-13",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-type-14",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-type-99",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-arr-elem-0",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.04,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-1",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-2",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-3",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.17,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-4",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-5",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-6",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-7",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.2,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-8",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-10",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-11",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.17,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-12",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-13-empty",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-13-one",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-arr-elem-99-empty",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "meta-arr-elem-99-one",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "meta-arr-count-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tensor blk.0.ffn_down.weight has ggml type 0, engine dispatches only Q4_K(12)/Q6_K(14) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 u"
+ },
+ {
+  "name": "matvec-type-1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tensor blk.0.ffn_down.weight has ggml type 1, engine dispatches only Q4_K(12)/Q6_K(14) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 u"
+ },
+ {
+  "name": "matvec-type-2",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-3",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-4",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-5",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-6",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-7",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-8",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tensor blk.0.ffn_down.weight has ggml type 8, engine dispatches only Q4_K(12)/Q6_K(14) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 u"
+ },
+ {
+  "name": "matvec-type-9",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-10",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.04,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-11",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-12",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "matvec-type-13",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-14",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "matvec-type-15",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-16",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-17",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-18",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-19",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-type-20",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-0",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "norm-type-1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-2",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-3",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-4",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-5",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-6",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-7",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-8",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-9",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-10",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-11",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-12",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tensor output_norm.weight has ggml type 12, engine dispatches only F32(0) here (F32 norms / Q4_K+Q6_K matvec; Q8_0/F16 unsupported)"
+ },
+ {
+  "name": "norm-type-13",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-14",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-15",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-16",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-17",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-18",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-19",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-type-20",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-ndims0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-ndims2-256x1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: tensor output_norm.weight has n_dims=2 dims=(256,1) expected n_dims=1 dims=(256,0)"
+ },
+ {
+  "name": "norm-ndims3",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tensor output_norm.weight has n_dims=3 dims=(256,1) expected n_dims=1 dims=(256,0)"
+ },
+ {
+  "name": "norm-ndims4",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tensor output_norm.weight has n_dims=4 dims=(256,1) expected n_dims=1 dims=(256,0)"
+ },
+ {
+  "name": "norm-dim0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "norm-dim-huge",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "matvec-ndims1",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tensor blk.0.attn_q.weight has n_dims=1 dims=(65536,1) expected n_dims=2 dims=(256,256)"
+ },
+ {
+  "name": "matvec-dim0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-kv-identical",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-kv-diff-type",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "triplicate-unknown-kv",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-unknown-tensor",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "overlap-tail-32",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "overlap-contained",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "overlap-exact-alias-norm",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "adjacent-gap-32",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-2",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-8",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-16",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-64",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-128",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-512",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "alignment-2048",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "token-empty",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 10"
+ },
+ {
+  "name": "token-dup-byte",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: tokenizer encode build: token 262 duplicates an earlier normal symbol"
+ },
+ {
+  "name": "merge-empty",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 is not exactly \"A B\""
+ },
+ {
+  "name": "merge-nospace",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 is not exactly \"A B\""
+ },
+ {
+  "name": "merge-three-fields",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 is not exactly \"A B\""
+ },
+ {
+  "name": "merge-lead-space",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 is not exactly \"A B\""
+ },
+ {
+  "name": "merge-trail-space",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 is not exactly \"A B\""
+ },
+ {
+  "name": "merge-self",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 half or merged symbol not in vocab"
+ },
+ {
+  "name": "merge-special",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.19,
+  "ok": true,
+  "tail": "error: tokenizer encode build: merge 0 half or merged symbol not in vocab"
+ },
+ {
+  "name": "token-type-0",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: tokenizer encode build: token 0 has bad token_type 0"
+ },
+ {
+  "name": "token-type-2",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "token-type-5",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.04,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 0"
+ },
+ {
+  "name": "token-type-6",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 0"
+ },
+ {
+  "name": "token-type-255",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tokenizer encode build: token 0 has bad token_type 255"
+ },
+ {
+  "name": "bos-261",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "bos-262",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "bos-511",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "eos-261",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "eos-262",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.17,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "eos-511",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "add-bos-no-bos",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "add-bos-1",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "symbols-100",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: special token <|im_start|> not in vocab"
+ },
+ {
+  "name": "data-norm-nan",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: guard: quantize_block activation not finite"
+ },
+ {
+  "name": "data-norm-inf",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: guard: quantize_block activation not finite"
+ },
+ {
+  "name": "data-norm-huge",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "done gen=8"
+ },
+ {
+  "name": "data-q4k-d-nan",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=8"
+ },
+ {
+  "name": "data-ffn-ff",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: guard: rmsnorm_into ss not finite"
+ },
+ {
+  "name": "data-all-ff",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: guard: rmsnorm_into ss not finite"
+ },
+ {
+  "name": "data-all-random",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: guard: quantize_block activation not finite"
+ },
+ {
+  "name": "data-q6k-d-nan",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "error: guard: rmsnorm_into ss not finite"
+ },
+ {
+  "name": "context-huge-gen32",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.19,
+  "ok": true,
+  "tail": "done gen=32"
+ },
+ {
+  "name": "context-2-gen4",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: prompt+gen 5 exceeds context_length 2"
+ },
+ {
+  "name": "context-1-gen1",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: prompt+gen 2 exceeds context_length 1"
+ },
+ {
+  "name": "shape-h512",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.17,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "shape-h384",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tensor token_embd.weight shape policy: quantized ne0=384 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-ffn384",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tensor blk.0.ffn_down.weight shape policy: quantized ne0=384 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-nq4-d64",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "shape-nq2-d64",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tensor blk.0.attn_output.weight shape policy: quantized ne0=128 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-vocab768",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "shape-layers0",
+  "expect": "reject",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: metadata qwen3.block_count missing, wrong type, or zero"
+ },
+ {
+  "name": "shape-layers3",
+  "expect": "accept",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.12,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-000",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-001",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: qwen3.attention.layer_norm_rms_epsilon missing or not in (0,1)"
+ },
+ {
+  "name": "mut-002",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-003",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-004",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-005",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-006",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-007",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-008",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-009",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-010",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-011",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: tensor blk.0.attn_q.weight has n_dims=2 dims=(256,256) expected n_dims=2 dims=(256,27520)"
+ },
+ {
+  "name": "mut-012",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.attn_norm.weight"
+ },
+ {
+  "name": "mut-013",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-014",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-015",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-016",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-017",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-018",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-019",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.ffn_norm.weight"
+ },
+ {
+  "name": "mut-020",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-021",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-022",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-023",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-024",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-025",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-026",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-027",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-028",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: metadata qwen3.attention.head_count missing, wrong type, or zero"
+ },
+ {
+  "name": "mut-029",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-030",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-031",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-032",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-033",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-034",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: special token <|im_start|> not in vocab"
+ },
+ {
+  "name": "mut-035",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-036",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-037",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-038",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-039",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-040",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-041",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-042",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-043",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-044",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-045",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-046",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-047",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-048",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-049",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-050",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-051",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-052",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-053",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.attn_output.weight"
+ },
+ {
+  "name": "mut-054",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-055",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-056",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-057",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-058",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-059",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-060",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-061",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-062",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-063",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-064",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-065",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-066",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-067",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: tokenizer encode build: token 218 has bad token_type -889192447"
+ },
+ {
+  "name": "mut-068",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-069",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-070",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-071",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-072",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-073",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-074",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-075",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-076",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 20"
+ },
+ {
+  "name": "mut-077",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-078",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-079",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-080",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-081",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-082",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 248"
+ },
+ {
+  "name": "mut-083",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-084",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-085",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.attn_output.weight"
+ },
+ {
+  "name": "mut-086",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-087",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.ffn_up.weight"
+ },
+ {
+  "name": "mut-088",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-089",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-090",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-091",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-092",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-093",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-094",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-095",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-096",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-097",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.18,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-098",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.09,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-099",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-100",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: special token </think> not in vocab"
+ },
+ {
+  "name": "mut-101",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-102",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-103",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.03,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-104",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-105",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.06,
+  "ok": true,
+  "tail": "error: missing tensor blk.0.attn_k.weight"
+ },
+ {
+  "name": "mut-106",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-107",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-108",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-109",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.01,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-110",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.07,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-111",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-112",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 187"
+ },
+ {
+  "name": "mut-113",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-114",
+  "expect": "any",
+  "verdict": "accepted",
+  "rc": 0,
+  "wall": 0.11,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "mut-115",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: metadata qwen3.attention.key_length missing, wrong type, or zero"
+ },
+ {
+  "name": "mut-116",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-117",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-118",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.08,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "mut-119",
+  "expect": "any",
+  "verdict": "clean_reject",
+  "rc": 1,
+  "wall": 0.02,
+  "ok": true,
+  "tail": "error: tokenizer encode build: no normal symbol for byte 19"
+ }
+]

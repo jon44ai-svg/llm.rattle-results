@@ -1,0 +1,58 @@
+OK  base: expect=accept got=accept rc=0 done gen=1
+OK  dup-eps-valid-then-zero: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  dup-arch: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  dup-alignment: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  dup-tensor-output-norm: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  alias-attn-q-onto-embd: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  gap-extents: expect=accept got=accept rc=0 done gen=1
+OK  wrongtype-qwen3.attention.value_length: expect=reject got=reject rc=1 error: metadata qwen3.attention.value_length has wrong type 8 (expected 4)
+OK  wrongtype-qwen3.rope.dimension_count: expect=reject got=reject rc=1 error: metadata qwen3.rope.dimension_count has wrong type 8 (expected 4)
+OK  wrongtype-tokenizer.ggml.model: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.model has wrong type 4 (expected 8)
+OK  wrongtype-tokenizer.ggml.pre: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.pre has wrong type 4 (expected 8)
+OK  wrongtype-tokenizer.ggml.bos_token_id: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.bos_token_id has wrong type 8 (expected 4)
+OK  wrongtype-tokenizer.ggml.eos_token_id: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.eos_token_id has wrong type 8 (expected 4)
+OK  wrongtype-tokenizer.ggml.add_bos_token: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.add_bos_token has wrong type 4 (expected 7)
+OK  wrongtype-general.alignment: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  wrongtype-tokenizer.ggml.tokens: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.tokens has wrong type 8 (expected 9)
+OK  wrongtype-tokenizer.ggml.merges: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.merges has wrong type 8 (expected 9)
+OK  wrongtype-tokenizer.ggml.token_type: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.token_type missing or not an array
+OK  missing-qwen3.attention.value_length: expect=accept got=accept rc=0 done gen=1
+OK  missing-qwen3.rope.dimension_count: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokenizer.ggml.model: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokenizer.ggml.pre: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokenizer.ggml.bos_token_id: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokenizer.ggml.eos_token_id: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokenizer.ggml.add_bos_token: expect=accept got=accept rc=0 done gen=1
+OK  missing-general.alignment: expect=accept got=accept rc=0 done gen=1
+OK  missing-tokens: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.tokens missing or not an array
+OK  missing-merges: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.merges missing or not an array
+OK  missing-token-type: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.token_type missing or not an array
+OK  unimpl-rope-scaling-factor: expect=reject got=reject rc=1 error: metadata qwen3.rope.scaling.factor is not implemented (unsupported)
+OK  unimpl-sliding-window: expect=reject got=reject rc=1 error: metadata qwen3.attention.sliding_window is not implemented (unsupported)
+OK  unimpl-add-eos: expect=reject got=reject rc=1 error: metadata tokenizer.ggml.add_eos_token is not implemented (unsupported)
+OK  semantic-rope-scaling-type: expect=accept got=accept rc=0 done gen=1
+OK  semantic-rope-scaling-orig-ctx: expect=accept got=accept rc=0 done gen=1
+OK  semantic-padding-token-huge: expect=accept got=accept rc=0 done gen=1
+OK  semantic-padding-token-wrongtype: expect=accept got=accept rc=0 done gen=1
+OK  semantic-unknown-token-id: expect=accept got=accept rc=0 done gen=1
+OK  semantic-chat-template: expect=accept got=accept rc=0 done gen=1
+OK  semantic-chat-template-wrongtype: expect=accept got=accept rc=0 done gen=1
+OK  semantic-add-space-prefix: expect=accept got=accept rc=0 done gen=1
+OK  decide-file-type-wrongtype: expect=accept got=accept rc=0 done gen=1
+OK  decide-name-wrongtype: expect=accept got=accept rc=0 done gen=1
+OK  shape-h128: expect=reject got=reject rc=1 error: tensor token_embd.weight shape policy: quantized ne0=128 not a multiple of 256 (K block)
+OK  shape-ffn160: expect=reject got=reject rc=1 error: tensor blk.0.ffn_down.weight shape policy: quantized ne0=160 not a multiple of 256 (K block)
+OK  shape-d2: expect=reject got=reject rc=1 error: tensor blk.0.attn_output.weight shape policy: quantized ne0=4 not a multiple of 256 (K block)
+OK  shape-d6: expect=reject got=reject rc=1 error: tensor blk.0.attn_output.weight shape policy: quantized ne0=12 not a multiple of 256 (K block)
+OK  bos-400-rows512-tokens262: expect=accept got=accept rc=0 done gen=1
+OK  eos-511: expect=accept got=accept rc=0 done gen=1
+OK  context-huge: expect=accept got=accept rc=0 done gen=1
+OK  gguf-v2: expect=accept got=accept rc=0 done gen=1
+OK  bool-add-bos-2: expect=accept got=accept rc=0 done gen=1
+OK  unknown-key-invalid-utf8: expect=accept got=accept rc=0 done gen=1
+OK  empty-array-elem13: expect=accept got=accept rc=0 done gen=1
+OK  empty-array-elem99: expect=accept got=accept rc=0 done gen=1
+OK  nonempty-array-elem13: expect=reject got=reject rc=1 error: GGUF header parse failed (corrupt or unsupported)
+OK  arch-prefix-llama-ctx: expect=reject got=reject rc=1 error: metadata qwen3.context_length missing, wrong type, or zero
+
+56 cases, 0 mismatches, crash+hang=0

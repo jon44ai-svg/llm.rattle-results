@@ -1,0 +1,17 @@
+cpu_path avx2
+shape cache rows=2048 cols=1024 packed=1.4 MiB passes/round=10 rounds=9
+loadavg before: 1.33 1.24 1.60 2/459 26616
+loadavg after: 1.33 1.24 1.60 8/458 26616
+cache f32-scalar median 0.320 Gelem/s (min 0.258 max 0.473) packed-equiv 0.22 GB/s checksum 43237.642963
+cache q8-scalar median 0.314 Gelem/s (min 0.231 max 0.415) packed-equiv 0.22 GB/s checksum 43309.092453
+cache q8-dispatch median 10.133 Gelem/s (min 9.610 max 10.202) packed-equiv 6.97 GB/s checksum 43309.092453
+cache q8 scalar-vs-dispatch bitwise identical
+cache q8-vs-f32 rms-rel 0.00228 max-abs 0.20183
+shape stream rows=65536 cols=1024 packed=44.0 MiB passes/round=1 rounds=7
+loadavg before: 1.33 1.24 1.60 8/461 26619
+loadavg after: 1.22 1.22 1.59 4/462 26637
+stream f32-scalar median 0.274 Gelem/s (min 0.222 max 0.346) packed-equiv 0.19 GB/s checksum -394633.006862
+stream q8-scalar median 0.255 Gelem/s (min 0.210 max 0.300) packed-equiv 0.18 GB/s checksum -395222.810320
+stream q8-dispatch median 9.467 Gelem/s (min 1.998 max 9.829) packed-equiv 6.51 GB/s checksum -395222.810320
+stream q8 scalar-vs-dispatch bitwise identical
+stream q8-vs-f32 rms-rel 0.00443 max-abs 0.22540

@@ -1,0 +1,16 @@
+H1 engine top_p/top-p hits: 0
+H1 engine --temp/--top-k/--seed hits: 2/2/2
+H1 reference has top_p_filter: True
+H2 oracle checked=10130 mismatches=8 examples=[(28, 0.5, 15, 14, 0.0), (28, 0.25, 8, 7, 0.0), (10, 0.1, 1, 2, 5.551115123125783e-18), (10, 0.1, 1, 2, 5.551115123125783e-18), (60, 0.25, 16, 15, 0.0), (60, 0.5, 31, 30, 0.0), (70, 0.1, 7, 8, 5.551115123125783e-18), (10, 0.1, 1, 2, 5.551115123125783e-18)]
+H2 invalid-p rejected 6/6 empty-ranked rejected=True
+H2 dyadic boundary n=2 p=0.5 -> [0] n=4 p=0.5 -> [0, 1] n=3 p=1/3 -> [0]
+H3 constructed p=0.6 full=[0, 1] after_topk2=[0]
+H3 renorm diff rate k in 2..8 p=0.9: 3339/4000 = 0.835
+H4 f32-vs-f64 nucleus disagree 1/12000 = 0.00008 max|boundary gap|=6.205e-08 worst=[(256, 0.7, 0.99, 22, 23, 6.205101632517085e-08)]
+H4 dyadic uniform n=2 p=.5 f32m=1 n=4 p=.5 f32m=2 n=3 p=1/3 f32m=1 f64m=1
+H4 p=1.0 identity f32m=3 (n=3)
+H5 nested/monotone support over p grid: True
+H5 reference nucleus-1 sample tok=0 rng_consumed=False (engine shape: rng_next unconditional in sample_token draw)
+H6 [VM python shape] m=256 nucleus scan 356.5us vs full-vocab sort 43963us ratio 123x
+H6 Zipf nucleus p=0.95 temp=0.7: median=83 p90=93 max=105 (cap 256)
+H6 Zipf nucleus p=0.95 temp=1.0: median=184 p90=188 max=191 (cap 256)

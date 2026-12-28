@@ -1,0 +1,15 @@
+PASS H10 30 questions load/validate
+PASS H10 corrupted questions refused (dup id)  harness error: duplicate question id cap-france
+PASS H10 corrupted questions refused (no expect)  harness error: question cap-france: no expect_any/expect_regex
+PASS H10 corrupted questions refused (bad regex)  harness error: question cap-france: bad regex '(': missing ), unterminated subpa
+PASS H11 stub perfect 30/30  30/30 cats={'code': [2, 2], 'geography': [6, 6], 'history-lit': [5, 5], 'math': [7, 7], 'science': [10, 10]}
+PASS H11 stub empty 0/30
+PASS H11 min-pass shortfall exit 1
+PASS H11 answers flip+missing = 28/30, ids named  28 failing=['cap-france', 'js-vs-ts']
+PASS H11 malformed answers exit 2
+PASS H12 stub engine 30/30 + gen_sha + agreement
+PASS H12 missing model exit 2, no download
+PASS H12 missing engine exit 2
+PASS H12 unparseable engine output exit 2
+
+ALL PASS

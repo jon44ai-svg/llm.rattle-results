@@ -1,0 +1,47 @@
+s108 synthetic Qwen3.5 QA vs oracle [VM t1] loadavg=1.26 cfg h=32 layers=8 kinds=LLLFLLLF nq=4 nkv=2 d=16 rope=8 sections=(2, 1, 1, 0) ssm state=8 n_k=2 n_v=4 conv_k=4 vocab=97
+  qa-01-single len=1 pass=1 maxdiff=8.882e-15 gen_sha=f75277378927 ids=[42, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92]
+  qa-02-pair len=2 pass=1 maxdiff=1.998e-14 gen_sha=85ba4e568fd3 ids=[23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23]
+  qa-03-repeated len=12 pass=1 maxdiff=6.084e-14 gen_sha=d761d406af2a ids=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+  qa-04-extremes len=5 pass=1 maxdiff=3.597e-14 gen_sha=fea6e5b3db26 ids=[44, 44, 44, 44, 44, 44, 44, 44, 44, 36, 36, 36, 36, 36, 36, 36]
+  qa-05-long len=40 pass=1 maxdiff=1.732e-14 gen_sha=be4ca80b8d44 ids=[37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 15, 15, 15, 15]
+  qa-06 len=21 pass=1 maxdiff=2.043e-14 gen_sha=03601f67c382 ids=[89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89]
+  qa-07 len=5 pass=1 maxdiff=1.776e-14 gen_sha=c5ca875d27d9 ids=[37, 37, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81]
+  qa-08 len=12 pass=1 maxdiff=6.251e-14 gen_sha=3720761e5fe3 ids=[40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40]
+  qa-09 len=19 pass=1 maxdiff=1.221e-14 gen_sha=d202fcf69484 ids=[62, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+  qa-10 len=3 pass=1 maxdiff=9.326e-15 gen_sha=61823768a564 ids=[89, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86, 86]
+  qa-11 len=10 pass=1 maxdiff=5.018e-14 gen_sha=b1bfaa407f70 ids=[85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85]
+  qa-12 len=17 pass=1 maxdiff=9.659e-15 gen_sha=f6e7946f77ad ids=[26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]
+  qa-13 len=24 pass=1 maxdiff=1.377e-14 gen_sha=65513f4704a8 ids=[83, 83, 83, 57, 57, 57, 57, 57, 57, 57, 57, 1, 1, 1, 1, 1]
+  qa-14 len=8 pass=1 maxdiff=2.942e-14 gen_sha=78063289616f ids=[33, 33, 33, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75]
+  qa-15 len=15 pass=1 maxdiff=1.066e-14 gen_sha=292afde3b64e ids=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  qa-16 len=22 pass=1 maxdiff=4.454e-13 gen_sha=1772a4132ec9 ids=[45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]
+  qa-17 len=6 pass=1 maxdiff=1.688e-14 gen_sha=991204fba2b6 ids=[65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65]
+  qa-18 len=13 pass=1 maxdiff=3.109e-14 gen_sha=fd9e7907a3de ids=[62, 62, 62, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89, 89]
+  qa-19 len=20 pass=1 maxdiff=1.465e-14 gen_sha=591f0e9884e5 ids=[3, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55]
+  qa-20 len=4 pass=1 maxdiff=1.841e-13 gen_sha=85ba4e568fd3 ids=[23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23]
+  qa-21 len=11 pass=1 maxdiff=1.799e-14 gen_sha=749cc6424efb ids=[94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94, 94]
+  qa-22 len=18 pass=1 maxdiff=1.865e-14 gen_sha=99558a881f0b ids=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  qa-23 len=2 pass=1 maxdiff=9.481e-14 gen_sha=04b777111706 ids=[56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56]
+  qa-24 len=9 pass=1 maxdiff=3.020e-14 gen_sha=13f85b8bf208 ids=[76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76]
+  qa-25 len=16 pass=1 maxdiff=4.441e-14 gen_sha=e69bbe113521 ids=[81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81]
+  qa-26 len=23 pass=1 maxdiff=1.998e-14 gen_sha=a088eff91e38 ids=[51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51]
+  qa-27 len=7 pass=1 maxdiff=1.421e-14 gen_sha=bdf8be323fd9 ids=[42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42]
+  qa-28 len=14 pass=1 maxdiff=3.686e-14 gen_sha=d9210cfe279c ids=[21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21]
+  qa-29 len=21 pass=1 maxdiff=1.177e-14 gen_sha=72c84ba99d77 ids=[88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88]
+  qa-30 len=5 pass=1 maxdiff=2.998e-14 gen_sha=04b777111706 ids=[56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56]
+PASS H1 QA: 30/30 prompts, gen agree 480/480, worst max|logit diff|=4.454e-13 (gate 1e-9), min oracle top1 margin=2.424e-05
+PASS H2 prefill=decode=chunked: worst logits/state diff=6.106e-15 (gate 1e-12) over ['decode1', 'chunk1', 'chunk3', 'chunk7']
+PASS H3 snapshot/restore: worst branch/state diff=1.255e-14 (gate 1e-12)
+PASS H4 causality: earlier diff=0.000e+00 (gate 1e-12), last diff=7.340e+00 (gate >1e-6)
+PASS H5 layouts+untied: worst diff=5.218e-15 (gate 1e-12) separate/full-fused/both/untied-vs-oracle
+PASS H6 mutation beta_alpha_swap: max|logit diff| vs oracle=7.787e+00 (gate >1e-3)
+PASS H6 mutation conv_flip: max|logit diff| vs oracle=9.104e+00 (gate >1e-3)
+PASS H6 mutation delta_pre_read: max|logit diff| vs oracle=8.021e+00 (gate >1e-3)
+PASS H6 mutation ffn_residual_post: max|logit diff| vs oracle=6.841e+00 (gate >1e-3)
+PASS H6 mutation grouped_v: max|logit diff| vs oracle=9.114e+00 (gate >1e-3)
+PASS H6 mutation no_gate: max|logit diff| vs oracle=5.452e+00 (gate >1e-3)
+PASS H6 mutation norm_plus1: max|logit diff| vs oracle=2.053e+01 (gate >1e-3)
+PASS H6 mutation rope_normal: max|logit diff| vs oracle=3.936e+00 (gate >1e-3)
+PASS H7 IMRoPE: distinct-pos diff=2.620e-14 (gate 1e-12), text==default 0.000e+00, distinct-vs-text effect=2.125e-01
+PASS H8 bench sanity: [VM t1 synthetic h=32] candidate prefill 3891 tok/s, oracle 256 tok/s, ratio 15.21x (hypothesis >=3x, reported not gated; NOT comparable to ggml/real model)
+RESULT PASS

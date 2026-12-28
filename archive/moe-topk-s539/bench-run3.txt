@@ -1,0 +1,33 @@
+loadavg: 4.72 5.29 5.20 7/469 47429
+bench rand E=64    k=1   insert=   84.6ns heap x0.69 checked x1.97 chkbit x1.87 chkfused x1.41 chksimd x1.08 AA x0.98
+bench rand E=64    k=4   insert=  116.7ns heap x1.35 checked x1.74 chkbit x1.64 chkfused x1.61 chksimd x1.06 AA x1.00
+bench rand E=64    k=8   insert=  218.5ns heap x1.84 checked x1.42 chkbit x1.34 chkfused x1.13 chksimd x1.00 AA x0.99
+bench rand E=64    k=16  insert=  398.3ns heap x1.81 checked x1.20 chkbit x1.19 chkfused x1.02 chksimd x1.02 AA x1.00
+bench rand E=64    k=32  insert=  755.6ns heap x3.81 checked x1.13 chkbit x1.10 chkfused x0.99 chksimd x3.19 AA x1.02
+bench rand E=128   k=1   insert=  149.7ns heap x0.65 checked x2.19 chkbit x2.03 chkfused x1.53 chksimd x1.10 AA x1.01
+bench rand E=128   k=4   insert=  178.6ns heap x1.27 checked x1.94 chkbit x1.88 chkfused x1.67 chksimd x1.09 AA x0.99
+bench rand E=128   k=8   insert=  283.7ns heap x1.73 checked x1.60 chkbit x1.56 chkfused x1.32 chksimd x1.08 AA x1.01
+bench rand E=128   k=16  insert=  562.3ns heap x1.77 checked x1.32 chkbit x1.24 chkfused x1.07 chksimd x1.04 AA x0.99
+bench rand E=128   k=32  insert= 1137.1ns heap x1.56 checked x1.19 chkbit x3.91 chkfused x1.02 chksimd x1.03 AA x1.00
+bench rand E=256   k=1   insert=  301.2ns heap x0.59 checked x2.15 chkbit x2.07 chkfused x1.49 chksimd x1.13 AA x1.00
+bench rand E=256   k=4   insert=  284.4ns heap x1.13 checked x2.24 chkbit x2.21 chkfused x1.97 chksimd x1.14 AA x0.99
+bench rand E=256   k=8   insert=  416.1ns heap x1.59 checked x1.84 chkbit x1.75 chkfused x1.51 chksimd x1.09 AA x1.00
+bench rand E=256   k=16  insert=  726.9ns heap x1.73 checked x1.50 chkbit x1.43 chkfused x1.23 chksimd x1.05 AA x1.01
+bench rand E=256   k=32  insert= 1615.2ns heap x1.57 checked x1.52 chkbit x1.23 chkfused x1.28 chksimd x1.25 AA x1.00
+bench rand E=512   k=1   insert=  583.5ns heap x0.60 checked x2.19 chkbit x2.08 chkfused x1.51 chksimd x1.11 AA x1.00
+bench rand E=512   k=4   insert=  490.5ns heap x1.01 checked x2.46 chkbit x2.33 chkfused x2.02 chksimd x1.15 AA x1.01
+bench rand E=512   k=8   insert=  627.6ns heap x1.42 checked x2.15 chkbit x2.05 chkfused x1.74 chksimd x1.12 AA x1.02
+bench rand E=512   k=16  insert= 1018.7ns heap x1.67 checked x1.80 chkbit x1.66 chkfused x1.44 chksimd x1.11 AA x0.99
+bench rand E=512   k=32  insert= 3683.0ns heap x1.35 checked x1.24 chkbit x1.30 chkfused x1.16 chksimd x1.07 AA x1.01
+bench rand E=1024  k=1   insert= 1137.2ns heap x0.56 checked x2.22 chkbit x2.01 chkfused x1.51 chksimd x1.11 AA x1.00
+bench rand E=1024  k=4   insert=  927.4ns heap x0.95 checked x2.56 chkbit x2.36 chkfused x2.09 chksimd x1.14 AA x1.01
+bench rand E=1024  k=8   insert= 1067.6ns heap x1.22 checked x2.31 chkbit x2.20 chkfused x1.91 chksimd x1.17 AA x1.00
+bench rand E=1024  k=16  insert= 1550.3ns heap x1.69 checked x2.06 chkbit x1.81 chkfused x1.77 chksimd x1.28 AA x1.00
+bench rand E=1024  k=32  insert= 5088.7ns heap x1.36 checked x1.30 chkbit x1.24 chkfused x1.19 chksimd x1.05 AA x1.00
+bench asc  E=256   k=8   insert= 1974.8ns heap x2.76 checked x1.17 chkbit x1.15 chkfused x1.04 chksimd x1.02 AA x1.00
+bench asc  E=256   k=32  insert= 6047.4ns heap x1.15 checked x1.07 chkbit x1.06 chkfused x1.02 chksimd x1.01 AA x1.01
+bench asc  E=1024  k=8   insert= 8084.8ns heap x2.78 checked x1.14 chkbit x1.11 chkfused x1.02 chksimd x1.01 AA x1.00
+bench asc  E=1024  k=32  insert=24809.6ns heap x1.22 checked x1.05 chkbit x1.05 chkfused x1.01 chksimd x1.01 AA x1.00
+bench asc  E=128   k=8   insert= 1058.1ns heap x2.67 checked x1.16 chkbit x1.17 chkfused x1.05 chksimd x1.02 AA x1.00
+bench asc  E=64    k=8   insert= 1031.1ns heap x1.60 checked x1.17 chkbit x1.12 chkfused x1.05 chksimd x1.02 AA x1.00
+sink=1.27987e+09

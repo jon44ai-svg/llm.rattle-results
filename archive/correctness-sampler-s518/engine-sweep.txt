@@ -1,0 +1,218 @@
+reuse /home/hatch/workspace/llm-rattle-s518/correctness-sampler-s518/bin/engine_kvauto_s518 870496 B
+s518 sweep pp64/gen32 [VM t1] loadavg=(1.7841796875, 0.55126953125, 0.19091796875)
+temp=0.7 k=20 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=30.6s loadavg1=6.67
+temp=0.7 k=20 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=44.9s loadavg1=17.62
+temp=0.7 k=20 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=26.2s loadavg1=13.95
+temp=0.7 k=20 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=27.6s loadavg1=11.43
+temp=0.7 k=20 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=26.8s loadavg1=10.05
+temp=0.7 k=20 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=26.5s loadavg1=9.48
+temp=0.7 k=20 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=40.9s loadavg1=7.75
+temp=0.7 k=20 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=94.6s loadavg1=3.95
+temp=0.7 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=84.5s loadavg1=1.56
+temp=0.7 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=79.4s loadavg1=2.67
+temp=1.0 k=40 seed=0 debug=0 rc=0 gen=32 sha=9b8559d9455b wall=82.2s loadavg1=14.11
+temp=1.0 k=40 seed=0 debug=0 rc=0 gen=32 sha=9b8559d9455b wall=69.7s loadavg1=16.67
+temp=1.0 k=40 seed=1 debug=0 rc=0 gen=32 sha=a0215d53e626 wall=39.5s loadavg1=15.53
+temp=1.0 k=40 seed=1 debug=0 rc=0 gen=32 sha=a0215d53e626 wall=53.2s loadavg1=13.58
+temp=1.0 k=40 seed=42 debug=0 rc=0 gen=32 sha=67c0513816ad wall=32.4s loadavg1=8.92
+temp=1.0 k=40 seed=42 debug=0 rc=0 gen=32 sha=67c0513816ad wall=30.1s loadavg1=6.69
+temp=1.0 k=40 seed=12345 debug=0 rc=0 gen=32 sha=fb26b7e33b2b wall=27.7s loadavg1=4.54
+temp=1.0 k=40 seed=12345 debug=0 rc=0 gen=32 sha=fb26b7e33b2b wall=28.2s loadavg1=2.95
+temp=1.0 k=40 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=9b8559d9455b wall=30.5s loadavg1=1.99
+temp=1.0 k=40 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=9b8559d9455b wall=23.2s loadavg1=2.66
+temp=0.7 k=0 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=42.2s loadavg1=1.47
+temp=0.7 k=0 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=48.4s loadavg1=0.77
+temp=0.7 k=0 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=55.6s loadavg1=7.07
+temp=0.7 k=0 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=43.4s loadavg1=9.73
+temp=0.7 k=0 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=33.6s loadavg1=8.90
+temp=0.7 k=0 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=26.1s loadavg1=8.02
+temp=0.7 k=0 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=27.8s loadavg1=7.46
+temp=0.7 k=0 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=22.4s loadavg1=6.77
+temp=0.7 k=0 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=21.5s loadavg1=6.47
+temp=0.7 k=0 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=21.7s loadavg1=6.05
+temp=0.7 k=300 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=22.8s loadavg1=5.69
+temp=0.7 k=300 seed=0 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=24.0s loadavg1=6.88
+temp=0.7 k=300 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=24.2s loadavg1=7.60
+temp=0.7 k=300 seed=1 debug=0 rc=0 gen=32 sha=c672f7a89a59 wall=24.4s loadavg1=6.86
+temp=0.7 k=300 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=19.9s loadavg1=6.00
+temp=0.7 k=300 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=16.6s loadavg1=4.96
+temp=0.7 k=300 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=14.2s loadavg1=4.33
+temp=0.7 k=300 seed=12345 debug=0 rc=0 gen=32 sha=8738aa447f71 wall=13.7s loadavg1=4.19
+temp=0.7 k=300 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=16.4s loadavg1=3.99
+temp=0.7 k=300 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=276dbb2ca115 wall=13.8s loadavg1=4.08
+temp=2.0 k=5 seed=0 debug=0 rc=0 gen=32 sha=dd0af393e771 wall=10.8s loadavg1=3.62
+temp=2.0 k=5 seed=0 debug=0 rc=0 gen=32 sha=dd0af393e771 wall=11.5s loadavg1=3.52
+temp=2.0 k=5 seed=1 debug=0 rc=0 gen=32 sha=8c34cd28181b wall=12.0s loadavg1=3.53
+temp=2.0 k=5 seed=1 debug=0 rc=0 gen=32 sha=8c34cd28181b wall=10.9s loadavg1=3.30
+temp=2.0 k=5 seed=42 debug=0 rc=0 gen=32 sha=210350ae6d5e wall=15.7s loadavg1=2.86
+reuse /home/hatch/workspace/llm-rattle-s518/correctness-sampler-s518/bin/engine_kvauto_s518 870496 B
+s518 sweep pp64/gen32 [VM t1] loadavg=(2.873046875, 5.05322265625, 5.10302734375)
+cached temp=0.7 k=20 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=20 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=20 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=20 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=20 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=20 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=20 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=1.0 k=40 seed=0 debug=0 rep=0 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=0 debug=0 rep=1 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=1 debug=0 rep=0 sha=a0215d53e626
+cached temp=1.0 k=40 seed=1 debug=0 rep=1 sha=a0215d53e626
+cached temp=1.0 k=40 seed=42 debug=0 rep=0 sha=67c0513816ad
+cached temp=1.0 k=40 seed=42 debug=0 rep=1 sha=67c0513816ad
+cached temp=1.0 k=40 seed=12345 debug=0 rep=0 sha=fb26b7e33b2b
+cached temp=1.0 k=40 seed=12345 debug=0 rep=1 sha=fb26b7e33b2b
+cached temp=1.0 k=40 seed=11400714819323198485 debug=0 rep=0 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=11400714819323198485 debug=0 rep=1 sha=9b8559d9455b
+cached temp=0.7 k=0 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=0 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=0 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=0 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=0 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=0 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=0 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=300 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=300 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=300 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=300 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=300 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=300 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=2.0 k=5 seed=0 debug=0 rep=0 sha=dd0af393e771
+cached temp=2.0 k=5 seed=0 debug=0 rep=1 sha=dd0af393e771
+cached temp=2.0 k=5 seed=1 debug=0 rep=0 sha=8c34cd28181b
+cached temp=2.0 k=5 seed=1 debug=0 rep=1 sha=8c34cd28181b
+cached temp=2.0 k=5 seed=42 debug=0 rep=0 sha=210350ae6d5e
+temp=2.0 k=5 seed=42 debug=0 rc=0 gen=32 sha=210350ae6d5e wall=14.2s loadavg1=4.11
+temp=2.0 k=5 seed=12345 debug=0 rc=0 gen=32 sha=5d5de7689ddf wall=17.7s loadavg1=4.75
+temp=2.0 k=5 seed=12345 debug=0 rc=0 gen=32 sha=5d5de7689ddf wall=17.0s loadavg1=5.83
+temp=2.0 k=5 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=dd0af393e771 wall=18.8s loadavg1=6.37
+temp=2.0 k=5 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=dd0af393e771 wall=12.7s loadavg1=5.92
+temp=0.1 k=20 seed=0 debug=0 rc=0 gen=32 sha=5a803a36752a wall=12.6s loadavg1=5.50
+temp=0.1 k=20 seed=0 debug=0 rc=0 gen=32 sha=5a803a36752a wall=13.6s loadavg1=5.27
+temp=0.1 k=20 seed=1 debug=0 rc=0 gen=32 sha=5a803a36752a wall=14.0s loadavg1=4.98
+temp=0.1 k=20 seed=1 debug=0 rc=0 gen=32 sha=5a803a36752a wall=9.1s loadavg1=4.68
+temp=0.1 k=20 seed=42 debug=0 rc=0 gen=32 sha=5a803a36752a wall=6.9s loadavg1=4.78
+temp=0.1 k=20 seed=42 debug=0 rc=0 gen=32 sha=5a803a36752a wall=10.9s loadavg1=4.68
+temp=0.1 k=20 seed=12345 debug=0 rc=0 gen=32 sha=df766ad49419 wall=10.4s loadavg1=4.42
+temp=0.1 k=20 seed=12345 debug=0 rc=0 gen=32 sha=df766ad49419 wall=7.8s loadavg1=4.31
+temp=0.1 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=5a803a36752a wall=7.0s loadavg1=4.03
+temp=0.1 k=20 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=5a803a36752a wall=6.7s loadavg1=3.87
+H5 seed0==golden all configs PASS
+H5 distinct (0.7,20) seqs across seeds 0/1/42/12345: 4 ['276dbb2ca115', '36049369a689', '8738aa447f71', 'c672f7a89a59']
+temp=0 k=40 seed=0 debug=0 rc=0 gen=32 sha=3904bc03e89d wall=8.2s loadavg1=3.58
+temp=0 k=40 seed=1 debug=0 rc=0 gen=32 sha=3904bc03e89d wall=7.0s loadavg1=3.45
+temp=0 k=40 seed=42 debug=0 rc=0 gen=32 sha=3904bc03e89d wall=6.9s loadavg1=3.34
+temp=0 k=40 seed=12345 debug=0 rc=0 gen=32 sha=3904bc03e89d wall=4.6s loadavg1=3.23
+temp=0 k=40 seed=11400714819323198485 debug=0 rc=0 gen=32 sha=3904bc03e89d wall=3.5s loadavg1=3.05
+temp=0 k=40 seed=42 debug=1 rc=0 gen=32 sha=3904bc03e89d wall=3.5s loadavg1=2.97
+H5 greedy seed+debug invariant sha=3904bc03e89d
+temp=0.7 k=20 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=3.5s loadavg1=2.97
+temp=0.7 k=20 seed=42 debug=1 rc=0 gen=32 sha=36049369a689 wall=3.6s loadavg1=2.89
+H5 temp0.7 k=20 debug invariant sha=36049369a689
+temp=0.7 k=3 seed=42 debug=0 rc=0 gen=32 sha=dcd4449f288f wall=3.5s loadavg1=2.74
+temp=0.7 k=3 seed=42 debug=1 rc=0 gen=32 sha=dcd4449f288f wall=3.5s loadavg1=2.60
+H5 temp0.7 k=3 debug invariant sha=dcd4449f288f
+temp=-1 k=40 seed=42 debug=0 rc=1 gen=0 sha=e3b0c44298fc wall=0.0s loadavg1=2.60
+Traceback (most recent call last):
+  File "/home/hatch/workspace/llm-rattle-s518/correctness-sampler-s518/run_engine_sweep.py", line 155, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/llm-rattle-s518/correctness-sampler-s518/run_engine_sweep.py", line 141, in main
+    assert sha_neg == greedy["42"], (sha_neg, greedy)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('e3b0c44298fc', {'0': '3904bc03e89d', '1': '3904bc03e89d', '42': '3904bc03e89d', '12345': '3904bc03e89d', '11400714819323198485': '3904bc03e89d'})
+reuse /home/hatch/workspace/llm-rattle-s518/correctness-sampler-s518/bin/engine_kvauto_s518 870496 B
+s518 sweep pp64/gen32 [VM t1] loadavg=(2.46923828125, 4.43701171875, 4.9091796875)
+cached temp=0.7 k=20 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=20 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=20 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=20 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=20 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=20 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=20 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=20 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=1.0 k=40 seed=0 debug=0 rep=0 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=0 debug=0 rep=1 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=1 debug=0 rep=0 sha=a0215d53e626
+cached temp=1.0 k=40 seed=1 debug=0 rep=1 sha=a0215d53e626
+cached temp=1.0 k=40 seed=42 debug=0 rep=0 sha=67c0513816ad
+cached temp=1.0 k=40 seed=42 debug=0 rep=1 sha=67c0513816ad
+cached temp=1.0 k=40 seed=12345 debug=0 rep=0 sha=fb26b7e33b2b
+cached temp=1.0 k=40 seed=12345 debug=0 rep=1 sha=fb26b7e33b2b
+cached temp=1.0 k=40 seed=11400714819323198485 debug=0 rep=0 sha=9b8559d9455b
+cached temp=1.0 k=40 seed=11400714819323198485 debug=0 rep=1 sha=9b8559d9455b
+cached temp=0.7 k=0 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=0 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=0 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=0 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=0 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=0 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=0 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=0 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=0 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=0 debug=0 rep=1 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=1 debug=0 rep=0 sha=c672f7a89a59
+cached temp=0.7 k=300 seed=1 debug=0 rep=1 sha=c672f7a89a59
+cached temp=0.7 k=300 seed=42 debug=0 rep=0 sha=36049369a689
+cached temp=0.7 k=300 seed=42 debug=0 rep=1 sha=36049369a689
+cached temp=0.7 k=300 seed=12345 debug=0 rep=0 sha=8738aa447f71
+cached temp=0.7 k=300 seed=12345 debug=0 rep=1 sha=8738aa447f71
+cached temp=0.7 k=300 seed=11400714819323198485 debug=0 rep=0 sha=276dbb2ca115
+cached temp=0.7 k=300 seed=11400714819323198485 debug=0 rep=1 sha=276dbb2ca115
+cached temp=2.0 k=5 seed=0 debug=0 rep=0 sha=dd0af393e771
+cached temp=2.0 k=5 seed=0 debug=0 rep=1 sha=dd0af393e771
+cached temp=2.0 k=5 seed=1 debug=0 rep=0 sha=8c34cd28181b
+cached temp=2.0 k=5 seed=1 debug=0 rep=1 sha=8c34cd28181b
+cached temp=2.0 k=5 seed=42 debug=0 rep=0 sha=210350ae6d5e
+cached temp=2.0 k=5 seed=42 debug=0 rep=1 sha=210350ae6d5e
+cached temp=2.0 k=5 seed=12345 debug=0 rep=0 sha=5d5de7689ddf
+cached temp=2.0 k=5 seed=12345 debug=0 rep=1 sha=5d5de7689ddf
+cached temp=2.0 k=5 seed=11400714819323198485 debug=0 rep=0 sha=dd0af393e771
+cached temp=2.0 k=5 seed=11400714819323198485 debug=0 rep=1 sha=dd0af393e771
+cached temp=0.1 k=20 seed=0 debug=0 rep=0 sha=5a803a36752a
+cached temp=0.1 k=20 seed=0 debug=0 rep=1 sha=5a803a36752a
+cached temp=0.1 k=20 seed=1 debug=0 rep=0 sha=5a803a36752a
+cached temp=0.1 k=20 seed=1 debug=0 rep=1 sha=5a803a36752a
+cached temp=0.1 k=20 seed=42 debug=0 rep=0 sha=5a803a36752a
+cached temp=0.1 k=20 seed=42 debug=0 rep=1 sha=5a803a36752a
+cached temp=0.1 k=20 seed=12345 debug=0 rep=0 sha=df766ad49419
+cached temp=0.1 k=20 seed=12345 debug=0 rep=1 sha=df766ad49419
+cached temp=0.1 k=20 seed=11400714819323198485 debug=0 rep=0 sha=5a803a36752a
+cached temp=0.1 k=20 seed=11400714819323198485 debug=0 rep=1 sha=5a803a36752a
+H5 seed0==golden all configs PASS
+H5 distinct (0.7,20) seqs across seeds 0/1/42/12345: 4 ['276dbb2ca115', '36049369a689', '8738aa447f71', 'c672f7a89a59']
+cached temp=0 k=40 seed=0 debug=0 rep=0 sha=3904bc03e89d
+cached temp=0 k=40 seed=1 debug=0 rep=0 sha=3904bc03e89d
+cached temp=0 k=40 seed=42 debug=0 rep=0 sha=3904bc03e89d
+cached temp=0 k=40 seed=12345 debug=0 rep=0 sha=3904bc03e89d
+cached temp=0 k=40 seed=11400714819323198485 debug=0 rep=0 sha=3904bc03e89d
+cached temp=0 k=40 seed=42 debug=1 rep=0 sha=3904bc03e89d
+H5 greedy seed+debug invariant sha=3904bc03e89d
+cached temp=0.7 k=20 seed=42 debug=0 rep=2 sha=36049369a689
+cached temp=0.7 k=20 seed=42 debug=1 rep=0 sha=36049369a689
+H5 temp0.7 k=20 debug invariant sha=36049369a689
+cached temp=0.7 k=3 seed=42 debug=0 rep=0 sha=dcd4449f288f
+cached temp=0.7 k=3 seed=42 debug=1 rep=0 sha=dcd4449f288f
+H5 temp0.7 k=3 debug invariant sha=dcd4449f288f
+cached temp=-1 k=40 seed=42 debug=0 rep=0 sha=e3b0c44298fc
+H6 temp=-1 rejected rc=1 stderr='error: bad --temp "-1"' (predicted greedy: FAILED)
+temp=0.7 k=1000000 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=4.4s loadavg1=2.47
+temp=0.7 k=1000000 seed=42 debug=0 rc=0 gen=32 sha=36049369a689 wall=4.4s loadavg1=2.35
+H6 k=1000000 repeat-identical sha=36049369a689
+temp=nan k=20 seed=42 debug=0 rc=1 gen=0 sha=e3b0c44298fc wall=0.0s loadavg1=2.35
+H6 temp=nan rc=1 gen=0 stderr_tail='error: bad --temp "nan"' stdout_tail=''
+s518 sweep ALL PASS loadavg_end=(2.3515625, 4.3798828125, 4.8876953125)

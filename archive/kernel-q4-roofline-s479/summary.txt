@@ -1,0 +1,27 @@
+checksum stable per size/variant: PASS
+
+256KiB u-footprint [VM t1] (elem/pass=524288, reps=800)
+  full       median   101.44 ms    4.13 Gelem/s    2.33 GB/s orig-equiv  best   8.44 Gelem/s  paired vs full 1.000x [1.000-1.000]
+  full2      median    64.53 ms    6.50 Gelem/s    3.66 GB/s orig-equiv  best   8.83 Gelem/s  paired vs full 1.025x [0.502-1.947]
+  load       median    11.36 ms   36.94 Gelem/s   20.78 GB/s orig-equiv  best 184.61 Gelem/s  paired vs full 6.583x [1.648-97.837]
+  extract    median    26.19 ms   16.02 Gelem/s    9.01 GB/s orig-equiv  best  36.25 Gelem/s  paired vs full 3.400x [1.240-21.837]
+  noextract  median    24.05 ms   17.44 Gelem/s    9.81 GB/s orig-equiv  best  21.47 Gelem/s  paired vs full 4.023x [1.102-11.378]
+  noepi      median    88.62 ms    4.73 Gelem/s    2.66 GB/s orig-equiv  best  13.20 Gelem/s  paired vs full 1.353x [0.656-1.897]
+
+4MiB u-footprint [VM t1] (elem/pass=8388608, reps=64)
+  full       median   182.29 ms    2.95 Gelem/s    1.66 GB/s orig-equiv  best   7.58 Gelem/s  paired vs full 1.000x [1.000-1.000]
+  full2      median   179.35 ms    2.99 Gelem/s    1.68 GB/s orig-equiv  best   7.51 Gelem/s  paired vs full 1.002x [0.742-1.547]
+  load       median    17.45 ms   30.77 Gelem/s   17.31 GB/s orig-equiv  best  52.60 Gelem/s  paired vs full 7.666x [1.485-21.873]
+  extract    median    23.52 ms   22.83 Gelem/s   12.84 GB/s orig-equiv  best  38.77 Gelem/s  paired vs full 3.409x [2.079-27.921]
+  noextract  median    34.75 ms   15.45 Gelem/s    8.69 GB/s orig-equiv  best  20.61 Gelem/s  paired vs full 2.749x [1.541-9.535]
+  noepi      median    98.89 ms    5.43 Gelem/s    3.05 GB/s orig-equiv  best  11.43 Gelem/s  paired vs full 1.785x [0.685-2.426]
+
+64MiB u-footprint [VM t1] (elem/pass=134217728, reps=4)
+  full       median    69.30 ms    7.75 Gelem/s    4.36 GB/s orig-equiv  best   9.64 Gelem/s  paired vs full 1.000x [1.000-1.000]
+  full2      median    70.98 ms    7.56 Gelem/s    4.25 GB/s orig-equiv  best   9.54 Gelem/s  paired vs full 0.997x [0.609-1.240]
+  load       median    37.49 ms   14.32 Gelem/s    8.06 GB/s orig-equiv  best  19.14 Gelem/s  paired vs full 1.800x [0.939-3.070]
+  extract    median    30.74 ms   17.47 Gelem/s    9.83 GB/s orig-equiv  best  20.73 Gelem/s  paired vs full 2.276x [1.078-3.978]
+  noextract  median    49.93 ms   10.75 Gelem/s    6.05 GB/s orig-equiv  best  18.95 Gelem/s  paired vs full 1.639x [0.615-3.735]
+  noepi      median    46.56 ms   11.53 Gelem/s    6.49 GB/s orig-equiv  best  14.76 Gelem/s  paired vs full 1.531x [0.580-2.404]
+
+full Gelem/s ratios: 256KiB/64MiB=0.534 4MiB/64MiB=0.380

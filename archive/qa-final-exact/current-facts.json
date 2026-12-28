@@ -1,0 +1,8 @@
+{
+  "potus_name": "Donald Trump",
+  "date_dd_mm_yyyy": "26-12-2026",
+  "source": "injected via --date 26-12-2026 per task; POTUS expected per prior QA",
+  "injected_on_date": "2026-12-27",
+  "timezone": "Asia/Jerusalem",
+  "date_was_injected_into_prompt": true
+}

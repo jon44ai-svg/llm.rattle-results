@@ -1,0 +1,17 @@
+loadavg before: 0.50 0.31 0.64 1/457 37882
+matvec Q4_K 512x1024 median 0.405 Gelem/s checksum -2763.908215
+matvec Q5_K 512x1024 median 0.468 Gelem/s checksum -2770.992279
+matvec Q6_K 512x1024 median 0.259 Gelem/s checksum 134.616089
+matvec Q8_0 512x1024 median 0.788 Gelem/s checksum -83.615994
+route E=256 k=8 median 0.431 us/token checksum 26880000
+moe E=64 k=8 hidden=1024 inter=512 Q4_K routed_vs_dense max_abs_diff 0 ysum 7.153012
+round 0 routed 32.209 ms shared 37.449 ms dense 247.503 ms
+round 1 routed 31.497 ms shared 34.705 ms dense 245.414 ms
+round 2 routed 30.764 ms shared 37.154 ms dense 245.385 ms
+round 3 routed 31.537 ms shared 36.440 ms dense 300.237 ms
+round 4 routed 31.000 ms shared 36.277 ms dense 245.693 ms
+round 5 routed 30.761 ms shared 34.891 ms dense 272.220 ms
+round 6 routed 31.015 ms shared 35.078 ms dense 254.205 ms
+moe token median routed 31.015 ms routed+shared 36.277 ms dense 247.503 ms
+moe dense/routed 7.98x shared overhead 17.0% checksum 1.082720
+loadavg after: 0.54 0.32 0.64 2/455 37964

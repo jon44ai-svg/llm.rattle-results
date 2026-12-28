@@ -1,0 +1,34 @@
+exhaustive binary E<=10: 18434 cases
+exhaustive ternary E<=8: 73812 cases
+random suites: 30500 cases
+boundaries: k=1 exact-1.0/E=1/constant bad=0
+non-finite matrix E=8 k=3 (base logits 0..7 *0.1):
+  NaN first    moe_route rc=0 ids={0,7,6} nan_weights=3/3 | checked rc=-5 untouched=1
+  NaN middle   moe_route rc=0 ids={7,6,5} nan_weights=0/3 | checked rc=-5 untouched=1
+  NaN last     moe_route rc=0 ids={6,5,7} nan_weights=3/3 | checked rc=-5 untouched=1
+  +Inf first   moe_route rc=0 ids={0,7,6} nan_weights=3/3 | checked rc=-5 untouched=1
+  +Inf last    moe_route rc=0 ids={7,6,5} nan_weights=3/3 | checked rc=-5 untouched=1
+  -Inf middle  moe_route rc=0 ids={7,6,5} nan_weights=0/3 | checked rc=0 untouched=0
+  all -Inf: moe_route rc=0 nan_weights=3/3 | checked rc=-5
+  all +Inf: moe_route rc=0 nan_weights=3/3 | checked rc=-5
+  masked 2-finite k=4: rc=0/0 ids={1,3,0,2} w={0.731059,0.268941,0,0} bitwise=1
+NaN position sweep E=8 k=3 ascending base:
+  pos0:POISON pos1:POISON pos2:benign pos3:benign pos4:benign pos5:benign pos6:benign pos7:POISON 
+NaN random injection E=128 k=8 gauss, 1000 trials:
+  poisoned=65 benign=847 wrong-finite=88 /1000
+shift invariance E=128 k=8, 200 gauss trials:
+  c=-100     id_mismatch_cases=0/200 max|dw|=1.04e-06
+  c=-10      id_mismatch_cases=0/200 max|dw|=1.49e-07
+  c=10       id_mismatch_cases=0/200 max|dw|=1.49e-07
+  c=100      id_mismatch_cases=0/200 max|dw|=1.04e-06
+  c=1e+06    id_mismatch_cases=139/200 max|dw|=0.00906
+  c=1e+08    id_mismatch_cases=200/200 max|dw|=0.525
+permutation equivariance: bad slots=0/1600
+underflow E=8 k=4 logits {0,-gap,-gap-1,-gap-2,...}:
+  gap=80     w1=1.80485e-35 (f64 1.80485e-35 rel_err=3.28e-08) sum=1
+  gap=90     w1=8.19401e-40 (f64 8.19401e-40 rel_err=4.8e-07) sum=1
+  gap=100    w1=3.78351e-44 (f64 3.72008e-44 rel_err=0.0171) sum=1
+  gap=110    w1=0 (f64 1.68891e-48 rel_err=1) sum=1
+  gap=200    w1=0 (f64 1.3839e-87 rel_err=1) sum=1
+TOTAL cases=122746 gate_fails=0 max_weight_err=4.47e-07 max_sum_err=3.31e-06
+ALL GATES PASS

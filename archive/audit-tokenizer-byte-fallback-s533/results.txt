@@ -1,0 +1,11 @@
+PASS H1 census: vocab=151936 census={1: 151643, 3: 20, 4: 6, 5: 267} <0xXX>-spelling symbols=0 byte alphabet: 256 distinct normal ids (min 0, max 255)
+PASS H2a synthetic missing-byte: KeyError KeyError('Ā'): <0x00> type-6 token not substituted
+PASS H2a control: full byte alphabet constructs
+PASS H2b literal <0x41>: ours=[27, 15, 87, 19, 16, 29] llama-tokenize=[27, 15, 87, 19, 16, 29] roundtrip exact, all normal-kind
+PASS H5 latin-1 sweep: 256/256 exact, bad=[]
+PASS H2 engine index kinds: engine.rt:4992 index=normal/unknown only; :4325 hard load error, no UNK path
+PASS H3 decode byte token: parse_byte_token engine.rt:5352 byte-identical to tokenizer/decode slice; build_decoder identical modulo TokError->DecError rename; accepts 0X + lower hex; malformed -> BadByteToken
+PASS H4 byte id not skipped: is_skipped engine.rt:5446 = control/user/unused only; StreamingDecoder::push :5471 feeds raw byte to holdback, flush one U+FFFD :5489
+PASS H5 invalid UTF-8 rejected: pretokenize engine.rt:4736 rejects, no byte-encode fallback for raw prompt bytes
+PASS H6 no decoder dup check: build_decoder has no duplicate-symbol check (two <0x41> byte ids both decode 'A'); encoder DuplicateSymbol covers normal/unknown only
+RESULT: ALL PASS

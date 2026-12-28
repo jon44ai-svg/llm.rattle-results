@@ -1,0 +1,31 @@
+correct gate 768x2048: scalar maxabs=7.903e-06 f32avx2 maxabs=2.627e-06 i8 rmsrel=3.732e-03 cosine=0.99999305 max|yref|=7.112
+fused vs separate bitwise: gate=1 up=1; batch8 t0 vs i8 bitwise=1
+correct down 2048x768: i8 rmsrel=3.889e-03
+
+workload             med Gelem/s best Gelem/s  best GB/s  (25 shuffled interleaved rounds; best = least-contended round)
+scalar_gate_res           0.249      0.259      0.212
+scalar_gate_stream        0.247      0.258      0.212
+f32_gate_res              5.746      5.825      4.778
+f32_gate_stream           5.709      5.813      4.768
+i8_gate_res              13.649     14.189     11.639
+i8_gate_stream           12.911     14.023     11.503
+i8_down_res              13.084     13.541     11.108
+i8_down_stream           12.469     13.074     10.725
+i8_pair_stream           13.214     13.749     11.278
+i8_fused_stream          13.045     14.040     11.517
+i8_expert_stream         12.717     13.413     11.003
+i8_batch8_res            25.451     28.640     23.494
+
+paired ratios (median of per-round ratios):
+f32_res/scalar_res                 22.673
+i8_res/scalar_res                  54.234
+i8_stream/i8_res                   0.974
+scalar_stream/scalar_res           0.990
+f32_stream/f32_res                 0.994
+i8_down_res/i8_gate_res            0.956
+i8_down_stream/i8_gate_stream      0.931
+fused/pair_separate_stream         1.015
+batch8_per_token/i8_res            1.917
+
+scenario A Q6 expert-only ceiling [VM t1, best round]: 11.003 GB/s / 1.486 GB/token = 7.40 tok/s (ggml-rate 9.3, scalar best 0.14)
+sink=5144.882666

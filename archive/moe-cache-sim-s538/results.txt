@@ -1,0 +1,79 @@
+determinism gate: trace regen hash identical  OK
+sim: LSIM=16 layers x N=4000 tok, warmup 1000, E=128 k=8; eval accesses/trace=384000
+gates: hits+misses=accesses, capacity, OPT>=online, static-uniform~=f  OK
+
+== uniform: steady-state hit rate ==
+f     C          lru         lfu  lfu-admit2      static         opt
+0.10   13     0.0748      0.0934      0.0934      0.1013      0.3467
+0.20   26     0.1795      0.1949      0.1949      0.2031      0.5140
+0.31   40     0.2924      0.3037      0.3037      0.3125      0.6387
+0.55   70     0.5325      0.5398      0.5398      0.5471      0.8190
+0.75   96     0.7435      0.7453      0.7453      0.7494      0.9218
+
+== zipf0.5: steady-state hit rate ==
+f     C          lru         lfu  lfu-admit2      static         opt
+0.10   13     0.1095      0.2514      0.2514      0.2645      0.4001
+0.20   26     0.2480      0.3926      0.3926      0.4037      0.5729
+0.31   40     0.3813      0.5091      0.5091      0.5200      0.6926
+0.55   70     0.6275      0.7048      0.7048      0.7161      0.8543
+0.75   96     0.8094      0.8448      0.8448      0.8531      0.9398
+
+== zipf1.0: steady-state hit rate ==
+f     C          lru         lfu  lfu-admit2      static         opt
+0.10   13     0.2938      0.4891      0.4891      0.5048      0.5691
+0.20   26     0.4990      0.6417      0.6417      0.6501      0.7270
+0.31   40     0.6290      0.7368      0.7368      0.7432      0.8178
+0.55   70     0.8071      0.8607      0.8607      0.8660      0.9221
+0.75   96     0.9099      0.9308      0.9308      0.9356      0.9699
+
+== temporal: steady-state hit rate ==
+f     C          lru         lfu  lfu-admit2      static         opt
+0.10   13     0.5526      0.2484      0.2484      0.2583      0.6705
+0.20   26     0.6214      0.3948      0.3948      0.3991      0.7745
+0.31   40     0.6884      0.5173      0.5173      0.5156      0.8403
+0.55   70     0.8119      0.7306      0.7306      0.7118      0.9254
+0.75   96     0.9036      0.8819      0.8819      0.8523      0.9693
+
+== hetero: steady-state hit rate ==
+f     C          lru         lfu  lfu-admit2      static         opt
+0.10   13     0.1860      0.2915      0.2915      0.3044      0.4582
+0.20   26     0.3397      0.4177      0.4177      0.4277      0.6208
+0.31   40     0.4609      0.5191      0.5191      0.5282      0.7284
+0.55   70     0.6705      0.6998      0.6998      0.7070      0.8705
+0.75   96     0.8260      0.8381      0.8381      0.8441      0.9458
+
+analytic static zipf0.5: f=0.1: 0.2776  f=0.2: 0.4165  f=0.31: 0.5312  f=0.55: 0.7229  f=0.75: 0.8574
+analytic static zipf1.0: f=0.1: 0.5853  f=0.2: 0.7094  f=0.31: 0.7875  f=0.55: 0.8895  f=0.75: 0.9473
+
+== global pool vs per-layer quota (same total slots) ==
+zipf1.0  f=0.31 lru quota=0.6290 global=0.6266 gain=-0.0024
+zipf1.0  f=0.31 lfu quota=0.7368 global=0.7407 gain=+0.0039
+zipf1.0  f=0.55 lru quota=0.8071 global=0.8071 gain=-0.0001
+zipf1.0  f=0.55 lfu quota=0.8607 global=0.8619 gain=+0.0012
+hetero   f=0.31 lru quota=0.4609 global=0.4509 gain=-0.0100
+hetero   f=0.31 lfu quota=0.5191 global=0.5329 gain=+0.0137
+hetero   f=0.55 lru quota=0.6705 global=0.6878 gain=+0.0173
+hetero   f=0.55 lfu quota=0.6998 global=0.7674 gain=+0.0676
+
+== prefill pollution (zipf1.0 f=0.31 C=40) ==
+prefill B=512 touches 127.9/128 experts/layer
+admit-all        decode hit tok2000-2499 = 0.7392
+count-not-admit  decode hit tok2000-2499 = 0.7391
+no-prefill       decode hit tok2000-2499 = 0.7385
+
+== warm start (zipf1.0 f=0.31 C=40) ==
+cold             hit tok2000-2499 = 0.7176
+profile-preload  hit tok2000-2499 = 0.7392
+steady-state lfu f=0.31 = 0.7368
+
+== disk-bound ceiling translation (miss=(1-hit)*1.02 GB/tok) ==
+case                         hit    missGB  @1.0GB/s  @2.5GB/s
+PC f=0.55 uniform lfu        0.5398  0.469       2.1       5.3   (DRAM caps: PC 14.8, phone 7.1)
+PC f=0.55 zipf1.0 lfu        0.8607  0.142       7.0      17.6   (DRAM caps: PC 14.8, phone 7.1)
+PC f=0.55 zipf1.0 lru        0.8071  0.197       5.1      12.7   (DRAM caps: PC 14.8, phone 7.1)
+phone f=0.31 uniform lfu     0.3037  0.710       1.4       3.5   (DRAM caps: PC 14.8, phone 7.1)
+phone f=0.31 zipf1.0 lfu     0.7368  0.268       3.7       9.3   (DRAM caps: PC 14.8, phone 7.1)
+phone f=0.31 zipf1.0 lru     0.6290  0.378       2.6       6.6   (DRAM caps: PC 14.8, phone 7.1)
+phone f=0.31 temporal lru    0.6884  0.318       3.1       7.9   (DRAM caps: PC 14.8, phone 7.1)
+
+ALL GATES PASS

@@ -1,0 +1,81 @@
+
+engine-v19-kvauto: 137 i16 lines in 17 fns
+  main: 1
+  matmat_n4_q4: 14
+  matmat_n8_q6: 22
+  matmat_rep_q4: 15
+  matmat_rep_q6: 6
+  matmat_rep_q6_n8: 20
+  matmat_tlane_q6: 1
+  matvec_scalar: 1
+  q4_sm_nib64: 24
+  q4k_block_sm_simd: 6
+  q4k_block_sm_tlane: 8
+  q6_t_r32: 5
+  q6k_block_t_simd: 2
+  q6k_block_t_tlane: 6
+  q8k_zero: 1
+  quantize_block: 3
+  quantize_block_scalar: 2
+
+engine-v19-kvauto-decode2: 155 i16 lines in 17 fns
+  main: 1
+  matmat_n4_q4: 14
+  matmat_n8_q6: 22
+  matmat_rep_q4: 15
+  matmat_rep_q6: 6
+  matmat_rep_q6_n8: 20
+  matmat_tlane_q6: 1
+  matvec_scalar: 1
+  q4_sm_nib64: 40
+  q4k_block_sm_simd: 6
+  q4k_block_sm_tlane: 8
+  q6_t_r32: 7
+  q6k_block_t_simd: 2
+  q6k_block_t_tlane: 6
+  q8k_zero: 1
+  quantize_block: 3
+  quantize_block_scalar: 2
+
+engine-v19-kvauto-threaded: 137 i16 lines in 17 fns
+  main: 1
+  matmat_n4_q4_range: 14
+  matmat_n8_q6_range: 22
+  matmat_rep_q4_range: 15
+  matmat_rep_q6_n8_range: 20
+  matmat_rep_q6_range: 6
+  matmat_tlane_q6_range: 1
+  matvec_scalar: 1
+  q4_sm_nib64: 24
+  q4k_block_sm_simd: 6
+  q4k_block_sm_tlane: 8
+  q6_t_r32: 5
+  q6k_block_t_simd: 2
+  q6k_block_t_tlane: 6
+  q8k_zero: 1
+  quantize_block: 3
+  quantize_block_scalar: 2
+Q4 16-term acc/reduce (decode nib64, prefill tlane/n4/rep, orig reduce16): worst|sum|=30480 margin=2287 wraps=0/20000
+PASS Q4 bound 
+Q6 8-term acc (decode r32+argmax, prefill tlane/n8/rep/rep_n8): worst|sum|=32512 margin=255 wraps=0/20000
+PASS Q6 bound 
+Q6 orig paired i16 add (q6k_block_t_simd): worst|sum|=8128 margin=24639 wraps=0/20000
+PASS Q6 paired bound 
+bsums reduce16 (quantize_block SIMD; scalar via i32): worst|sum|=2032 margin=30735 wraps=0/20000
+PASS bsums bound 
+PASS product fits Q4 1905 Q6 4064
+
+q=-128 sensitivity (producer-contract violation):
+  Q4 16-term: exact=-30720 i16=-30720 exact
+  Q6 8-term: exact=32768 i16=-32768 WRAPS
+  Q6 paired: exact=8192 i16=8192 exact
+  bsums: exact=-2048 i16=-2048 exact
+PASS only Q6 8-term wraps at q=-128 
+
+quantizer: 3035 blocks, qs range [-127,127], out-of-range blocks=0
+PASS quantizer AllQ8 range 
+analytic: 127*(1+2^-22) = 127.000030 < 127.5 threshold
+PASS vpmaddubsw Q4 pair 
+PASS vpmaddubsw Q6 pair 
+
+RESULT: ALL PASS

@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+fn main() {
+    let x: f32 = 1.5;
+    println!("exp={} sqrt={} sin={} cos={} powf={}", x.exp(), (2.0f32).sqrt(), x.sin(), x.cos(), (1000000.0f32).powf(-0.5));
+    println!("exp_bits={} sqrt_bits={}", x.exp().to_bits(), (2.0f32).sqrt().to_bits());
+    let y: f64 = 1.5;
+    println!("f64 exp={} sqrt={} sin={} cos={}", y.exp(), (2.0f64).sqrt(), y.sin(), y.cos());
+    println!("fmt {:.6} {:.10}", x.exp(), x.exp());
+}

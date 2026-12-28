@@ -1,0 +1,18 @@
+PASS H1 no qwen38 arch; Qwen3.8-Flash-Next -> qwen4exp
+PASS H1 layer kinds 8/interval4 = LLLFLLLF
+PASS H2 shared tensor core exact  shared=79
+PASS H2 shared shapes identical
+PASS H2 shared keys exact (modulo arch prefix)
+PASS H3a only norms removed vs qwen35  removed=17
+PASS H3a HC tensors: 2 modules/layer x3 + head x3  hc=51
+PASS H3b indexer only on full layers 3,7
+PASS H3c PLE on layer 1 (linear) + global table
+PASS H3c nothing else added  added=67
+PASS H3c PLE absent = no ple keys/tensors
+PASS H5 MoE swaps dense FFN for experts+shared, rest identical
+PASS H5 MoE keys are the only key delta
+PASS H6 MTP qwen35-only: norms + embed/shared_head
+PASS H6 MTP qwen4exp-only: HC modules + indexer + nextn.hc_head_*
+PASS H6 hnorm widens H -> HC*H, eh_proj/enorm unchanged
+
+14/14 cases pass

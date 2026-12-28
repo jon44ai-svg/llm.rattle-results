@@ -1,0 +1,54 @@
+s115 qwen4-synth [VM t1] 2026-12-28T01:03:44+00:00
+PASS H1 chunked==single-shot logits bitwise maxdiff=0.0
+PASS H1 final state identical 
+PASS H1 logits finite 
+PASS H2 future change leaves past logits bitwise maxdiff=0.0
+PASS H2 token change moves its own logits maxdiff=1.64
+PASS H3 QSA covering == dense bitwise maxdiff=0.0
+PASS H3 QSA top_k=8 differs from dense maxdiff=0.379
+PASS H3 kept cells <= top_k + tail kept=[8, 9, 18, 19, 20, 21, 34, 35, 36]
+PASS H3 indexer selection oracle ref=[8, 9, 18, 19, 20, 21, 34, 35, 36] model=[8, 9, 18, 19, 20, 21, 34, 35, 36] scores=[0.1081, 0.9501, 0.9253, 0.0, 2.1598, 0.7895, 1.1471, 0.5499, 1.0378, 1.1795, 1.271, 0.0, 0.6589, 0.0, 0.6734, 0.998, 0.198, 2.9174]
+PASS H3 selection = whole blocks + tail blocks=[4, 9, 10, 17] tail=[36]
+PASS H4 HC mix oracle d=0/0
+PASS H4 zero-inject combine = plain residual 
+PASS H4 MoE+shared oracle d=0 sel=[7, 6]
+PASS H4 PLE hash oracle rows=[30, 106, 288, 413]
+PASS H4 PLE EOS reset == truncated 
+PASS H4 PLE missing predecessor == EOS 
+PASS H4 rope tail bitwise, pos0 identity 
+PASS H7 state floats formula == allocated 11680 vs 11680
+PASS H8 hc<=1 qwen4-synth config: hyper_connection.count <= 1
+PASS H8 expert_used>count qwen4-synth config: expert_used out of range
+PASS H8 expert_used=0 qwen4-synth config: expert_used out of range
+PASS H8 n_head%n_head_kv qwen4-synth config: n_head not multiple of n_head_kv
+PASS H8 rope sections sum qwen4-synth config: rope sections sum != rope_dim/2
+PASS H8 top_k%ratio qwen4-synth config: indexer_top_k % compress_ratio != 0
+PASS H8 PLE on full layer qwen4-synth config: PLE layer is not a linear (recurrent) layer
+PASS H8 token>=vocab token id 128 >= vocab 128
+ALL PASS
+
+determinism across fresh models: True
+prompt=[1, 40, 17, 99, 3] gen=[69, 118, 115, 125, 7, 58, 2, 23, 23, 104, 61, 14, 1, 15, 21, 21] gen_sha=1962f0bfe2c6
+prompt=[2, 7, 7, 7, 7, 7] gen=[7, 7, 7, 74, 74, 96, 96, 57, 15, 53, 87, 20, 33, 6, 57, 96] gen_sha=be47b0dd1764
+prompt=[100, 101, 102, 103] gen=[69, 100, 121, 122, 1, 15, 15, 52, 20, 68, 4, 60, 26, 1, 1, 35] gen_sha=b40a23e758d0
+prompt=[5, 5, 6, 6, 7, 7, 8, 8] gen=[84, 74, 15, 76, 15, 33, 84, 60, 60, 2, 81, 81, 70, 61, 47, 47] gen_sha=99c3b737850b
+prompt=[127, 0, 64, 32, 16] gen=[110, 62, 42, 66, 33, 97, 35, 66, 113, 113, 27, 109, 118, 47, 94, 87] gen_sha=de758cdccd15
+prompt=[42] gen=[87, 32, 118, 6, 35, 32, 69, 2, 5, 86, 119, 60, 37, 37, 96, 113] gen_sha=7f0328ab84ec
+scorer unit cases: 6/6
+fixture match: 6/6
+QA PASS
+
+loadavg1=1.35 [VM t1] CPython f64 oracle, synthetic geometry
+prefill 64 tok sequential: 1.002s = 63.9 tok/s
+decode 32 tok (prompt cost subtracted): 0.497s = 64.4 tok/s; tg/pp ratio 0.99
+MoE routed k=2/E=8: 65.3 tok/s; dense-all-experts: 39.4 tok/s; routed speedup 1.66x
+
+analytic bytes/token + bandwidth roofline (projection, not measured)
+assumption: 3.0e9 active params/token (A3B name), effective bpw incl. block scales: Q4_K_M 4.5, Q5_K_M 5.5, Q6_K 6.5, Q8_0 8.5; ignores KV/state traffic, router, non-expert residency, kernel efficiency
+Q4_K_M: 1.688 GB/token  roofline 20GB/s:11.9 tok/s  50GB/s:29.6 tok/s  100GB/s:59.3 tok/s
+Q5_K_M: 2.062 GB/token  roofline 20GB/s:9.7 tok/s  50GB/s:24.2 tok/s  100GB/s:48.5 tok/s
+Q6_K: 2.438 GB/token  roofline 20GB/s:8.2 tok/s  50GB/s:20.5 tok/s  100GB/s:41.0 tok/s
+Q8_0: 3.188 GB/token  roofline 20GB/s:6.3 tok/s  50GB/s:15.7 tok/s  100GB/s:31.4 tok/s
+Q8_0/Q4_K_M roofline ratio (any BW): 0.529
+synthetic state ctx=128: 26240 f32 = 104960 B (linear O(1) part 5760 floats, full KV+indexer 160 floats/token)
+synthetic state ctx=4096: 661120 f32 = 2644480 B (linear O(1) part 5760 floats, full KV+indexer 160 floats/token)

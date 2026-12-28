@@ -1,0 +1,450 @@
+[
+ {
+  "name": "base",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "dup-eps-valid-then-zero",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-arch",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-alignment",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "dup-tensor-output-norm",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "alias-attn-q-onto-embd",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "gap-extents",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "wrongtype-qwen3.attention.value_length",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata qwen3.attention.value_length has wrong type 8 (expected 4)"
+ },
+ {
+  "name": "wrongtype-qwen3.rope.dimension_count",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata qwen3.rope.dimension_count has wrong type 8 (expected 4)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.model",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.model has wrong type 4 (expected 8)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.pre",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.pre has wrong type 4 (expected 8)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.bos_token_id",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.bos_token_id has wrong type 8 (expected 4)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.eos_token_id",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.eos_token_id has wrong type 8 (expected 4)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.add_bos_token",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.add_bos_token has wrong type 4 (expected 7)"
+ },
+ {
+  "name": "wrongtype-general.alignment",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.tokens",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.tokens has wrong type 8 (expected 9)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.merges",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.merges has wrong type 8 (expected 9)"
+ },
+ {
+  "name": "wrongtype-tokenizer.ggml.token_type",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.token_type missing or not an array"
+ },
+ {
+  "name": "missing-qwen3.attention.value_length",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-qwen3.rope.dimension_count",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokenizer.ggml.model",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokenizer.ggml.pre",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokenizer.ggml.bos_token_id",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokenizer.ggml.eos_token_id",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokenizer.ggml.add_bos_token",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-general.alignment",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "missing-tokens",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.tokens missing or not an array"
+ },
+ {
+  "name": "missing-merges",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.merges missing or not an array"
+ },
+ {
+  "name": "missing-token-type",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.token_type missing or not an array"
+ },
+ {
+  "name": "unimpl-rope-scaling-factor",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata qwen3.rope.scaling.factor is not implemented (unsupported)"
+ },
+ {
+  "name": "unimpl-sliding-window",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata qwen3.attention.sliding_window is not implemented (unsupported)"
+ },
+ {
+  "name": "unimpl-add-eos",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata tokenizer.ggml.add_eos_token is not implemented (unsupported)"
+ },
+ {
+  "name": "semantic-rope-scaling-type",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-rope-scaling-orig-ctx",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-padding-token-huge",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-padding-token-wrongtype",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-unknown-token-id",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-chat-template",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-chat-template-wrongtype",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "semantic-add-space-prefix",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "decide-file-type-wrongtype",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "decide-name-wrongtype",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "shape-h128",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: tensor token_embd.weight shape policy: quantized ne0=128 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-ffn160",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: tensor blk.0.ffn_down.weight shape policy: quantized ne0=160 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-d2",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: tensor blk.0.attn_output.weight shape policy: quantized ne0=4 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "shape-d6",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: tensor blk.0.attn_output.weight shape policy: quantized ne0=12 not a multiple of 256 (K block)"
+ },
+ {
+  "name": "bos-400-rows512-tokens262",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "eos-511",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "context-huge",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "gguf-v2",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "bool-add-bos-2",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "unknown-key-invalid-utf8",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "empty-array-elem13",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "empty-array-elem99",
+  "expect": "accept",
+  "verdict": "accept",
+  "rc": 0,
+  "ok": true,
+  "tail": "done gen=1"
+ },
+ {
+  "name": "nonempty-array-elem13",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: GGUF header parse failed (corrupt or unsupported)"
+ },
+ {
+  "name": "arch-prefix-llama-ctx",
+  "expect": "reject",
+  "verdict": "reject",
+  "rc": 1,
+  "ok": true,
+  "tail": "error: metadata qwen3.context_length missing, wrong type, or zero"
+ }
+]
