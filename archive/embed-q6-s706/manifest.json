@@ -1,0 +1,27 @@
+{
+  "schema": "bench-manifest/1",
+  "name": "s706-embed-q6-priced-null",
+  "machine": "[VM t1 contended]",
+  "hypotheses": "archive/embed-q6-s706/README.md",
+  "rounds": 7, "warmup": 1, "timeout_s": 120,
+  "shapes": [{"name": "embed1024", "pp": 0, "tg": 0, "depth": 0, "threads": 1}],
+  "baseline": "shipped",
+  "targets": [
+    {"name": "shipped", "adapter": "generic",
+     "command": ["archive/embed-q6-s706/micro", "shipped", "200000"],
+     "parse_regex": "rows_per_sec=(?P<value>[0-9]+(?:\\.[0-9]+)?)",
+     "pins": {"engine": "engine-v20-residue vnni_embed_row", "flags": "-O3 -march=x86-64-v2 -ffp-contract=off", "shape": "rows=8192 cols=1024 Q6 synthetic seed706"},
+     "identity": {"output_contains": "checksum=-4466.0547"}},
+    {"name": "portable", "adapter": "generic", "gate": false,
+     "command": ["archive/embed-q6-s706/micro", "portable", "200000"],
+     "parse_regex": "rows_per_sec=(?P<value>[0-9]+(?:\\.[0-9]+)?)",
+     "pins": {"form": "q6k_at replica"},
+     "identity": {"output_contains": "checksum=-4466.0547"}},
+    {"name": "contig", "adapter": "generic", "gate": false,
+     "command": ["archive/embed-q6-s706/micro", "contig", "200000"],
+     "parse_regex": "rows_per_sec=(?P<value>[0-9]+(?:\\.[0-9]+)?)",
+     "pins": {"form": "AVX512 contiguous u8 cache, RSS-invalid upper bound"},
+     "identity": {"output_contains": "checksum=-4466.0547"}}
+  ],
+  "promotion": {"min_median_ratio": 1.03, "aa_tolerance": 0.10}
+}
