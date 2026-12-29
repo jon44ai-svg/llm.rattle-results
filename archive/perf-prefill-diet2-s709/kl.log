@@ -1,0 +1,38 @@
+loadavg (4.361328125, 4.15576171875, 3.5185546875)
+s709 transform ok: 356278 -> 359551 bytes
+built shipped /tmp/s709-kl/out-shipped/engine_residue
+built candidate /tmp/s709-kl/out-candidate/engine_residue
+KL(candidate||shipped) mean=0.000e+00 max=0.000e+00 top4_share=0.0000
+max|logprob diff|=0.000e+00 top1=32/32
+pos=16 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=17 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=18 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=19 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=20 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=21 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=22 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=23 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=24 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=25 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=26 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=27 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=28 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=29 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=30 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=31 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=32 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=33 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=34 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=35 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=36 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=37 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=38 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=39 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=40 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=41 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=42 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=43 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=44 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=45 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=46 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
+pos=47 kl=0.000e+00 kl_rev=0.000e+00 maxdiff=0.000e+00
