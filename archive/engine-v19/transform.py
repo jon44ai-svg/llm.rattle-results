@@ -34,7 +34,9 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..")
+# s721: dir lives in archive/ since s667; ROOT is the repo root
+# (two levels up) so engine-v17/ and archive/engine-v18-* resolve.
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 V17 = os.path.join(ROOT, "engine-v17", "engine.rt")
 OUT = os.path.join(HERE, "engine.rt")
 STAGES = ["archive/engine-v18-i16fix", "archive/engine-v18-fusedrope",

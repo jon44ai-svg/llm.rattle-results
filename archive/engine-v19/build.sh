@@ -9,7 +9,7 @@ mkdir -p "$OUT"
 python3 "$HERE/transform.py" 2>&1 | tee "$HERE/build.log"
 cd "$ROOT"
 for spec in "engine_v19 $HERE/engine.rt" \
-            "engine_v17 $HERE/../engine-v17/engine.rt"; do
+            "engine_v17 $HERE/../../engine-v17/engine.rt"; do
   set -- $spec
   build/rattle build --unproved -O3 --threads 2 \
     --crate-name "$1" --output "$OUT/$1" \
